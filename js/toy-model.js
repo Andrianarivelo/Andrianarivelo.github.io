@@ -6,29 +6,36 @@
 (() => {
   'use strict';
 
-  const MODEL = { trials: 10, pMin: 0.36, pMax: 0.55, slipAt: 6, ferryAt: 8 };
+  const MODEL = { trials: 10, pMin: 0.36, pMax: 0.55, slipAt: 6, swimAt: 8 };
   const STAGE = {
     duration: 4.8,
     lip: [449, 220],
     shelves: [[303, 420, 318], [267, 379, 371], [214, 327, 432]],
-    seats: [467, 603, 513],
+    river: [410, 692, 514],
+    swimFrame: 1 / 30,
   };
 
   const art = document.querySelector('[data-crossing]');
   if (!art) return;
   const figure = art.closest('figure');
   const fragment = art.querySelector('[data-fragment]');
-  const ferry = art.querySelector('[data-ferry]');
-  const prow = art.querySelector('[data-prow]');
+  const swimmers = new window.RiverSwimmers(art.querySelector('[data-river-performance]'));
+  const umbrella = art.querySelector('[data-crossing-umbrella]');
+  const canopy = umbrella.querySelector('[data-canopy]');
   const load = figure.querySelector('[data-load]');
   const events = figure.querySelector('[data-events]');
   const cue = figure.querySelector('#crossing-cue');
   const countAbove = figure.querySelector('[data-count-above]');
   const countLedge = figure.querySelector('[data-count-ledge]');
-  const countFerry = figure.querySelector('[data-count-ferry]');
+  const countSwim = figure.querySelector('[data-count-swim]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const verb = window.matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click';
   let animation = 0;
+  let elapsed = 0;
+  let previousFrame = null;
+  let lastPaint = -1;
+  let visible = true;
+  let inRiver = [];
 
   // Read the original print. Its SVG document order already gives the crowd depth.
   const people = [...art.querySelector('[data-travellers]').children].map((node, id) => {
@@ -48,13 +55,13 @@
     const n = MODEL.trials;
     let mass = (1 - p) ** n;
     let slip = 0;
-    let aboard = 0;
+    let inWater = 0;
     for (let k = 0; k <= n; k++) {
       if (k >= MODEL.slipAt) slip += mass;
-      if (k >= MODEL.ferryAt) aboard += mass;
+      if (k >= MODEL.swimAt) inWater += mass;
       mass *= ((n - k) / (k + 1)) * (p / (1 - p));
     }
-    return { slip: Math.round(people.length * slip), aboard: Math.round(people.length * aboard) };
+    return { slip: Math.round(people.length * slip), inWater: Math.round(people.length * inWater) };
   }
 
   /** Space each group along its supporting ledge; a second row handles large groups. */
@@ -65,80 +72,114 @@
     return [mix(left, right, (column + 0.5) / columns) + row * 3, y - row * 2.4];
   }
 
-  /** Assign nested outcomes. The ferry passengers are included in everyone who fell. */
+  /** Assign nested outcomes. Swimmers are included in the group that lost its footing. */
   function distribute() {
     const intensity = (Number(load.value) + Number(events.value)) / 200;
-    const { slip, aboard } = counts(mix(MODEL.pMin, MODEL.pMax, intensity));
-    const caught = slip - aboard;
+    const { slip, inWater } = counts(mix(MODEL.pMin, MODEL.pMax, intensity));
+    const caught = slip - inWater;
     countAbove.textContent = String(people.length - slip);
     countLedge.textContent = String(caught);
-    countFerry.textContent = String(aboard);
+    countSwim.textContent = String(inWater);
     edgeFirst.forEach((person, rank) => {
       if (rank >= slip) {
         person.outcome = 'above';
-      } else if (rank < aboard) {
-        person.outcome = 'ferry';
-        person.landing = perch(rank, aboard, STAGE.seats, 11);
+      } else if (rank < inWater) {
+        person.outcome = 'swim';
+        person.landing = perch(rank, inWater, STAGE.river, 11);
+        person.landing[1] += (rank % 3) * 10;
       } else {
         person.outcome = 'ledge';
-        const i = rank - aboard;
+        const i = rank - inWater;
         const shelf = i % STAGE.shelves.length;
         const total = Math.ceil((caught - shelf) / STAGE.shelves.length);
         person.landing = perch(Math.floor(i / 3), total, STAGE.shelves[shelf], 10);
       }
+      person.umbrella = rank === inWater && caught > 0;
+      const flight = person.outcome === 'swim' ? 1.33 : person.outcome === 'ledge'
+        ? 0.81 + (person.landing[1] - 318) * 0.002 : 0;
+      person.flightTime = flight + (person.umbrella ? 0.56 : 0);
       person.node.dataset.outcome = person.outcome;
       person.launch = 0.93 + (person.id * 13 % 19) * 0.036 + (rank % 4) * 0.037;
     });
   }
 
-  function pose(person, x, y, angle, scale) {
-    person.node.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + angle + ') scale(' + scale + ')');
+  /** Turn around the belly, so a somersault keeps the body on its falling arc. */
+  function pose(person, x, y, angle, scale, squash = 1) {
+    person.node.setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' +
+      (scale / squash) + ' ' + (scale * squash) + ') rotate(' + angle + ' 0 -18)');
   }
 
-  /** Follow each sheet of ink from its original place to its contact point. */
-  function drawPerson(person, t, boatX, boatY) {
+  /** The umbrella briefly catches the air and then turns inside out. */
+  function flyUmbrella(x, y, flight, scale) {
+    const open = smooth(step(flight, 0, 0.18));
+    const inverted = smooth(step(flight, 0.47, 0.55));
+    const tilt = 12 - 23 * Math.sin(Math.PI * flight) + inverted * 24;
+    umbrella.setAttribute('visibility', flight > 0 ? 'visible' : 'hidden');
+    umbrella.setAttribute('transform', 'translate(' + (x + 6) + ' ' + (y - 11 * scale) +
+      ') rotate(' + tilt + ') scale(' + scale + ')');
+    canopy.setAttribute('transform', 'translate(0 -29) scale(' + mix(0.13, 1, open) +
+      ' ' + mix(1, -0.75, inverted) + ') translate(0 29)');
+  }
+
+  /** Each figure has a wind-up, a moment suspended over the rim and a landing. */
+  function drawPerson(person, t) {
     const { x, y, scale, id } = person;
-    const towardsLip = smooth(step(t, 0.27, person.launch));
+    const start = 0.18 + (id % 6) * 0.045;
+    const approach = smooth(step(t, start, person.launch - 0.18));
     const edgeX = STAGE.lip[0] + (id % 8) * 4;
     const edgeY = STAGE.lip[1] - (id % 4) * 3;
     if (person.outcome === 'above') {
-      // The people who keep their footing step off the loosening seam.
+      // The double take travels through the rows from the broken edge to the back.
+      const recoil = step(t, start + (449 - x) / 420, 1.75 + (449 - x) / 420);
+      const hop = Math.abs(Math.sin(recoil * Math.PI * 2)) * (1 - recoil);
       const safeX = Math.min(x - (2 + id % 4), 373 + id % 14);
-      pose(person, mix(x, safeX, towardsLip), y, -5 * Math.sin(Math.PI * towardsLip), scale);
+      pose(person, mix(x, safeX, approach), y - hop * (4 + id % 7),
+        -12 * hop + 5 * Math.sin(recoil * Math.PI), scale);
       return;
     }
-    const aboard = person.outcome === 'ferry';
-    const flightTime = aboard ? 1.32 : 0.77 + (person.landing[1] - 318) * 0.002;
-    const flight = step(t, person.launch, person.launch + flightTime);
-    if (!flight) {
-      pose(person, mix(x, edgeX, towardsLip), mix(y, edgeY, towardsLip), 18 * towardsLip, scale);
+    const swimming = person.outcome === 'swim';
+    const age = t - person.launch - person.flightTime;
+    if (swimming && age >= 0) {
+      person.node.setAttribute('visibility', 'hidden');
+      swimmers.draw(person, age, reduce.matches);
       return;
     }
-    const targetX = person.landing[0] + (aboard ? boatX : 0);
-    const targetY = person.landing[1] + (aboard ? boatY : 0);
+    if (t <= person.launch) {
+      const skid = Math.sin(Math.PI * approach);
+      const feet = Math.abs(Math.sin(approach * Math.PI * (3 + id % 3)));
+      pose(person, mix(x, edgeX, approach), mix(y, edgeY, approach) - feet * 4.2,
+        (13 + id % 9) * approach - skid * 9, scale, 1 - skid * 0.07);
+      return;
+    }
+    const flight = step(t, person.launch, person.launch + person.flightTime);
     const sway = Math.sin(Math.PI * flight);
-    // On the lower shelves the first part arcs out beyond the overhang.
-    const fallX = mix(edgeX, targetX, flight) + (aboard ? 5 : 51) * sway;
-    const fallY = mix(edgeY, targetY, flight * flight) - 13 * sway;
-    const bounce = Math.sin(Math.PI * step(t, person.launch + flightTime, person.launch + flightTime + 0.25));
-    const angle = 18 * (1 - flight) + (id % 2 ? 40 : -42) * sway - 8 * bounce;
-    pose(person, fallX, fallY - 5 * bounce, angle, mix(scale, aboard ? 0.86 : 0.68, flight));
+    let gravity = flight * flight;
+    if (person.umbrella) {
+      // Drift under the canopy, hang for a beat, then plunge as it folds.
+      gravity = 0.24 * smooth(step(flight, 0, 0.48)) + 0.76 * step(flight, 0.48, 1) ** 2;
+    }
+    const fallX = mix(edgeX, person.landing[0], flight) + (swimming ? 8 : 51) * sway;
+    const fallY = mix(edgeY, person.landing[1], gravity) - (13 + id % 10) * sway;
+    const spring = step(age, 0, 0.45);
+    const bounce = Math.abs(Math.sin(spring * 2 * Math.PI)) * (1 - spring);
+    let angle = 20 * (1 - flight);
+    if (person.umbrella) angle += 23 * Math.sin(flight * 3 * Math.PI) * sway;
+    else if (id % 4 === 1) angle += 360 * smooth(flight);
+    else if (id % 4 === 2) angle -= 305 * smooth(flight) + 55 * flight;
+    else angle += Math.sin(flight * 3 * Math.PI) * sway * (id % 2 ? 42 : -31);
+    const size = mix(scale, swimming ? 0.87 : 0.68, flight);
+    pose(person, fallX, fallY - 8 * bounce, angle - 12 * bounce, size, 1 - 0.14 * bounce);
+    if (person.umbrella) flyUmbrella(fallX, fallY - 8 * bounce, flight, size);
   }
 
-  /** One short collapse, then the ferryman carries his passengers downstream. */
+  /** One short collapse before the swimmers take over the clock. */
   function draw(t) {
     const split = step(t, 0.38, 2.13);
     const quake = Math.sin(t * 43) * Math.sin(Math.PI * step(t, 0, 0.74)) * 1.7;
     const drop = split * split;
     fragment.setAttribute('transform', 'translate(' + (quake + 70 * split) + ' ' + (233 * drop) + ') rotate(' + (49 * split) + ' 410 221)');
     fragment.setAttribute('opacity', String(1 - smooth(step(t, 1.73, 2.3))));
-    const depart = smooth(step(t, 3.13, STAGE.duration));
-    const boatX = depart * 25;
-    const boatY = -2 * Math.sin(t * 4) * Math.sin(Math.PI * t / STAGE.duration);
-    const boatPose = 'translate(' + boatX + ' ' + boatY + ')';
-    ferry.setAttribute('transform', boatPose);
-    prow.setAttribute('transform', boatPose);
-    people.forEach(p => drawPerson(p, t, boatX, boatY));
+    people.forEach(p => drawPerson(p, t));
   }
 
   function state(name) {
@@ -150,35 +191,89 @@
     cue.textContent = moving ? 'The edge gives way.' : verb + (settled ? ' the drawing to reset.' : ' the drawing to break the cliff.');
   }
 
-  /** Restore the exact static print, including the unbroken wedge of rock. */
+  /** Rebuild aquatic layers on a slider change so former swimmers reappear on land. */
+  function clearWater() {
+    swimmers.clear();
+    umbrella.setAttribute('visibility', 'hidden');
+    people.forEach(p => p.node.removeAttribute('visibility'));
+  }
+
   function restore() {
-    cancelAnimationFrame(animation);
+    stopClock();
+    elapsed = 0;
+    clearWater();
     people.forEach(p => p.node.setAttribute('transform', p.home));
-    for (const node of [fragment, ferry, prow]) node.removeAttribute('transform');
+    fragment.removeAttribute('transform');
     fragment.removeAttribute('opacity');
     state('ready');
   }
 
-  function adjust() {
-    distribute();
-    if (art.dataset.crossing === 'settled') draw(STAGE.duration);
-    else if (art.dataset.crossing === 'falling') restore();
+  /** Suspend the river out of view. Returning resumes the stroke in the same position. */
+  function stopClock() {
+    cancelAnimationFrame(animation);
+    animation = 0;
+    previousFrame = null;
+    lastPaint = -1;
   }
 
+  function tick(now) {
+    animation = 0;
+    if (previousFrame !== null) elapsed += (now - previousFrame) / 1000;
+    previousFrame = now;
+    if (art.dataset.crossing === 'falling') {
+      if (reduce.matches) elapsed = STAGE.duration;
+      draw(elapsed);
+      if (elapsed >= STAGE.duration) state('settled');
+    } else if (elapsed - lastPaint >= STAGE.swimFrame) {
+      for (const p of inRiver) swimmers.draw(p, elapsed - p.launch - p.flightTime, reduce.matches);
+      lastPaint = elapsed;
+    }
+    runClock();
+  }
+
+  function runClock() {
+    if (animation || !visible || document.hidden || art.dataset.crossing === 'ready') return;
+    if (art.dataset.crossing === 'settled' && (reduce.matches || !inRiver.length)) return;
+    animation = requestAnimationFrame(tick);
+  }
+
+  function adjust() {
+    distribute();
+    inRiver = people.filter(p => p.outcome === 'swim');
+    if (art.dataset.crossing === 'falling') restore();
+    if (art.dataset.crossing === 'settled') {
+      clearWater();
+      draw(elapsed);
+      runClock();
+    }
+  }
+
+  function motionPreference() {
+    if (reduce.matches && art.dataset.crossing !== 'ready') {
+      stopClock();
+      elapsed = STAGE.duration;
+      draw(elapsed);
+      state('settled');
+    } else runClock();
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) runClock(); else stopClock();
+    }).observe(art);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopClock(); else runClock();
+  });
+  reduce.addEventListener('change', motionPreference);
   for (const control of [load, events]) control.addEventListener('input', adjust);
-  distribute();
+  adjust();
   state('ready');
   art.addEventListener('click', () => {
     if (art.dataset.crossing === 'falling') return;
     if (art.dataset.crossing === 'settled') { restore(); return; }
     state('falling');
-    const start = performance.now();
-    function frame(now) {
-      const t = reduce.matches ? STAGE.duration : Math.min(STAGE.duration, (now - start) / 1000);
-      draw(t);
-      if (t < STAGE.duration) animation = requestAnimationFrame(frame);
-      else state('settled');
-    }
-    animation = requestAnimationFrame(frame);
+    runClock();
   });
 })();
