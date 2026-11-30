@@ -7,10 +7,10 @@
   // PARAMETERS (pixels unless stated)
   // --------------------------------------------------------------------------
   const CONFIG = {
-    bough: { base: 3.1, tip: 1.4, spread: 1.1 },     // trunk to family: half-width at the trunk, at the family, distance between two boughs inside the trunk
+    trunk: { designWidth: 700, minScale: .7, maxScale: 1.12 },
+    bough: { base: 10, tip: 1.55 },                  // branch half-width at its collar and at the leaf
     limb: { base: 2.6, tip: 2.1 },                 // a family that grows on top of another one (narrow screens)
     stem: { base: 1.8, tip: 0.55, wave: 3.5 },        // stem half-widths and bend between two leaves
-    roots: [[-51, 24, 1.8], [-27, 38, 2], [-9, 29, 1.2], [7, 40, 2.4], [28, 32, 1.7], [47, 21, 1.6]],   // each root: how far sideways, how far down, half-width at the base
     samples: 20,                                   // points computed along one curve
     sameColumn: 6,                                 // horizontal tolerance for vertically stacked families
   };
@@ -97,6 +97,32 @@
       return `<path fill="currentColor" transform="translate(${lx} ${ly}) rotate(${angle}) scale(${size}) translate(-10 -40)" d="${species.blade}"/>`;
     });
     return `<g class="terminal-shoot" style="transform-origin:${x}px ${y}px"><path fill="currentColor" d="${taper(sample(curve), 0.85, 0.25)}"/>${leaves.join('')}</g>`;
+  }
+
+  /** Relief-print block, with the ground at y=0 and the main fork at y=-76.
+   * The broad foot breaks into buttress roots. The cuts follow their grain. */
+  function carvedTrunk(x, y, sx, sy) {
+    return `<g class="tree-trunk" transform="translate(${x} ${y}) scale(${sx} ${sy})">
+      <path fill="#ebcaa2" d="M-65 18C-49 14-30 7-24-5C-17-20-24-31-19-47C-15-58-20-67-18-79
+        Q-12-71-7-68Q-3-69 4-83Q8-91 13-91C11-72 7-62 13-50C20-35 11-25 16-10
+        Q19 2 34 8L61 15Q37 14 26 10Q18 7 15 9Q14 15 27 26Q15 23 7 15Q3 10 0 14
+        Q-4 23-5 34Q-10 27-9 13Q-18 17-28 25Q-26 19-17 11Q-14 8-20 9Q-41 17-65 18Z"/>
+      <g fill="#94583b">
+        <path d="M-52 15Q-22 8-18-10C-15-23-20-29-15-43C-17-26-10-19-14-6Q-20 9-52 15Z"/>
+        <path d="M-26 21Q-9 8-7-4Q-4-16-9-24C0-16-1-3-6 4Q-11 13-26 21Z"/>
+        <path d="M24 22Q9 11 8 0Q7-10 12-19Q10-6 14 4Q16 13 24 22Z"/>
+        <path d="M44 12Q19 9 14-4Q17 5 31 8Z"/>
+        <path d="M-12-50Q-14-62-17-70Q-10-63-9-55Z"/>
+        <path d="M-2-50Q0-66 10-81Q4-67-2-50Z"/>
+      </g>
+      <g fill="none" stroke="#ad744d" stroke-linecap="round">
+        <path d="M-16-4Q-10-16-13-25M2 12Q6 1 4-8M-5-26C-13-38-8-44-5-48
+          C1-44 4-34-5-26ZM-5-32Q-8-38-5-41Q-2-38-5-32Z"/>
+        <path d="M-6-21C5-28 9-40 5-49M-1-54L2-61M-14 4L-20 10" stroke-width=".8"/>
+      </g>
+      <path fill="none" stroke="#dfae7c" stroke-width="1.25" stroke-linecap="round"
+        d="M-54 15q-10 5-16 4m28-7q-6-3-13-1M-22 20q-6 6-14 7m31 3q1 7-4 12m32-19q7 6 13 7m14-17q11 5 18 2"/>
+    </g>`;
   }
 
   class FactorsTree {
@@ -189,8 +215,11 @@
       const rootBase = this.petiole(root, root);
       root.style.marginLeft = `${Math.round(Math.max(0, Math.min(middle - rootBase.x, width - root.offsetWidth)))}px`;
       const rootAt = this.petiole(root, tree);
-      const trunk = [rootAt.x, rootAt.y];
-      const foot = trunk;
+      // Keep the edge of the wood beside the clickable root label even on phones.
+      const size = CONFIG.trunk;
+      const sx = Math.max(size.minScale, Math.min(size.maxScale, width / size.designWidth));
+      const sy = Math.min(1.15, (rootAt.y - Math.max(...heads.map((head) => head.y))) / 142);
+      const foot = [rootAt.x - 18 * sx, rootAt.y];
       const fruits = this.families.map((family) => {
         const list = family.querySelector('.family__leaves');
         return [...list.querySelectorAll('.bead')].map((bead) => ({ bead, at: this.petiole(bead, list), inTree: this.petiole(bead, tree) })).reverse();
@@ -206,10 +235,7 @@
 
       // --- roots, trunk and boughs
       const shapes = [];
-      CONFIG.roots.forEach(([sideways, down, base]) => {
-        const end = [foot[0] + sideways, foot[1] + down];
-        shapes.push(taper(sample([foot, [foot[0], foot[1] + down * 0.6], [end[0] - sideways * 0.5, end[1]], end], 12), base, 0.4));
-      });
+      const grain = [];
       // a family right above another one (narrow screens) grows from the tip of that one, not from the trunk
       const below = heads.map((head, i) => {
         let found = -1;
@@ -221,12 +247,17 @@
       const fromTrunk = heads.map((head, i) => i).filter((i) => below[i] < 0).sort((a, b) => heads[a].x - heads[b].x);
       fromTrunk.forEach((index, order) => {
         const head = heads[index];
-        const start = [trunk[0] + (order - (fromTrunk.length - 1) / 2) * CONFIG.bough.spread, trunk[1]];
-        const rise = start[1] - head.y;
-        // leaves the trunk straight up, sweeps sideways, arrives at the family leaf
+        // Limbs leave at different heights along the same trunk. Carve a
+        // narrow shadow inside each limb, stopping before the delicate tip.
+        const side = head.x < foot[0] ? -1 : 1;
+        const outside = fromTrunk.length > 2 && (order === 0 || order === fromTrunk.length - 1);
+        const join = [foot[0] + side * (outside ? 4 : 7) * sx, foot[1] - (outside ? 43 : 74) * sy];
+        const collar = [foot[0] + side * (outside ? 16 : 9) * sx, join[1] - 25 * sy];
         const end = [head.x, head.y];
-        const curve = [start, [start[0], start[1] - rise * 0.62], [end[0], end[1] + rise * 0.7], end];
-        shapes.push(taper(sample(curve), CONFIG.bough.base, CONFIG.bough.tip));
+        const curve = [join, collar, [head.x + side * 6 * sx, head.y + (join[1] - head.y) * .64], end];
+        shapes.push(taper(sample(curve), CONFIG.bough.base * sx, CONFIG.bough.tip));
+        const cut = sample(curve, 32).slice(3, 25).map(([x, y], i) => [x, y + 2.8 * sx * (1 - i / 25)]);
+        grain.push(taper(cut, 1.1 * sx, .15));
       });
       heads.forEach((head, i) => {
         if (below[i] < 0) return;
@@ -235,13 +266,8 @@
         const curve = [[tip.x, tip.y], [tip.x + 7, tip.y - rise * 0.35], [head.x - 7, head.y + rise * 0.35], [head.x, head.y]];
         shapes.push(taper(sample(curve), CONFIG.limb.base, CONFIG.limb.tip));
       });
-      // Side rootlets bifurcate from each taproot, picking up its tangent.
-      CONFIG.roots.forEach(([side, depth]) => {
-        const base = [foot[0] + side * 0.36, foot[1] + depth * 0.7];
-        const point = [base[0] + side * 0.4, base[1] + 8];
-        shapes.push(taper(sample([base, [base[0] + side * 0.18, base[1]], [point[0] - 3, point[1] - 4], point], 9), 0.85, 0.15));
-      });
-      this.wood.innerHTML = `<path class="wood" d="${shapes.join('')}"/>`;
+      this.wood.innerHTML = `<path fill="#ebcaa2" d="${shapes.join('')}"/>
+        <path fill="#af7952" d="${grain.join('')}"/>${carvedTrunk(foot[0], foot[1], sx, sy)}`;
 
       // --- the stem of each family, with its leaves
       this.families.forEach((family, i) => {
