@@ -99,6 +99,22 @@
     return `<g class="terminal-shoot" style="transform-origin:${x}px ${y}px"><path fill="currentColor" d="${taper(sample(curve), 0.85, 0.25)}"/>${leaves.join('')}</g>`;
   }
 
+  /** A secondary twig grows out of the wood, carrying a spray of printed leaves. */
+  function boughSpray(at, species, index, size, toward) {
+    const twig = [[0, 0], [toward * 8, -14], [toward * 37, -17], [toward * 45, -54]];
+    const leaves = [0.26, .43, .56, .71, .86, 1].map((t, n) => {
+      const [x, y] = cubic(twig, t);
+      const pointsRight = n % 2 ? toward > 0 : toward < 0;
+      const scale = [.49, .58, .48, .54, .4, .34][n];
+      const angle = pointsRight ? 16 + 6 * index : -68 - 5 * index;
+      return '<g opacity="' + (.73 + (n % 3) * .12) + '" transform="translate(' + x + ' ' + y + ') rotate('
+        + angle + ') scale(' + scale + ') translate(-10 -40)"><path fill="currentColor" d="' + species.blade
+        + '"/><path fill="none" stroke="#632f2b" stroke-width="1.25" d="' + species.veins + '"/></g>';
+    });
+    return '<g class="bough-spray" transform="translate(' + at.join(' ') + ') scale(' + size + ')"><g class="twig-flex">'
+      + '<path fill="currentColor" d="' + taper(sample(twig), 1.65, .42) + '"/>' + leaves.join('') + '</g></g>';
+  }
+
   /** Relief-print block, with the ground at y=0 and the main fork at y=-76.
    * The broad foot breaks into buttress roots. The cuts follow their grain. */
   function carvedTrunk(x, y, sx, sy) {
@@ -220,6 +236,11 @@
       const sx = Math.max(size.minScale, Math.min(size.maxScale, width / size.designWidth));
       const sy = Math.min(1.15, (rootAt.y - Math.max(...heads.map((head) => head.y))) / 142);
       const foot = [rootAt.x - 18 * sx, rootAt.y];
+      // Structural layers share the same ground-level hinge in their own coordinates.
+      const familiesList = this.families[0].parentElement;
+      this.wood.style.setProperty('--ground-y', foot[1] + 'px');
+      familiesList.style.setProperty('--ground-y', (foot[1] - this.offset(familiesList, tree)[1]) + 'px');
+      root.style.setProperty('--ground-y', (foot[1] - this.offset(root, tree)[1]) + 'px');
       const fruits = this.families.map((family) => {
         const list = family.querySelector('.family__leaves');
         return [...list.querySelectorAll('.bead')].map((bead) => ({ bead, at: this.petiole(bead, list), inTree: this.petiole(bead, tree) })).reverse();
@@ -229,6 +250,8 @@
       const delayAt = ({x, y}) => (2.3 * x / width + 0.35 * y / tree.clientHeight).toFixed(2) + 's';
       this.families.forEach((family, i) => {
         family.style.setProperty('--wind-delay', delayAt(heads[i]));
+        const hinge = this.petiole(family.querySelector('.bead--family'), family);
+        family.style.setProperty('--branch-pivot', hinge.x + 'px ' + hinge.y + 'px');
         fruits[i].forEach(({bead, inTree}) => bead.style.setProperty('--wind-delay', delayAt(inTree)));
         this.stems[i].style.setProperty('--wind-delay', delayAt(fruits[i][fruits[i].length - 1].inTree));
       });
@@ -236,6 +259,7 @@
       // --- roots, trunk and boughs
       const shapes = [];
       const grain = [];
+      const sprays = [];
       // a family right above another one (narrow screens) grows from the tip of that one, not from the trunk
       const below = heads.map((head, i) => {
         let found = -1;
@@ -254,10 +278,16 @@
         const join = [foot[0] + side * (outside ? 4 : 7) * sx, foot[1] - (outside ? 43 : 74) * sy];
         const collar = [foot[0] + side * (outside ? 16 : 9) * sx, join[1] - 25 * sy];
         const end = [head.x, head.y];
-        const curve = [join, collar, [head.x + side * 6 * sx, head.y + (join[1] - head.y) * .64], end];
+        const bend = [.47, .77, .48, .81][index];
+        const curve = [join, collar, [head.x + side * (index % 2 ? 18 : -10) * sx, head.y + (join[1] - head.y) * bend], end];
         shapes.push(taper(sample(curve), CONFIG.bough.base * sx, CONFIG.bough.tip));
         const cut = sample(curve, 32).slice(3, 25).map(([x, y], i) => [x, y + 2.8 * sx * (1 - i / 25)]);
         grain.push(taper(cut, 1.1 * sx, .15));
+        const kind = this.families[index].querySelector('.bead--family').dataset.factor;
+        const scale = Math.min(1, Math.abs(head.x - join[0]) / 140);
+        const first = boughSpray(cubic(curve, outside ? .56 : .69), SPECIMENS[kind], index, scale, side);
+        const second = outside ? boughSpray(cubic(curve, .79), SPECIMENS[kind], index, scale * .58, -side) : '';
+        sprays.push('<g style="color:var(--tint-' + kind + ');--wind-delay:' + delayAt(head) + '">' + first + second + '</g>');
       });
       heads.forEach((head, i) => {
         if (below[i] < 0) return;
@@ -266,7 +296,7 @@
         const curve = [[tip.x, tip.y], [tip.x + 7, tip.y - rise * 0.35], [head.x - 7, head.y + rise * 0.35], [head.x, head.y]];
         shapes.push(taper(sample(curve), CONFIG.limb.base, CONFIG.limb.tip));
       });
-      this.wood.innerHTML = `<path fill="#ebcaa2" d="${shapes.join('')}"/>
+      this.wood.innerHTML = sprays.join('') + `<path fill="#ebcaa2" d="${shapes.join('')}"/>
         <path fill="#af7952" d="${grain.join('')}"/>${carvedTrunk(foot[0], foot[1], sx, sy)}`;
 
       // --- the stem of each family, with its leaves

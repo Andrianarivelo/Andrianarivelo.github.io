@@ -125,3 +125,47 @@
 .factor-flight .botanical-leaf { overflow: visible; filter: drop-shadow(1.5px 2px 0 rgb(53 23 25 / .42)); }
 .factor-specimen { display: inline-block; vertical-align: -.1em; margin-right: .18em; width: .98em; aspect-ratio: 48 / 44; }
 .factor-specimen svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* Offsetting alternate links lets a stem grow in an arc between specimens. */
+@media (min-width: 640px) {
+  #factors .family__leaves li:nth-child(odd) > .bead { margin-left: .55rem; }
+  #factors .family--genetics { margin-bottom: .95rem; }
+  #factors .is-tree .family--environment { margin-bottom: 4.2rem; }
+  #factors .is-tree .family--development { margin-bottom: 2rem; }
+}
+#factors .bough-spray { opacity: .8; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Shear keeps the roots on the ground and the text baseline horizontal. */
+  html.motion #factors .is-tree > :is(.factors__wood, .factors__families, .bead--root) {
+    transform-origin: 0 var(--ground-y);
+    animation: rooted-sway var(--gust-period) cubic-bezier(.39,.05,.28,1) infinite paused;
+  }
+  html.motion #factors .is-tree .twig-flex {
+    transform-origin: 0 0;
+    animation: bough-yields var(--gust-period) ease-in-out var(--wind-delay) infinite paused;
+  }
+  html.motion #factors .has-breeze > :is(.factors__wood, .factors__families, .bead--root),
+  html.motion #factors .has-breeze .twig-flex { animation-play-state: running; }
+}
+@media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
+  html.motion #factors .is-tree .family {
+    transform-origin: var(--branch-pivot);
+    animation: bough-yields var(--gust-period) ease-in-out var(--wind-delay) infinite paused;
+  }
+  html.motion #factors .has-breeze .family { animation-play-state: running; }
+}
+@keyframes rooted-sway {
+  0%, 7%, 58%, 100% { transform: skewX(0); }
+  21% { transform: skewX(-2.45deg); }
+  27% { transform: skewX(-1.6deg); }
+  33% { transform: skewX(-2.1deg); }
+  41% { transform: skewX(.8deg); }
+  49% { transform: skewX(-.32deg); }
+}
+@keyframes bough-yields {
+  0%, 5%, 53%, 100% { transform: rotate(0); }
+  17% { transform: rotate(1.7deg); }
+  30% { transform: rotate(1.05deg); }
+  40% { transform: rotate(-.72deg); }
+  47% { transform: rotate(.3deg); }
+}
