@@ -16,7 +16,7 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/main.css?v=river-crossing-1">
+  <link rel="stylesheet" href="./css/main.css?v=toboggan-1">
   <link rel="stylesheet" href="./css/visit.css?v=glass-tip-1">
   <link rel="stylesheet" href="./css/guide.css?v=drypoint-1">
   <link rel="stylesheet" href="./css/guide-cycle-art.css?v=drypoint-1">
@@ -86,7 +86,7 @@
         <ul class="hero__lines mono">
           <li>addiction and schizophrenia, in animal models</li>
           <li>from molecules, to circuits, to behavior</li>
-          <li>this page moves. scroll, drag, drop marbles.</li>
+          <li class="hero__rider-instruction"><button type="button" data-launch-rider>Send a rider down the hill</button></li>
         </ul>
       </div>
 
@@ -95,12 +95,12 @@
         <canvas class="seq" data-seq="brain" data-frames="48" width="720" height="720" role="img" aria-label="A lilac clay brain, turning slowly"></canvas>
       </div>
       <figure class="hero__land" data-depth="0.02">
-        <!-- still picture; with animation on, js/hero-scene.js lays the empty island and live marbles over it -->
-        <img class="hero__land-still" src="./assets/img/island.webp" width="1022" height="834" alt="A sculpted purple landscape that forks into two valleys. Most marbles have rolled into the wide valley, a few into the narrow one." fetchpriority="high">
+        <!-- still picture; with animation on, js/hero-scene.js draws the sled riders over the empty island -->
+        <img class="hero__land-still" src="./assets/hero-riders/island-still.webp" width="1022" height="834" alt="Miniature people ride toboggans down a sculpted purple hill that forks into two valleys." fetchpriority="high">
       </figure>
-      <img class="hero__marble hero__marble--1" data-depth="0.09" src="./assets/img/marble-coral.webp" alt="" width="210" height="210">
-      <img class="hero__marble hero__marble--2" data-depth="0.06" src="./assets/img/marble-sun.webp" alt="" width="210" height="210">
-      <img class="hero__marble hero__marble--3" data-depth="0.12" src="./assets/img/marble-paper.webp" alt="" width="210" height="210">
+      <img class="hero__marble hero__marble--1" data-rider-colour="sun" data-depth="0.09" src="./assets/hero-riders/sun.webp" alt="" width="128" height="128">
+      <img class="hero__marble hero__marble--2" data-rider-colour="paper" data-depth="0.06" src="./assets/hero-riders/paper.webp" alt="" width="128" height="128">
+      <img class="hero__marble hero__marble--3" data-rider-colour="coral" data-depth="0.12" src="./assets/hero-riders/coral.webp" alt="" width="128" height="128">
 
       <p class="hero__hint mono" aria-hidden="true"><i></i>scroll</p>
     </section>
@@ -1592,7 +1592,7 @@
   <script src="./js/molecules-data.js?v=30"></script>
   <script src="./js/molecule-viewer.js?v=approach-depth-1"></script>
   <script src="./js/hero-data.js?v=30"></script>
-  <script src="./js/hero-scene.js?v=30"></script>
+  <script src="./js/hero-scene.js?v=toboggan-1"></script>
   <script src="./js/river-swimming.js?v=river-bathers-1"></script>
   <script src="./js/toy-model.js?v=moving-fault-1"></script>
   <script src="./js/factor-scenes.js?v=field-studies-1"></script>
