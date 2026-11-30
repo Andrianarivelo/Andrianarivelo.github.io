@@ -123,13 +123,13 @@
       if (!changed) return;
       // the lines of the card rise one after the other, and the number counts up
       gsap.fromTo(Array.from(card.children), { y: CONFIG.rise, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out', stagger: CONFIG.stagger, overwrite: true });
-      const number = card.querySelector('[data-count]');
+      const number = card.querySelector('[data-figure]');
       if (number) this.countUp(gsap, number);
     }
 
     /** Count from 0 to the value written in the page, keeping its decimals and its unit. */
     countUp(gsap, element) {
-      const target = Number(element.dataset.count);
+      const target = Number(element.dataset.figure);
       const decimals = Number(element.dataset.decimals || 0);
       const suffix = element.dataset.suffix || '';
       const proxy = { value: 0 };
