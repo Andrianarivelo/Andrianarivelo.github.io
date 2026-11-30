@@ -139,7 +139,12 @@
       </div>
 
       <div class="model__lab" data-reveal>
-        <div class="board">
+        <div class="board" data-board-frame>
+          <div class="board__bar">
+            <button class="btn btn--solid" type="button" data-action="drop">Drop 100 marbles</button>
+            <button class="btn" type="button" data-action="reset">Clear</button>
+            <p class="board__live mono" aria-hidden="true"><span data-readout="share-mini">0 %</span> past the threshold</p>
+          </div>
           <canvas class="board__canvas" data-board width="640" height="600" role="img" aria-label="Interactive toy model: marbles fall through rows of pegs and pile up into a bell-shaped distribution. Marbles landing beyond the threshold are coloured coral."></canvas>
         </div>
         <form class="controls" data-controls onsubmit="return false">
@@ -153,10 +158,6 @@
             <input type="range" min="0" max="100" value="35" step="1" data-control="life" aria-describedby="hint-life">
             <span class="slider__ends mono" id="hint-life"><i>protective</i><i>adverse</i></span>
           </label>
-          <div class="controls__row">
-            <button class="btn btn--solid" type="button" data-action="drop" data-magnetic data-cursor="drop">Drop 100 marbles</button>
-            <button class="btn" type="button" data-action="reset">Clear</button>
-          </div>
           <p class="readout" aria-live="polite">
             <span class="readout__big" data-readout="share">0 %</span>
             <span class="readout__small mono">crossed the threshold · <span data-readout="count">0</span> marbles · model expects <span data-readout="expected">0 %</span></span>

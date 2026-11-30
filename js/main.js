@@ -83,6 +83,9 @@
     });
   }
 
+  /** Scroll an element to the middle of the window (replaced by a smooth version when motion is on). */
+  let revealBoard = (element) => element.scrollIntoView({ block: 'center' });
+
   /** Interactive liability-threshold toy (js/toy-model.js). */
   function initToyModel() {
     const canvas = $('[data-board]');
@@ -93,13 +96,17 @@
       expected: $('[data-readout="expected"]'),
     };
     const shown = { share: 0 };
+    const mini = $('[data-readout="share-mini"]');
     const toy = new window.ToyModel(canvas, {
       onStats: ({ count, share, expected }) => {
         out.count.textContent = String(count);
         out.expected.textContent = `${(expected * 100).toFixed(expected < 0.1 ? 1 : 0)} %`;
         gsap.to(shown, {
           share: share * 100, duration: 0.5, overwrite: true,
-          onUpdate: () => { out.share.textContent = `${Math.round(shown.share)} %`; },
+          onUpdate: () => {
+            out.share.textContent = `${Math.round(shown.share)} %`;
+            if (mini) mini.textContent = `${Math.round(shown.share)} %`;
+          },
         });
       },
     });
@@ -109,7 +116,13 @@
     genes.addEventListener('input', sync);
     life.addEventListener('input', sync);
     sync();
-    $('[data-action="drop"]').addEventListener('click', () => toy.drop(CONFIG.toy.batch));
+    // a drop nobody sees looks like a broken button: bring the whole board into view first
+    const frame = $('[data-board-frame]') || canvas;
+    $('[data-action="drop"]').addEventListener('click', () => {
+      const box = frame.getBoundingClientRect();
+      if (box.top < 70 || box.bottom > window.innerHeight - 8) revealBoard(frame);
+      toy.drop(CONFIG.toy.batch);
+    });
     $('[data-action="reset"]').addEventListener('click', () => toy.reset());
     return toy;
   }
@@ -194,6 +207,11 @@
   const showBar = () => {
     barHidden = false;
     gsap.to('.bar', { yPercent: 0, duration: 0.45, ease: 'power3.out', overwrite: 'auto' });
+  };
+  revealBoard = (element) => {
+    if (!lenis) { element.scrollIntoView({ block: 'center' }); return; }
+    const spare = window.innerHeight - element.getBoundingClientRect().height;
+    lenis.scrollTo(element, { offset: -Math.max(74, spare / 2), duration: 0.7 });
   };
   const scrollToTarget = (target) => {
     // a jump from the index is a long scroll downwards: bring the bar back on arrival
