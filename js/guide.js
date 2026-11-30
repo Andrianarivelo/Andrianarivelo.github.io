@@ -3,7 +3,7 @@
  *
  * WHAT YOU SEE
  *   1. MAP      a clay mouse brain (rendered with Blender). On top of it a canvas draws the
- *               dopamine fibres leaving the ventral tegmental area and the marbles that travel
+ *               dopamine pathways from a schematic midbrain marker and the marbles that travel
  *               along them. Picking a region (on the picture or by its name) shows one line about it.
  *   2. CYCLE    Three portraits on a printed loop. Pick a stage label to hold its description.
  *   3. FAMILIES Three animated prints illustrate examples of schizophrenia symptoms.
@@ -32,7 +32,7 @@
     map: {
       box: [100, 64],                 // the picture fills this box; positions below are in its units
       // where the regions fall in the picture (from blender/renders/mouse_brain/regions.json)
-      source: { key: 'vta', at: [60.74, 35.99], label: 'VTA', colour: '#ffc531' },
+      source: { key: 'vta', at: [60.74, 35.99], label: 'midbrain', colour: '#ffc531' },
       targets: [
         { key: 'nac', at: [34.37, 35.99], bend: [47, 43.5], label: 'NAc', colour: '#ff5436' },
         { key: 'mpfc', at: [27.28, 22.55], bend: [41, 33.5], label: 'mPFC', colour: '#12a58c' },
@@ -119,7 +119,14 @@
       const x = (event.clientX - box.left) / scale;
       const y = (event.clientY - box.top) / scale;
       const reach = Math.max(CONFIG.map.marker * 1.6, 22 / scale);          // never smaller than a finger
-      return this.regions.find((region) => Math.hypot(x - region.at[0], y - region.at[1]) < reach) || null;
+      // On a narrow device the finger targets overlap. Pick the closest dot.
+      let closest = null;
+      let distance = reach;
+      for (const region of this.regions) {
+        const d = Math.hypot(x - region.at[0], y - region.at[1]);
+        if (d < distance) { closest = region; distance = d; }
+      }
+      return closest;
     }
 
     /** Show one region; the same again shows the whole map. */
@@ -292,7 +299,7 @@
   // --------------------------------------------------------------------------
   class CycleRing {
     /** Register each printed portrait with its point on the curved guide. */
-    constructor(stage, { onStation }) {
+    constructor(stage, { onStation, still }) {
       this.print = $('.guide__print', stage);
       this.buttons = $$('[data-station]', stage);
       this.path = $('[data-cycle-path]', stage);
@@ -300,6 +307,7 @@
       this.trail = $('[data-cycle-trail]', stage);
       this.length = this.path.getTotalLength();
       this.onStation = onStation;
+      this.still = still;
       this.progress = 0;
       this.running = false;
       this.held = false;
@@ -341,6 +349,12 @@
       this.call?.kill();
       this.move?.kill();
       let goal = CONFIG.cycle.stops[index];
+      if (this.still) {
+        this.progress = goal;
+        this.put();
+        this.select(index, false);
+        return;
+      }
       this.progress %= 1;
       if (goal < this.progress - 0.0001) goal += 1;
       this.select(index, true);
@@ -373,30 +387,37 @@
   let parts = null;      // what is created once: the map, the ring, the card stacks
 
   /** Create the interactive pieces (once). */
-  function create(section) {
+  function create(section, still = false) {
     if (parts) return parts;
     parts = {};
     section.classList.add('is-live');
     const mapStage = $('[data-guide-map]', section);
     if (mapStage) {
       const places = new CardStack($$('[data-place]', section), 'place', $$('[data-guide-places] [data-pick]', section));
-      const map = new PathwayMap(mapStage, { onPick: (key) => places.show(key, true) });
+      const map = new PathwayMap(mapStage, { onPick: (key) => places.show(key, !still) });
       places.show(null, false);
       places.buttons.forEach((button) => button.addEventListener('click', () => map.pick(button.dataset.pick)));
-      new IntersectionObserver((entries) => map.setActive(entries[entries.length - 1].isIntersecting), { threshold: 0.05 }).observe(mapStage);
+      if (still) {
+        map.grown = 1;
+        map.draw();
+      } else {
+        new IntersectionObserver((entries) => map.setActive(entries[entries.length - 1].isIntersecting), { threshold: 0.05 }).observe(mapStage);
+      }
       Object.assign(parts, { map, places });
     }
     // Each print starts its gesture on entry and holds it when the reader scrolls past.
-    const familyVisibility = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => entry.target.classList.toggle('is-in-view', entry.isIntersecting));
-    }, { threshold: 0.12 });
-    $$('.guide__family', section).forEach((figure) => familyVisibility.observe(figure));
+    if (!still) {
+      const familyVisibility = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => entry.target.classList.toggle('is-in-view', entry.isIntersecting));
+      }, { threshold: 0.12 });
+      $$('.guide__family', section).forEach((figure) => familyVisibility.observe(figure));
+    }
 
     const ringStage = $('[data-guide-cycle]', section);
     if (ringStage) {
       const stages = new CardStack($$('[data-stage]', section), 'stage');
-      const ring = new CycleRing(ringStage, { onStation: (index, animate) => stages.show(String(index + 1), animate) });
-      new IntersectionObserver((entries) => ring.setActive(entries[entries.length - 1].intersectionRatio > 0.4), { threshold: [0, 0.4, 0.8] }).observe(ringStage);
+      const ring = new CycleRing(ringStage, { still, onStation: (index, animate) => stages.show(String(index + 1), animate) });
+      if (!still) new IntersectionObserver((entries) => ring.setActive(entries[entries.length - 1].intersectionRatio > 0.4), { threshold: [0, 0.4, 0.8] }).observe(ringStage);
       Object.assign(parts, { ring, stages });
     }
     window.__guide = parts;     // used by the tests in tools/
@@ -459,5 +480,11 @@
     return () => context.revert();
   }
 
-  window.GuideScenes = { build, CONFIG };
+  /** Expose the same regions and cycle choices without autoplay or scroll effects. */
+  function buildStill() {
+    const section = $('#guide');
+    if (section) create(section, true);
+  }
+
+  window.GuideScenes = { build, buildStill, CONFIG };
 }());

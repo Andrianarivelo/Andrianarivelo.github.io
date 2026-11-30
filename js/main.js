@@ -25,7 +25,7 @@
     desktopQuery: '(min-width: 900px)',
     smooth: { lerp: 0.11, wheelMultiplier: 1 },        // Lenis smooth scrolling
     theme: { duration: 0.7 },                           // background colour morph between chapters
-    loader: { minimum: 0.9, timeout: 4.5 },             // seconds
+    loader: { minimum: 0.35, timeout: 2.4 },             // seconds
     hero: {
       brainIdle: 3.2,          // frames per second of the idle brain rotation
       brainCursor: 16,         // frames of rotation across the full width of the screen
@@ -113,19 +113,52 @@
     window.__molecules = molecules;
   }
 
+  // One disclosure for touch, keyboard and reduced motion. A click changes state
+  // immediately, so an interrupted closing animation cannot hide a reopened index.
+  const indexButton = $('.bar__index');
+  const indexPanel = $('#index');
+  const mainContent = $('#main');
+  let lenis = null;
+  let indexOpen = false;
+  function setIndexOpen(open) {
+    if (open === indexOpen) return;
+    indexOpen = open;
+    indexPanel.hidden = !open;
+    indexButton.setAttribute('aria-expanded', String(open));
+    indexButton.setAttribute('aria-label', open ? 'Close chapter index' : 'Open chapter index');
+    $('span', indexButton).textContent = open ? 'close index' : 'index';
+    mainContent.inert = open;
+    root.classList.toggle('index-open', open);
+    if (open) {
+      lenis?.stop();
+      indexPanel.scrollTop = 0;
+      $('.index__list a', indexPanel).focus({ preventScroll: true });
+    } else {
+      lenis?.start();
+      indexButton.focus({ preventScroll: true });
+    }
+  }
+  indexButton.addEventListener('click', () => setIndexOpen(!indexOpen));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && indexOpen) setIndexOpen(false);
+  });
+
   if (staticMode) {
-    // plain document: show one frame of each sequence, keep the index usable, and stop here
     Object.values(sequences).forEach((sequence) => sequence.loadFirst());
+    window.GuideScenes?.buildStill();
     dropLoader();
-    const button = $('.bar__index');
-    const panel = $('#index');
-    const setOpen = (open) => {
-      panel.hidden = !open;
-      button.setAttribute('aria-expanded', String(open));
-    };
-    button.addEventListener('click', () => setOpen(panel.hidden));
-    panel.addEventListener('click', (event) => { if (event.target.closest('a')) setOpen(false); });
-    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOpen(false); });
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a');
+      if (!indexOpen || !link) return;
+      setIndexOpen(false);
+      if (link.hash && link.origin === location.origin) {
+        const target = document.getElementById(link.hash.slice(1));
+        if (target) {
+          if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+          target.focus({ preventScroll: true });
+        }
+      }
+    });
     return;
   }
 
@@ -138,7 +171,6 @@
   if (factors) factors.animate = true;
 
   // ---- smooth scrolling (Lenis) kept in sync with ScrollTrigger -----------------
-  let lenis = null;
   if (window.Lenis) {
     lenis = new window.Lenis({ lerp: CONFIG.smooth.lerp, wheelMultiplier: CONFIG.smooth.wheelMultiplier });
     lenis.on('scroll', ScrollTrigger.update);
@@ -147,21 +179,24 @@
     window.__lenis = lenis;   // used by the screenshot harness in tools/
   }
   // top bar: hidden while reading downwards (see the scroll scenes), shown again on demand
+  const bar = $('.bar');
   let barHidden = false;
   const showBar = () => {
     barHidden = false;
     gsap.to('.bar', { yPercent: 0, duration: 0.45, ease: 'power3.out', overwrite: 'auto' });
   };
-  const scrollToTarget = (target) => {
-    // a jump from the index is a long scroll downwards: bring the bar back on arrival
-    if (lenis) lenis.scrollTo(target, { duration: 1.4, onComplete: () => gsap.delayedCall(0.15, showBar) });
-    else document.querySelector(target).scrollIntoView();
-  };
-
-  const indexButton = $('.bar__index');
-  const indexPanel = $('#index');
-  const bar = $('.bar');
-  let indexOpen = false;
+  function scrollToTarget(target) {
+    // A long jump crosses several pinned scenes. Land directly in the requested chapter.
+    const distance = Math.abs(target.getBoundingClientRect().top);
+    if (lenis) {
+      lenis.scrollTo(target, { immediate: distance > innerHeight * 1.5, duration: .55, onComplete: showBar });
+    } else {
+      target.scrollIntoView();
+      showBar();
+    }
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  }
   let pinnedScene = false;      // true while the film or the horizontal chapter is pinned
 
   // ---- chapter theme: background and text colour morph ----------------------------
@@ -175,7 +210,7 @@
     theme.bg = bg;
     theme.fg = fg;
     gsap.to(document.body, { backgroundColor: bg, color: fg, duration: CONFIG.theme.duration, ease: 'power2.out', overwrite: 'auto' });
-    if (!indexOpen) gsap.to('.bar__index', { backgroundColor: fg, color: bg, duration: CONFIG.theme.duration, overwrite: 'auto' });
+    gsap.to('.bar__index', { backgroundColor: fg, color: bg, duration: CONFIG.theme.duration, overwrite: 'auto' });
     if (themeMeta) themeMeta.setAttribute('content', bg);
     // the coral cursor would vanish on the coral chapter: switch it to ink there
     if (cursor) gsap.to(cursor, { backgroundColor: bg === '#ff5436' ? '#15102e' : '#ff5436', color: bg === '#ff5436' ? '#f6efe2' : '#15102e', duration: 0.4 });
@@ -244,46 +279,16 @@
     });
   }
 
-  // ---- index overlay ----------------------------------------------------------------------------
-  function toggleIndex(open, then) {
-    if (open === indexOpen) { if (then) then(); return; }
-    indexOpen = open;
-    indexButton.setAttribute('aria-expanded', String(open));
-    const box = indexButton.getBoundingClientRect();
-    const cx = box.left + box.width / 2;
-    const cy = box.top + box.height / 2;
-    const radius = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy)) + 20;
-    const closed = `circle(0px at ${cx}px ${cy}px)`;
-    const opened = `circle(${radius}px at ${cx}px ${cy}px)`;
-    if (open) {
-      indexPanel.hidden = false;
-      if (lenis) lenis.stop();
-      gsap.timeline()
-        .fromTo(indexPanel, { clipPath: closed }, { clipPath: opened, duration: 0.8, ease: 'power3.inOut' })
-        .to(bar, { color: '#f6efe2', duration: 0.3 }, 0.2)
-        .to(indexButton, { backgroundColor: '#f6efe2', color: '#15102e', duration: 0.3 }, 0.2)
-        .fromTo($$('.index__list li'), { yPercent: 120, autoAlpha: 0, rotation: 4 }, { yPercent: 0, autoAlpha: 1, rotation: 0, duration: 0.7, stagger: 0.05, ease: 'power4.out' }, 0.25)
-        .fromTo('.index__foot', { autoAlpha: 0 }, { autoAlpha: 0.7, duration: 0.4 }, 0.7);
-      const first = $('.index__list a');
-      if (first) first.focus({ preventScroll: true });
-    } else {
-      gsap.timeline({ onComplete: () => { indexPanel.hidden = true; if (lenis) lenis.start(); if (then) then(); } })
-        .to(indexPanel, { clipPath: closed, duration: 0.6, ease: 'power3.inOut' })
-        .to(bar, { clearProps: 'color', duration: 0 }, 0.25)
-        .to(indexButton, { backgroundColor: theme.fg, color: theme.bg, duration: 0.3 }, 0.25);
-    }
-  }
-  indexButton.addEventListener('click', () => toggleIndex(!indexOpen));
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && indexOpen) { toggleIndex(false); indexButton.focus(); } });
-
-  // ---- in-page links (bar, index, panels) go through the smooth scroller --------------------------
-  // Factor and cycle links select an illustration in place when the page is interactive.
+  // Local selectors that operate a figure handle their own clicks.
   $$('a[href^="#"]:not([data-factor], .guide__station)').forEach((link) => link.addEventListener('click', (event) => {
-    const target = link.getAttribute('href');
-    if (target.length < 2 || !$(target)) return;
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const hash = link.getAttribute('href');
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
     event.preventDefault();
-    toggleIndex(false, () => scrollToTarget(target));
-    if (!indexOpen) history.replaceState(null, '', target);
+    setIndexOpen(false);
+    scrollToTarget(target);
+    if (location.hash !== hash) history.pushState(null, '', hash);
   }));
 
   // ---- portrait made of marbles (js/portrait.js) ----------------------------------------------------
@@ -307,9 +312,15 @@
     if (panel) panel.classList.add('has-live');
     new IntersectionObserver((entries) => {
       const entry = entries[entries.length - 1];
-      scene.setActive(entry.intersectionRatio >= 0.12);
-      if (entry.intersectionRatio >= 0.6) scene.begin();
-    }, { threshold: [0, 0.12, 0.6, 1] }).observe(element);
+      const frame = entry.boundingClientRect;
+      const view = entry.rootBounds;
+      const visible = entry.intersectionRect;
+      // A tall panel in landscape can fill the window without exposing most of its own area.
+      const available = Math.min(frame.width, view?.width ?? innerWidth) * Math.min(frame.height, view?.height ?? innerHeight);
+      const fraction = available > 0 ? visible.width * visible.height / available : 0;
+      scene.setActive(fraction >= 0.12);
+      if (fraction >= 0.6) scene.begin();
+    }, { threshold: Array.from({ length: 41 }, (_, i) => i / 40) }).observe(element);
   };
   // the fourth panel, "Computation": the scene builds its own step buttons and options (js/compute-scene.js)
   const computeElement = $('[data-compute]');
@@ -334,11 +345,12 @@
           chip.classList.toggle('is-now', now.has(chip.dataset.state));
           chip.classList.toggle('is-seen', seen.has(chip.dataset.state));
         });
-        seenCount.textContent = String(seen.size);
-        seenTime.textContent = seconds > 1 && seen.size < chips.length ? `· ${clock(seconds)}` : '';
+        if (seenCount.textContent !== String(seen.size)) seenCount.textContent = String(seen.size);
+        const elapsed = seconds > 1 && seen.size < chips.length ? `· ${clock(seconds)}` : '';
+        if (seenTime.textContent !== elapsed) seenTime.textContent = elapsed;
       },
       onComplete: (seconds) => {
-        $('[data-ethogram-result]', arenaElement).textContent = `All 13 behaviours in ${clock(seconds)}.`;
+        $('[data-ethogram-result]', arenaElement).textContent = `All 13 behaviors in ${clock(seconds)}.`;
         done.hidden = false;
         gsap.fromTo(done, { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.6, ease: 'back.out(2.2)' });
         gsap.fromTo(chips, { y: 0 }, { y: -7, duration: 0.25, yoyo: true, repeat: 1, stagger: 0.04, ease: 'power2.out' });
@@ -480,8 +492,8 @@
   // the brain turns slowly on its own, a little more with the cursor and the scroll
   let heroVisible = true;
   gsap.ticker.add((time, deltaTime) => {
-    if (!sequences.brain || !heroVisible) return;
-    brainState.idle += (deltaTime / 1000) * CONFIG.hero.brainIdle;
+    if (!sequences.brain || !heroVisible || indexOpen) return;
+    brainState.idle += (Math.min(deltaTime, 80) / 1000) * CONFIG.hero.brainIdle;
     sequences.brain.setFrame(brainState.idle + brainState.cursor + brainState.scroll);
   });
 
@@ -776,7 +788,14 @@
     const timeout = new Promise((resolve) => setTimeout(resolve, CONFIG.loader.timeout * 1000));
     Promise.race([Promise.all([ready, minimum]), timeout]).then(() => {
       // the other frames are fetched only once the page is on screen (brain) or close (molecule)
-      if (sequences.brain) sequences.brain.loadRest();
+      if (sequences.brain) {
+        const nearby = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          nearby.disconnect();
+          sequences.brain.loadRest();
+        });
+        nearby.observe($('.hero'));
+      }
       if (sequences.dopamine) sequences.dopamine.loadFirst();
       intro();
     });

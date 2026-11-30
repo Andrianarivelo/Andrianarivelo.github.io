@@ -127,13 +127,23 @@
   const dot = (a, b) => { let s = 0; for (let i = 0; i < a.length; i += 1) s += a[i] * b[i]; return s; };
   const squaredDistance = (a, b) => { let s = 0; for (let i = 0; i < a.length; i += 1) s += (a[i] - b[i]) ** 2; return s; };
 
+  /** Apply per-measure means and sample SDs fitted only on the reference rows. */
+  function standardize(rows, reference) {
+    const means = reference[0].map((_, j) =>
+      reference.reduce((sum, row) => sum + row[j], 0) / reference.length);
+    const scales = means.map((mean, j) => Math.sqrt(
+      reference.reduce((sum, row) => sum + (row[j] - mean) ** 2, 0) / (reference.length - 1)
+    ) || 1);
+    return rows.map(row => row.map((value, j) => (value - means[j]) / scales[j]));
+  }
+
   /**
    * Simulate the cohort.
    * Each individual gets a profile, two hidden traits around the centre of that profile,
    * nine measures (a mix of the two traits plus noise, then z-scored column by column),
    * a liability (another mix of the traits plus noise) and an outcome: liability above
    * the threshold that leaves `liability.share` of the cohort on the vulnerable side.
-   * @returns {{X: number[][], profile: number[], liability: number[], outcome: number[], heldOut: boolean[]}}
+   * @returns {{X: number[][], predictionX: number[][], profile: number[], liability: number[], outcome: number[], heldOut: boolean[]}}
    */
   function buildCohort(config) {
     const random = randomSource(config.seed);
@@ -149,14 +159,6 @@
     const traits = profile.map((p) => config.profiles[p].centre.map((c) => c + config.spread * normal(random)));
     const raw = traits.map((u) => config.loadings.map((w) => dot(w, u) + config.noise * normal(random)));
 
-    // z-score every measure: mean 0, standard deviation 1 (n - 1 in the denominator)
-    const X = raw.map((row) => row.slice());
-    for (let j = 0; j < MEASURES; j += 1) {
-      const mean = raw.reduce((s, row) => s + row[j], 0) / n;
-      const sd = Math.sqrt(raw.reduce((s, row) => s + (row[j] - mean) ** 2, 0) / (n - 1));
-      for (let i = 0; i < n; i += 1) X[i][j] = (raw[i][j] - mean) / sd;
-    }
-
     const liability = traits.map((u) => dot(config.liability.weights, u) + config.liability.noise * normal(random));
     const sorted = liability.slice().sort((a, b) => a - b);
     const threshold = sorted[Math.round(n * (1 - config.liability.share)) - 1];
@@ -169,7 +171,9 @@
       const take = Math.round(members.length * (config.heldOut / n));
       members.slice(0, take).forEach((i) => { heldOut[i] = true; });
     });
-    return { X, profile, liability, outcome, heldOut };
+    const X = standardize(raw, raw);  // Measures, correlations and groups describe the whole cohort.
+    const predictionX = standardize(raw, raw.filter((_, i) => !heldOut[i]));
+    return { X, predictionX, profile, liability, outcome, heldOut };
   }
 
   /** Pearson correlation between every pair of columns of X (columns are already z-scored). */
@@ -705,8 +709,8 @@
       this.fit = {
         network, labels, pass: 0, owed: 0, losses: [], done: false,
         wait: this.stepTime < 1 ? 1.2 : 0.4,                      // let the marbles reach the lanes first
-        X: seen.map((i) => cohort.X[i]), y: seen.map((i) => labels[i]),
-        output: cohort.X.map((row) => network.forward(row).output),
+        X: seen.map((i) => cohort.predictionX[i]), y: seen.map((i) => labels[i]),
+        output: cohort.predictionX.map((row) => network.forward(row).output),
       };
       this.sortLanes();
     }
@@ -718,7 +722,7 @@
         fit.losses.push(fit.network.train(fit.X, fit.y, CONFIG.network.rate, CONFIG.network.decay));
         fit.pass += 1;
       }
-      fit.output = this.cohort.X.map((row) => fit.network.forward(row).output);
+      fit.output = this.cohort.predictionX.map((row) => fit.network.forward(row).output);
       fit.done = fit.pass >= CONFIG.network.passes;
       this.sortLanes();
     }
@@ -1182,7 +1186,7 @@
       const followed = this.focus() >= 0 ? this.focus() : this.demo.index;
       const wave = this.time - this.focusSince;                      // the signal crosses the network in half a second
       const lit = [smooth(wave / 0.18), smooth((wave - 0.2) / 0.2), smooth((wave - 0.42) / 0.2)];
-      const input = this.cohort.X[followed];
+      const input = this.cohort.predictionX[followed];
       const { hidden, output } = network.forward(input);
 
       // the two lanes: a line from resilient (left) to vulnerable (right)

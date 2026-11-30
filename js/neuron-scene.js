@@ -1046,12 +1046,16 @@
         }
       });
       // signals travel, sparks fly, ripples spread
-      this.signals = this.signals.filter((signal) => {
-        if (signal.delay > 0) { signal.delay -= dt; return true; }
-        signal.t += dt / CONFIG.travel;
-        if (signal.t >= 1) { this.arrive(signal); return false; }
-        return true;
-      });
+      // Delivery can fire the recorded neuron. Keep its outgoing spike in the
+      // next frame's queue, alongside all the signals that are still travelling.
+      const travelling = this.signals;
+      this.signals = [];
+      for (const signal of travelling) {
+        if (signal.delay > 0) signal.delay -= dt;
+        else signal.t += dt / CONFIG.travel;
+        if (signal.t >= 1) this.arrive(signal);
+        else this.signals.push(signal);
+      }
       this.sparks.forEach((spark) => { spark.age += dt; });
       this.sparks = this.sparks.filter((spark) => spark.age < 0.6);
       this.rings.forEach((ring) => { ring.age += dt; });

@@ -24,6 +24,7 @@
   // --------------------------------------------------------------------------
   const SEQUENCE_ROOT = './assets/seq/';   // folder that contains one sub-folder per sequence
   const EXTENSION = 'webp';
+  const FRAME_CONCURRENCY = 4;  // leave bandwidth for chapter artwork and fonts
   const DIGITS = 3;                        // 000.webp, 001.webp ...
 
   class ImageSequence {
@@ -50,7 +51,7 @@
         image.decoding = 'async';
         image.onload = () => {
           this.images[index] = image;
-          if (this.current === -1 || index === this.wanted) this.paint(this.wanted);
+          this.paint(this.wanted);
           resolve(true);
         };
         image.onerror = () => resolve(false);
@@ -72,20 +73,28 @@
       if (this.restRequested) return;
       this.restRequested = true;
       this.loadFirst().then(() => {
-        for (let index = 1; index < this.count; index += 1) this.loadFrame(index);
+        let nextFrame = 1;
+        const fetchFrames = async () => {
+          while (nextFrame < this.count) {
+            const index = nextFrame++;
+            await this.loadFrame(index);
+          }
+        };
+        for (let slot = 0; slot < Math.min(FRAME_CONCURRENCY, this.count - 1); slot++) fetchFrames();
       });
     }
 
     /** Paint the loaded frame closest to the requested index. */
     paint(index) {
-      let image = this.images[index];
-      if (!image) {
-        // frame not there yet: fall back to the nearest loaded neighbour
-        for (let step = 1; step < this.count && !image; step += 1) {
-          image = this.images[(index + step) % this.count] || this.images[(index - step + this.count) % this.count];
-        }
+      let frame = index;
+      // Retain the nearest loaded image and skip the canvas write if it is already visible.
+      for (let step = 1; !this.images[frame] && step <= Math.ceil(this.count / 2); step++) {
+        const ahead = (index + step) % this.count;
+        const behind = (index - step + this.count) % this.count;
+        frame = this.images[ahead] ? ahead : behind;
       }
-      if (!image) return;
+      const image = this.images[frame];
+      if (!image || this.current === frame) return;
       const { canvas, context } = this;
       if (canvas.width !== image.naturalWidth) {
         canvas.width = image.naturalWidth;
@@ -93,7 +102,7 @@
       }
       context.clearRect(0, 0, canvas.width, canvas.height);
       context.drawImage(image, 0, 0);
-      this.current = index;
+      this.current = frame;
     }
 
     /** Show a frame; any real number is accepted and wrapped into 0..count-1. */
