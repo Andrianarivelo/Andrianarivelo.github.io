@@ -194,8 +194,8 @@ html.motion .place__credit { position: absolute; left: 0; right: 0; top: 100%; m
 
 /* ---------- 6b. LIVING SCENES OF THE "THREE SCALES" CHAPTER (canvas, with a still image as fallback) ---- */
 .arena__canvas, .arena__tools, .arena__score, .arena__ethogram, .arena__done, .panel__hint, .cellscene__canvas, .cellscene__zoom, .cellscene__traces, .cellscene__modes { display: none; }
-/* scene (square) + recording strip + one line of text must fit in the window: hence the 53vh */
-.cellscene.is-live { width: min(100%, 53vh, 53svh, 44rem); display: grid; gap: 0.35rem; justify-items: center; }
+/* Reserve space below the square for the technique switch, trace and cell name. */
+.cellscene.is-live { width: min(100%, 48rem); display: grid; gap: 0.35rem; justify-items: center; }
 .cellscene__stage { position: relative; width: 100%; }
 .cellscene__bar { display: none; }
 .cellscene.is-live .cellscene__bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0.1rem 1.1rem; text-transform: none; font-size: 0.8rem; }
@@ -215,7 +215,11 @@ html.motion .place__credit { position: absolute; left: 0; right: 0; top: 100%; m
 .cellscene__modes button { padding: 0.3rem 0.7rem; border: 1.5px solid currentColor; border-radius: 99px; font-family: var(--f-body); font-weight: 650; font-size: 0.8rem; line-height: 1; transition: background-color 0.2s, color 0.2s; }
 .cellscene__modes button.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .cellscene.is-live .cellscene__traces { display: block; width: 100%; height: auto; aspect-ratio: 5 / 1; background: transparent; }
-@media (max-width: 900px) { .cellscene.is-live .cellscene__traces { aspect-ratio: 7 / 2; } }
+@media (min-width: 900px) {
+  html.motion .cellscene.is-live { width: min(100%, 48rem, calc(92svh - var(--bar-h) - 4.8rem - clamp(4.5rem, 9svh, 6.6rem))); }
+  .cellscene.is-live .cellscene__traces { aspect-ratio: auto; height: clamp(4.5rem, 9svh, 6.6rem); }
+}
+@media (max-width: 899px) { .cellscene.is-live .cellscene__traces { aspect-ratio: 7 / 2; } }
 .cellscene__canvas.is-zoomable { cursor: zoom-in; }
 .cellscene__canvas.is-over { cursor: pointer; }
 .cellscene.is-live img { display: none; }

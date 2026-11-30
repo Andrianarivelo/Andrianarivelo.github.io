@@ -116,7 +116,7 @@
     networkCentre: [0, 0.2, 0],        // what the camera looks at on the circuit level
     focusFit: 4.1,                     // close-up distance = radius of the cell x this
     focusMin: 7.2,                     // never closer than this
-    unit: 0.2,                         // size of one scene unit at distance 8.4, as a fraction of the canvas
+    unit: 0.218,                         // size of one scene unit at distance 8.4, as a fraction of the canvas
     reference: 8.4,
     nearClip: 1.1,                     // nothing is drawn closer to the camera than this
     spin: 0.2,                         // radians per second
@@ -165,7 +165,7 @@
     },
 
     instruments: {
-      spikes: './assets/img/record-pipette.svg',
+      spikes: './assets/img/record-pipette.svg?v=glass-tip-1',
       calcium: './assets/img/record-objective.svg',
     },
 
