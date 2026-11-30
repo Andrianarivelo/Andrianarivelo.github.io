@@ -70,7 +70,7 @@
         tree: { primaries: 6, radius: 0.07, levels: 3, steps: [4, 5, 6, 7], segment: 0.2, keep: 0.78, wander: 0.27, out: 0.1, fork: [0.38, 0.3], thin: 0.56 },
       },
       pyramidal: {
-        name: 'pyramidal neuron', where: 'mPFC', home: 'mpfc', soma: 0.36, refractory: 0.9, own: [3.5, 8],
+        name: 'pyramidal neuron', where: 'mPFC', home: 'mpfc', soma: 0.36, refractory: 0.9, own: [2, 4.6],
         apical: { length: 3.3, segment: 0.22, radius: 0.1, obliques: 5, tuft: 3 },    // one thick trunk, side branches, a tuft on top
         oblique: { radius: 0.036, levels: 1, steps: [3, 3], segment: 0.2, keep: 0.8, wander: 0.22, out: 0.03, fork: [0.4, 0.3], thin: 0.7 },
         tuft: { radius: 0.046, levels: 1, steps: [4, 4], segment: 0.2, keep: 0.75, wander: 0.25, out: 0, fork: [0.4, 0.3], thin: 0.66 },

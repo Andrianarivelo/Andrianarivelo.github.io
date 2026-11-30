@@ -194,7 +194,7 @@ html.motion .place__credit { position: absolute; left: 0; right: 0; top: 100%; m
 
 /* ---------- 6b. LIVING SCENES OF THE "THREE SCALES" CHAPTER (canvas, with a still image as fallback) ---- */
 .arena__canvas, .arena__tools, .arena__score, .arena__ethogram, .arena__done, .panel__hint, .cellscene__canvas, .cellscene__zoom, .cellscene__traces, .cellscene__modes { display: none; }
-/* scene (square) + recording strip + one line of text must fit in the window: hence the 56vh */
+/* scene (square) + recording strip + one line of text must fit in the window: hence the 53vh */
 .cellscene.is-live { width: min(100%, 53vh, 53svh, 44rem); display: grid; gap: 0.35rem; justify-items: center; }
 .cellscene__stage { position: relative; width: 100%; }
 .cellscene__bar { display: none; }
