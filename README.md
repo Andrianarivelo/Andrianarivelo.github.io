@@ -16,11 +16,14 @@ Open http://localhost:8000/. Any static file server works.
 
 | File | Role |
 | --- | --- |
-| `index.html` | All the content: hero, the question, toy model, three scales, path, papers, tools, about, contact. Edit text and publications here. |
+| `index.html` | All the content: hero, the question, toy model, three scales, path, papers, tools, about, come visit, contact. Edit text and publications here. |
 | `css/main.css` | Styles. Design tokens (colours, type, spacing) are at the top. |
 | `js/main.js` | Animations (GSAP, ScrollTrigger, SplitText, Lenis). Every tunable value is in the `CONFIG` object at the top. |
 | `js/toy-model.js` | The interactive liability-threshold toy (a Galton board). Model parameters at the top. |
 | `js/sequence.js` | Plays the pre-rendered 3D turntables on a canvas. |
+| `js/portrait.js` | The portrait rebuilt out of marbles (pointer physics, photo lens, three renderings). |
+| `js/visit.js` | Animations of the "Come visit us" chapters: Paris map, neighbourhood plan, facade, garden. |
+| `css/visit.css` | Styles of those chapters, of their drawings and of the portrait. |
 | `js/vendor/` | GSAP 3.15.1 and Lenis 1.3.29, vendored (no CDN). |
 | `assets/fonts/` | Fraunces, Hanken Grotesk, JetBrains Mono (variable, self-hosted). |
 | `assets/img/`, `assets/seq/` | Illustrations rendered in Blender, portrait, logos, turntable frames. |
@@ -30,7 +33,8 @@ Open http://localhost:8000/. Any static file server works.
 - **Add a publication**: copy one `<li class="paper">` block in `index.html`, set `data-kind` to `original` or `review`, keep the publisher title and DOI exact.
 - **Add a tool**: copy one `<li class="card">` (with logo) or one line of the `<ul class="shelf">` list.
 - **Change a colour**: edit the tokens at the top of `css/main.css` and the matching `data-bg` / `data-fg` attributes of the chapter in `index.html`.
-- **Change the pacing of an animation**: edit `CONFIG` in `js/main.js`.
+- **Change the pacing of an animation**: edit `CONFIG` in `js/main.js` (or in `js/visit.js` for the visit chapters).
+- **Maps, facade and garden drawings**: the four inline SVG blocks between `<!-- gen:...:start -->` and `<!-- gen:...:end -->` in `index.html` are generated. Do not edit them by hand: they are rewritten by the generator kept with the project tooling.
 
 ## Accessibility and robustness
 

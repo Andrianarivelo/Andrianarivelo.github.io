@@ -1,6 +1,6 @@
 # Sources and credits
 
-Content review date: 2026-11-30.
+Content review date: 2026-11-30 (version 2: visit chapters, portrait, LinkedIn).
 
 ## About the author
 
@@ -24,6 +24,14 @@ Every entry links to its DOI. The site shows no citation count, h-index, funding
 - The risk landscape with marbles is an illustration in the spirit of Waddington's landscape metaphor. It is a picture, not a model fitted to data.
 - The interactive board is a Galton board: the bin of a marble follows a binomial law B(10, p). The "expected" share is the exact binomial tail probability. It contains no data and predicts nothing about anyone.
 
+## "Come visit us"
+
+- Address (4 avenue de l'Observatoire, 75006 Paris) and public transport (RER B Luxembourg or Port-Royal, bus 38, 82, 83): faculty page https://pharmacie.u-paris.fr/venir-a-la-faculte/ (read 2026-11-30).
+- Botanical garden (current garden dating from 1882, about 400 species outdoors and in the greenhouses, medicinal and toxic plants, tropical plants, pond, guided tours from spring to autumn by the teachers of pharmacognosy and plant biology): university page https://u-paris.fr/sante/le-jardin-botanique (read 2026-11-30). No opening hours or prices are stated on the site: the page links to the university for visits.
+- Map of Paris: outlines of the 20 arrondissements from the Ville de Paris open data portal (https://opendata.paris.fr, dataset "arrondissements", ODbL). The Seine is drawn as the border shared by left-bank and right-bank arrondissements.
+- Neighbourhood plan: streets, parks, faculty building footprint and stations © OpenStreetMap contributors (https://www.openstreetmap.org/copyright, ODbL). Station names are shown without line numbers, except RER B, which the faculty page states. The outline of the botanical garden is schematic: only its position comes from the data.
+- The clock of the facade drawing shows the current time in Paris, computed in the visitor's browser.
+
 ## Software pages
 
 - pyBer: https://github.com/BelloneLab/pyBer
@@ -35,7 +43,8 @@ Every entry links to its DOI. The site shows no citation count, h-index, funding
 
 - Brain, dopamine molecule, medium spiny neuron, toy mouse, risk landscape and marbles: original procedural 3D models, rendered with Blender (Cycles) for this site. No external 3D model or image generator was used. They are conceptual illustrations, not anatomical or experimental figures.
 - The dopamine model is built from standard bond lengths and angles (C8H11NO2); it is a didactic model, not an energy-minimised conformation.
-- Portrait and application logos: supplied by the author.
+- Facade of the faculty, botanical garden vignette, maps: original vector drawings generated for this site. The facade is a simplified elevation, not an architectural survey. No photograph is reproduced or traced.
+- Portrait and application logos: supplied by the author. The "marbles" and "halftone" renderings of the portrait are computed in the browser from that same photograph.
 
 ## Code and fonts
 

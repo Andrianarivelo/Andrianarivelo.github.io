@@ -319,6 +319,16 @@
     if (!indexOpen) history.replaceState(null, '', target);
   }));
 
+  // ---- portrait made of marbles (js/portrait.js) ----------------------------------------------------
+  let portrait = null;
+  const portraitElement = $('[data-portrait]');
+  if (portraitElement && window.MarblePortrait) {
+    const modeLabel = $('[data-portrait-mode]');
+    portrait = new window.MarblePortrait(portraitElement, { onMode: (label) => { if (modeLabel) modeLabel.textContent = label; } });
+    portraitElement.classList.add('is-live');
+    $('[data-portrait-wrap]').classList.add('is-live');
+  }
+
   // --------------------------------------------------------------------------
   // 5. SCROLL SCENES (rebuilt as a whole when the layout changes)
   // --------------------------------------------------------------------------
@@ -569,7 +579,15 @@
   }
   function sceneAbout() {
     reveals($('.about'));
-    gsap.fromTo('.about__portrait img', { rotation: -9 }, { rotation: 4, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.fromTo('[data-portrait]', { rotation: -7 }, { rotation: 5, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: true } });
+    if (!portrait) return;
+    // the marbles fly into place the first time the portrait is seen; the loop only runs while it is visible
+    ScrollTrigger.create({
+      trigger: portraitElement, start: 'top 85%', end: 'bottom top',
+      onEnter: () => portrait.assemble(),
+      onToggle: (self) => portrait.setActive(self.isActive),
+    });
+    gsap.from('.portrait__hint', { autoAlpha: 0, y: 16, duration: 0.8, scrollTrigger: { trigger: portraitElement, start: 'top 60%', once: true } });
   }
 
   // ---- 08 contact: marquee that speeds up and changes direction with the scroll -----------------------------------------
@@ -596,6 +614,7 @@
   media.add({ isDesktop: CONFIG.desktopQuery, isMobile: `not all and ${CONFIG.desktopQuery}` }, (context) => {
     const { isDesktop } = context.conditions;
     const cleanups = [];
+    const visitApi = { reveals, setPinned: (value) => { pinnedScene = value; } };
     const scenes = {
       top: () => sceneHero(isDesktop),
       question: () => sceneFilm(isDesktop),
@@ -605,6 +624,8 @@
       papers: () => sceneLists(),
       tools: () => sceneTools(),
       about: () => sceneAbout(),
+      paris: () => (window.VisitScenes ? window.VisitScenes.place(isDesktop, visitApi) : undefined),
+      faculty: () => (window.VisitScenes ? window.VisitScenes.faculty(isDesktop, visitApi) : undefined),
       contact: () => sceneContact(),
     };
     $$('.chapter').forEach((section) => {
