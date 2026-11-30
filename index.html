@@ -16,9 +16,10 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/main.css?v=23">
-  <link rel="stylesheet" href="./css/visit.css?v=23">
-  <link rel="stylesheet" href="./css/factors.css?v=23">
+  <link rel="stylesheet" href="./css/main.css?v=24">
+  <link rel="stylesheet" href="./css/visit.css?v=24">
+  <link rel="stylesheet" href="./css/guide.css?v=24">
+  <link rel="stylesheet" href="./css/factors.css?v=24">
   <!-- flag JavaScript support before first paint (the page is fully readable without it) -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
@@ -56,6 +57,7 @@
       <li><a href="#model"><span class="mono">02</span>A toy model</a></li>
       <li><a href="#factors"><span class="mono">02+</span>To know more</a></li>
       <li><a href="#approach"><span class="mono">03</span>Where I look</a></li>
+      <li><a href="#guide"><span class="mono">03+</span>Field guide</a></li>
       <li><a href="#path"><span class="mono">04</span>The path</a></li>
       <li><a href="#papers"><span class="mono">05</span>Papers</a></li>
       <li><a href="#tools"><span class="mono">06</span>Tools</a></li>
@@ -489,6 +491,166 @@
       </div>
       </div>
     </section>
+
+    <!-- guide:start  ====================== 03 FIELD GUIDE (dopamine, addiction, schizophrenia) ======================
+         Purely informative chapter. Every card rests on one reference whose abstract was read
+         (see SOURCES.md): nothing here comes from unpublished work. The map is a diagram, not an
+         atlas, and the travelling marbles stand for signalling, not for a measured quantity. -->
+    <section class="guide chapter" id="guide" data-bg="#1b1333" data-fg="#f6efe2" data-label="03 / field guide">
+      <div class="guide__head">
+        <p class="kicker mono">03 / field guide</p>
+        <h2 class="guide__title" data-reveal>A short field guide.</h2>
+        <p class="guide__lede" data-reveal>Two words come back on every page of this site: addiction and schizophrenia. Here is what the textbooks say about them, with the study behind each claim. No advice, no diagnosis: a guide to the vocabulary.</p>
+        <p class="guide__note mono" data-reveal>Each number comes from one study of one population, in its own unit. They are examples, not a comparison, and none of them predicts anything about one person.</p>
+      </div>
+
+      <!-- ---------- part 1: the map of the dopamine pathways ---------- -->
+      <div class="guide__part">
+        <div>
+          <p class="guide__partname"><span class="mono">one</span><b>Where dopamine goes</b></p>
+          <div class="guide__map" data-guide-map>
+            <canvas class="guide__canvas" data-live-canvas role="img" aria-label="Diagram of a brain seen from the side. A group of dopamine cells in the midbrain sends three curved pathways: to the ventral striatum, to the prefrontal cortex and to the dorsal striatum. Marbles travel along each pathway. Picking a region shows what is known about it."></canvas>
+            <p class="guide__places">
+              <a class="guide__place" href="#place-source" data-place-link="source"><i class="i-source"></i>midbrain</a>
+              <a class="guide__place" href="#place-accumbens" data-place-link="accumbens"><i class="i-accumbens"></i>ventral striatum</a>
+              <a class="guide__place" href="#place-cortex" data-place-link="cortex"><i class="i-cortex"></i>prefrontal cortex</a>
+              <a class="guide__place" href="#place-striatum" data-place-link="striatum"><i class="i-striatum"></i>dorsal striatum</a>
+            </p>
+            <p class="guide__hint mono">Pick a place on the map, or a name above.</p>
+          </div>
+        </div>
+        <div class="guide__cards">
+          <article class="guide__card" id="place-source" data-place="source">
+            <p class="guide__cardname"><b>The midbrain</b><span class="guide__tag mono">where the fibres start</span></p>
+            <p>A small group of cells deep in the brain makes dopamine and sends fibres far and wide. These cells fire in brief bursts when something turns out better than expected, and that burst works as a teaching signal for the rest of the brain.</p>
+            <p>Everything on this map leaves from here. The three destinations below receive the same signal and do very different things with it.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1126/science.275.5306.1593" target="_blank" rel="noopener">Schultz, Dayan &amp; Montague, 1997</a></p>
+          </article>
+          <article class="guide__card" id="place-accumbens" data-place="accumbens">
+            <p class="guide__cardname"><b>The ventral striatum</b><span class="guide__tag mono">also called the nucleus accumbens</span></p>
+            <p>In freely moving rats, the drugs that people misuse all raise extracellular dopamine here, and they raise it more here than in the neighbouring dorsal part. Drugs that nobody misuses leave it unchanged. That contrast, published in 1988, is the reason this region became the address of addiction research.</p>
+            <p>It is the meeting point of the three stimulants described further down: whatever each of them does to a transporter, the result arrives here.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1073/pnas.85.14.5274" target="_blank" rel="noopener">Di Chiara &amp; Imperato, 1988</a></p>
+          </article>
+          <article class="guide__card" id="place-cortex" data-place="cortex">
+            <p class="guide__cardname"><b>The prefrontal cortex</b><span class="guide__tag mono">planning and holding back</span></p>
+            <p>The front of the cortex sends its own projections back down to the regions below. In the account of addiction used on this page, it is the part tied to the last stage of the cycle, the one where craving and the loss of control over choices appear.</p>
+            <p>In schizophrenia, reviews place frontal and temporal circuits alongside the midbrain ones, and link them to the negative and cognitive sides of the illness rather than to hallucinations.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1016/S2215-0366(16)00104-8" target="_blank" rel="noopener">Koob &amp; Volkow, 2016</a> · <a href="https://doi.org/10.1001/jamapsychiatry.2019.3360" target="_blank" rel="noopener">McCutcheon et al., 2020</a></p>
+          </article>
+          <article class="guide__card" id="place-striatum" data-place="striatum">
+            <p class="guide__cardname"><b>The dorsal striatum</b><span class="guide__tag mono">where habits are built</span></p>
+            <p>The upper part of the same structure receives its own dopamine fibres. The third version of the dopamine hypothesis of schizophrenia puts the key abnormality here and in the ventral part next door: not in the receptors, but one step upstream, in how much dopamine the fibres themselves can release.</p>
+            <p>A brain-imaging study of fifteen patients and fifteen volunteers measured that release directly, and found it markedly larger in the patients.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1093/schbul/sbp006" target="_blank" rel="noopener">Howes &amp; Kapur, 2009</a> · <a href="https://doi.org/10.1073/pnas.93.17.9235" target="_blank" rel="noopener">Laruelle et al., 1996</a></p>
+          </article>
+        </div>
+      </div>
+
+      <!-- ---------- part 2: the three stimulants ---------- -->
+      <div class="guide__part guide__part--wide">
+        <div>
+          <p class="guide__partname"><span class="mono">two</span><b>Three ways to the same place</b></p>
+          <p class="guide__lede">Psychostimulants are the drugs that make an animal more active and more awake. Three families are named on this site. They differ in chemistry and in what they do to the proteins that recycle dopamine, and they end up at the same address.</p>
+        </div>
+        <div class="guide__grid">
+          <div class="guide__box">
+            <h4>Cocaine</h4>
+            <p>A plant alkaloid. In 1987 the potency of cocaine-like drugs in self-administration was compared with their potency at a long list of binding sites in the rat brain; only the dopamine transporter, the protein that pumps dopamine back into the cell, kept pace. The authors proposed it as the site that matters.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1126/science.2820058" target="_blank" rel="noopener">Ritz et al., 1987</a></p>
+          </div>
+          <div class="guide__box">
+            <h4>Amphetamines</h4>
+            <p>Synthetic molecules. They do not simply block the pump: the review used here describes two main actions, moving the transmitter out of the small packets where it is stored into the body of the cell, and making the pump run backwards, so that it pushes out instead of taking in.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1016/j.pneurobio.2005.04.003" target="_blank" rel="noopener">Sulzer et al., 2005</a></p>
+          </div>
+          <div class="guide__box">
+            <h4>Synthetic cathinones</h4>
+            <p>Relatives of cathinone, the substance of the khat shrub, which is itself the oxygen-bearing twin of amphetamine. The family splits in two at the transporter: some members, such as mephedrone, are carried by it and make it release; others, such as MDPV, simply block it. Both routes raise extracellular dopamine.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1007/164_2018_178" target="_blank" rel="noopener">Baumann et al., 2018</a> · <a href="https://doi.org/10.1038/npp.2011.304" target="_blank" rel="noopener">Baumann et al., 2012</a> · <a href="https://doi.org/10.1038/npp.2012.204" target="_blank" rel="noopener">Baumann et al., 2013</a></p>
+          </div>
+        </div>
+        <p class="guide__note mono">All these experiments were done in cells and in rodents. Nothing here describes an effect in a person, a dose or a way of taking anything. The molecules themselves can be turned by hand in chapter 03, under Molecules.</p>
+      </div>
+
+      <!-- ---------- part 3: the addiction cycle ---------- -->
+      <div class="guide__part">
+        <div>
+          <p class="guide__partname"><span class="mono">three</span><b>A cycle, not a line</b></p>
+          <p>Addiction is described as a loop that turns, each stage feeding the next, each with its own circuits. The highlight moves by itself; pick a stage to stop it.</p>
+          <div class="guide__ring" data-guide-cycle>
+            <a class="guide__stage" href="#stage-binge" data-stage="binge"><span class="mono">01</span><span><b>Binge and intoxication</b><br><span>basal ganglia</span></span></a>
+            <p class="guide__arrow mono" aria-hidden="true">&darr;</p>
+            <a class="guide__stage" href="#stage-withdrawal" data-stage="withdrawal"><span class="mono">02</span><span><b>Withdrawal and low mood</b><br><span>extended amygdala</span></span></a>
+            <p class="guide__arrow mono" aria-hidden="true">&darr;</p>
+            <a class="guide__stage" href="#stage-craving" data-stage="craving"><span class="mono">03</span><span><b>Preoccupation and anticipation</b><br><span>prefrontal cortex and insula</span></span></a>
+            <p class="guide__arrow guide__arrow--loop mono" aria-hidden="true">&#8635; back to one</p>
+          </div>
+        </div>
+        <div class="guide__cards">
+          <article class="guide__card" id="stage-binge" data-stage-card="binge">
+            <p class="guide__cardname"><b>Binge and intoxication</b><span class="guide__tag mono">stage one</span></p>
+            <p>The stage of taking. It is tied to changes in dopamine and in the brain's own opioid peptides inside the basal ganglia, the deep structures that hold the two striata of the map above.</p>
+            <p>This is the stage that the animal experiments of the last century described best, and the one every drug on this page passes through.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1016/S2215-0366(16)00104-8" target="_blank" rel="noopener">Koob &amp; Volkow, 2016</a></p>
+          </article>
+          <article class="guide__card" id="stage-withdrawal" data-stage-card="withdrawal">
+            <p class="guide__cardname"><b>Withdrawal and low mood</b><span class="guide__tag mono">stage two</span></p>
+            <p>Between two takings. The reward system works below its usual level, and a second set of signals is recruited in the extended amygdala, a region whose activity drives discomfort rather than pleasure.</p>
+            <p>The shift matters for the whole picture: from this stage on, the reason to take is no longer the same as the reason at the beginning.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1016/S2215-0366(16)00104-8" target="_blank" rel="noopener">Koob &amp; Volkow, 2016</a></p>
+          </article>
+          <article class="guide__card" id="stage-craving" data-stage-card="craving">
+            <p class="guide__cardname"><b>Preoccupation and anticipation</b><span class="guide__tag mono">stage three</span></p>
+            <p>The stage of wanting, where a place or an object brings everything back. It involves projections running from the prefrontal cortex and the insula down to the basal ganglia and the extended amygdala, and their regulation no longer works as it should.</p>
+            <p>The loop then closes: this stage leads back to the first one.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1016/S2215-0366(16)00104-8" target="_blank" rel="noopener">Koob &amp; Volkow, 2016</a></p>
+          </article>
+        </div>
+      </div>
+
+      <!-- ---------- part 4: schizophrenia ---------- -->
+      <div class="guide__part guide__part--wide">
+        <div>
+          <p class="guide__partname"><span class="mono">four</span><b>Schizophrenia, in the words of the reviews</b></p>
+          <p class="guide__lede">A diagnosis given to about four people in a thousand over a lifetime, usually recognised in the twenties. It is described through three families of symptoms, and explained through two chemical accounts that do not exclude one another.</p>
+        </div>
+        <div class="guide__figures" data-guide-figures>
+          <p class="guide__figure"><b data-guide-figure="4" data-decimals="1">4.0</b><span class="mono">per 1,000 people, median lifetime prevalence across 188 studies in 46 countries</span></p>
+          <p class="guide__figure"><b data-guide-figure="20.5" data-decimals="1">20.5</b><span class="mono">years: the peak age at onset in a meta-analysis of 192 studies (median 25 years)</span></p>
+          <p class="guide__figure"><b data-guide-figure="287">287</b><span class="mono">places in the genome associated with the diagnosis, in 76,755 patients and 243,649 others</span></p>
+          <p class="guide__figure"><b data-guide-figure="65" data-suffix="%">65%</b><span class="mono">of the D2 receptors occupied: the threshold above which improvement became likely with one older medicine</span></p>
+        </div>
+        <div class="guide__grid">
+          <div class="guide__box">
+            <h4>Three families of symptoms</h4>
+            <p>Reviews sort them in three: positive symptoms, which are experiences added to ordinary life, such as hallucinations and delusions; negative symptoms, which are things taken away, such as drive, speech and the expression of feeling; and cognitive symptoms, which affect memory and attention.</p>
+            <p>The same review ties the positive side to dopamine in the deep structures, and the negative and cognitive sides to the balance between excitation and inhibition in the cortex.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1001/jamapsychiatry.2019.3360" target="_blank" rel="noopener">McCutcheon, Reis Marques &amp; Howes, 2020</a> · <a href="https://doi.org/10.1371/journal.pmed.0020141" target="_blank" rel="noopener">Saha et al., 2005</a> · <a href="https://doi.org/10.1038/s41380-021-01161-7" target="_blank" rel="noopener">Solmi et al., 2022</a></p>
+          </div>
+          <div class="guide__box">
+            <h4>The dopamine account</h4>
+            <p>Its third version, published in 2009, moves the abnormality upstream: not the receptors, but how much dopamine the fibres of the striatum are able to release. The authors propose it as the point where genetic and environmental risks converge.</p>
+            <p>The measurement behind it: after a dose of amphetamine, the signal of dopamine release in the striatum was about twenty per cent in fifteen patients against eight per cent in fifteen volunteers.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1093/schbul/sbp006" target="_blank" rel="noopener">Howes &amp; Kapur, 2009</a> · <a href="https://doi.org/10.1073/pnas.93.17.9235" target="_blank" rel="noopener">Laruelle et al., 1996</a></p>
+          </div>
+          <div class="guide__box">
+            <h4>The glutamate account</h4>
+            <p>Ketamine, which blocks a receptor of glutamate called NMDA, was given to nineteen healthy volunteers in 1994. It produced behaviour resembling both the positive and the negative symptoms, together with difficulties of attention and of fluency.</p>
+            <p>That experiment is the origin of the second chemical account of the illness. The largest genetic study to date, in 2022, names a gene of the same receptor family among its findings.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1001/archpsyc.1994.03950030035004" target="_blank" rel="noopener">Krystal et al., 1994</a> · <a href="https://doi.org/10.1038/s41586-022-04434-5" target="_blank" rel="noopener">Trubetskoy et al., 2022</a></p>
+          </div>
+          <div class="guide__box">
+            <h4>Where the two chapters meet</h4>
+            <p>Amphetamines can produce symptoms very close to those of an acute psychosis. The review used here notes that the two are hard to tell apart in the moment, and that the episode which follows a stimulant tends to clear up faster and more completely.</p>
+            <p>That overlap is one of the reasons the same laboratory can study addiction and schizophrenia with the same tools.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1186/1471-244X-12-221" target="_blank" rel="noopener">Bramness et al., 2012</a></p>
+          </div>
+        </div>
+        <p class="guide__note mono">Every medicine in use blocks the dopamine D2 receptor to some degree, which is why the fourth figure above exists; the threshold quoted was measured with one medicine in twenty-two patients and the authors limit it to that drug. This page describes research. It is not medical advice: a general practitioner is the place to start.</p>
+      </div>
+    </section>
+    <!-- guide:end -->
 
     <!-- ====================== 04 THE PATH ====================== -->
     <section class="path chapter" id="path" data-bg="#3a1e6e" data-fg="#f6efe2" data-label="04 / the path">
@@ -1052,17 +1214,18 @@
   <script src="./js/vendor/SplitText.min.js"></script>
   <script src="./js/vendor/DrawSVGPlugin.min.js"></script>
   <script src="./js/vendor/lenis.min.js"></script>
-  <script src="./js/sequence.js?v=23"></script>
-  <script src="./js/molecules-data.js?v=23"></script>
-  <script src="./js/molecule-viewer.js?v=23"></script>
-  <script src="./js/hero-data.js?v=23"></script>
-  <script src="./js/hero-scene.js?v=23"></script>
-  <script src="./js/toy-model.js?v=23"></script>
-  <script src="./js/factors.js?v=23"></script>
-  <script src="./js/portrait.js?v=23"></script>
-  <script src="./js/behavior-scene.js?v=23"></script>
-  <script src="./js/neuron-scene.js?v=23"></script>
-  <script src="./js/visit.js?v=23"></script>
-  <script src="./js/main.js?v=23"></script>
+  <script src="./js/sequence.js?v=24"></script>
+  <script src="./js/molecules-data.js?v=24"></script>
+  <script src="./js/molecule-viewer.js?v=24"></script>
+  <script src="./js/hero-data.js?v=24"></script>
+  <script src="./js/hero-scene.js?v=24"></script>
+  <script src="./js/toy-model.js?v=24"></script>
+  <script src="./js/factors.js?v=24"></script>
+  <script src="./js/portrait.js?v=24"></script>
+  <script src="./js/behavior-scene.js?v=24"></script>
+  <script src="./js/neuron-scene.js?v=24"></script>
+  <script src="./js/guide.js?v=24"></script>
+  <script src="./js/visit.js?v=24"></script>
+  <script src="./js/main.js?v=24"></script>
 </body>
 </html>

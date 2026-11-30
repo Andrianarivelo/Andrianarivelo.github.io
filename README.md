@@ -20,6 +20,7 @@ Open http://localhost:8000/. Any static file server works.
 | `css/main.css` | Styles. Design tokens (colours, type, spacing) are at the top. |
 | `js/main.js` | Animations (GSAP, ScrollTrigger, SplitText, Lenis). Every tunable value is in the `CONFIG` object at the top. |
 | `js/factors.js` | The "to know more" explorer: four threads of beads (families of factors), one card per bead. The text of the cards is in `index.html`. |
+| `js/guide.js` | The "field guide" chapter: the map of the dopamine pathways drawn on a canvas, the ring of the three stages of the addiction cycle, and the figures that count up. The text of every card is in `index.html`. Parameters at the top. |
 | `js/toy-model.js` | The interactive liability-threshold toy (a Galton board): batch drop, and marbles that can be taken, dragged and dropped. Model parameters at the top. |
 | `js/hero-scene.js`, `js/hero-data.js` | The island of the first page: its marbles roll, can be taken with the mouse and dropped (tap on a phone), and take the colour of the valley where they settle. Parameters at the top. The data file (camera of the picture, places of the marbles) is generated from the Blender scene and must not be edited by hand. |
 | `js/sequence.js` | Plays the pre-rendered 3D turntables on a canvas. |
@@ -29,6 +30,7 @@ Open http://localhost:8000/. Any static file server works.
 | `js/portrait.js` | The portrait as a toy: a jigsaw to assemble first (drag, click or tap; it finishes itself when nobody plays), then marbles pushed by the pointer, with a photo lens and eight looks reached by clicking (marbles, three pop art palettes, two op art palettes with a bulge under the pointer, halftone, photo). Parameters and palettes at the top. |
 | `js/visit.js` | Animations of the "Come visit us" chapters: Paris map, neighbourhood plan, facade, garden. |
 | `css/factors.css` | Styles of the "to know more" explorer. |
+| `css/guide.css` | Styles of the "field guide" chapter. |
 | `css/visit.css` | Styles of those chapters, of their drawings and of the portrait. |
 | `js/vendor/` | GSAP 3.15.1 and Lenis 1.3.29, vendored (no CDN). |
 | `assets/fonts/` | Fraunces, Hanken Grotesk, JetBrains Mono (variable, self-hosted). |

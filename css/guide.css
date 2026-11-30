@@ -1,0 +1,100 @@
+/* ==========================================================================
+   guide.css - the "field guide" chapter (section #guide)
+
+   Three parts, each a picture on one side and one card at a time on the other:
+     1. tokens and section layout
+     2. the map of the pathways
+     3. the ring of the three stages
+     4. cards, figures and references
+     5. small screens
+   Without JavaScript, or with reduced motion, every card is shown and the
+   pictures are replaced by the plain lists they stand for.
+   ========================================================================== */
+
+/* ---------- 1. tokens and section layout ------------------------------------------------ */
+#guide {
+  --night: #1b1333;                    /* background of this chapter (paper text on it) */
+  --sec-bg: var(--night); --sec-fg: var(--paper);
+}
+.guide { display: grid; gap: clamp(2.6rem, 6vh, 5rem); padding: calc(var(--bar-h) + 6vh) var(--pad) 10vh; }
+.guide__head { display: grid; gap: 0.9rem; max-width: 46rem; }
+.guide__head .kicker { margin-bottom: 0; }
+.guide__title { font-family: var(--f-display); font-size: clamp(2.1rem, 4.4vw, 4.4rem); font-weight: 560; line-height: 0.98; letter-spacing: -0.03em; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.guide__lede { font-size: var(--fs-body); max-width: 36rem; }
+.guide__note { opacity: 0.72; max-width: 38rem; text-transform: none; }
+
+/* a part: a picture and the cards side by side */
+.guide__part { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.6rem, 3.5vw, 4rem); align-items: start; }
+.guide__part--wide { grid-template-columns: minmax(0, 1fr); }
+.guide__partname { display: flex; align-items: baseline; gap: 0.7rem; margin-bottom: 1rem; }
+.guide__partname b { font-family: var(--f-display); font-size: clamp(1.4rem, 2.4vw, 2.1rem); font-weight: 560; letter-spacing: -0.02em; }
+.guide__hint { display: none; opacity: 0.72; text-transform: none; margin-top: 0.7rem; }
+.guide.has-live .guide__hint { display: block; }
+
+/* ---------- 2. the map of the pathways --------------------------------------------------- */
+.guide__map { position: relative; }
+.guide__canvas { display: none; }
+.guide__map.is-live .guide__canvas { display: block; width: 100%; height: auto; aspect-ratio: 1 / 0.88; }
+.guide__canvas.is-over { cursor: pointer; }
+/* the plain list that stands for the map when nothing is animated */
+.guide__places { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+.guide__place { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.85rem; border: 1.5px solid currentColor; border-radius: 99px; font-size: 0.8rem; line-height: 1; text-decoration: none; transition: background-color 0.2s, color 0.2s, transform 0.15s; }
+.guide__place:hover { transform: translateY(-2px); }
+.guide__place i { width: 0.7rem; height: 0.7rem; border-radius: 50%; flex: none; }
+.guide__place .i-accumbens { background: var(--coral); }
+.guide__place .i-cortex { background: var(--jade); }
+.guide__place .i-striatum { background: var(--lilac); }
+.guide__place .i-source { background: var(--sun); }
+
+/* ---------- 3. the ring of the three stages ---------------------------------------------- */
+.guide__ring { display: grid; gap: 0.5rem; }
+.guide__stage {
+  display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); align-items: baseline; gap: 0.9rem;
+  padding: 0.9rem 1rem; border: 1.5px solid currentColor; border-radius: 1.2rem; text-align: left;
+  text-decoration: none; transition: background-color 0.35s var(--ease), color 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.guide__stage b { font-family: var(--f-display); font-size: clamp(1.1rem, 1.8vw, 1.45rem); font-weight: 560; letter-spacing: -0.01em; }
+.guide__stage span { opacity: 0.72; }
+.guide__ring.is-live .guide__stage.is-on { background: var(--paper); color: var(--night); transform: translateX(0.6rem); }
+.guide__ring.is-live .guide__stage.is-on span { opacity: 0.8; }
+.guide__arrow { justify-self: center; opacity: 0.45; font-size: 1.1rem; line-height: 1; }
+.guide__arrow--loop { display: flex; align-items: center; gap: 0.5rem; font-size: var(--fs-small); text-transform: none; }
+
+/* ---------- 4. cards, figures and references --------------------------------------------- */
+/* all the cards of a part share one grid cell, so the page keeps its height when the card changes */
+.guide__cards { display: grid; }
+.guide__cards > * { grid-area: 1 / 1; }
+.guide__card { display: grid; align-content: start; gap: 0.75rem; }
+.guide__cards .guide__card { visibility: hidden; opacity: 0; transition: opacity 0.3s; }
+.guide__cards .guide__card.is-on { visibility: visible; opacity: 1; }
+.guide__cardname { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+.guide__cardname b { font-family: var(--f-display); font-size: clamp(1.3rem, 2.2vw, 1.9rem); font-weight: 560; letter-spacing: -0.02em; }
+.guide__tag { opacity: 0.72; text-transform: none; }
+.guide__card p { max-width: 34rem; }
+.guide__ref { opacity: 0.72; text-transform: none; }
+.guide__ref a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* a row of figures, each from one study */
+.guide__figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem 1.6rem; margin-top: 0.4rem; }
+.guide__figure { display: grid; gap: 0.35rem; padding-top: 0.8rem; border-top: 2px solid currentColor; }
+.guide__figure b { font-family: var(--f-display); font-size: clamp(1.8rem, 3.4vw, 2.9rem); font-weight: 560; line-height: 1; letter-spacing: -0.02em; }
+.guide__figure span { opacity: 0.74; text-transform: none; }
+
+/* the three families of symptoms, and the two explanations */
+.guide__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.2rem 1.6rem; }
+.guide__box { display: grid; align-content: start; gap: 0.5rem; padding: 1.1rem 1.2rem; border: 1.5px solid currentColor; border-radius: 1.2rem; }
+.guide__box h4 { font-family: var(--f-display); font-size: clamp(1.1rem, 1.8vw, 1.4rem); font-weight: 560; letter-spacing: -0.01em; }
+.guide__box p { font-size: 0.97rem; }
+
+/* without animation (no JavaScript, or reduced motion) the cards simply follow one another */
+html:not(.motion) .guide__cards { gap: 2.2rem; }
+html:not(.motion) .guide__cards > * { grid-area: auto; }
+html:not(.motion) .guide__cards .guide__card { visibility: visible; opacity: 1; }
+
+/* ---------- 5. small screens -------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .guide__part { grid-template-columns: minmax(0, 1fr); }
+  .guide__map.is-live .guide__canvas { aspect-ratio: 1 / 0.82; }
+  .guide__stage { grid-template-columns: 2rem minmax(0, 1fr); padding: 0.75rem 0.85rem; }
+  .guide__ring.is-live .guide__stage.is-on { transform: none; }
+}

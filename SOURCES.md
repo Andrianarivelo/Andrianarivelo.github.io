@@ -43,6 +43,32 @@ The tree (four families, fourteen factors) is the author's own classification. E
 - Thirteenth card: Schuch FB et al. (2018). *Am J Psychiatry* 175:631-648. https://doi.org/10.1176/appi.ajp.2018.17111194
 - Fourteenth card: Marconi A et al. (2016). *Schizophr Bull* 42:1262-1269. https://doi.org/10.1093/schbul/sbw003
 
+## "A short field guide": dopamine, stimulants, schizophrenia
+
+Every statement of this chapter is limited to what the abstract of its reference states; each abstract was read
+and each DOI checked against the Crossref record. No dose, no route of administration and no effect in a person
+is described anywhere in the chapter. The drawing of the brain is a diagram made for this site, not an atlas:
+the shapes are drawn by hand, the positions are schematic, and the travelling marbles stand for signalling, not
+for a measured quantity.
+
+- Dopamine cells as a teaching signal: Schultz W, Dayan P, Montague PR (1997). *Science* 275:1593-1599. https://doi.org/10.1126/science.275.5306.1593
+- Dopamine in the ventral striatum after drugs misused by people (rats, brain dialysis): Di Chiara G, Imperato A (1988). *PNAS* 85:5274-5278. https://doi.org/10.1073/pnas.85.14.5274
+- Cocaine and the dopamine transporter (correlation of potencies, rat striatum; the site is "proposed" by the authors): Ritz MC, Lamb RJ, Goldberg SR, Kuhar MJ (1987). *Science* 237:1219-1223. https://doi.org/10.1126/science.2820058
+- Amphetamines, redistribution from the vesicles and reverse transport: Sulzer D, Sonders MS, Poulsen NW, Galli A (2005). *Prog Neurobiol* 75:406-433. https://doi.org/10.1016/j.pneurobio.2005.04.003
+- Synthetic cathinones, their relation to cathinone of *Catha edulis* and the split between substrates and blockers: Baumann MH, Walters HM, Niello M, Sitte HH (2018). *Handb Exp Pharmacol*, chapter, pages 113-142. https://doi.org/10.1007/164_2018_178
+- Mephedrone as a transporter substrate (rat tissue and rats): Baumann MH et al. (2012). *Neuropsychopharmacology* 37:1192-1203. https://doi.org/10.1038/npp.2011.304
+- MDPV as a transporter blocker (rat tissue, cells, rats): Baumann MH et al. (2013). *Neuropsychopharmacology* 38:552-562. https://doi.org/10.1038/npp.2012.204
+- The three stages of the addiction cycle and their circuits: Koob GF, Volkow ND (2016). *Lancet Psychiatry* 3:760-773. https://doi.org/10.1016/S2215-0366(16)00104-8
+- Prevalence of schizophrenia (median lifetime prevalence 4.0 per 1,000; 188 studies, 46 countries, literature to 2002): Saha S, Chant D, Welham J, McGrath J (2005). *PLoS Med* 2:e141. https://doi.org/10.1371/journal.pmed.0020141
+- Age at onset (peak 20.5 years, median 25 years for the schizophrenia spectrum; 192 studies): Solmi M et al. (2022). *Mol Psychiatry* 27:281-295. https://doi.org/10.1038/s41380-021-01161-7
+- The three families of symptoms and the circuits tied to them: McCutcheon RA, Reis Marques T, Howes OD (2020). *JAMA Psychiatry* 77:201-210. https://doi.org/10.1001/jamapsychiatry.2019.3360
+- Dopamine hypothesis, version III (presynaptic striatal function; stated by its authors as a hypothesis): Howes OD, Kapur S (2009). *Schizophr Bull* 35:549-562. https://doi.org/10.1093/schbul/sbp006
+- Dopamine release measured after amphetamine (15 patients, 15 volunteers; release inferred from reduced D2 radiotracer binding, -19.5 % against -7.6 %): Laruelle M et al. (1996). *PNAS* 93:9235-9240. https://doi.org/10.1073/pnas.93.17.9235
+- D2 receptor occupancy and clinical improvement (22 patients, one medicine, limited to it by the authors): Kapur S, Zipursky R, Jones C, Remington G, Houle S (2000). *Am J Psychiatry* 157:514-520. https://doi.org/10.1176/appi.ajp.157.4.514
+- Ketamine in 19 healthy volunteers: Krystal JH et al. (1994). *Arch Gen Psychiatry* 51:199-214. https://doi.org/10.1001/archpsyc.1994.03950030035004
+- Psychosis induced by amphetamines compared with acute psychosis (narrative review, hedged wording): Bramness JG et al. (2012). *BMC Psychiatry* 12:221. https://doi.org/10.1186/1471-244X-12-221
+- Common variants associated with schizophrenia (287 loci; 76,755 cases and 243,649 controls): Trubetskoy V et al. (2022). *Nature* 604:502-508. https://doi.org/10.1038/s41586-022-04434-5
+
 ## Molecule gallery
 
 - Structures: 3D conformer records from PubChem (National Library of Medicine, https://pubchem.ncbi.nlm.nih.gov), downloaded once and stored in `js/molecules-data.js`; the page requests nothing from PubChem. Each record was checked against its molecular formula by counting atoms: dopamine CID 681 (C8H11NO2), serotonin CID 5202 (C10H12N2O), ethanol CID 702 (C2H6O), cocaine CID 446220 (C17H21NO4), MDMA CID 1615 (C11H15NO2), mephedrone CID 45266826 (C11H15NO). Mephedrone stands for the cathinone family.
