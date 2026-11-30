@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="175" viewBox="0 0 180 175" role="img">
+  <title>Reaching for the glint</title>
+  <defs>
+    <!-- Small broken strokes leave the texture of a second printed ink. -->
+    <pattern id="fabric" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+      <rect width="14" height="14" fill="#c07555"/>
+      <g fill="none" stroke-width=".75" stroke-linecap="round"><path d="m1 4 2-1.6m5 7 1.4-1.2m3-4 1.5-1.1" stroke="#572e42" opacity=".29"/><path d="m2 5 1.5-1.1m5.5 7.3 1-.7" stroke="#ffe0a8" opacity=".55"/></g>
+    </pattern>
+  </defs>
+  <style>
+  .jacket{fill:url(#fabric)}.shadow{fill:#985843}.ochre{fill:#d7ad68}.skin{fill:#dfa477}.light{fill:#f1ce99}.paper{fill:#f2dfb6}.denim{fill:#526689}.deep{fill:#35415d}.ink{fill:#34253e}.sage{fill:#9baa8e}
+  .cut{stroke:#392941;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}.nib{fill:none;stroke:#392941;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}.scratch{fill:none;stroke:#f2d8ab;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+  .hinge{transform-box:view-box}
+  @media(prefers-reduced-motion:no-preference){@keyframes reach-shoulder{0%,100%{transform:rotate(3deg)}44%,61%{transform:rotate(-5deg)}}@keyframes unfurl{0%,100%{transform:rotate(7deg)}48%,65%{transform:rotate(-5deg)}}@keyframes fingers{0%,100%{transform:rotate(6deg) scale(.93,1)}53%,68%{transform:rotate(-6deg) scale(1.05,1)}}@keyframes look{0%,100%{transform:rotate(1deg)}45%,64%{transform:rotate(-3deg)}}@keyframes shine{0%,100%{transform:rotate(-7deg) scale(.9)}54%{transform:rotate(9deg) scale(1.04)}}.reach-arm{transform-origin:96px 95px;animation:reach-shoulder 3.8s ease-in-out infinite}.reach-fore{transform-origin:119px 116px;animation:unfurl 3.8s ease-in-out infinite}.reach-palm{transform-origin:148px 72px;animation:fingers 3.8s ease-in-out infinite}.head{transform-origin:81px 77px;animation:look 3.8s ease-in-out infinite}.glint{animation:shine 3.8s ease-in-out infinite}}
+</style>
+  <g transform="translate(-1 -1)">
+    <!-- The shirt is a single printed piece, stripes cut to its opening. -->
+    <path class="denim cut" d="m62 78 19-4 14 8 12 21-7 54-5 14-50-6 2-52z"/>
+    <path fill="#f1dbb5" d="m58 91 8-7q13 6 29 4l4 4q-21 4-41-1zm-5 11 4-5q17 7 42 4l1 5q-26 4-47-4zm-2 12 1-5q23 7 48 4l-1 5q-24 4-48-4zm-1 13 0-5q23 8 48 4l-1 5q-25 3-47-4zm-2 14 2-6q21 6 46 3v5q-24 4-48-2zm-1 14 1-6q24 5 46 4l-1 5q-24 2-46-3z"/>
+    <path class="jacket cut" d="m69 74 9 6q-8 12-10 33l-4 48-5 9-44-11 13-38c5-18 17-34 25-37z"/>
+    <path class="shadow" d="m46 97 4 11-13 30-7 20 24 6-28-2-9-5 14-33zm20-6 3 6-4 22-4 42-4 6 1-30z"/>
+    <path class="jacket cut" d="m90 79 15 6c9 6 13 14 14 23l-13 15-2 21-3 25-12 1c3-18 4-40 1-56l-4-20z"/>
+    <path class="nib" d="m97 105 3 26-4 28m-42-9q4-18 3-29"/>
+    <path fill="#edb278" stroke="#382a40" stroke-width="1.3" d="m68 74 10 5-10 22-4-10-12 4 8-15zm21 4 11 5 0 11-5-3-3 10-7-13z"/>
+    <path fill="#e1a174" stroke="#392941" stroke-width="1.1" d="m35 109 18 2-4 12-8 4-9-5z"/><path class="nib" d="m35 114 14 2m-11 2 0 3"/>
+    <g class="reach-arm hinge">
+      <path class="jacket cut" d="M92 89q7-6 15-1l21 18c6 7 2 14-6 18-9 4-15-1-20-6l-13-15q-4-8 3-14z"/>
+      <path class="shadow" d="m91 101 14 11 14 4 7-6 1 7-6 6-11 0-10-7z"/>
+      <g class="reach-fore hinge">
+        <path class="jacket cut" d="M112 110q6-2 10-9l15-25 14 7-11 30c-2 8-8 14-15 15-7 1-14-4-15-10z"/>
+        <path class="shadow" d="m115 121 11-5 10-13 11-23 4 4-12 30-8 11-8 3z"/>
+        <path class="nib" d="m121 115 9-6m-9 11 10-6m-13-1 5-5m13-9 6-12"/>
+        <path fill="#e2a374" stroke="#392941" stroke-width="1.3" d="m136 77 5-9 15 8-5 10z"/>
+        <g class="reach-palm hinge"><path class="skin cut" d="m140 69 2-7-1-8c0-2 2-3 3-1l3 5 3-5 5-8q2-3 3-1l-4 10 7-8q3-1 2 2l-5 9 7-6q2-1 2 1l-7 9 6-3q3-1 2 2l-10 9-4 6z"/><path class="nib" d="m147 63 2 4m3-4 4-7m0 9 5-6"/></g>
+      </g>
+    </g>
+    <path class="jacket cut" d="M48 91c-7-3-14 3-19 10l-17 33q-3 7 2 12l18 13 10-12-13-13 17-23q10-14 2-20z"/>
+    <path class="shadow" d="m44 101-12 23-8 11 10 16-8-4-9-10 8-15z"/>
+    <path class="nib" d="m17 138 9 6m5 5 9 4m-3-37-4 8"/>
+    <path class="skin cut" d="m31 157 6 6 7 4 5-1-6-4 7 1q2-1 0-3l-9-7-2-3z"/>
+    <path class="scratch" d="m22 132 7-12m-5 14 6-9m24 18 2-11m42 21 3-16m21-32 6-9"/>
+    <!-- A swept crop, hooked nose and brass ear stud recur in every portrait. -->
+  <g class="head hinge">
+    <g transform="rotate(-6 80 75)">
+      <path class="skin cut" d="M66 33q7-11 20-12 17-2 23 10 5 7 3 16l2 8q1 3 5 6l-2 2-6 1-1 6-4 4c-2 4-5 5-10 4l-6-2-3 10-19-6 5-15-8-10q-5-12 1-22z"/>
+      <path fill="#bb7657" d="m73 53 7 8c0 12 3 18 10 20l-3 7-14-6 1-14-7-8z"/>
+      <path class="light" d="m100 48 7-2 2 3-4 3zm2 10q5-4 8-2l1 5-7 1-5-2zm1 16 6-4-1 3-4 3z"/>
+      <path class="ink cut" d="M68 58q-6-1-8-6-7-2-5-9-5-4-1-11-3-7 4-9 0-8 9-7 4-8 12-5 6-6 12 0 7-3 12 3 8-1 9 6 8 3 5 10 2 7-4 10l-6 1 1-7-4 6-6 1-1-4-6 6-5-1-3 7-4-2-1 8-4 3-2-6z"/>
+      <path fill="#554057" d="m60 29 4-6 5-3 4 1-6 3-4 6zm17-11 5-4 6 1 2 2-6-1zm14 12q5-7 10-5l-6 2-4 5zm-32 8q4-6 8-4l-4 2-4 4zm46-19 4 3 1 4-3-4z"/>
+      <path class="nib" d="M61 21q-5-4-9 1m14-6q1-7 7-7m34 8q7-1 9 5"/>
+      <path class="skin cut" d="M79 56c-3-7-11-8-13-3-2 5 3 12 9 12l4-2"/>
+      <path class="nib" d="M70 55q4-2 6 5l-3-1"/>
+      <circle cx="72" cy="64" r="2" fill="#e5b455" stroke="#38293e" stroke-width=".8"/>
+      <path class="ink" d="m98 46 5-3 5 1 1 2-5-1-5 3z"/><path fill="#f3d9b1" stroke="#392941" stroke-width=".8" d="m99 50 4-2q3-1 5 0-3 4-9 2z"/><circle cx="105.5" cy="48.9" r="1.25" fill="#33253b"/><path class="nib" d="m110 64-5 1 3 1m1-8 1 2 3 0"/>
+      <path fill="#9c5e51" d="m104 69 4-1 3 1-3 2-4-1z"/>
+      <path class="nib" d="m103 69 3 0 4 0m-24-8 5-2m-6 5 4-2m-11 7 3-2"/>
+      <path fill="#30253b" opacity=".8" d="m98 59 1.5-.7-.5 1.3zm-4 1 1-.7.1 1zm8-4 1.3-.1-.7 1zm-2 7 1.3-.4-.7 1z"/>
+    </g>
+  </g><g transform="translate(162 32)"><g class="glint"><path d="M0-10 2-3 8-5 4 0 11 2 3 3 2 10-1 4-7 7-4 1-10-1-3-3Z" fill="#e8b34f" stroke="#4b3443" stroke-width="1"/><path d="m0-4 1 3 3 1-4 1-2-1z" fill="#ffedb9"/><path d="m-11-7-3-2m24 13 3 1" stroke="#eacb85" stroke-linecap="round" stroke-width="1.1"/></g></g>
+  </g>
+</svg>

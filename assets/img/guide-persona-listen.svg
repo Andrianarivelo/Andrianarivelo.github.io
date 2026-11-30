@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="236" viewBox="0 0 360 236">
+  <title>A young listener turns toward a phrase and cups an ear</title>
+  <defs>
+    <!-- Small broken strokes leave the texture of a second printed ink. -->
+    <pattern id="fabric" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+      <rect width="14" height="14" fill="#d79e53"/>
+      <g fill="none" stroke-width=".75" stroke-linecap="round"><path d="M0 3h14m-11-3v14" stroke="#6f493e" opacity=".28"/><path d="M0 5h14m-9-5v14" stroke="#f8d78e" opacity=".7"/></g>
+    </pattern>
+  </defs>
+  <style>
+    .head{transform-origin:225px 115px}.upper{transform-origin:283px 150px}.fore{transform-origin:307px 181px}.palm{transform-origin:272px 109px}
+    @media(prefers-reduced-motion:no-preference){
+      .head{animation:listen 6.4s ease-in-out infinite}.upper{animation:lift 6.4s ease-in-out infinite}.fore{animation:fold 6.4s ease-in-out infinite}.palm{animation:cup 6.4s ease-in-out infinite}
+      .voice{animation:phrase 6.4s ease-in-out infinite}.echo{animation:phrase 6.4s .36s ease-in-out infinite}
+      @keyframes listen{0%,100%{transform:rotate(5deg)}24%,58%{transform:rotate(-5deg)}78%{transform:rotate(2deg)}}
+      @keyframes lift{0%,100%{transform:rotate(19deg)}26%,58%{transform:rotate(-3deg)}}
+      @keyframes fold{0%,100%{transform:rotate(-50deg)}29%,58%{transform:rotate(2deg)}}
+      @keyframes cup{0%,100%{transform:rotate(-14deg)}32%,60%{transform:rotate(9deg)}}
+      @keyframes phrase{0%,100%{opacity:.13;transform:translate(-9px,2px)}24%,53%{opacity:1;transform:translate(5px,-1px)}78%{opacity:.25;transform:translate(11px,0)}}
+    }
+  </style>
+  <g stroke="#292337" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Each hand-scored phrase changes from low murmurs to a high oscillation. -->
+    <g fill="none" stroke="#d7bb8d" class="voice">
+      <path d="M12 88q8-11 13-7t10 1c6-4 3-17 8-17s3 26 9 26 4-36 11-36 3 35 10 34 4-21 10-21 4 13 10 13l9-4" stroke-width="2.1"/>
+      <path d="M19 93q6-7 12-6m7-16q2-9 5-10m27 28 3 4m9-28q4-3 6 1" stroke-width=".8"/>
+    </g>
+    <g class="echo" fill="none" stroke="#a9a8cb">
+      <path d="M38 115c10-4 13 8 19 6s3-17 9-17 3 24 10 24 4-20 11-20 4 14 12 13l14-4m6-4 5-1" stroke-width="1.7"/>
+      <path d="m105 72 8-3m-6 10 9 1m11 10 6 2" stroke-width="1.05"/>
+    </g>
+    <!-- Ribbed tank, open jacket, and one hand resting at the hem. -->
+    <path d="M212 109c8 2 17 2 27-1l38 20 17 44-5 61-132 .3 2-59 13-39Z" fill="#c6b6ce" stroke-width="2.8"/>
+    <path d="M198 124q15 26 42 17l-3 12q-23 5-43-15Zm-6 27q24 17 47 13l-2 9q-25 2-45-10Zm-4 26q23 10 48 7l.5 9q-30 3-49-6Zm-4 26q30 10 53 5l1 10q-26 5-56-6Z" fill="#55475e" stroke="none"/>
+    <path d="M202 116c-15 2-28 7-41 18-12 9-19 25-27 44l-19 45 34 10h34c2-29 1-59 13-88l12-24Z" fill="url(#fabric)" stroke-width="2.8"/>
+    <path d="m202 116-21 15-10 20 10 1-13 12 9 33 11-50 13-25Z" fill="#efd29b" stroke-width="1.5"/>
+    <path d="M243 113c17-2 36 8 46 18l11 28 6 43-7 31h-66c7-23 9-55 7-73l-4-31Z" fill="url(#fabric)" stroke-width="2.9"/>
+    <path d="m243 114 20 13-4 22-8-4 2 13-11 25-2-35-5-20Z" fill="#ecd09c" stroke-width="1.6"/>
+    <path d="m143 174 7 11 2 13m-10 4 8-5m14-44-8 12m97 14 19 3-2 19-17 2-2-22Zm-1 5 17 2m4 33-5 8m-99-52-4 14" fill="none" stroke-width="1.5"/>
+    <path d="m254 211 9-2m-11 5 8-2m-9 5 6-1m-101 3 8 4m-10-1 7 4m6-76 6-6m-5 10 5-6" fill="none" stroke-width=".85"/>
+    <path d="M121 213q11 0 23 10l-2 11h-31Z" fill="#bd8347" stroke-width="1.5"/>
+    <g class="head">
+      <!-- Burnt umber and a russet light plane shape a long, individual profile. -->
+      <path d="M205 86q2 15-4 31l-4 8q18 17 37 10l7-21-5-19Z" fill="#955d4b" stroke-width="2.3"/>
+      <path d="M205 91c6 15 13 23 28 25l4-13-8-12Z" fill="#674450" stroke="none"/>
+      <path d="M194 40c-14 3-22 15-22 28l-3 16-8 9q-.6 3.2 7.8 4.5l.5 6.1 3.6 1.5-.8 4.3 2.8 3.5c2.4 8 8.5 11 18.5 9.5 12.4-1.6 21.3-6.7 29-18.1l10.4-2.7 7-26.1-9-24Z" fill="#ba7d5e" stroke-width="2.65"/>
+      <path d="M171 68q5.7-6.5 15.9-3.6l-2.2 3.6-13 2.6Zm-.5 8.6q7.8-4.9 13.9-1.6-6.7-.3-9.5 3.9Z" fill="#302436" stroke-width=".8"/>
+      <path d="M174.1 76.8q2.6 2.8 3.7-.6m-10.9 18.2 4.6-.7m-1.7 9.7q4.4.4 8.7-1.9m-6.6 6.1 4.6-.9m8.2-15.1 3.4-2.3m.1 5.3 3.6-2.7" fill="none" stroke-width="1.3"/>
+      <path d="M196 47c-6.2 8.8-12.5 12.6-20.4 14.3l-5.3 4c.4-13 4.6-23.1 10.1-30.5 9.7-13.5 29.8-17 46-12.1 13.1 2.6 21.8 10.9 27.1 23.7 7.9 18.6 1.2 33.3-4.4 46.5-2.7 5.2-6.8 11.6-11.1 16.4l-.7-8.6-5.6 4.1-3.4-13.6 2.7-15.1-6.2-3.7-6.8 4.6-3.1-7.7-6.3-3.1-.6-8.4-5.5-3.3Z" fill="#322a3f" stroke="#b0909c" stroke-width="1.55"/>
+      <path d="M226.6 77c5.8-10 16.1-7.1 15.2 2.8-1 8.5-6.4 16.8-14.4 14.6" fill="#b77c60" stroke-width="2.1"/>
+      <path d="M230.2 83q2-6.3 6.9-6.3 2.1 3.7-4.2 8.8l1 3.2" fill="none" stroke-width="1.45"/>
+      <path d="M231 91c-5.5-.4-7.4 8.1-5.7 13.3 2 5.5 7.9 4.5 10.1-.9 1.8-4.8 1.8-8.4-.5-10.3" fill="none" stroke="#f4cb73" stroke-width="2.8"/>
+      <!-- Loose Bantu twists have a distinct coil direction on each side of the crown. -->
+      <g fill="#382e44" stroke="#b59aa6" stroke-width="1.35">
+        <path d="M173.5 46.6c-8.7.3-13.6-5-12.3-10.1-3.5-5.4 1.1-11.3 6.2-11.7 1.1-7 9.9-8.8 13.6-4.4 5.8-1.9 12.3 4.4 9.1 9.3l-10.7 14.9Z"/>
+        <path d="M186.2 30.8c-5.6-5.8-4-12.1.9-15.6-2-5.8 5-12.3 11.4-10.4 5.8-3.4 13.4.2 13.9 5.2 6.8 1.3 8.6 10.2 4.9 15.6Z"/>
+        <path d="M217.5 26.4c-4.5-4.3-2.8-11.7 2.2-14.2 1.1-7.4 8.7-10.3 13.5-6.2 7.4-1.6 13 3.2 12.1 9.5 5.5 3.9 4.5 11.7-1.3 16.9Z"/>
+        <path d="M240.2 34.9c3.4-7.3 9-9.9 14.1-6.5 6-2.8 12.4 3.8 10.7 9.3 6.1 4.9 4.1 11.9-1.1 13.9.9 8.1-7.9 11.1-12.1 8.5Z"/>
+        <path d="M251 57.4c5.6-2.5 10.9-.5 12 4.6 6.4 2.6 6.8 9.5 2.7 13.3 3.7 7.9-4 13.5-10.8 12.2l-5.3-5.6Z"/>
+      </g>
+      <g fill="none" stroke="#a38d9e" stroke-width="1.05">
+        <path d="M166 33q4.5-6.2 10.7-5.3m-11.6 11c5.6-4.7 10.5-7.2 16-7.1m6.8-13q5.4-4.2 9.7-3m-7.6 8.2q9.6-6.2 16.3-3.4m15-5.1q7-2 13.1 1.6m-14.1 4.7q8.5-2.2 15.5 1.3m9 12.2q5.1 1.4 7.5 6.8m-4.9-11.3q5.7 0 8.4 7m-2.4 24.9q4.3 1.8 5.6 5.6"/>
+        <path d="M177 52q9-8.1 12.7-15.5m-6.4 16.4q7.8-6.9 11-14m5.1-4.9q10.9 2.7 16 11.6m-13.3-15.9q13.7 4 19.7 14.2m1.4-12.3q12.2 6.2 15.4 18.8m3.3-5.8q4.6 5.6 5.3 13.9m-4.9 37.3 2.9-7.6"/>
+      </g>
+    </g>
+    <!-- The elbow leads the recovery, followed by the wrist and open, cupped fingers. -->
+    <g class="upper">
+      <path d="M275 129c10.8-1.4 19.2 7.6 23.4 17.9l15.3 31.7-10.1 17.3-13.4-4.4-20.9-32.5-4.7-17.5Z" fill="#deaa62" stroke-width="2.6"/>
+      <path d="m278 142 6.2 13.1m-4.3-4.3 5.7 11.8m9.2 8.1 5.1 2.1" fill="none" stroke-width="1.35"/>
+      <g class="fore">
+        <path d="M300 190c6.1 5.1 16.7.9 17.4-6.8.8-9.6-8.8-26-16.2-39.2l-18.4-35.2-11 1.7 3.4 23.5c4.5 18.5 13.7 46.1 24.8 56Z" fill="#b77b5d" stroke-width="2.6"/>
+        <path d="M282 137q7 25 19 40m3 7 5.9-1.4" fill="none" stroke="#875648" stroke-width="1.3"/>
+        <g class="palm">
+          <path d="M274.7 120.5c-1.6-5.4-2.9-8.4-7.3-11.7-5.4-4.3-10.9-8.6-13.8-13.8l-4.2-7.3q-.4-3 2.2-2.4l7.2 7.1 4.4 2.4-6-10.8-6.7-8.5q-.7-2.6 2.3-2.5l7.8 7.4 5.8 7-5.2-9-6.3-8.5q-.7-2.8 2.2-2.8l7.8 8.1 6.4 9.2-3.4-8.2-4.4-7.1q0-2.6 2.6-2l6.3 8.1c3.2 4.8 5.8 10.8 7.2 15.1l-1.2-8.8q.6-3.4 3-3.1l2.7 12.4c.4 5.2-.8 10.2-.1 15.6l3.5 9.5Z" fill="#c28a69" stroke-width="1.85"/>
+          <path d="M266 93.3q4.7 4.6 7.1 9.4m2.8-13.3q2.9 3.1 4.1 7.6m-13.5-16.5 3.4 4.6m2-5.9 2.7 4.1" fill="none" stroke-width="1"/>
+          <path d="M271.8 113.1q6.3.8 12.8-4.4l2.2 4.4q-5 5-13.6 5.4Z" fill="#7da39b" stroke-width="1.4"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

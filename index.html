@@ -18,9 +18,7 @@
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/main.css?v=toboggan-1">
   <link rel="stylesheet" href="./css/visit.css?v=glass-tip-1">
-  <link rel="stylesheet" href="./css/guide.css?v=drypoint-1">
-  <link rel="stylesheet" href="./css/guide-cycle-art.css?v=drypoint-1">
-  <link rel="stylesheet" href="./css/guide-family-art.css?v=drypoint-1">
+  <link rel="stylesheet" href="./css/guide.css?v=persona-1">
   <link rel="stylesheet" href="./css/factors.css?v=autumn-gust-1">
   <link rel="stylesheet" href="./css/factor-botany.css?v=field-studies-1">
   <link rel="stylesheet" href="./css/compute.css?v=studio-crt-1">
@@ -840,74 +838,22 @@
       <div class="guide__scene guide__scene--flip" id="addiction-cycle">
         <div class="guide__picture guide__ring" data-guide-cycle>
           <div class="guide__print">
-            <svg class="cycle-etching" viewBox="0 0 600 370" width="600" height="370" role="img" aria-label="Three portraits of one person. An open palm reaches toward a gold mark, the arms draw inward, and the gaze returns to the mark." focusable="false">
-              <defs>
-                <path id="cycle-etched-cue" d="M0-12l3.3 7.6 8.7 2.8-7.4 4.7-2 8.9-4.9-7.2-8.8-2 7.6-4.6z"/>
-                <pattern id="cycle-burr" patternUnits="userSpaceOnUse" width="13" height="13" patternTransform="rotate(-18)">
-                  <path d="M1 1v6m4-4v9m4-14v8m3-1v6" stroke="#1c1530" stroke-width=".92" opacity=".58"/>
-                </pattern>
-              </defs>
-              <!-- The thread is interrupted by each impression. Three cuts mark its direction. -->
+            <svg class="guide__thread" viewBox="0 0 600 370" aria-hidden="true">
               <g fill="none" stroke-linecap="round">
                 <path d="M104 68C156 20 326 10 432 62C537 115 495 216 361 263C269 297 140 263 102 192C76 143 71 99 104 68Z" stroke="#c49e87" stroke-width="2.15"/>
                 <path d="M151 44q51-22 115-22m32 2q42 3 81 17M495 136q-6 44-31 70m-21 17-28 18M211 272q-40-10-74-39m-9-13-15-23" stroke="#ebbf8a" stroke-width=".85"/>
                 <path d="M213 25q62-10 110 0m163 134q-3 19-17 37m-280 68-22-12" stroke="#b89989" stroke-dasharray="1 4"/>
               </g>
               <path d="M258 19l21 5-23 7 7-5zm204 171-12 22 22-13-12 4zm-329 51-16-25 26 15-14-3z" fill="#edc693"/>
-
-              <!-- A repeated impression around the open palm suggests reinforcement. -->
-              <g class="cycle-plate cycle-plate--1">
-                <path d="M51 127q-19-24-9-54 9-27 36-33l18 1-28 17-9 24 2 24 13 17z" fill="#9c694a"/>
-                <path d="M51 127q-19-24-9-54 9-27 36-33l18 1-28 17-9 24 2 24 13 17z" fill="url(#cycle-burr)"/>
-                <path d="M36 115q-7-28 3-46m4 42q-3-13-1-23" fill="none" stroke="#ce9367" stroke-width="1.25"/>
-                <!-- One registered print in two pieces. The cut follows the coat seam to the elbow. -->
-                <svg x="54.2" y="5" width="148.4" height="159" viewBox="0 0 308 330" overflow="visible">
-                  <defs>
-                    <image id="cycle-reach-impression" href="./assets/img/guide-cycle-reach.webp" width="308" height="330" preserveAspectRatio="none"/>
-                    <clipPath id="cycle-reach-body">
-                      <path d="M0 0h196v195q-3 15-10 23-19 9-35 42-11 24-17 49l16 21H0z"/>
-                    </clipPath>
-                    <clipPath id="cycle-reach-arm">
-                      <path d="M195.5 0v195q-3 15-10 23-19 9-35 42-11 24-17 49l16 21H308V0z"/>
-                    </clipPath>
-                  </defs>
-                  <g class="cycle-figure cycle-figure--1">
-                    <use href="#cycle-reach-impression" clip-path="url(#cycle-reach-body)"/>
-                    <g class="cycle-forearm"><use href="#cycle-reach-impression" clip-path="url(#cycle-reach-arm)"/></g>
-                  </g>
-                </svg>
-                <g class="cycle-cue cycle-cue--reach" transform="translate(192 32)">
-                  <g class="cycle-cue__glint">
-                    <use href="#cycle-etched-cue" fill="#f3bd46"/>
-                    <path d="M0-10l1 9-8 3 8-1 2 7 1-9 6-2-8 1z" fill="#fff1b1"/>
-                  </g>
-                </g>
-                <path class="cycle-trace cycle-trace--reward" d="M178 37q-8 6-8 15m3-19q-12 6-13 18m37-33 3-5m6 22 6 1" fill="none" stroke="#f4cb73" stroke-width="1.55" stroke-linecap="round"/>
-              </g>
-              <!-- Close, uneven half-rings draw inward behind her bowed head. -->
-              <g class="cycle-plate cycle-plate--2">
-                <path d="M390 139q-15-27-5-67 7-36 37-54l30-4 23 8-22-1-25 8-18 17-9 29 1 36 7 21z" fill="#88788b"/>
-                <path d="M390 139q-15-27-5-67 7-36 37-54l30-4 23 8-22-1-25 8-18 17-9 29 1 36 7 21z" fill="url(#cycle-burr)"/>
-                <path class="cycle-trace cycle-trace--inward" d="M501 53q22 30 18 65m-10-55q15 24 13 44m-133-67-9 12m1-18-8 11" fill="none" stroke="#bda9c0" stroke-linecap="round" stroke-width="1.85"/>
-                <image class="cycle-figure cycle-figure--2" href="./assets/img/guide-cycle-withdraw.webp" x="372" y="17" width="146" height="159" preserveAspectRatio="xMidYMax meet"/>
-              </g>
-              <!-- A converging sightline joins the familiar cue to her lifted gaze. -->
-              <g class="cycle-plate cycle-plate--3">
-                <path d="M190 288q-4-38 25-66 16-14 40-17l28 3-8 8-29 4-23 15-14 24-2 25z" fill="#82ab99"/>
-                <path d="M190 288q-4-38 25-66 16-14 40-17l28 3-8 8-29 4-23 15-14 24-2 25z" fill="url(#cycle-burr)"/>
-                <path d="M181 279q1-25 15-44m-8 43q3-18 9-27" fill="none" stroke="#b7cba7" stroke-width="1.3"/>
-                <image class="cycle-figure cycle-figure--3" href="./assets/img/guide-cycle-anticipate.webp" x="191" y="181" width="161" height="150" preserveAspectRatio="xMidYMax meet"/>
-                <path class="cycle-trace cycle-trace--attention" d="M340 213q7-4 12-6m-7 8 6-4" fill="none" stroke="#cfddbd" stroke-width="1.1" stroke-dasharray="5 3 1 3" stroke-linecap="round"/>
-                <g class="cycle-cue" transform="translate(357 205) scale(.66)">
-                  <g class="cycle-cue__focus"><use href="#cycle-etched-cue" fill="#f3bd46"/><path d="M0-9l2 9-8 3 9-2 1 5 1-7z" fill="#fff1b1"/></g>
-                </g>
-              </g>
             </svg>
             <svg class="guide__orbit" viewBox="0 0 600 370" aria-hidden="true">
               <path id="guide-cycle-route" data-cycle-path pathLength="1" fill="none" d="M104 68 C156 20 326 10 432 62 C537 115 495 216 361 263 C269 297 140 263 102 192 C76 143 71 99 104 68 Z"/>
               <use href="#guide-cycle-route" data-cycle-trail stroke-dasharray=".029 .971" stroke-dashoffset=".029"/>
               <circle data-cycle-marker r="3.1" cx="104" cy="68"/>
             </svg>
+            <img class="guide__portrait guide__portrait--reach" src="./assets/img/guide-persona-reach.svg" width="180" height="175" alt="">
+            <img class="guide__portrait guide__portrait--withdraw" src="./assets/img/guide-persona-withdraw.svg" width="180" height="175" alt="">
+            <img class="guide__portrait guide__portrait--anticipate" src="./assets/img/guide-persona-anticipate.svg" width="180" height="175" alt="">
             <a class="guide__station" data-station href="#guide-intoxication" aria-label="Stage 1. Binge and intoxication"><i>1</i><span>Binge /<br>intoxication</span></a>
             <a class="guide__station" data-station href="#guide-withdrawal" aria-label="Stage 2. Withdrawal and negative affect"><i>2</i><span>Withdrawal /<br>negative affect</span></a>
             <a class="guide__station" data-station href="#guide-anticipation" aria-label="Stage 3. Preoccupation and anticipation"><i>3</i><span>Preoccupation /<br>anticipation</span></a>
@@ -947,56 +893,19 @@
         </div>
         <div class="guide__families">
           <figure class="guide__family">
-            <svg class="guide-etching guide-etching--voice" viewBox="0 0 360 236" role="img" aria-labelledby="etch-voice-title">
-              <title id="etch-voice-title">A woman listens to a voice in the empty space beside her.</title>
-              <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <path class="voice-tail" d="M12 108q16-10 34-4t34 4q12-1 20-5" stroke="#dd9c80" stroke-width=".8" opacity=".47"/>
-                <g class="voice-phrase" stroke="#e6a184">
-                  <path d="M6 105q10-2 17 2c5 2 7-2 9-5s4 1 4 7c1 7 3 6 4-6s3-22 5-18 1 34 5 38 6-46 9-45 0 48 5 49 6-41 9-42 2 31 5 32 4-20 6-18 3 12 6 8 5-8 9-6 7 4 12 2" stroke-width="1.7"/>
-                  <path d="M36 116q2 3 4-3m18-35 2-4m6 55 3-10m14-27 3-2" stroke-width=".85"/>
-                </g>
-                <g class="voice-answer" stroke="#b8d3c4" stroke-width="1.5">
-                  <path d="M88 96q7 1 11-2 3-3 5 4t4-4q2-11 4-10t4 15q2 5 4-2t5-4q2 4 8 2"/>
-                  <path d="M104 108q9 2 17-2" stroke-width=".8"/>
-                </g>
-              </g>
-              <image href="./assets/img/guide-engraving-positive.webp" x="109" y="2" width="211" height="230"/>
-            </svg>
+            <img class="guide__drawing" src="./assets/img/guide-persona-listen.svg" width="360" height="236" loading="lazy" alt="A young listener turns toward a ripple of sound and cups an ear.">
             <figcaption><h4>Positive symptoms</h4>
               <p>A person may hear a voice when nobody is speaking. This is one form of hallucination.</p>
             </figcaption>
           </figure>
           <figure class="guide__family">
-            <svg class="guide-etching guide-etching--garden" viewBox="0 0 360 236" role="img" aria-labelledby="etch-garden-title">
-              <title id="etch-garden-title">A seated gardener takes hold of his watering can. It lifts slightly and settles beside the geranium.</title>
-              <image href="./assets/img/guide-engraving-negative.webp" x="44" y="2" width="248.32" height="231.68"/>
-              <path class="can-weight" d="M187 227q12 1 23 .5m4-1 6-.6" stroke="#cdb193" fill="none" stroke-width=".8" opacity=".38"/>
-              <image class="garden-can" href="./assets/img/guide-engraving-watering-can.webp" x="181.92" y="163.60" width="65.28" height="64.96"/>
-            </svg>
+            <img class="guide__drawing" src="./assets/img/guide-persona-garden.svg" width="360" height="236" loading="lazy" alt="A young gardener pauses on a stool, then reaches for a watering can beside a plant.">
             <figcaption><h4>Negative symptoms</h4>
               <p>When motivation diminishes, starting a familiar task can take real effort, even something as ordinary as watering a plant.</p>
             </figcaption>
           </figure>
           <figure class="guide__family">
-            <svg class="guide-etching guide-etching--recall" viewBox="0 0 360 236" role="img" aria-labelledby="etch-recall-title">
-              <title id="etch-recall-title">A reader compares coloured tiles with a reference strip. The shapes reappear in memory, and the final one fades.</title>
-              <image href="./assets/img/guide-engraving-cognitive.webp" x="66" y="2" width="234.24" height="231.68"/>
-              <!-- Ghost impressions travel back from the reference card in reading order. -->
-              <g fill="none" stroke-linejoin="round">
-                <g class="recall-token recall-token--one" stroke="#bfd3ac">
-                  <path d="M212 65q3-8 10-7 9 2 7 10-2 6-9 5-9-1-8-8z" stroke-width="1.5"/>
-                  <path d="M216 64l6-3m-6 7 9-5" stroke-width=".65"/>
-                </g>
-                <g class="recall-token recall-token--two" stroke="#efbc7c">
-                  <path d="M236 68l7-15 10 14z" stroke-width="1.5"/>
-                  <path d="M240 65l3-6m0 7 3-7" stroke-width=".65"/>
-                </g>
-                <g class="recall-token recall-token--three" stroke="#d6b7c8">
-                  <path d="M261 55l6-6 9 2 2 8-7 7-8-2z" stroke-width="1.35" stroke-dasharray="3 1"/>
-                  <path d="M265 57l5-4m-3 8 7-6" stroke-width=".65"/>
-                </g>
-              </g>
-            </svg>
+            <img class="guide__drawing" src="./assets/img/guide-persona-sort.svg" width="360" height="236" loading="lazy" alt="A young adult looks between a reference card and a sorting board, turning a tile in hand.">
             <figcaption><h4>Cognitive symptoms</h4>
               <p>Working memory helps us hold a sequence in mind. When it is affected, the order can slip away while choosing the next piece.</p>
             </figcaption>

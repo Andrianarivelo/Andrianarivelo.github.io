@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="236" viewBox="0 0 360 236">
+  <title>Watering the nasturtium</title>
+  <desc>A young gardener in a coral sweatshirt sits beside a potted plant. They brace one hand on their knee and tip a watering can with the other.</desc>
+  <defs>
+    <!-- Small broken strokes leave the texture of a second printed ink. -->
+    <pattern id="fabric" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+      <rect width="14" height="14" fill="#d87967"/>
+      <g fill="none" stroke-width=".75" stroke-linecap="round"><path d="m2 3 2 1m5 6 1.5 1" stroke="#722f4a" opacity=".33"/><path d="m4 3 1-.8m5 7 1-.6" stroke="#ffdfa1" opacity=".78"/></g>
+    </pattern>
+  </defs>
+  <style>
+    /* A long rest and a short pour. The arm and the can share a grip point. */
+    @media (prefers-reduced-motion: no-preference) {
+      .garden-torso,.garden-head,.garden-arm,.garden-can,.garden-brace,.garden-leaf,.garden-drop {animation-duration:7.8s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.42,0,.24,1)}
+      .garden-torso {transform-origin:106px 143px;animation-name:garden-shift}
+      .garden-head {transform-origin:120px 77px;animation-name:garden-look}
+      .garden-arm {transform-origin:127px 92px;animation-name:garden-lift}
+      .garden-can {transform-origin:175px 113px;animation-name:garden-tilt}
+      .garden-brace {transform-origin:99px 98px;animation-name:garden-press}
+      .garden-leaf {transform-origin:267px 158px;animation-name:garden-nod}
+      .garden-drop {animation-name:garden-fall}
+      .second {animation-delay:.19s} .third {animation-delay:.39s}
+      @keyframes garden-shift {0%,16%,86%,100%{transform:rotate(-1deg)} 24%{transform:rotate(-2.2deg)} 47%,62%{transform:rotate(5deg)} 71%{transform:rotate(3deg)}}
+      @keyframes garden-look {0%,21%,90%,100%{transform:rotate(-3deg)} 33%{transform:rotate(4deg)} 51%,67%{transform:rotate(9deg)}}
+      @keyframes garden-lift {0%,25%,86%,100%{transform:rotate(1deg)} 45%,64%{transform:rotate(-11deg)} 73%{transform:rotate(-7deg)}}
+      @keyframes garden-tilt {0%,35%,82%,100%{transform:rotate(-3deg)} 50%,62%{transform:rotate(22deg)} 72%{transform:rotate(8deg)}}
+      @keyframes garden-press {0%,20%,85%,100%{transform:rotate(0)} 46%,63%{transform:rotate(8deg)}}
+      @keyframes garden-nod {0%,54%,78%,100%{transform:rotate(0)} 60%{transform:rotate(-7deg)} 65%{transform:rotate(3deg)} 70%{transform:rotate(-2deg)}}
+      @keyframes garden-fall {0%,52%{opacity:0;transform:translate(0,0)} 54%{opacity:1} 60.5%{opacity:1;transform:translate(5px,19px)} 62%,100%{opacity:0;transform:translate(7px,25px)}}
+    }
+  </style>
+  <!-- The ground is a few dry marks with the page showing through. -->
+  <g fill="#a99890" opacity=".8">
+    <path d="m27 212 43-2.1 16 1.5-50 2.8zm88 .7 56-3.1 12 1.1-20 1.5-37 1.3zm129-4.1 46-2.3 13 1.3-46 2.5z"/>
+    <path d="m87 214 10-.7-.5 1-13 .6zm123-3 10-.6-3 1.2-10 .2zm106-4.4 8-.5-2 .8-8 .4z"/>
+  </g>
+  <g stroke="#281d32" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A little three-legged beech stool. -->
+    <g fill="#c59b63">
+      <path d="m53 151-2 26-11 30 4 2 14-29 5-30zm48 2 4 18 2 29 4 1 1-34-4-16z"/>
+      <path d="m66 150 1 33 8 26 5-.7-6-28 1-31z" fill="#aa7958"/>
+      <path d="M47 148q1-3 20-5l41-2q8 1 9 5l-1 5q-29 6-67 4z"/>
+      <path d="M49 148q26-5 60-5m-51 9 26-1.6m-30 20-1 8m16 5 3 12" fill="none" stroke="#674a48" stroke-width="1"/>
+    </g>
+    <!-- The far leg runs back below the stool; the other foot bears weight. -->
+    <path d="M83 130q20-6 34-1l6 10-10 10-16 5-7 19-9 22-12-2 3-29 3-15q0-12 8-19z" fill="#586b98"/>
+    <path d="m77 151 12-1-8 26-4 12m29-50-14 3-6 2" fill="none" stroke="#a5aabe" stroke-width="1.2"/>
+    <path d="m69 187 15 3-3 7-14-2z" fill="#939cb3"/>
+    <path d="m67 193 14 2 1 7 11 2q7 2 6 6-1 3-10 3l-27-5 2-9z" fill="#73977e"/>
+    <path d="m61 205 17 4q13 3 21 0l-.4 3q-10 3-20 .5l-18-4z" fill="#ecdbc1"/>
+    <path d="m79 198 6 2m-7 1 7 2m-17-6-2 6" fill="none" stroke="#eaddc1" stroke-width="1.1"/>
+    <path d="M82 124q8-10 26-7l19 8 24 6q14 4 14 14l-2 17 2 29-19 2-7-33-2-10-37-1q-12 0-19-6-8-7 1-19z" fill="#526695"/>
+    <path d="m128 133 20 5-14 2m9 8 9 1m-13 5 8 10-4-1m11-8 3 27m-67-50q2 6 13 7" fill="none" stroke="#272b4c" stroke-width="1.5"/>
+    <path d="m98 142 30 1m18 13 3 5m5 7 2 12m-70-40 7 4" fill="none" stroke="#a7abc4" stroke-width="1.15"/>
+    <path d="m144 186 21-1 1 8-20 2z" fill="#919ab2"/>
+    <path d="m147 192 17-2 6 10 14 4q5 1 6 5-1 4-9 4l-36-.8-3-4z" fill="#72987e"/>
+    <path d="m145 195 7-2 1 9-5 3-4-2zm15-2 4 .3 7 9-6-1z" fill="#4a715e"/>
+    <path d="M143 207q20 3 28 2.1l17-.8 2-1.4 1 4q-5 4-24 3.1l-25-.9z" fill="#edddc3"/>
+    <path d="m157 196 8 1.8m-7 1.7 9 2m-6 1.5 9 2" stroke="#f0dfc7" fill="none" stroke-width="1.3"/>
+    <g class="garden-torso">
+      <!-- Oversized cotton, cut on the bias. -->
+      <path d="M91 80q10-6 20-5l11 1 12 10q8 13 2 30l-7 16q-20 3-45 0-8-1-8-5l4-16-3-10q0-13 14-21z" fill="url(#fabric)"/>
+      <path d="M85 91q4-6 12-8m19-.3 7 2m-20 26-10 10 14-5m18 3-5 7-9 2m-29-4 7 2" fill="none" stroke="#884f50" stroke-width="1.4"/>
+      <path d="M77 126q22 5 53-.5l-1 7q-25 5-52-.5z" fill="#b95e55"/>
+      <path d="m84 129-.3 3m5-2-.2 2.3m29-2.3-.1 2.8" fill="none" stroke="#ef9a7c" stroke-width="1"/>
+      <g class="garden-head">
+        <path d="M107 80q5-7 4-16l15-3 3 14-2 8q-8 4-20-3z" fill="#bc7e60"/>
+        <path d="m111 69 14-4q2 6 3 7l-6 8-8-.6z" fill="#9b624e" stroke="none"/>
+        <path d="m105 77 5-3q4 6 10 6l9-4 3 3q-8 10-18 7-6-2-9-9z" fill="#e1ae61"/>
+        <path d="M113 46q7-11 20-7 10 3 10 14l.5 5.2 4.2 6.1q1 1.7-4.1 2.2l-.8 4q-.6 2.6-3.1 4.1-5.8 2.2-13.4-1.2l-7.5-7.1q-3 .8-5.3-2.3-2.5-4 .2-6.3z" fill="#d69973"/>
+        <g fill="#302538">
+          <path d="M114 60q-6-3-6.7-9.2-5-3.3-2.8-8.6-1.3-5.9 5-8 1-7.2 8.3-5.7 4.3-6.3 10.4-2.4 6.7-2.7 9.3 2.4 7.3.8 7.6 6.6 4.4 4.8-.4 9.2l-3.7 1.2q-1 .4-1.7-1.7-2.9 4.1-6.5 2.1l-2-2q-2.4 5.4-7 4.5-1.3 6-5.3 7.4l-.2 6.8-2.1-1z"/>
+          <path d="M107 43q-5 .3-6.1-4.5 3.5 2.2 6.9.9m20-12q-2.1-4.6-.5-6.5.7 3.9 3.4 5.5"/>
+        </g>
+        <path d="M109 42q1-5 5-4m1-4q4-3 6-1m8-3q5-1 6 3m-12 10q3 .7 4.5-2.3m8.5-.2q3.5 1.4 5.2-1.7" fill="none" stroke="#80695f" stroke-width="1.15"/>
+        <path d="M136.1 52.3q3.1-2.2 5.3-.8m-4.7 4.7q2.9-1 4.1-.1m-2.1-1 .8 1.8" fill="none" stroke-width="1.5"/>
+        <path d="m140 59 1.5 4.8 2.3.1m-8.4 5.6q2.5 1.2 5.4-.2m-20.4-6.2q-2-3.2-3.8-2.2" fill="none" stroke-width=".92"/>
+        <path d="m134 61 2.3-.6m-2.9 2.1 1.4-.3" fill="none" stroke="#af705c" stroke-width=".8"/>
+        <path d="M119 64.8q-2.3 0-2.1 2.7t3.1 2.3" fill="none" stroke="#e5b763" stroke-width="1.65"/>
+      </g>
+      <!-- The near hand presses on the denim as the shoulder moves forward. -->
+      <g class="garden-brace">
+        <path d="M91 85q-8-1-13 7-5 12-4 21l8 13q3 5 10 6l22 4 3-7-23-9-7-12 9-11z" fill="url(#fabric)"/>
+        <path d="m108 127 10 2-1 8-10-2z" fill="#c46b59"/>
+        <path d="M117 129q3.8-1.8 6.9.2l5.8 4.4 6.3 4.5q1.9 2.4-1.2 2.3l-7.2-4 4.7 3.5q1.4 1.7-.6 2l-7.4-4.1q1.1 2.9-1.1 2.3l-8.3-6.5z" fill="#d69973"/>
+        <path d="m78 108 4 7m-2-10 2 3m9 15 10 4" fill="none" stroke="#9e5952" stroke-width="1.1"/>
+      </g>
+      <g class="garden-arm">
+        <path d="M124 84q7.4-2 12.5 6.1l11.3 15.6 14.8 2.8-2 10.4-23.1-1.8q-5.1-1.2-8.6-7l-8.6-14" fill="#dc806a"/>
+        <path d="m158 108 7 1.5-1.9 10.1-6.8-1.1z" fill="#dfab62"/>
+        <path d="m136 105 3 5 6 2m-15-16 3 5" fill="none" stroke="#ac6055" stroke-width="1.2"/>
+        <path d="m164 111 8.6.1 3.7-2.9 3.9 2.3-3.8 6.3-14 1.7z" fill="#d69973"/>
+        <!-- The folded brass handle rotates inside the curled fingers. -->
+        <g class="garden-can">
+          <path d="M167 145q-10-8-8.7-17.5.6-11.6 12.8-16.5 14-5 21.3 6.8l1.5 12.1" fill="none" stroke-width="5.6"/>
+          <path d="M167 145q-10-8-8.7-17.5.6-11.6 12.8-16.5 14-5 21.3 6.8l1.5 12.1" fill="none" stroke="#ddba78" stroke-width="2.9"/>
+          <path d="m196 144 10.5-5.2 23.2-22.1 3.6 1.1-17.9 25.6-18.2 14.1z" fill="#90aa96"/>
+          <path d="m201 153 15-12 12.5-16" stroke="#526f68" fill="none" stroke-width=".95"/>
+          <path d="m227.9 116.9 4.7-5.9 7.1 4.5-3.8 4.8-4.3 1.1z" fill="#d9b677"/>
+          <path d="m233 113.1 4.7 2.8m-5.8-1.1 4.4 2.8" fill="none" stroke-width=".75"/>
+          <path d="M162 130.3q18-4.4 36.3-.7l3.8 25.6q.4 4.3-5.8 5.9-15.7 3.3-29.1-1.3-3.1-1.1-3.6-4z" fill="#8ca58f"/>
+          <path d="M162 130.4q18.8-5.3 36.2-.5-14.4 5-36.2.5z" fill="#4e685f"/>
+          <path d="m164.8 150.8 4.1 7.8m4-23.3 1.3 16m21.7-13.6 1.2 11.6" stroke="#cfddbf" fill="none" stroke-width="1.25"/>
+          <path d="M166.7 157.2q13.5 5.4 32.6.9" fill="none" stroke="#526f68" stroke-width="1.3"/>
+        </g>
+        <path d="m169 111.2 3.8-3.4q1.3-.9 2.5.2l3.7 4.1q.3 1.6-1.4 1.3l-2.2-1.9 1.9 3.1q.2 1.3-1.3 1.2l-2.9-2.9 1.7 2.8q0 1.7-1.5 1l-3.4-3.4z" fill="#d69973" stroke-width="1.05"/>
+      </g>
+    </g>
+    <!-- A terracotta pot, a climbing tendril, and a fresh leaf that takes the pour. -->
+    <path d="M274 177q1-26 13-39t19-18m-32 58q-4-23-7-26m10 7q7-4 17-7" fill="none" stroke="#84977c" stroke-width="2"/>
+    <path d="M285 143q-4-12 .5-20 6.3-9 14-10.1-1 13-6.8 22.2z" fill="#7e987e"/>
+    <path d="m287 139 8.8-20.6m-6.1 15.4-.2-7" fill="none" stroke="#ced5af" stroke-width=".95"/>
+    <path d="M281 158q7-11 18-11 7-.5 14 3-6 6.6-14.5 7.2z" fill="#adb792"/>
+    <path d="m287 155 18.6-4.6" stroke="#5b7767" fill="none" stroke-width="1"/>
+    <g class="garden-leaf">
+      <path d="m269 162-4.3-9.9-11.7-6.8" fill="none" stroke="#84977c" stroke-width="1.8"/>
+      <path d="M265.7 152.9q-7.3 3-14.1.1-6-3.2-8.9-10.9 5.2-4 13.8-1.9 8.5 1.9 11.2 9.7z" fill="#a3af8f"/>
+      <path d="m245.7 143.4 17.4 7.5m-13.4-5.6 2.6 4.5m2.8-2.4-1.1-5.2m4.2 6.3 1.1-3.7" fill="none" stroke="#577163" stroke-width=".9"/>
+    </g>
+    <path d="M254 173q19-3 39-.5l-5.2 26q-.8 4.3-4.7 5.4-10.8 3.1-20.9-.5-2.2-1-2.8-3.6z" fill="#c27659"/>
+    <path d="m253 171.7 40.4-1.2 1.1 6.2q-19 4.6-42.1 1.3z" fill="#d88c68"/>
+    <path d="M253 171.7q19.6-6.6 40.4-1.2-19.6 4.9-40.4 1.2z" fill="#534542"/>
+    <path d="m260.7 180.9 2.5 12.5m.9 2.1.8 3.2m23.1-17.6-.9 5.3" fill="none" stroke="#e4ac80" stroke-width="1.2"/>
+  </g>
+  <g fill="#a8d1d1" stroke="#1c2435" stroke-width=".65">
+    <path class="garden-drop" opacity="0" d="M239.6 128.9q3.5 3.5 2.1 4.7-1.8 1-2.4-1.1z"/>
+    <path class="garden-drop second" opacity="0" d="M240.2 129.5q2.7 2.8 1.7 3.7-1.2 1.1-1.8-.3z"/>
+    <path class="garden-drop third" opacity="0" d="M240.1 129q3.7 3.5 2.3 4.9-2 .8-2.2-1.2z"/>
+  </g>
+</svg>

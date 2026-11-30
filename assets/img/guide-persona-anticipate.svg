@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="175" viewBox="0 0 180 175" role="img">
+  <title>Turning toward a familiar glint</title>
+  <defs>
+    <!-- Small broken strokes leave the texture of a second printed ink. -->
+    <pattern id="fabric" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+      <rect width="14" height="14" fill="#c07555"/>
+      <g fill="none" stroke-width=".75" stroke-linecap="round"><path d="m1 4 2-1.6m5 7 1.4-1.2m3-4 1.5-1.1" stroke="#572e42" opacity=".29"/><path d="m2 5 1.5-1.1m5.5 7.3 1-.7" stroke="#ffe0a8" opacity=".55"/></g>
+    </pattern>
+  </defs>
+  <style>
+  .jacket{fill:url(#fabric)}.shadow{fill:#985843}.ochre{fill:#d7ad68}.skin{fill:#dfa477}.light{fill:#f1ce99}.paper{fill:#f2dfb6}.denim{fill:#526689}.deep{fill:#35415d}.ink{fill:#34253e}.sage{fill:#9baa8e}
+  .cut{stroke:#392941;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}.nib{fill:none;stroke:#392941;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}.scratch{fill:none;stroke:#f2d8ab;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+  .hinge{transform-box:view-box}
+  @media(prefers-reduced-motion:no-preference){@keyframes catch-sight{0%,100%{transform:rotate(5deg)}34%,53%{transform:rotate(-4deg)}75%{transform:rotate(-1deg)}}@keyframes lift-collar{0%,100%{transform:rotate(-.5deg)}37%,57%{transform:rotate(2.5deg)}}@keyframes turn-wrist{0%,100%{transform:rotate(1deg)}43%,63%{transform:rotate(-4deg)}}@keyframes touch-seam{0%,100%{transform:rotate(-1deg)}48%,63%{transform:rotate(4deg)}}@keyframes gold-cue{0%,100%{transform:scale(.92) rotate(0)}38%,56%{transform:scale(1.05) rotate(9deg)}}.head{transform-origin:83px 76px;animation:catch-sight 4.2s ease-in-out infinite}.collar-arm{transform-origin:118px 96px;animation:lift-collar 4.2s ease-in-out infinite}.collar-fore{transform-origin:132px 136px;animation:turn-wrist 4.2s ease-in-out infinite}.collar-hand{transform-origin:100px 98px;animation:touch-seam 4.2s ease-in-out infinite}.glint{animation:gold-cue 4.2s ease-in-out infinite}}
+</style>
+  <g transform="translate(-1 0)">
+    <!-- An upright pause. One loose arm makes a long vertical; the other doubles back to the collar. -->
+    <path class="denim cut" d="m60 81 20-6 15 6 14 22 3 62-14 8-53-5 1-51z"/>
+    <path class="paper" d="m57 92 7-6q16 4 32-1l4 4q-22 8-43 3zm-4 12 3-5q22 6 47-2l2 5q-29 8-52 2zm-2 12 1-6q26 6 55-2v5q-31 10-56 3zm-2 13v-6q30 6 59-4v5q-28 11-59 5zm-2 14 1-6q28 4 62-7v6q-31 10-63 7zm0 13v-5q26 5 64-7v5q-37 12-64 7zm-1 11v-4q31 3 66-8v5q-34 11-66 7z"/>
+    <path class="jacket cut" d="M66 74q8-2 13 3c-7 12-13 30-14 46l-4 46-23 3-22-9 10-34 1-23q4-14 16-21z"/>
+    <path class="shadow" d="m46 89-11 27-4 28 1 17 10 5 14-1-18 7-21-9 10-39 1-18z"/>
+    <path class="jacket cut" d="m88 75 13 3 21 9c7 5 10 14 8 24l-10 15 5 37-11 6-14-1q2-36-5-61l-9-23z"/>
+    <path class="shadow" d="m100 88 8 12 8 41 5 17 3 5-11 4-6-21z"/>
+    <path fill="#edb27e" stroke="#38293e" stroke-width="1.25" d="m64 76 9-5 9 7-14 21-4-8-12 5 7-13zm24-1 9 2 12 17-11-3-3 9-7-15z"/>
+    <path fill="#dfa073" stroke="#38293e" stroke-width="1.1" d="m40 108 17-2 1 12-8 7-10-4z"/>
+    <path class="nib" d="m40 112 16-2m-11 6 1 3m16 10-3 26m56-3 2 8"/>
+    <path class="jacket cut" d="M39 88q10 3 10 15l-6 25-2 27-18 1-3-31 8-25q3-9 11-12z"/>
+    <path class="shadow" d="m36 120 1 14 1 16-12 2 0 4 15-1 2-27 4-18z"/>
+    <path fill="#e1a475" stroke="#392941" stroke-width="1.2" d="m22 149 20-1 1 10-19 2z"/>
+    <path class="skin cut" d="m25 159 3 9 5 5 2-1-2-5 4 5q2 1 2-1l-2-7 3 4q2 0 1-3l-2-6 4 2q2-1 0-3l-4-3z"/>
+    <path class="nib" d="m27 126 2 12m4 5 4-8"/>
+    <path class="scratch" d="m31 101 4-7m-2 10 4-8m3 43 2-9m14 13 2-11"/>
+    <!-- A swept crop, hooked nose and brass ear stud recur in every portrait. -->
+  <g class="head hinge">
+    <g transform="translate(3 1) rotate(-17 80 75)">
+      <path class="skin cut" d="M66 33q7-11 20-12 17-2 23 10 5 7 3 16l2 8q1 3 5 6l-2 2-6 1-1 6-4 4c-2 4-5 5-10 4l-6-2-3 10-19-6 5-15-8-10q-5-12 1-22z"/>
+      <path fill="#bb7657" d="m73 53 7 8c0 12 3 18 10 20l-3 7-14-6 1-14-7-8z"/>
+      <path class="light" d="m100 48 7-2 2 3-4 3zm2 10q5-4 8-2l1 5-7 1-5-2zm1 16 6-4-1 3-4 3z"/>
+      <path class="ink cut" d="M68 58q-6-1-8-6-7-2-5-9-5-4-1-11-3-7 4-9 0-8 9-7 4-8 12-5 6-6 12 0 7-3 12 3 8-1 9 6 8 3 5 10 2 7-4 10l-6 1 1-7-4 6-6 1-1-4-6 6-5-1-3 7-4-2-1 8-4 3-2-6z"/>
+      <path fill="#554057" d="m60 29 4-6 5-3 4 1-6 3-4 6zm17-11 5-4 6 1 2 2-6-1zm14 12q5-7 10-5l-6 2-4 5zm-32 8q4-6 8-4l-4 2-4 4zm46-19 4 3 1 4-3-4z"/>
+      <path class="nib" d="M61 21q-5-4-9 1m14-6q1-7 7-7m34 8q7-1 9 5"/>
+      <path class="skin cut" d="M79 56c-3-7-11-8-13-3-2 5 3 12 9 12l4-2"/>
+      <path class="nib" d="M70 55q4-2 6 5l-3-1"/>
+      <circle cx="72" cy="64" r="2" fill="#e5b455" stroke="#38293e" stroke-width=".8"/>
+      <path class="ink" d="m98 46 5-3 5 1 1 2-5-1-5 3z"/><path fill="#f3d9b1" stroke="#392941" stroke-width=".8" d="m99 50 4-2q3-1 5 0-3 4-9 2z"/><circle cx="106" cy="48.9" r="1.25" fill="#33253b"/><path class="nib" d="m110 64-5 1 3 1m1-8 1 2 3 0"/>
+      <path fill="#9c5e51" d="m104 69 4-1 3 1-3 2-4-1z"/>
+      <path class="nib" d="m103 69 3 0 4 0m-24-8 5-2m-6 5 4-2m-11 7 3-2"/>
+      <path fill="#30253b" opacity=".8" d="m98 59 1.5-.7-.5 1.3zm-4 1 1-.7.1 1zm8-4 1.3-.1-.7 1zm-2 7 1.3-.4-.7 1z"/>
+    </g>
+  </g>
+    <g class="collar-arm hinge">
+      <path class="jacket cut" d="M114 87q13-4 19 9 9 18 10 38c0 11-5 17-13 17q-13-1-15-16l-8-32q-2-12 7-16z"/>
+      <path class="shadow" d="m132 102 9 25 1 13-6 9-10-1-6-9 11-6z"/>
+      <g class="collar-fore hinge">
+        <path class="jacket cut" d="m125 145-18-20-10-19 13-11 16 17 12 15q6 8 0 15-5 6-13 3z"/>
+        <path class="shadow" d="m101 105 13 17 16 15 9-6-1 10-8 5-7-2-19-23-6-13z"/>
+        <path class="nib" d="m120 117 5 10m7 4 6 3m-12-5 6 6m-13-4 6 7"/>
+        <path fill="#e1a475" stroke="#392941" stroke-width="1.3" d="m94 101 11-10 10 10-13 11z"/>
+        <g class="collar-hand hinge">
+          <path class="skin cut" d="m97 103-5-6-5-4-3-6q-1-3 1-4l4 6 1-7-2-6q0-3 2-2l4 6 1 4 3-2 5-1q3 0 2 2l-5 3-1 2 5-2q3 0 2 2l-5 4 4-1q3 0 1 3l-5 5z"/>
+          <path class="nib" d="m93 94-2-4m6-4-1 6m3 3 3-3"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(151 30)"><g class="glint"><path d="M0-10 2-3 8-5 4 0 11 2 3 3 2 10-1 4-7 7-4 1-10-1-3-3Z" fill="#e8b34f" stroke="#4b3443" stroke-width="1"/><path d="m0-4 1 3 3 1-4 1-2-1z" fill="#ffedb9"/><path d="m-11-7-3-2m24 13 3 1" stroke="#eacb85" stroke-linecap="round" stroke-width="1.1"/></g></g>
+  </g>
+</svg>
