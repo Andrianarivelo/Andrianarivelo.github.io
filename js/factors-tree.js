@@ -112,9 +112,19 @@
         const kind = Object.keys(SPECIMENS).find((key) => family.classList.contains('family--' + key));
         family.querySelectorAll('.bead').forEach((link, index) => plant(link, kind || 'root', index));
       });
-      // one drawing for roots, trunk and boughs, behind everything
+      // Three broken ink strokes show the same pressure front crossing the canopy.
+      // Keep this layer independent of the wood, which is redrawn on resize.
+      const wind = this.svg('canopy-wind');
+      wind.setAttribute('viewBox', '0 0 800 240');
+      wind.setAttribute('preserveAspectRatio', 'none');
+      wind.innerHTML = `
+        <path pathLength="1" d="M-55 176C45 182 93 98 184 114S332 203 395 140C447 86 378 62 374 108C370 152 465 151 540 94S687 27 853 53"/>
+        <path pathLength="1" d="M-60 191C61 195 104 112 186 125S305 185 360 172Q396 175 437 150C519 151 572 57 672 48S767 49 856 62"/>
+        <path pathLength="1" d="M-45 150C38 150 87 90 154 92S278 136 314 135Q416 154 486 115C568 90 602 25 704 22S793 27 852 32"/>`;
+      tree.prepend(wind);
+      // Draw the wood above the passing wind, behind the botanical links.
       this.wood = this.svg('factors__wood');
-      tree.insertBefore(this.wood, tree.firstChild);
+      wind.after(this.wood);
       // one drawing per family for its stem and leaves, inside its list so that it moves with the links
       this.stems = this.families.map((family) => {
         const drawing = this.svg('family__wood');
@@ -187,7 +197,7 @@
       });
       // A gust enters at the upper left and travels across the actual layout.
       // The crosswind delay also works when four columns collapse to two.
-      const delayAt = ({x, y}) => (1.55 * x / width + 0.55 * y / tree.clientHeight).toFixed(2) + 's';
+      const delayAt = ({x, y}) => (2.3 * x / width + 0.35 * y / tree.clientHeight).toFixed(2) + 's';
       this.families.forEach((family, i) => {
         family.style.setProperty('--wind-delay', delayAt(heads[i]));
         fruits[i].forEach(({bead, inTree}) => bead.style.setProperty('--wind-delay', delayAt(inTree)));
