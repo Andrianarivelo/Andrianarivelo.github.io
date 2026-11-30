@@ -212,7 +212,7 @@
   const themeMeta = $('meta[name="theme-color"]');
   const cursor = $('.cursor');
   let currentLabel = '';
-  const theme = { bg: '#ffc531', fg: '#15102e' };
+  const theme = { bg: '#a8e6bd', fg: '#15102e' };
   function setTheme(section) {
     const { bg, fg, label } = section.dataset;
     theme.bg = bg;
