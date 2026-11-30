@@ -26,9 +26,9 @@
   const sample = (P, count = CONFIG.samples) => Array.from({ length: count + 1 }, (_, i) => cubic(P, i / count));
   /**
    * The outline of a branch: a line of points that is `from` wide (half-width) at its first point
-   * and `to` wide at its last one. Returns the "d" of an SVG path.
+   * and `to` wide at its last one. A positive leadIn feathers the start of a grain cut.
    */
-  const taper = (points, from, to) => {
+  const taper = (points, from, to, leadIn = 0) => {
     const left = [];
     const right = [];
     let travelled = 0;
@@ -39,7 +39,8 @@
       const along = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
       const nx = -(b[1] - a[1]) / along;
       const ny = (b[0] - a[0]) / along;
-      const half = from + (to - from) * (lengths[i] / (travelled || 1));
+      const width = from + (to - from) * (lengths[i] / (travelled || 1));
+      const half = leadIn ? width * Math.min(1, lengths[i] / leadIn) : width;
       left.push([p[0] + nx * half, p[1] + ny * half]);
       right.push([p[0] - nx * half, p[1] - ny * half]);
     });
@@ -115,12 +116,12 @@
       + '<path fill="currentColor" d="' + taper(sample(twig), 1.65, .42) + '"/>' + leaves.join('') + '</g></g>';
   }
 
-  /** Relief-print block, with the ground at y=0 and the main fork at y=-76.
+  /** Relief-print block, with the ground at y=0 and a rounded crown inside the fork.
    * The broad foot breaks into buttress roots. The cuts follow their grain. */
   function carvedTrunk(x, y, sx, sy) {
     return `<g class="tree-trunk" transform="translate(${x} ${y}) scale(${sx} ${sy})">
-      <path fill="#ebcaa2" d="M-65 18C-49 14-30 7-24-5C-17-20-24-31-19-47C-15-58-20-67-18-79
-        Q-12-71-7-68Q-3-69 4-83Q8-91 13-91C11-72 7-62 13-50C20-35 11-25 16-10
+      <path fill="#ebcaa2" d="M-65 18C-49 14-30 7-24-5C-17-20-24-31-19-47C-17-54-16-60-12-64
+        C-7-69 3-69 8-65C11-61 11-56 13-50C20-35 11-25 16-10
         Q19 2 34 8L61 15Q37 14 26 10Q18 7 15 9Q14 15 27 26Q15 23 7 15Q3 10 0 14
         Q-4 23-5 34Q-10 27-9 13Q-18 17-28 25Q-26 19-17 11Q-14 8-20 9Q-41 17-65 18Z"/>
       <g fill="#94583b">
@@ -128,13 +129,11 @@
         <path d="M-26 21Q-9 8-7-4Q-4-16-9-24C0-16-1-3-6 4Q-11 13-26 21Z"/>
         <path d="M24 22Q9 11 8 0Q7-10 12-19Q10-6 14 4Q16 13 24 22Z"/>
         <path d="M44 12Q19 9 14-4Q17 5 31 8Z"/>
-        <path d="M-12-50Q-14-62-17-70Q-10-63-9-55Z"/>
-        <path d="M-2-50Q0-66 10-81Q4-67-2-50Z"/>
       </g>
       <g fill="none" stroke="#ad744d" stroke-linecap="round">
         <path d="M-16-4Q-10-16-13-25M2 12Q6 1 4-8M-5-26C-13-38-8-44-5-48
           C1-44 4-34-5-26ZM-5-32Q-8-38-5-41Q-2-38-5-32Z"/>
-        <path d="M-6-21C5-28 9-40 5-49M-1-54L2-61M-14 4L-20 10" stroke-width=".8"/>
+        <path d="M-6-21C5-28 9-40 5-49M-14 4L-20 10" stroke-width=".8"/>
       </g>
       <path fill="none" stroke="#dfae7c" stroke-width="1.25" stroke-linecap="round"
         d="M-54 15q-10 5-16 4m28-7q-6-3-13-1M-22 20q-6 6-14 7m31 3q1 7-4 12m32-19q7 6 13 7m14-17q11 5 18 2"/>
@@ -275,14 +274,16 @@
         // narrow shadow inside each limb, stopping before the delicate tip.
         const side = head.x < foot[0] ? -1 : 1;
         const outside = fromTrunk.length > 2 && (order === 0 || order === fromTrunk.length - 1);
-        const join = [foot[0] + side * (outside ? 4 : 7) * sx, foot[1] - (outside ? 43 : 74) * sy];
-        const collar = [foot[0] + side * (outside ? 16 : 9) * sx, join[1] - 25 * sy];
+        // The upper limbs start inside the bole, with overlapping bases and upright tangents.
+        // Their inner edges form the fork itself at every viewport size.
+        const join = [foot[0] + side * (outside ? 4 : 2) * sx, foot[1] - (outside ? 39 : 48) * sy];
+        const collar = [foot[0] + side * (outside ? 16 : 5) * sx, join[1] - (outside ? 25 : 43) * sy];
         const end = [head.x, head.y];
         const bend = [.47, .77, .48, .81][index];
         const curve = [join, collar, [head.x + side * (index % 2 ? 18 : -10) * sx, head.y + (join[1] - head.y) * bend], end];
         shapes.push(taper(sample(curve), CONFIG.bough.base * sx, CONFIG.bough.tip));
-        const cut = sample(curve, 32).slice(3, 25).map(([x, y], i) => [x, y + 2.8 * sx * (1 - i / 25)]);
-        grain.push(taper(cut, 1.1 * sx, .15));
+        const cut = sample(curve, 32).slice(2, 25).map(([x, y], i) => [x, y + 2.8 * sx * (1 - i / 25)]);
+        grain.push(taper(cut, 1.1 * sx, .15, 20 * sx));
         const kind = this.families[index].querySelector('.bead--family').dataset.factor;
         const scale = Math.min(1, Math.abs(head.x - join[0]) / 140);
         const first = boughSpray(cubic(curve, outside ? .56 : .69), SPECIMENS[kind], index, scale, side);
@@ -297,7 +298,7 @@
         shapes.push(taper(sample(curve), CONFIG.limb.base, CONFIG.limb.tip));
       });
       this.wood.innerHTML = sprays.join('') + `<path fill="#ebcaa2" d="${shapes.join('')}"/>
-        <path fill="#af7952" d="${grain.join('')}"/>${carvedTrunk(foot[0], foot[1], sx, sy)}`;
+        ${carvedTrunk(foot[0], foot[1], sx, sy)}<path fill="#af7952" d="${grain.join('')}"/>`;
 
       // --- the stem of each family, with its leaves
       this.families.forEach((family, i) => {
