@@ -194,7 +194,7 @@ html.motion .place__credit { position: absolute; left: 0; right: 0; top: 100%; m
 .arena.is-live .arena__legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin-top: 0.7rem; }
 .arena__legend span { padding: 0.28rem 0.7rem; border: 1.5px solid currentColor; border-radius: 99px; opacity: 0.35; transition: opacity 0.3s, background-color 0.3s, color 0.3s; }
 .arena__legend span.is-on { opacity: 1; background: var(--ink); color: var(--paper); border-color: var(--ink); }
-html.motion .panel__hint { display: block; opacity: 0.75; text-transform: none; }
+.panel.has-live .panel__hint { display: block; opacity: 0.75; text-transform: none; }
 
 /* ---------- 7. SMALL SCREENS ---------------------------------------------------------------------- */
 @media (max-width: 899px) {

@@ -20,7 +20,8 @@
  *
  * Usage:
  *   const scene = new NeuronScene(wrapper);
- *   scene.setActive(true);     // run only while visible
+ *   scene.setActive(true);     // draw only while visible
+ *   scene.begin();             // start the close-up countdown (once), when the panel is well on screen
  *
  * Requires GSAP (window.gsap) for its ticker.
  */
@@ -45,6 +46,7 @@
     far: 24,                           // distance when the whole network is visible
     unit: 0.2,                         // size of one scene unit in the close-up, as a fraction of the canvas
     spin: 0.22,                        // radians per second
+    maxSpin: 3,                        // fastest spin a flick can give
     pitch: 0.4,
     zoomEase: 1.6,                     // how fast the camera follows a change of view
     firstZoomOut: 2.0,                 // seconds of close-up before the first pull-back
@@ -96,6 +98,7 @@
       this.wide = false;
       this.zoom = 0;                    // 0 = close-up, 1 = whole network
       this.nextSwitch = CONFIG.firstZoomOut;
+      this.begun = false;
       this.sprites = {};
       this.tick = this.tick.bind(this);
 
@@ -219,6 +222,13 @@
       else window.gsap.ticker.remove(this.tick);
     }
 
+    /** The visitor is now looking: show the close-up for a moment, then pull back. */
+    begin() {
+      if (this.begun) return;
+      this.begun = true;
+      this.nextSwitch = this.time + CONFIG.firstZoomOut;
+    }
+
     bindPointer() {
       const { canvas } = this;
       let drag = null;
@@ -233,7 +243,7 @@
         const dy = event.clientY - drag.y;
         drag.moved += Math.abs(dx) + Math.abs(dy);
         this.yaw += dx * 0.009;
-        this.yawSpeed = dx * 0.5;                        // the scene keeps a little of the push
+        this.yawSpeed = Math.max(-CONFIG.maxSpin, Math.min(CONFIG.maxSpin, dx * 0.5));   // the scene keeps a little of the push
         if (!drag.touch) this.pitch = Math.min(0.75, Math.max(-0.5, this.pitch + dy * 0.006));
         drag.x = event.clientX;
         drag.y = event.clientY;
@@ -241,6 +251,7 @@
       const end = (event) => {
         canvas.classList.remove('is-grabbing');
         if (drag && drag.moved < 6 && event.type === 'pointerup') {   // a click, not a drag: change the view
+          this.begun = true;
           this.wide = !this.wide;
           this.nextSwitch = this.time + CONFIG.restAfterClick;
         }
@@ -258,7 +269,7 @@
       this.yawSpeed += (CONFIG.spin - this.yawSpeed) * Math.min(1, dt * 1.5);
       this.yaw += this.yawSpeed * dt;
       // automatic change of view when nobody interacts
-      if (this.time >= this.nextSwitch) {
+      if (this.begun && this.time >= this.nextSwitch) {
         this.wide = !this.wide;
         this.nextSwitch = this.time + (this.wide ? CONFIG.stay.wide : CONFIG.stay.close);
       }

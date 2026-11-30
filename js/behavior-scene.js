@@ -20,7 +20,8 @@
  *
  * Usage:
  *   const scene = new BehaviorScene(wrapper, { onStates: (set) => ... });
- *   scene.setActive(true);     // run only while visible
+ *   scene.setActive(true);     // draw only while visible
+ *   scene.begin();             // start the story (once), when the panel is well on screen
  *
  * Requires GSAP (window.gsap) for its ticker.
  */
@@ -96,6 +97,7 @@
       this.bedding = Array.from({ length: 150 }, () => ({ x: a.x + 18 + noise() * (a.w - 36), y: a.y + 18 + noise() * (a.h - 36), angle: noise() * Math.PI, length: 4 + noise() * 7 }));
 
       this.resize();
+      this.prepare();
       if (window.ResizeObserver) new ResizeObserver(() => this.resize()).observe(this.canvas);
       this.canvas.addEventListener('click', (event) => this.dropTreat(event));
       this.draw();
@@ -113,9 +115,8 @@
       if (!this.active) this.draw();
     }
 
-    /** Begin the story (called the first time the scene becomes visible). */
-    start() {
-      this.started = true;
+    /** Put the first animal in place; nothing moves until begin(). */
+    prepare() {
       this.clock = 0;
       const cast = this.small ? CONFIG.castSmall : CONFIG.cast;
       this.waiting = cast.slice(1).map((coat, index) => ({ coat, at: CONFIG.firstJoin + index * CONFIG.joinEvery }));
@@ -124,6 +125,11 @@
       first.thirst = 0.72;                              // so that someone is seen drinking early
       this.newWaypoint(first);
       this.mice = [first];
+    }
+
+    /** Start the story: the first animal sets off and the others will follow. */
+    begin() {
+      this.started = true;
     }
 
     makeMouse(coat, x, y, heading) {
@@ -141,7 +147,6 @@
       if (active === this.active || !window.gsap) return;
       this.active = active;
       if (active) {
-        if (!this.started) this.start();
         window.gsap.ticker.add(this.tick);
       } else {
         window.gsap.ticker.remove(this.tick);
@@ -155,6 +160,7 @@
       const y = ((event.clientY - box.top) / box.height) * CONFIG.height;
       const a = CONFIG.arena;
       if (x < a.x + 20 || x > a.x + a.w - 20 || y < a.y + 20 || y > a.y + a.h - 20) return;
+      this.begin();                                    // a treat dropped early also starts the story
       if (this.treats.length >= CONFIG.maxTreats) this.treats.shift();
       this.treats.push({ x, y, taken: null, age: 0 });
     }
@@ -380,7 +386,7 @@
     }
 
     tick(time, deltaTime) {
-      this.update(Math.min(0.05, (deltaTime || 16.7) / 1000));
+      if (this.started) this.update(Math.min(0.05, (deltaTime || 16.7) / 1000));
       this.draw();
     }
 

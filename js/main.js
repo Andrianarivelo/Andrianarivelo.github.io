@@ -358,9 +358,19 @@
   }
 
   // ---- living scenes of the "three scales" chapter: they run only while they are on screen ---------------
-  /** Start a scene when its element enters the window, pause it when it leaves (works in the horizontal track too). */
+  /**
+   * Draw a scene while its element is on screen (works in the horizontal track too) and
+   * start its story only once the visitor can really see it (60 % visible), so that the
+   * first moments are not played to an empty seat.
+   */
   const runWhileVisible = (element, scene) => {
-    new IntersectionObserver((entries) => scene.setActive(entries[0].isIntersecting), { threshold: 0.12 }).observe(element);
+    const panel = element.closest('.panel');
+    if (panel) panel.classList.add('has-live');
+    new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      scene.setActive(entry.intersectionRatio >= 0.12);
+      if (entry.intersectionRatio >= 0.6) scene.begin();
+    }, { threshold: [0, 0.12, 0.6, 1] }).observe(element);
   };
   const arenaElement = $('[data-arena]');
   if (arenaElement && window.BehaviorScene) {
