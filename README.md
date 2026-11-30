@@ -22,7 +22,7 @@ Open http://localhost:8000/. Any static file server works.
 | `js/factors.js` | The "vulnerability factors" explorer: a tree of four families (its wood is drawn by `js/factors-tree.js`); every node (root, families, factors) has a card and a drawing. The text of the cards is in `index.html`. |
 | `js/factor-scenes.js` | The drawings of that explorer: one small scene to play with per node (tap or drag). Parameters and colours at the top. |
 | `js/guide.js` | The "field guide" chapter: the map of the dopamine pathways drawn on a canvas, the ring of the three stages of the addiction cycle, and the figures that count up. The text of every card is in `index.html`. Parameters at the top. |
-| `js/toy-model.js` | The interactive liability-threshold toy (a Galton board): batch drop, and marbles that can be taken, dragged and dropped. Model parameters at the top. |
+| `js/toy-model.js` | The cliff illustration. Activate the drawing to spill the bowl; activate it again after the marbles settle to restore the opening pose. Timing and stage coordinates are at the top. |
 | `js/hero-scene.js`, `js/hero-data.js` | The island of the first page: its marbles roll, can be taken with the mouse and dropped (tap on a phone), and take the colour of the valley where they settle. Parameters at the top. The data file (camera of the picture, places of the marbles) is generated from the Blender scene and must not be edited by hand. |
 | `js/sequence.js` | Plays the pre-rendered 3D turntables on a canvas. |
 | `js/molecule-viewer.js`, `js/molecules-data.js` | The Molecules panel: six molecules to turn by hand. The texts are in `index.html` (one `<li data-molecule>` each); the 3D data file is generated from PubChem records and must not be edited by hand. |

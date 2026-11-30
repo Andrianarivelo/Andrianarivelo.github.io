@@ -36,7 +36,6 @@
       scrub: 0.6,
       portraitInk: '#ebdcc7', redInk: '#ff765e', twinInk: '#9bd9c3', coralInk: '#ff8168',
     },
-    toy: { autoDrop: 70, batch: 100 },
     marquee: { duration: 26 },                          // seconds for one loop
   };
 
@@ -60,51 +59,6 @@
   // --------------------------------------------------------------------------
   // 3. STATIC WIDGETS (always on)
   // --------------------------------------------------------------------------
-  /** Scroll an element to the middle of the window (replaced by a smooth version when motion is on). */
-  let revealBoard = (element) => element.scrollIntoView({ block: 'center' });
-
-  /** Interactive liability-threshold toy (js/toy-model.js). */
-  function initToyModel() {
-    const canvas = $('[data-board]');
-    if (!canvas || !window.ToyModel || !gsap) return null;
-    const out = {
-      share: $('[data-readout="share"]'),
-      count: $('[data-readout="count"]'),
-      expected: $('[data-readout="expected"]'),
-    };
-    const shown = { share: 0 };
-    const mini = $('[data-readout="share-mini"]');
-    const toy = new window.ToyModel(canvas, {
-      onStats: ({ count, share, expected }) => {
-        out.count.textContent = String(count);
-        out.expected.textContent = `${(expected * 100).toFixed(expected < 0.1 ? 1 : 0)} %`;
-        gsap.to(shown, {
-          share: share * 100, duration: 0.5, overwrite: true,
-          onUpdate: () => {
-            out.share.textContent = `${Math.round(shown.share)} %`;
-            if (mini) mini.textContent = `${Math.round(shown.share)} %`;
-          },
-        });
-      },
-    });
-    window.__toy = toy;   // used by the tests in tools/
-    const genes = $('[data-control="genes"]');
-    const life = $('[data-control="life"]');
-    const sync = () => toy.setFactors(Number(genes.value) / 100, Number(life.value) / 100);
-    genes.addEventListener('input', sync);
-    life.addEventListener('input', sync);
-    sync();
-    // a drop nobody sees looks like a broken button: bring the whole board into view first
-    const frame = $('[data-board-frame]') || canvas;
-    $('[data-action="drop"]').addEventListener('click', () => {
-      const box = frame.getBoundingClientRect();
-      if (box.top < 70 || box.bottom > window.innerHeight - 8) revealBoard(frame);
-      toy.drop(CONFIG.toy.batch);
-    });
-    $('[data-action="reset"]').addEventListener('click', () => toy.reset());
-    return toy;
-  }
-
   /** Publication filters (All / Original research / Reviews and chapters). */
   function initFilters() {
     const papers = $$('.paper');
@@ -145,7 +99,6 @@
   const staticMode = reducedMotion || !gsap || !window.ScrollTrigger;
   initFilters();
   const sequences = initSequences();
-  const toy = initToyModel();
   // the "to know more" explorer: beads to pick, one card at a time (js/factors.js). It works without animation too.
   const factorsSection = $('#factors');
   const factors = factorsSection && window.FactorExplorer ? new window.FactorExplorer(factorsSection) : null;
@@ -189,11 +142,6 @@
   const showBar = () => {
     barHidden = false;
     gsap.to('.bar', { yPercent: 0, duration: 0.45, ease: 'power3.out', overwrite: 'auto' });
-  };
-  revealBoard = (element) => {
-    if (!lenis) { element.scrollIntoView({ block: 'center' }); return; }
-    const spare = window.innerHeight - element.getBoundingClientRect().height;
-    lenis.scrollTo(element, { offset: -Math.max(74, spare / 2), duration: 0.7 });
   };
   const scrollToTarget = (target) => {
     // a jump from the index is a long scroll downwards: bring the bar back on arrival
@@ -604,13 +552,11 @@
       .to({}, { duration: .6 });
   }
 
-  // ---- 02 model: the toy starts by itself the first time it is seen ------------------------------------------
+  // ---- 02 model: reveal the illustration and its accompanying text ------------------------------------------
   function sceneModel() {
     reveals($('.model'));
     // the molecule of the next chapter: fetch its turntable frames one chapter ahead
     if (sequences.dopamine) ScrollTrigger.create({ trigger: '.model', start: 'top bottom', once: true, onEnter: () => sequences.dopamine.loadRest() });
-    if (!toy) return;
-    ScrollTrigger.create({ trigger: '.board', start: 'top 70%', once: true, onEnter: () => toy.drop(CONFIG.toy.autoDrop) });
   }
 
   // The canopy appears from its roots. The labels stay still once they can be picked.

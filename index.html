@@ -16,7 +16,7 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/main.css?v=paper-theatre-1">
+  <link rel="stylesheet" href="./css/main.css?v=cliff-spill-1">
   <link rel="stylesheet" href="./css/visit.css?v=30">
   <link rel="stylesheet" href="./css/guide.css?v=30">
   <link rel="stylesheet" href="./css/factors.css?v=herbarium-1">
@@ -259,39 +259,56 @@
       <div class="model__text">
         <p class="kicker mono">02 / a toy model</p>
         <h2 class="display" data-reveal>Risk is a sum of small pushes.</h2>
-        <p data-reveal>Picture a marble falling through a field of pegs. Each peg is one small influence: a gene variant, a life event, plain luck. No single peg decides. They add up.</p>
-        <p data-reveal>Where the marble lands is its <strong>liability</strong>. Past a threshold, illness appears. Shift the pushes a little and the whole crowd drifts: most marbles still land safely, but the tail beyond the threshold grows.</p>
+        <p data-reveal>One marble barely shifts the weight. A bowlful can tip a man off balance.</p>
+        <p data-reveal>In the liability-threshold model, inherited and environmental influences add up. Their combined weight is called <strong>liability</strong>. A small shift can bring more people past the threshold for illness.</p>
         <p class="model__ref mono" data-reveal>The liability-threshold model: <a href="https://doi.org/10.1111/j.1469-1809.1965.tb00500.x" target="_blank" rel="noopener">Falconer, 1965</a>, applied to schizophrenia by <a href="https://doi.org/10.1073/pnas.58.1.199" target="_blank" rel="noopener">Gottesman &amp; Shields, 1967</a>.</p>
       </div>
 
-      <div class="model__lab" data-reveal>
-        <div class="board" data-board-frame>
-          <div class="board__bar">
-            <button class="btn btn--solid" type="button" data-action="drop">Drop 100 marbles</button>
-            <button class="btn" type="button" data-action="reset">Clear</button>
-            <p class="board__live mono" aria-hidden="true"><span data-readout="share-mini">0 %</span> past the threshold</p>
-          </div>
-          <canvas class="board__canvas" data-board width="640" height="588" role="img" aria-label="Two illustrated stagehands flank ten rows of tiny acrobats. Each acrobat nudges a falling marble left or right. Marbles with eight or more rightward pushes land in the hatched coral area. Click a marble to pick it up and click again to release it."></canvas>
-        </div>
-        <form class="controls" data-controls onsubmit="return false">
-          <label class="slider">
-            <span class="slider__name">Inherited load</span>
-            <input type="range" min="0" max="100" value="20" step="1" data-control="genes" aria-describedby="hint-genes">
-            <span class="slider__ends mono" id="hint-genes"><i>light</i><i>heavy</i></span>
-          </label>
-          <label class="slider">
-            <span class="slider__name">Life events</span>
-            <input type="range" min="0" max="100" value="35" step="1" data-control="life" aria-describedby="hint-life">
-            <span class="slider__ends mono" id="hint-life"><i>protective</i><i>adverse</i></span>
-          </label>
-          <p class="readout" aria-live="polite">
-            <span class="readout__big" data-readout="share">0 %</span>
-            <span class="readout__small mono">crossed the threshold · <span data-readout="count">0</span> marbles · model expects <span data-readout="expected">0 %</span></span>
-          </p>
-          <p class="controls__note mono">Click a marble to take it: it follows the pointer. Click again to let it fall. Fresh ones wait in the tray, top right. A marble released below the top peg skips some pushes: it gets a ring and stays out of the percentage.</p>
-          <p class="controls__note mono">A conceptual toy. It contains no data and predicts nothing about anyone.</p>
-        </form>
-      </div>
+      <figure class="cliff-scene" data-reveal>
+        <button class="cliff-scene__art" type="button" data-cliff-state="ready" aria-label="Tip the bowl of marbles" aria-describedby="cliff-cue">
+          <svg viewBox="0 0 720 580" aria-hidden="true" focusable="false">
+            <defs>
+              <g id="cliff-marble">
+                <circle r="5.8" fill="currentColor" stroke="#211a31" stroke-width="1.25"/>
+                <path d="M-3.1,-.8Q-2.8,-3.1,-.6,-3.4" fill="none" stroke="#f6efe2" stroke-width="1.25" stroke-linecap="round"/>
+              </g>
+            </defs>
+            <use href="./assets/img/cliff-edge.svg#cliff"/>
+            <g data-carrier>
+              <use href="./assets/img/cliff-edge.svg#carrier"/>
+              <g data-basin>
+                <g data-bowl-load>
+                  <use href="#cliff-marble" x="279" y="130" color="#eeb32e"/>
+                  <use href="#cliff-marble" x="290" y="130" color="#4c69ae"/>
+                  <use href="#cliff-marble" x="301" y="130" color="#408b79"/>
+                  <use href="#cliff-marble" x="312" y="129" color="#eeb32e"/>
+                  <use href="#cliff-marble" x="323" y="129" color="#4c69ae"/>
+                  <use href="#cliff-marble" x="333" y="128" color="#408b79"/>
+                  <use href="#cliff-marble" x="284" y="121" color="#eeb32e"/>
+                  <use href="#cliff-marble" x="295" y="120" color="#4c69ae"/>
+                  <use href="#cliff-marble" x="306" y="119" color="#408b79"/>
+                  <use href="#cliff-marble" x="317" y="119" color="#eeb32e"/>
+                  <use href="#cliff-marble" x="328" y="118" color="#4c69ae"/>
+                  <use href="#cliff-marble" x="290" y="111" color="#408b79"/>
+                  <use href="#cliff-marble" x="301" y="109" color="#eeb32e"/>
+                  <use href="#cliff-marble" x="312" y="109" color="#4c69ae"/>
+                  <use href="#cliff-marble" x="322" y="108" color="#408b79"/>
+                  <use href="#cliff-marble" x="298" y="100" color="#eeb32e"/>
+                  <use href="#cliff-marble" x="309" y="99" color="#4c69ae"/>
+                </g>
+                <use href="./assets/img/cliff-edge.svg#basin"/>
+              </g>
+            </g>
+            <use data-onlooker href="./assets/img/cliff-crowd.svg#crowd-1"/>
+            <use data-onlooker href="./assets/img/cliff-crowd.svg#crowd-2"/>
+            <use data-onlooker href="./assets/img/cliff-crowd.svg#crowd-4"/>
+            <use data-onlooker href="./assets/img/cliff-crowd.svg#crowd-5"/>
+            <use data-onlooker href="./assets/img/cliff-crowd.svg#crowd-3"/>
+            <g data-spilled></g>
+          </svg>
+        </button>
+        <figcaption class="cliff-scene__cue" id="cliff-cue" aria-live="polite">Touch the drawing to tip the bowl.</figcaption>
+      </figure>
     </section>
 
     <!-- factors:start  ====================== 02 VULNERABILITY FACTORS (a tree: every node can be picked) ======================
@@ -1346,7 +1363,7 @@
   <script src="./js/molecule-viewer.js?v=30"></script>
   <script src="./js/hero-data.js?v=30"></script>
   <script src="./js/hero-scene.js?v=30"></script>
-  <script src="./js/toy-model.js?v=paper-theatre-1"></script>
+  <script src="./js/toy-model.js?v=cliff-spill-1"></script>
   <script src="./js/factor-scenes.js?v=herbarium-1"></script>
   <script src="./js/factors.js?v=herbarium-1"></script>
   <script src="./js/factors-tree.js?v=herbarium-1"></script>
@@ -1356,6 +1373,6 @@
   <script src="./js/compute-scene.js?v=30"></script>
   <script src="./js/guide.js?v=30"></script>
   <script src="./js/visit.js?v=30"></script>
-  <script src="./js/main.js?v=herbarium-1"></script>
+  <script src="./js/main.js?v=cliff-spill-1"></script>
 </body>
 </html>

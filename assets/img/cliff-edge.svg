@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="620" viewBox="0 0 760 620">
+  <title>The collector at the edge</title>
+  <!-- Three independent print layers share the coordinates of the complete scene. -->
+  <g id="cliff">
+    <!-- A tapering slice of sediment, cut into slivers at its free edges. -->
+    <path fill="#d6a440" d="m18 242 41-9 24 2 28-8 38 3 35-5 34 3 38-5 17 2 29 18-21 7-11 13-27 4-9 15-24 6-5 17-28 11-2 17-19 8-7 21-18 10-7 18-26 13-6 15-16 7-16 25-11 2-17 18 2-17 11-27-6 3 2-17 9-16-8 1 4-24 7-20-10 5 5-18-9 2 4-14-10 3 5-18-7 1 1-13-10 1 5-18-5-7 9-12-9 3 6-15-9 4z"/>
+    <path fill="#211a31" d="m22 244 52-10 15 3 27-9 34 3 38-5 29 4 41-6 13 3 25 15-36-7-30 4-32-3-18 4-31-2-29 5-27-1-42 6zm17 19 41-7 30 1 17-4 31-2-22 8-44 3-17 5-42 4zm1 17 32-6-12 5-27 7zm68-5 35-11 39-2 24-7 50-8 30-3-19 8-29 5-25 11-36 6-11 7-33 10-17 1 14-9 32-10 5-4-27 5-39 13-28 3zm-68 29 39-10-19 12-29 8zm7 21 49-18 27-4 22-11 30-8-29 16-35 12-9 6-29 10-31 16 19-16zm10 24 31-12-34 25-11 3zm9 16 28-17 30-12-13 12-23 13-12 10-29 15zm8 23 34-21 28-12-21 18-32 19-10 12-27 15 17-20-14 8zm-27 39 22-14-18 22-18 14zm-23 41 16-17-10 5-9 13z"/>
+    <path fill="#b46f31" d="m26 250 32-6-21 9-18 2zm28 36 30-6-28 11-21 4zm9 24 24-7-16 9-25 6zm52-16 33-10-23 11-23 4zm51-34 21-6 18-1-23 7zm-97 74 31-13-19 12-21 9zm-22 40 17-12-11 13-10 7zm124-79 32-13-16 13-23 11zm-33 28 20-10-13 12-19 10zm-57 31 16-9-10 10-16 9zm-10 39 17-12-9 12-16 10zm-30 41 10-13-6 12-11 12z"/>
+    <path fill="#f6efe2" d="m20 254 26-4-29 10zm17 20 24-4-19 6-13 4zm-2 16 21-6-22 10zm44-20 37-6 26-5-27 9-34 5-12 4zm16 31 21-7 18-3-13 7-32 7-23 10zm75-48 38-10 28-1-34 7zm16 18 23-10 36-8-21 8-12 3zm-151 51 24-10-19 12-12 6zm18 29 21-13 29-8-23 11zm69-35 29-13-11 9-26 12zm24-24 23-11-17 12-13 5zm-99 84 19-15-11 14-16 9zm62-21 24-14 15-4-21 14zm-54 43 23-19-13 15-17 13zm-16 31 21-22-13 18-15 13zm112-105 6-7 12-4-9 7z"/>
+    <path fill="#211a31" d="m224 275 14-10 16-4-11 10zm-42 44 14-11 12-5-7 9zm-31 38 10-13 13-5-9 12zm-42 39 10-10 11-4-5 8zm-14 17 8-7-1 6-7 4zm-26 24 8-9 6-2-4 7zm-21 23 8-11-2 7z"/>
+    <path fill="#b58139" d="m239 277 7-4-3 6-6 2zm-49 48 7-7 6-1-7 8zm-66 63 7-6 4-1-2 5zm-44 50 6-8 4-1-5 8zm-40 29 5-6 1 3-5 6z"/>
+    <!-- Bent seed grass marks the lip against the paper. -->
+    <g fill="none" stroke="#211a31" stroke-linecap="round">
+      <path stroke-width="1.7" d="M66 234q-5-13-16-19m19 19q-1-12 5-21m79 18q-6-11-16-15m20 14q0-12 6-18m106 17q5-6 10-7"/>
+      <path stroke-width="1" d="M61 230q-9-5-15-5m24 8q5-8 13-10m69 5q-5-4-10-3"/>
+    </g>
+    <path fill="#211a31" d="M52 218q-8-1-12-9 9 2 12 9zm22-4q-1-8 5-12 2 7-5 12zm64 3q-8-1-10-6 7 0 10 6zm24-4q1-8 6-9 1 6-6 9z"/>
+  </g>
+  <g id="carrier" stroke-linejoin="round" stroke-linecap="round">
+    <!-- A striped scarf flies opposite the weight of the crock. -->
+    <path fill="#cf4836" d="M225 95c-25-15-32-28-51-23-18 5-28 2-43-15 5 16 18 27 32 26 15 0 21-7 34 1l17 15z"/>
+    <path fill="#211a31" d="m136 65 4 9 4 3-4-9zm9 10 5 6 4 1-5-6zm16-1 3 8 4-1-3-7zm12-3 5 8 4-1-4-7zm16 3 5 6 6 3-6-7z"/>
+    <!-- The lifted rear leg makes a wide angle, with a bright sliver of sock. -->
+    <path fill="#252034" d="M183 142q14-3 23 8c-16 16-47 35-69 41-7 2-10-1-14-8l-24-36 10-8 29 27q24-17 45-24z"/>
+    <path fill="#57414b" d="m137 175 37-21-26 24-14 5-17-24z"/>
+    <path fill="#dfab4d" d="m109 144-8 7-8-11 7-6z"/>
+    <path fill="#211a31" d="m100 135-7 7c-5-2-6-7-11-9-6-3-13-9-13-14 1-3 5-3 8-1l14 7 5-3 7 7z"/>
+    <path d="m73 120 12 8 6 3" fill="none" stroke="#f6efe2" stroke-width="1.4"/>
+    <!-- The weight-bearing knee kinks forward while the heel barely finds rock. -->
+    <path fill="#2c3f72" d="m182 135 22 3c-1 13-8 21-13 26l19 11c5 3 6 7 6 13l1 28-10 3-10-34-31-14c-8-6-3-16 2-23z"/>
+    <path fill="#211a31" d="m174 147 16 7-7 10 19 16 9 33-4 5-10-32-32-15q-6-5-1-14z"/>
+    <path fill="#edb64e" d="m207 213 11-1 4 13-9 3z"/>
+    <path fill="#211a31" d="m210 222 10-5c3 2 4 6 8 7 5 1 12 0 14 4 1 2-2 3-5 3l-22 2c-4-2-4-6-5-11z"/>
+    <path fill="none" stroke="#f6efe2" stroke-width="1.2" d="m218 230 19-1m-15-6 4-2m-1 4 4-2"/>
+    <!-- A big overprinted blue work shirt with fine carved seams. -->
+    <path fill="#35518b" d="M224 88c-9 0-19 6-26 13-12 12-20 22-30 28l-13 9 7 8-6 4 26 8 9-8 9 2c3-10 8-16 17-21l16-10 4-16z"/>
+    <path fill="#233347" d="m210 103-19 25-20 14 12 6 16-12 21-25zm-47 40 14 8-8 3-12-4z"/>
+    <path fill="none" stroke="#e6c97b" stroke-width="1.3" d="m172 139 16-11m-20 15 10-7m16-13 10-14m-18 44 8-8"/>
+    <!-- Far arm braces the lower wall of the vessel. -->
+    <path fill="#b56842" d="m222 108 11-6 11 19 12 12 24 9 8-1 4-3 2 2-3 5-5 3-7 1-34-7-11-8z"/>
+    <path fill="#211a31" d="m223 110 6-3 12 21 8 8 21 6-24-3-10-8z"/>
+    <!-- A broken profile, triangular nose and a pointed ink beard. -->
+    <path fill="#d28c55" d="m222 94 6-14-2-12 8-10 13-1 10 7 1 9 7 8-7 1-1 6-8 4-8-1-6 13z"/>
+    <path fill="#211a31" d="m224 83-6-10 3-11-14-1 10-4-23-5 23 1-10-9c12 5 16 5 23 5 9-1 16-4 23 1l8 7-5 9-9-2-4 4-6-1-2 11-5-2z"/>
+    <path fill="#d28c55" d="M236 74q-5-8-8-4-2 5 4 9l4-1z"/>
+    <path fill="#211a31" d="m242 77 9 5 8-1-1 7-7 8-9 1-6-5 2-9zm7-7 6 1 2 2-8-1zm5 3 1 3-2-1z"/>
+    <path fill="none" stroke="#f6efe2" stroke-width="1.1" d="m249 87 5-1m-42-34 12 4 10-1"/>
+    <path fill="#211a31" d="m230 92 8 5-10 10-8-11z"/>
+    <path fill="#cf4836" d="m224 90 12 7-5 6-13-7z"/>
+    <!-- Front sleeve, visible forearm, then palm and individually cut fingers. -->
+    <path fill="#3c598f" d="M216 109c-1-8 7-14 15-11 10 5 15 16 22 25l-13 12-14-10z"/>
+    <path fill="#f6efe2" d="m238 131 12-12 4 5-13 11z"/>
+    <path fill="#db995e" d="m251 124 10 10 21 10c6 2 11 2 14-1l4-4c1-1 3 0 2 2l-3 4 7-1c2 0 3 2 1 3l-6 2 5-1c2 1 1 3-2 4l-10 3c-5 0-9-2-13-4l-28-9-12-9z"/>
+    <path fill="none" stroke="#392936" stroke-width="1.4" d="m248 135 11 6 21 8m16 2 8-3m-7 5 6-2"/>
+    <path fill="#211a31" d="m204 117 7-5-4 8-4 3zm-6 10 6-4-4 7-5 2z"/>
+  </g>
+  <g id="basin">
+    <!-- An offset blue foot and dark elliptical lip let the bowl read at phone size. -->
+    <path fill="#211a31" d="M270 131c8-4 48-7 68-4-1 11-10 24-23 29l-15 2c-15-3-24-11-30-27z"/>
+    <path fill="#de5138" d="M272 132q24 2 62-4c-4 13-11 21-25 25-17 2-31-6-37-21z"/>
+    <path fill="#a73232" d="M277 140q20 13 49 1-7 12-24 14-17-2-25-15z"/>
+    <path fill="#211a31" d="m298 153 15-2-1 5-12 2z"/>
+    <path fill="#f1bc64" d="M272 131q25-5 61-4-21 4-61 4z"/>
+    <path fill="none" stroke="#f1bc64" stroke-width="1.3" stroke-linecap="round" d="m280 135 4 5m3-5 3 5m4-6 3 5m4-6 3 5m5-6 2 4m5-5 2 4m4-5 1 3"/>
+  </g>
+</svg>
