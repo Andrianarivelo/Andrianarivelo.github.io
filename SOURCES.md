@@ -4,7 +4,7 @@ Content review date: 2026-11-30 (version 2: visit chapters, portrait, LinkedIn).
 
 ## About the author
 
-- Role, university, education, career dates, teaching, awards, email and ORCID: public CV (`assets/Andry_Andrianarivelo_CV.pdf`, November 2026).
+- Role, university, education, career dates, teaching, email and ORCID: public CV (`assets/Andry_Andrianarivelo_CV.pdf`, November 2026).
 - Research descriptions are limited to published work and to the broad research themes. No unpublished result and no project plan is described on this site.
 
 ## Publications
