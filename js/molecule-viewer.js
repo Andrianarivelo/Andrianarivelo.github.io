@@ -6,8 +6,8 @@
  *   Drag to turn it yourself. Hover an atom to read its name. Click an atom to
  *   light up every atom of the same element and count them. The buttons under
  *   the model switch molecule: the atoms of the old one shrink away and the
- *   new one pops into place. After inactivity a protein render enters underneath
- *   the molecule, which follows a curved path and rests at its illustrated pocket.
+ *   new one pops into place. Its protein is visible across the canvas from the start.
+ *   After inactivity the molecule recedes along a shallow arc into the pocket.
  *   Input reopens the inspection view. Still mode offers both views without motion.
  *
  * HOW IT WORKS
@@ -45,7 +45,8 @@
     doubleGap: 0.2,           // distance between the two sticks of a double bond
     bondColour: '#f6efe2',
     ink: '#15102e',
-    fill: 0.47,               // the molecule fills this fraction of the canvas (radius)
+    fill: 0.23,               // foreground ligand radius, as a fraction of canvas width
+    foreground: [0.255, 0.25], // opening ligand centre, above and to the left of the protein
     perspective: 16,          // viewing distance in angstrom (smaller = stronger perspective)
     spin: 0.5,                // radians per second when left alone
     maxSpin: 4,
@@ -57,8 +58,9 @@
     dockWait: 3.5,            // seconds of inactivity before the zoom out
     dockDuration: 4.6,        // from the inspection view to the illustrated pocket
     releaseDuration: 0.72,    // return to inspection after input
-    targetSize: 0.96,         // square artwork relative to the drawing canvas
-    targetTop: 0.035,
+    targetOpening: 0.61,      // the full protein is visible in the distant, lower-right plane
+    targetSize: 0.87,         // a gentle push towards the target as the ligand binds
+    targetEdge: 0.99,         // right and bottom registration of the square protein plate
     pocketY: 0.36,            // registration point shared by the five Blender renders
     boundMagnification: 1.8, // enlarge bound ligands for visibility while preserving differences in size
     boundPitch: 0.48,
@@ -157,17 +159,17 @@
     }
 
     /** Fetch the target of the chosen tab; the two DAT molecules share one render. */
-    loadTarget() {
-      const target = CONFIG.targets[this.currentId];
+    loadTarget(id = this.currentId) {
+      const target = CONFIG.targets[id];
       if (!target || this.targets.has(target.art)) return;
       const image = new Image();
       this.targets.set(target.art, image);
       image.onload = () => {
         if (CONFIG.targets[this.currentId]?.art !== target.art) return;
         this.lastInput = this.time;
-        if (this.reduced) this.dock = this.inspectingStill ? 0 : 1;
         this.draw();
       };
+      image.onerror = () => { if (CONFIG.targets[this.currentId]?.art === target.art) this.draw(); };
       image.src = './assets/binding/' + target.art + '.webp';
     }
 
@@ -175,7 +177,6 @@
     inspect() {
       this.lastInput = this.time;
       if (this.reduced) {
-        this.inspectingStill = true;
         this.dock = 0;
       }
     }
@@ -194,6 +195,7 @@
         this.inspect();
         return;
       }
+      this.loadTarget(id);   // fetch during the outgoing tab's short transition
       this.leaving = { until: this.time + CONFIG.swap, next: id };
     }
 
@@ -202,9 +204,8 @@
       if (!id || !this.data[id]) return;
       this.currentId = id;
       this.lastInput = this.time;
-      this.inspectingStill = false;
       this.selectedAtom = -1;
-      this.dock = this.reduced ? 1 : 0;
+      this.dock = 0;                    // both moving and still views open with the pair apart
       this.projected = null;
       this.molecule = this.data[id];
       this.extent = Math.max(...this.molecule.atoms.map((a) => Math.hypot(a[1], a[2], a[3]) + CONFIG.elements[a[0]].radius));
@@ -304,7 +305,6 @@
         this.pointer = null;
         this.hover = -1;
         if (this.reduced && !this.dragging) {
-          this.inspectingStill = false;
           this.dock = 1;
           this.draw();
         }
@@ -317,7 +317,6 @@
         event.preventDefault();
         if (event.key === 'Escape') {
           this.selectedAtom = -1;
-          this.inspectingStill = false;
           this.dock = this.reduced ? 1 : this.dock;
           this.lastInput = this.time - CONFIG.dockWait;
         } else {
@@ -337,7 +336,6 @@
         this.selectedAtom = -1;
         this.lastInput = this.time;
         if (this.reduced) {
-          this.inspectingStill = false;
           this.dock = 1;
           this.hover = -1;
           this.draw();
@@ -397,23 +395,30 @@
       const c = this.context;
       const { size, molecule } = this;
       if (!size || !molecule) return;
-      c.setTransform(1, 0, 0, 1, 0, 0);
-      c.clearRect(0, 0, size, size);
       const target = CONFIG.targets[this.currentId];
       const plate = this.targets.get(target?.art);
-      const t = plate && plate.complete && plate.naturalWidth ? this.dock : 0;
+      // Paint the pair together on the first frame; an unavailable plate still allows atom inspection.
+      if (plate && !plate.complete) return;
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, size, size);
+      const ready = Boolean(plate && plate.naturalWidth);
+      const t = ready ? this.dock : 0;
       const smooth = t * t * (3 - 2 * t);
-      const arch = Math.sin(Math.PI * smooth);
-      const pocketY = CONFIG.targetTop + CONFIG.targetSize * CONFIG.pocketY;
-      // The protein enters from below while the ligand travels to the pocket from above.
-      if (smooth > 0) {
-        const side = size * CONFIG.targetSize;
-        c.globalAlpha = Math.min(1, smooth * 2.4) * (this.leaving ? this.appear : 1);
-        c.drawImage(plate, (size - side) / 2, size * (CONFIG.targetTop + .48 * (1 - smooth)), side, side);
+      const side = CONFIG.targetOpening + (CONFIG.targetSize - CONFIG.targetOpening) * smooth;
+      const origin = CONFIG.targetEdge - side;
+      if (ready) {
         c.globalAlpha = 1;
+        c.drawImage(plate, origin * size, origin * size, side * size, side * size);
       }
-      const centreX = size * (.5 - .13 * arch);
-      const centreY = size * (.5 + (pocketY - .5) * smooth - .20 * arch);
+      // Measure the approach relative to the current pocket. This keeps both bodies in
+      // register as the view closes in, with zero separation at the last frame.
+      const pocketX = origin + side * 0.5;
+      const pocketY = origin + side * CONFIG.pocketY;
+      const openingPocketX = CONFIG.targetEdge - 0.5 * CONFIG.targetOpening;
+      const openingPocketY = CONFIG.targetEdge - (1 - CONFIG.pocketY) * CONFIG.targetOpening;
+      const gap = 1 - smooth;
+      const centreX = size * (ready ? pocketX + (CONFIG.foreground[0] - openingPocketX) * gap : 0.5);
+      const centreY = size * (ready ? pocketY + (CONFIG.foreground[1] - openingPocketY) * gap - 0.045 * Math.sin(Math.PI * smooth) : 0.5);
       const boundRadius = target ? Math.max(.07, this.extent * CONFIG.targetSize * CONFIG.boundMagnification / target.angstroms) : CONFIG.fill;
       const radius = CONFIG.fill + (boundRadius - CONFIG.fill) * smooth;
       const unit = size * radius / this.extent;
