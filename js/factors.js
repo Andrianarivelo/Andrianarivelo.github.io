@@ -1,23 +1,9 @@
 /**
  * factors.js - the "vulnerability factors" explorer, between the toy model and the three axes.
  *
- * WHAT IT IS
- *   A classification, drawn as a hanging mobile: psychiatric vulnerability at the top, four
- *   families under it (genetics, environment, development, lifestyle), and their factors as
- *   beads on four threads. EVERY node can be picked: the root, the families and the factors.
- *   Picking one shows, on the other side:
- *     - a small drawing to play with (js/factor-scenes.js), on a stage above the card
- *     - its card: for a factor, one solid study, the figure it found (when there is one) and the catch
- *
- * WHERE THE CONTENT LIVES
- *   The text is written in index.html (the nodes are links, the cards are articles).
- *   Without JavaScript the page shows all the cards and the links jump to them.
- *   This script turns that list into "one card at a time" and runs the drawings.
- *
- * WHAT IT DOES NOT SAY
- *   The figures are examples from single studies of single disorders, in different units
- *   (heritability, odds ratio, relative risk, age). They are never drawn on a common scale and
- *   the layout implies no order between families.
+ * Each botanical link opens an interactive drawing and its study caption.
+ * The HTML holds the taxonomy, captions and citations. With scripts disabled
+ * the links jump to the corresponding article in the document.
  *
  * Usage:
  *   const explorer = new FactorExplorer(section);
@@ -31,10 +17,9 @@
   // PARAMETERS
   // --------------------------------------------------------------------------
   const CONFIG = {
-    countUp: 0.9,          // seconds for the figure of a card to count up
-    stagger: 0.06,         // seconds between the lines of a card as they come in
-    rise: 14,              // pixels the lines of a card travel when they come in
-    pluck: 3.2,            // degrees: how far a thread swings when one of its beads is picked
+    stagger: 0.045,         // seconds between the lines of a card as they come in
+    rise: 5,              // pixels the lines of a card travel when they come in
+    pluck: 1.7,            // degrees: how far a thread swings when one of its beads is picked
     inView: 0.6,           // when the panel is under the mobile: if less than this share of the drawing is on screen
                            // after a pick, the page scrolls to it
     topRoom: 90,           // pixels kept above the drawing after that scroll (the top bar)
@@ -59,7 +44,7 @@
       this.hint = section.querySelector('[data-factors-hint]');
       this.current = null;
       this.sketch = null;                                // the drawing being shown (FactorSketch)
-      this.scene = null;                                 // how to play with it: { hint, tap, slide, points }
+      this.scene = null;                                 // interaction contract: hint, tap, slide, points
       this.ring = null;                                  // shows a keyboard user where Enter will act
       this.fraction = 0.5;                               // position of a sliding drawing, 0 to 1
       this.cursor = 0;                                   // which of its points a keyboard user is on
@@ -82,6 +67,14 @@
       });
       const previous = section.querySelector('[data-factors-prev]');
       const next = section.querySelector('[data-factors-next]');
+      // On a stacked layout, return to the exact leaf that opened the illustration.
+      const returnButton = section.querySelector('[data-factors-return]');
+      if (returnButton) returnButton.addEventListener('click', () => {
+        const node = this.lastPicked || this.beads.find((bead) => bead.dataset.factor === this.current);
+        node.focus({ preventScroll: true });
+        if (window.__lenis && this.moving) window.__lenis.scrollTo(node, { offset: -CONFIG.topRoom, duration: .65 });
+        else node.scrollIntoView({ block: 'center', behavior: this.moving ? 'smooth' : 'auto' });
+      });
       if (previous) previous.addEventListener('click', () => this.step(-1));
       if (next) next.addEventListener('click', () => this.step(1));
       if (this.svg && window.FACTOR_SCENES && window.FactorSketch) this.bindStage();
@@ -131,6 +124,7 @@
       if (!card) return;
       const changed = slug !== this.current;
       this.current = slug;
+      this.lastPicked = from || this.beads.find((bead) => bead.dataset.factor === slug);
       this.beads.forEach((bead) => {
         const on = bead.dataset.factor === slug;
         bead.classList.toggle('is-current', on);
@@ -153,32 +147,11 @@
       });
       threads.forEach((thread) => {
         const side = from && from.closest('.family__leaves') && from.closest('.family__leaves') !== thread ? -1 : 1;
-        gsap.fromTo(thread, { rotation: CONFIG.pluck * side }, { rotation: 0, duration: 1.4, ease: 'elastic.out(1, 0.3)', overwrite: true });
+        gsap.fromTo(thread, { rotation: CONFIG.pluck * side }, { rotation: 0, duration: .8, ease: 'back.out(1.3)', overwrite: true });
       });
       if (!changed) return;
-      // the lines of the card rise one after the other, and the figure counts up
+      // Bring the title, finding and citation into view in reading order.
       gsap.fromTo(Array.from(card.children), { y: CONFIG.rise, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out', stagger: CONFIG.stagger, overwrite: true });
-      const number = card.querySelector('[data-figure]');
-      if (number) this.countUp(gsap, number);
-    }
-
-    /** Text of a figure: thousands are grouped, decimals and unit are kept. */
-    format(value, decimals, suffix) {
-      const text = decimals === 0 && value >= 1000 ? Math.round(value).toLocaleString('en-US') : value.toFixed(decimals);
-      return text + suffix;
-    }
-
-    /** Count from 0 to the value written in the page. */
-    countUp(gsap, element) {
-      const target = Number(element.dataset.figure);
-      const decimals = Number(element.dataset.decimals || 0);
-      const suffix = element.dataset.suffix || '';
-      const proxy = { value: 0 };
-      gsap.to(proxy, {
-        value: target, duration: CONFIG.countUp, ease: 'power2.out', overwrite: true,
-        onUpdate: () => { element.textContent = this.format(proxy.value, decimals, suffix); },
-        onComplete: () => { element.textContent = this.format(target, decimals, suffix); },
-      });
     }
 
     // ------------------------------------------------------------ the drawing ----
@@ -200,7 +173,7 @@
       this.scene = build(this.sketch) || {};
       this.hint.textContent = this.scene.hint || '';
       this.stage.setAttribute('aria-label', `Drawing to play with: ${card.querySelector('.factor__name').textContent}. ${this.scene.hint || ''}`);
-      this.ring = this.sketch.node('circle', { r: 17, fill: 'none', stroke: '#15102e', 'stroke-width': 2, 'stroke-dasharray': '4 4', opacity: 0 });
+      this.ring = this.sketch.node('circle', { r: 17, fill: 'none', stroke: '#fff4b8', 'stroke-width': 2, 'stroke-dasharray': '4 4', opacity: 0 });
       if (this.moving) {                                 // the drawing pops in (the class is restarted at every pick)
         this.svg.classList.remove('is-in');
         this.svg.getBoundingClientRect();

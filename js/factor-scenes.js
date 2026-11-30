@@ -53,6 +53,8 @@
     constructor(svg, animate) {
       this.svg = svg;
       this.gsap = window.gsap;
+      this.patterns = new Map();
+      this.definitions = this.node('defs');
       this.animate = Boolean(animate && this.gsap);
       this.render = () => {};         // set by the scene: writes its state into the SVG
       this.running = [];              // tweens and timers to stop when the scene is thrown away
@@ -66,23 +68,49 @@
       return element;
     }
 
-    /** A shape in the style of the site: thick ink outline, round ends, flat fill. */
+    /** Small irregular ink cuts repeat inside printed shapes only. */
+    printed(fill) {
+      if (!this.patterns.has(fill)) {
+        const id = 'factor-paper-' + fill.slice(1);
+        const tile = this.node('pattern', { id, width: 23, height: 19, patternUnits: 'userSpaceOnUse' }, this.definitions);
+        this.node('rect', { width: 23, height: 19, fill }, tile);
+        this.node('path', { d: 'M3 5l2.4-.8m10 8 1.4-.5M8 16l.8-.2', stroke: C.ink, 'stroke-width': 0.65, opacity: 0.25 }, tile);
+        this.patterns.set(fill, 'url(#' + id + ')');
+      }
+      return this.patterns.get(fill);
+    }
+
+    /** Unfilled construction lines use pale ink so they read on the blue chapter. */
     ink(tag, attributes = {}, parent) {
-      return this.node(tag, Object.assign({ fill: 'none', stroke: C.ink, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, attributes), parent);
+      const printed = attributes.fill && attributes.fill.startsWith('#');
+      const style = Object.assign({ fill: 'none', stroke: printed ? C.ink : C.paper,
+        'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, attributes);
+      if (printed) style.fill = this.printed(attributes.fill);
+      return this.node(tag, style, parent);
     }
 
     g(parent, attributes) { return this.node('g', attributes || {}, parent); }
 
-    /** One of the rendered marbles of the site, centred on the origin of a new group. */
-    marble(radius, colour, parent) {
+    /** A cut-paper pebble. Fine engraved cuts give the stone its grain. */
+    pebble(radius, colour, parent) {
       const group = this.g(parent);
-      this.node('image', { href: `./assets/img/marble-${colour}.webp`, x: -radius, y: -radius, width: radius * 2, height: radius * 2 }, group);
+      const art = this.g(group, { transform: 'scale(' + radius / 12 + ')' });
+      this.ink('path', { d: 'M-12 3Q-13-3-7-8q6-6 12-4 7 3 8 11 1 7-5 10-9 5-15 0z', fill: C[colour] }, art);
+      this.node('path', { d: 'M-8 4l5 4 5 1M-7 0l3 3m6-11 5 2', fill: 'none', stroke: C.ink, 'stroke-width': 0.85 }, art);
+      return group;
+    }
+
+    /** A figure plate shared with the gallery in the opening chapter. */
+    portrait(radius, colour, id, parent) {
+      const group = this.g(parent);
+      this.node('use', { href: './assets/img/portrait-studies-b.svg#b' + id,
+        x: -radius, y: -radius, width: radius * 2, height: radius * 2, color: colour }, group);
       return group;
     }
 
     /** A line of small text. */
     label(x, y, text, attributes = {}, parent) {
-      const element = this.node('text', Object.assign({ x, y, 'text-anchor': 'middle', 'font-family': '"JetBrains Mono", ui-monospace, monospace', 'font-size': 10.5, fill: C.ink }, attributes), parent);
+      const element = this.node('text', Object.assign({ x, y, 'text-anchor': 'middle', 'font-family': '"JetBrains Mono", ui-monospace, monospace', 'font-size': 11, fill: C.paper }, attributes), parent);
       element.textContent = text;
       return element;
     }
@@ -134,40 +162,58 @@
 
     // ---- the root: a balance. Pushes add up, and they go both ways. ----------------------------------
     vulnerability(k) {
-      const state = { tilt: 0, roll: 0 };
-      const count = { left: 1, right: 1 };
-      k.ink('line', { x1: 96, y1: 178, x2: 224, y2: 178 });
-      k.ink('path', { d: 'M138 178 L160 142 L182 178 Z', fill: C.sun });
-      const beam = k.g();
-      k.ink('rect', { x: -126, y: -6, width: 252, height: 12, rx: 6, fill: C.paper }, beam);
+      const count = { left: 2, right: 3 };
+      const state = { tilt: -2 + (count.right - count.left) * 3, drift: 0 };
+      k.ink('path', { d: 'M164 -3Q165 20 159 48', 'stroke-width': 1.6 });
+      const mobile = k.g();
+      // A wire keeps its shape while the two suspended branches settle under gravity.
+      k.ink('path', { d: 'M-103 29Q-50 30-7 5q8-10 13-7 27 5 85 10l14 1', 'stroke-width': 2.4 }, mobile);
+      k.ink('ellipse', { cx: 0, cy: 0, rx: 4, ry: 6, fill: C.sun }, mobile);
+      const arms = { left: k.g(mobile), right: k.g(mobile) };
+      k.ink('path', { d: 'M0 0q1 23-3 31Q13 37 37 27M-3 31q-9-1-20 7', 'stroke-width': 1.3 }, arms.left);
+      k.ink('path', { d: 'M0 0q-2 17 2 38-14 3-32 19m32-19q13 8 30 9', 'stroke-width': 1.3 }, arms.right);
+      const leaf = (parent, colour) => {
+        const group = k.g(parent);
+        k.ink('path', { d: 'M0 0C-8-4-18-1-23 7l-4 6 6 1-7 5c12 5 28 1 32-9Q6 4 0 0Z', fill: colour }, group);
+        k.node('path', { d: 'M2 1Q-7 10-23 17m11-7-5-3m1 7-4-1m14-7-2 6', fill: 'none', stroke: C.ink, 'stroke-width': 0.9 }, group);
+        k.ink('path', { d: 'M1 0Q-2-9-13-13q-4 12 9 17zM0 0Q7-12 16-11q0 11-13 13z', fill: colour }, group);
+        k.node('path', { d: 'M1 1l-11-11m12 10 11-9', fill: 'none', stroke: C.ink, 'stroke-width': 0.8 }, group);
+        return group;
+      };
+      // Each visible pendant counts as one influence on its side.
+      const places = { left: [[-22, 38, -9], [37, 27, -34], [10, 34, 24], [-10, 34, 56]],
+        right: [[1, 53, -12], [-29, 68, 19], [32, 58, 28], [16, 68, -22]] };
       const slots = { left: [], right: [] };
       for (let i = 0; i < 4; i += 1) {
-        slots.left.push({ group: k.marble(9, 'jade', beam), x: -113 + i * 17, size: i < count.left ? 1 : 0 });
-        slots.right.push({ group: k.marble(9, 'coral', beam), x: 113 - i * 17, size: i < count.right ? 1 : 0 });
+        slots.left.push({ group: leaf(arms.left, i % 2 ? C.sun : '#95e3ae'), size: i < count.left ? 1 : 0 });
+        const hanging = k.g(arms.right);
+        const [x, y] = places.right[i];
+        k.ink('path', { d: 'M' + (i === 0 ? 2 : i === 1 ? -30 : i === 2 ? 32 : 16) + ' ' + (i === 1 ? 57 : i === 2 ? 47 : 40) + 'L' + x + ' ' + y, 'stroke-width': 1.1 }, hanging);
+        const stone = k.pebble(i === 0 ? 17 : 10, i % 2 ? 'blush' : 'coral', hanging);
+        k.put(stone, x, y + 7, places.right[i][2]);
+        slots.right.push({ group: hanging, size: i < count.right ? 1 : 0 });
       }
-      const person = k.marble(14, 'paper', beam);
-      k.label(62, 56, 'protective');
-      k.label(258, 56, 'adverse');
-      k.ink('path', { d: 'M62 64 L62 82 M56 76 L62 83 L68 76', 'stroke-width': 2 });
-      k.ink('path', { d: 'M258 64 L258 82 M252 76 L258 83 L264 76', 'stroke-width': 2 });
+      k.label(66, 177, 'protective');
+      k.label(254, 177, 'adverse');
       k.render = () => {
-        k.put(beam, 160, 136, state.tilt);
-        slots.left.concat(slots.right).forEach((slot) => k.put(slot.group, slot.x, -15, 0, slot.size));
-        k.put(person, state.roll, -20, state.roll * 4);
+        const angle = state.tilt + state.drift;
+        k.put(mobile, 159, 48, angle);
+        k.put(arms.left, -103, 29, -angle * 0.9);
+        k.put(arms.right, 103, 9, -angle * 0.85);
+        slots.left.forEach((slot, i) => {
+          const [x, y, spin] = places.left[i];
+          k.put(slot.group, x, y, spin + state.drift, slot.size);
+        });
+        slots.right.forEach((slot) => slot.group.setAttribute('opacity', slot.size.toFixed(2)));
       };
       const push = (side) => {
-        if (count[side] >= 4) {                               // a full side empties itself
-          slots[side].forEach((slot) => k.tween(slot, { size: 0, duration: 0.3 }));
-          count[side] = 0;
-        } else {
-          k.tween(slots[side][count[side]], { size: 1, duration: 0.45, ease: 'back.out(2.5)' });
-          count[side] += 1;
-        }
-        const difference = count.right - count.left;
-        k.tween(state, { tilt: difference * 3.2, roll: difference * 9, duration: 1, ease: 'elastic.out(1, 0.5)' });
+        count[side] = (count[side] + 1) % 5;
+        slots[side].forEach((slot, i) => k.tween(slot, { size: i < count[side] ? 1 : 0, duration: 0.3 }));
+        k.tween(state, { tilt: -2 + (count.right - count.left) * 3, duration: 1.3, ease: 'elastic.out(1, 0.6)' });
       };
+      k.loop(state, { drift: 1.2, duration: 3.8 });
       k.render();
-      return { hint: 'Tap left or right: pushes add up, in both directions.', points: [[62, 110], [258, 110]], tap: (x) => push(x < W / 2 ? 'left' : 'right') };
+      return { hint: 'Tap a side to change its weight.', points: [[62, 118], [258, 118]], tap: (x) => push(x < W / 2 ? 'left' : 'right') };
     },
 
     // ---- genetics: a double helix that turns under the finger -------------------------------------------
@@ -176,8 +222,8 @@
       let twist = 0;
       const colours = [C.sun, C.coral, C.jade, C.lilac];
       const rungs = [];
-      for (let i = 0; i < 12; i += 1) rungs.push(k.node('line', { stroke: colours[i % 4], 'stroke-width': 6, 'stroke-linecap': 'round' }));
-      const back = k.ink('path', { 'stroke-width': 4, opacity: 0.4 });
+      for (let i = 0; i < 12; i += 1) rungs.push(k.node('line', { stroke: colours[i % 4], 'stroke-width': 6, 'stroke-linecap': 'square' }));
+      const back = k.ink('path', { 'stroke-width': 2.4, 'stroke-dasharray': '7 2', opacity: 0.7 });
       const front = k.ink('path', { 'stroke-width': 4 });
       const height = (x, phase) => 42 * Math.sin(((x - 28) / 264) * TAU * 1.5 + phase);
       const strand = (sign, phase) => {
@@ -198,7 +244,7 @@
       };
       k.loop(state, { phase: TAU, duration: 10, ease: 'none', yoyo: false });
       k.render();
-      return { hint: 'Drag sideways: twist the double helix.', slide: (fraction) => { twist = fraction * TAU * 2; k.render(); } };
+      return { hint: 'Drag to turn the helix.', slide: (fraction) => { twist = fraction * TAU * 2; k.render(); } };
     },
 
     // ---- heredity: twins, identical or fraternal ----------------------------------------------------------
@@ -211,11 +257,7 @@
       const twin = (x) => {
         const group = k.g();
         k.put(group, x, 0);
-        k.ink('path', { d: 'M-38 170 Q-42 94 0 90 Q42 94 38 170 Z', fill: C.paper }, group);
-        k.ink('circle', { cx: 0, cy: 54, r: 26, fill: C.blush }, group);
-        k.node('circle', { cx: -9, cy: 50, r: 2.6, fill: C.ink }, group);
-        k.node('circle', { cx: 9, cy: 50, r: 2.6, fill: C.ink }, group);
-        k.ink('path', { d: 'M-9 60 Q0 69 9 60', 'stroke-width': 2.5 }, group);
+        k.put(k.portrait(51, C.paper, 1, group), 0, 63);
         const dots = [];
         for (let i = 0; i < 6; i += 1) dots.push(k.ink('circle', { cx: i % 2 ? 13 : -13, cy: 112 + Math.floor(i / 2) * 20, r: 7, 'stroke-width': 2, fill: variants[i] }, group));
         return dots;
@@ -231,7 +273,7 @@
       paint();
       k.render();
       return {
-        hint: 'Tap: identical twins, or fraternal twins.',
+        hint: 'Tap to compare twins.',
         tap: () => k.tween(state, { size: 0, duration: 0.18, ease: 'power2.in', onComplete: () => { identical = !identical; paint(); k.tween(state, { size: 1, duration: 0.4, ease: 'back.out(3)' }); } }),
       };
     },
@@ -247,7 +289,7 @@
         for (let copy = 0; copy < 2; copy += 1) {
           const group = k.g();
           const box = k.ink('rect', { x: -WIDTH / 2, y: -16, width: WIDTH, height: 32, rx: 9, fill: i % 2 ? C.paper : C.sun }, group);
-          const letter = k.label(0, 4.5, 'abcdefg'[i], { 'font-size': 13, 'font-weight': 700 }, group);
+          const letter = k.label(0, 4.5, 'abcdefg'[i], { fill: C.ink, 'font-size': 13, 'font-weight': 700 }, group);
           items.push({ group, box, letter, i, copy, x: 0, size: copy ? 0 : 1 });
         }
       }
@@ -281,7 +323,7 @@
       const points = [];
       places().forEach((x) => points.push([x, 92]));
       return {
-        hint: 'Tap a stretch of DNA: missing, then doubled, then back.',
+        hint: 'Tap a segment to change its copies.',
         points,
         tap: (x) => {
           let nearest = null;
@@ -307,7 +349,7 @@
         }
         k.ink('circle', { cx: x, cy: 78, r: 15, fill: C.paper });
         const glow = k.node('circle', { cx: x, cy: 78, r: 13.5, fill: C.sun });
-        k.ink('rect', { x: x - 21, y: 140, width: 42, height: 16, rx: 6, fill: C.jade });
+        k.ink('path', { d: 'M' + (x-21) + ' 141l36-2 6 6-4 11-35-1z', fill: C.jade });
         const mark = k.g();
         k.ink('line', { x1: 0, y1: 0, x2: 0, y2: -13, 'stroke-width': 2.5 }, mark);
         k.ink('circle', { cx: 0, cy: -19, r: 6.5, 'stroke-width': 2.5, fill: C.coral }, mark);
@@ -322,7 +364,7 @@
       });
       k.render();
       return {
-        hint: 'Tap a gene: put a mark on it, or take the mark off.',
+        hint: 'Tap to mark or unmark a gene.',
         points: xs.map((x) => [x, 110]),
         tap: (x) => {
           const gene = genes.reduce((best, candidate) => (Math.abs(candidate.x - x) < Math.abs(best.x - x) ? candidate : best));
@@ -346,7 +388,8 @@
       k.ink('rect', { x: 138, y: 104, width: 30, height: 22, fill: C.paper }, inside);
       k.ink('path', { d: 'M132 105 L153 88 L174 105 Z', fill: C.coral }, inside);
       k.ink('line', { x1: 196, y1: 129, x2: 196, y2: 114 }, inside);
-      k.ink('circle', { cx: 196, cy: 104, r: 12, fill: C.pine }, inside);
+      k.ink('path', { d: 'M195 120l-13-8 4-5-4-4 5-7 1-7 7-5 7 6 2 9 5 5-3 7 1 4z', fill: C.pine }, inside);
+      k.node('path', { d: 'M196 126l1-27m0 11-6-7m6 11 6-8', fill: 'none', stroke: C.ink, 'stroke-width': 1.2 }, inside);
       const hill = (x) => { const t = (x - 80) / 160; return 150 - 108 * t * (1 - t); };
       const flakes = [];
       for (let i = 0; i < 30; i += 1) {
@@ -374,14 +417,14 @@
       };
       k.render();
       k.later(0.5, shake);
-      return { hint: 'Tap: shake the globe.', tap: shake };
+      return { hint: 'Tap to shake.', tap: shake };
     },
 
     // ---- the people around: what the card cites, migration, then the next generation ----------------
     people(k) {
       const state = { journey: 0, first: 0, child: 0, second: 0 };
       let stage = 0;
-      k.node('rect', { x: 0, y: 152, width: W, height: 48, fill: C.sky });
+      k.ink('path', { d: 'M28 161q45-15 96-3t86-1l81-6-38 28q-73-12-114 1-52 8-111-6z', fill: C.sky });
       k.ink('path', { d: 'M-10 204 L-10 138 Q40 112 92 138 Q106 152 102 204 Z', fill: C.jade });
       k.ink('path', { d: 'M330 204 L330 126 Q272 102 228 130 Q212 146 218 204 Z', fill: C.sun });
       k.ink('line', { x1: 34, y1: 126, x2: 34, y2: 112 });
@@ -391,10 +434,10 @@
       k.ink('rect', { x: 288, y: 96, width: 16, height: 24, fill: C.coral });
       k.ink('path', { d: 'M64 126 Q160 34 240 118', 'stroke-width': 2.5, 'stroke-dasharray': '2 8', opacity: 0.6 });
       const traveller = k.g();
-      k.marble(11, 'coral', traveller);
+      k.portrait(19, C.paper, 18, traveller);
       k.ink('rect', { x: 8, y: 3, width: 12, height: 9, rx: 2, 'stroke-width': 2, fill: C.paper }, traveller);
       k.ink('path', { d: 'M11 3 Q14 -3 17 3', 'stroke-width': 2 }, traveller);
-      const child = k.marble(7, 'blush');
+      const child = k.portrait(12, C.blush, 9);
       const first = k.label(160, 20, 'first generation: ×2.7', { 'font-weight': 700 });
       const second = k.label(160, 35, 'their children: ×4.5', { 'font-weight': 700 });
       const unit = k.label(160, 49, 'relative risk of schizophrenia', { 'font-size': 9 });
@@ -409,7 +452,7 @@
       };
       k.render();
       return {
-        hint: 'Tap: the journey, then the next generation.',
+        hint: 'Tap through the generations.',
         tap: () => {
           stage = (stage + 1) % 3;
           if (stage === 1) k.tween(state, { journey: 1, duration: 1.4, ease: 'power1.inOut', onComplete: () => k.tween(state, { first: 1, duration: 0.4 }) });
@@ -436,10 +479,11 @@
       }
       k.ink('circle', { r: 14, fill: C.sun }, sun);
       const cloud = k.ink('path', { d: 'M-26 10 Q-36 10 -36 0 Q-36 -10 -24 -10 Q-20 -22 -6 -20 Q6 -28 18 -18 Q32 -20 34 -6 Q42 -4 40 4 Q38 10 30 10 Z', fill: C.haze });
-      k.ink('circle', { cx: 236, cy: 128, r: 30, fill: C.blush });
+      k.ink('path', { d: 'M196 159q9-12 22-12l3-9-6-8-3-14 5-10q6-12 21-12 18 2 23 14l-2 16-6 12-8 6 3 7 19 10z', fill: C.blush });
+      k.node('path', { d: 'M215 116q4-18 17-17l14 1 8 7-16-2-8 5-8 1-1 6zm6 7 7-4 7 2-7 1-4 4zm20-3 10-3 3 2-7 2-4 3zm-4 3 2 8-6 1 3-3z', fill: C.ink });
       k.node('circle', { cx: 226, cy: 122, r: 2.8, fill: C.ink });
       k.node('circle', { cx: 246, cy: 122, r: 2.8, fill: C.ink });
-      const mouth = k.ink('path', { 'stroke-width': 2.5 });
+      const mouth = k.ink('path', { 'stroke-width': 2, stroke: C.ink });
       const there = k.g(undefined, { fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
       k.node('path', { d: 'M120 92 Q160 66 198 88 M187 81 L199 89 L186 95' }, there);
       const back = k.g(undefined, { fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
@@ -451,13 +495,13 @@
         cloud.setAttribute('transform', `translate(236 64) scale(${(1 - bright).toFixed(3)})`);
         mouth.setAttribute('d', `M224 138 Q236 ${(138 + 9 * state.mood).toFixed(1)} 248 138`);
         [[there, state.there], [back, state.back]].forEach(([arrow, flash]) => {
-          arrow.setAttribute('stroke', flash > 0.05 ? C.coral : C.ink);
+          arrow.setAttribute('stroke', flash > 0.05 ? C.coral : C.paper);
           arrow.setAttribute('stroke-width', (2.5 + 2.5 * flash).toFixed(2));
         });
       };
       k.render();
       return {
-        hint: 'Tap the coins, or tap the face: it goes both ways.',
+        hint: 'Tap the coins or the portrait.',
         points: [[84, 130], [236, 128]],
         tap: (x) => {
           if (x < W / 2) {                                    // money first, the mind follows
@@ -486,7 +530,7 @@
         for (let row = 0; row < Math.floor(height / 22); row += 1) k.node('rect', { x: x + width / 2 - 4, y: 172 - height + 10 + row * 22, width: 8, height: 8, fill: fill === C.paper ? C.ink : C.sun, opacity: 0.85 });
       });
       k.ink('line', { x1: 10, y1: 172, x2: 310, y2: 172 });
-      const veil = k.node('rect', { x: 0, y: 0, width: W, height: 172, fill: '#5b5470' });
+      const veil = k.node('path', { d: 'M16 90Q62 44 131 52q66-23 160 15l-7 40q-65-21-146-2-73-9-122 17z', fill: '#9990ad' });
       const blobs = [[70, 66, 42, 14], [152, 50, 48, 15], [234, 76, 44, 13], [118, 104, 38, 12], [252, 114, 34, 11]].map(([cx, cy, rx, ry], i) => ({ cx, sign: i % 2 ? 1 : -1, element: k.ink('ellipse', { cx, cy, rx, ry, 'stroke-width': 2, fill: C.haze }) }));
       const puffs = [0, 1, 2].map(() => k.ink('circle', { 'stroke-width': 2, fill: C.paper }));
       k.render = () => {
@@ -506,7 +550,7 @@
       };
       k.loop(state, { clock: 1, duration: 9, ease: 'none', yoyo: false });
       k.render();
-      return { hint: 'Drag sideways: thicken the air, or clear it.', slide: (fraction) => { state.smog = fraction; k.render(); } };
+      return { hint: 'Drag to change the smog.', slide: (fraction) => { state.smog = fraction; k.render(); } };
     },
 
     // ---- life events: a weight comes down, and lifts again -------------------------------------------
@@ -516,7 +560,7 @@
       k.ink('line', { x1: 70, y1: 180, x2: 250, y2: 180 });
       const spring = k.ink('polyline', {});
       const platform = k.ink('rect', { x: -44, y: -5, width: 88, height: 10, rx: 4, fill: C.paper });
-      const person = k.marble(17, 'paper');
+      const person = k.portrait(18, C.paper, 17);
       const weight = k.g();
       k.ink('path', { d: 'M-16 -22 Q0 -40 16 -22', 'stroke-width': 4 }, weight);
       k.ink('rect', { x: -40, y: -22, width: 80, height: 44, rx: 9, fill: C.plum }, weight);
@@ -533,7 +577,7 @@
       };
       k.render();
       return {
-        hint: 'Tap: a weight comes down. Tap again: it lifts.',
+        hint: 'Tap to lower or lift the weight.',
         tap: () => {
           loaded = !loaded;
           if (loaded) k.tween(state, { weight: 1, duration: 0.3, ease: 'power2.in', onComplete: () => k.tween(state, { load: 1, duration: 0.8, ease: 'elastic.out(1, 0.45)' }) });
@@ -554,9 +598,9 @@
       const bubble = k.ink('circle', { r: 27, 'stroke-width': 2, 'stroke-dasharray': '3 5', fill: C.blush });
       const figure = k.g();
       const cane = k.ink('line', { x1: 22, y1: -30, x2: 26, y2: 0 }, figure);
-      k.ink('path', { d: 'M-15 0 Q-18 -44 0 -48 Q18 -44 15 0 Z', fill: C.coral }, figure);
-      k.ink('circle', { cx: 0, cy: -62, r: 13, fill: C.blush }, figure);
-      const marker = k.marble(8, 'coral');
+      k.ink('path', { d: 'M-14 -45q13-9 24-1l6 23-5 20-6 2-1-20-4-12-4 18-7 16-8-1 5-24z', fill: C.coral }, figure);
+      k.put(k.portrait(20, C.paper, 4, figure), 0, -57);
+      const marker = k.pebble(8, 'coral');
       k.render = () => {
         const x = 40 + 240 * state.age;
         const size = state.age <= 0.75 ? lerp(0.3, 1, state.age / 0.75) : 1 - (state.age - 0.75) * 0.5;
@@ -570,7 +614,7 @@
         labels.forEach((label, i) => label.setAttribute('font-weight', Math.round(state.age * 4) === i ? 700 : 400));
       };
       k.render();
-      return { hint: 'Drag along the line: a lifetime.', slide: (fraction) => { state.age = fraction; k.render(); } };
+      return { hint: 'Drag through a lifetime.', slide: (fraction) => { state.age = fraction; k.render(); } };
     },
 
     // ---- early-life adversity: a storm passes over a young plant --------------------------------------
@@ -610,7 +654,7 @@
       k.loop(state, { clock: 1, duration: 1.1, ease: 'none', yoyo: false });
       k.render();
       return {
-        hint: 'Tap: a storm passes over a young plant.',
+        hint: 'Tap to bring the storm.',
         tap: () => {
           if (busy) return;
           busy = true;
@@ -635,7 +679,7 @@
       const ring = k.ink('circle', { cx: 160, cy: 104, stroke: C.coral });
       k.ink('path', { d: 'M176 122 Q198 124 205 148', 'stroke-width': 2.5 });
       const little = k.g();
-      k.marble(20, 'paper', little);
+      k.ink('path', { d: 'M-14 -8q-5-15 8-19 12-3 16 6l1 7 6 1q8 6 6 17-5 17-20 19-14 1-20-11 5-3 12 3 10 5 14-1l-6-4-6-3 2-5q4-2 9 2l-1-6Q-10 3-14-8Z', fill: C.paper }, little);
       k.ink('path', { d: 'M-9 -3 Q-5 2 -1 -3', 'stroke-width': 2 }, little);
       const germs = [-152, -98, -38, 24, 156].map((degrees) => {
         const group = k.g();
@@ -660,7 +704,7 @@
       k.loop(state, { clock: 1, duration: 12, ease: 'none', yoyo: false });
       k.render();
       return {
-        hint: 'Tap: an infection knocks from outside.',
+        hint: 'Tap an outside signal.',
         tap: (x, y) => {
           active = germs.reduce((best, germ, i) => { const [gx, gy] = place(germ, i); const [bx, by] = place(germs[best], best); return Math.hypot(gx - x, gy - y) < Math.hypot(bx - x, by - y) ? i : best; }, 0);
           k.tween(state, { dart: 1, duration: 0.3, ease: 'power2.in', onComplete: () => {
@@ -689,7 +733,7 @@
         k.ink('line', { x1: ageX(age), y1: 160, x2: ageX(age), y2: 172, 'stroke-width': 2 });
         return k.label(ageX(age), 186, String(age));
       });
-      const marker = k.marble(9, 'coral');
+      const marker = k.pebble(9, 'coral');
       k.render = () => {
         number.textContent = `${state.share.toFixed(1)} %`;
         const filled = Math.round(state.share / 2.5);         // one dot = 2.5 %
@@ -705,7 +749,7 @@
       const nearest = (age) => DATA.reduce((best, entry, i) => (Math.abs(entry[0] - age) < Math.abs(DATA[best][0] - age) ? i : best), 0);
       go(0);
       return {
-        hint: 'Tap or drag to an age: 14, 18 or 25.',
+        hint: 'Choose age 14, 18 or 25.',
         points: DATA.map(([age]) => [ageX(age), 150]),
         tap: (x) => go(nearest(((x - 40) / 250) * 40)),
         slide: (fraction) => { const i = nearest(fraction * 40); if (i !== index) go(i); },
@@ -722,9 +766,9 @@
       const floor = [];
       [[158, 5], [146, 4], [134, 3], [122, 2]].forEach(([y, n]) => { for (let i = 0; i < n; i += 1) floor.push([160 + (i - (n - 1) / 2) * 14, y]); });
       const ceiling = floor.map(([x, y]) => [W - x, H - y]).reverse();           // the same pile, in the top bulb, nearest the neck first
-      const grains = ceiling.map(([x, y]) => ({ x, y, group: k.marble(6.5, 'sun', glass) }));
-      k.ink('rect', { x: 104, y: 22, width: 112, height: 10, rx: 5, fill: C.plum }, glass);
-      k.ink('rect', { x: 104, y: 168, width: 112, height: 10, rx: 5, fill: C.plum }, glass);
+      const grains = ceiling.map(([x, y]) => ({ x, y, group: k.pebble(6.5, 'sun', glass) }));
+      k.ink('path', { d: 'M104 21l112 2-4 9-103-1z', fill: C.sun }, glass);
+      k.ink('path', { d: 'M108 169l104-2 4 11-112 1z', fill: C.sun }, glass);
       k.render = () => {
         glass.setAttribute('transform', `rotate(${state.turn.toFixed(1)} 160 100)`);
         grains.forEach((grain) => k.put(grain.group, grain.x, grain.y));
@@ -739,7 +783,7 @@
       k.render();
       k.later(0.4, run);
       return {
-        hint: 'Tap: turn the hourglass over.',
+        hint: 'Tap to turn the glass.',
         tap: () => {
           fall += 1;                                          // a tap while the sand is falling: it all lands at once, then the glass turns
           grains.forEach((grain, n) => { if (k.gsap) k.gsap.killTweensOf(grain); grain.x = floor[n][0]; grain.y = floor[n][1]; });
@@ -769,7 +813,7 @@
       k.ink('circle', { r: 6, 'stroke-width': 2, fill: C.coral }, icons[0]);
       k.ink('path', { d: 'M4 -12 A12 12 0 1 0 4 12 A16 16 0 0 1 4 -12 Z', 'stroke-width': 2.5, fill: C.sun }, icons[1]);   // a moon
       k.ink('path', { d: 'M-18 -4 L-9 -4 M-20 3 L-11 3', 'stroke-width': 2 }, icons[2]);                      // a marble on the move
-      k.marble(8, 'lilac', icons[2]);
+      k.ink('path', { d: 'M-7 6l4-13 6 1 1 7 8 3q4 5-4 5l-16 1z', fill: C.lilac }, icons[2]);
       k.ink('path', { d: 'M-9 -10 L9 -10 L6 10 L-6 10 Z', 'stroke-width': 2.5, fill: C.sky }, icons[3]);         // a glass
       const hand = k.g();
       k.ink('line', { x1: 0, y1: 0, x2: 0, y2: -30, 'stroke-width': 4 }, hand);
@@ -782,7 +826,7 @@
       };
       k.render();
       return {
-        hint: 'Tap: go around the day.',
+        hint: 'Tap through the day.',
         tap: () => {
           turn += 1;
           caption.textContent = names[turn % 4];
@@ -815,7 +859,7 @@
         caption.textContent = words[served];
       };
       serve(); serve();
-      return { hint: 'Tap: fill the plate.', tap: serve };
+      return { hint: 'Tap to serve a dish.', tap: serve };
     },
 
     // ---- sleep: night, day ----------------------------------------------------------------------------------
@@ -832,8 +876,9 @@
       k.ink('rect', { x: 96, y: 18, width: 128, height: 112, rx: 14 });
       k.ink('path', { d: 'M160 18 L160 130 M96 74 L224 74', 'stroke-width': 2.5 });
       k.ink('ellipse', { cx: 160, cy: 174, rx: 64, ry: 14, fill: C.white });
-      k.marble(18, 'paper', k.g(undefined, { transform: 'translate(150 158)' }));
-      const closed = k.ink('path', { d: 'M141 156 Q145 161 149 156 M153 156 Q157 161 161 156', 'stroke-width': 2 });
+      k.ink('path', { d: 'M121 167q2-9 10-14 2-16 16-18 15-3 21 9l2 13-4 9 16 5-49 4z', fill: C.paper });
+      k.node('path', { d: 'M132 153q2-15 16-15l11 1 6 6-13-2-7 4-6-1-2 8z', fill: C.ink });
+      const closed = k.ink('path', { d: 'M141 156 Q145 161 149 156 M153 156 Q157 161 161 156', 'stroke-width': 2, stroke: C.ink });
       const open = k.g();
       k.node('circle', { cx: 145, cy: 156, r: 2.4, fill: C.ink }, open);
       k.node('circle', { cx: 157, cy: 156, r: 2.4, fill: C.ink }, open);
@@ -855,7 +900,7 @@
       };
       k.loop(state, { clock: 1, duration: 3, ease: 'none', yoyo: false });
       k.render();
-      return { hint: 'Tap: night, day.', tap: () => k.tween(state, { night: state.night > 0.5 ? 0 : 1, duration: 0.9, ease: 'power2.inOut' }) };
+      return { hint: 'Tap for night or day.', tap: () => k.tween(state, { night: state.night > 0.5 ? 0 : 1, duration: 0.9, ease: 'power2.inOut' }) };
     },
 
     // ---- physical activity: keep it moving ------------------------------------------------------------------
@@ -865,7 +910,9 @@
       let last = 0;
       k.ink('line', { x1: 40, y1: 176, x2: 280, y2: 176 });
       const shadow = k.node('ellipse', { cx: 160, cy: 177, ry: 4, fill: C.ink });
-      const ball = k.marble(20, 'lilac');
+      const ball = k.g();
+      k.ink('path', { d: 'M-14 20l5-12-5-5 6-12 8-7 8 3 7 7 9-4 2 4-11 8-9-5-4 7 10 4-2 7-11-2-7-6-3 15z', fill: C.blush }, ball);
+      k.ink('path', { d: 'M2-16q-4-9 3-12 6-3 9 3l-1 6-5 5z', fill: C.paper }, ball);
       const lines = k.ink('path', { d: 'M122 150 L104 150 M118 160 L96 160 M122 170 L106 170', 'stroke-width': 2.5 });
       k.render = () => {
         k.put(ball, 160, 156 - state.height, 0, 1 + 0.22 * state.squash, 1 - 0.22 * state.squash);
@@ -876,7 +923,7 @@
       };
       k.render();
       return {
-        hint: 'Tap, and tap again: keep it moving.',
+        hint: 'Tap to jump again.',
         tap: () => {
           const now = performance.now();
           energy = Math.min(1, energy * Math.exp(-(now - last) / 1500) + 0.34);     // quick taps build up, pauses let it fade
@@ -897,7 +944,7 @@
         const x = 72 + i * 44;
         k.ink('circle', { cx: x, cy: 62, r: 19, 'stroke-width': 2, 'stroke-dasharray': '3 5', opacity: 0.5 });
         const leaf = k.g();
-        k.ink('path', { d: 'M0 17 Q-15 2 0 -19 Q15 2 0 17 Z', 'stroke-width': 2.5, fill: C.jade }, leaf);
+        k.ink('path', { d: 'M0 17l-3-7-8-4-6-11 11 8-5-13 8 8 3-19 4 18 7-9-4 14 10-7-7 10-8 5z', 'stroke-width': 2.5, fill: C.jade }, leaf);
         k.ink('line', { x1: 0, y1: 17, x2: 0, y2: -8, 'stroke-width': 2 }, leaf);
         leaves.push({ leaf, x });
       }
@@ -913,7 +960,7 @@
         low.setAttribute('opacity', (1 - 0.6 * state.dose).toFixed(3));
       };
       k.render();
-      return { hint: 'Tap: from no cannabis to the heaviest use.', tap: () => { heavy = !heavy; k.tween(state, { dose: heavy ? 1 : 0, duration: 0.9, ease: 'power2.inOut' }); } };
+      return { hint: 'Tap to compare use levels.', tap: () => { heavy = !heavy; k.tween(state, { dose: heavy ? 1 : 0, duration: 0.9, ease: 'power2.inOut' }); } };
     },
   };
 

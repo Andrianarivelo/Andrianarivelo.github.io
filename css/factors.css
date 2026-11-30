@@ -23,17 +23,25 @@
   --sec-bg: var(--deep); --sec-fg: var(--paper);
 }
 .factors {
-  display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-areas: "head cards" "tree cards";
-  grid-template-rows: auto 1fr;        /* the tall panel must not stretch the first row: the mobile stays right under the text */
-  gap: 2rem clamp(1.5rem, 3.5vw, 4rem); align-items: start;
-  padding: calc(var(--bar-h) + 6vh) var(--pad) 10vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.53fr) minmax(0, 1fr);
+  grid-template-areas: "head head" "tree cards";
+  gap: clamp(2rem, 3.5vw, 4rem) clamp(2rem, 4vw, 5rem);
+  align-items: start;
+  padding: calc(var(--bar-h) + 4vh) var(--pad) clamp(4rem, 8vh, 7rem);
 }
-.factors__head { grid-area: head; display: grid; gap: 0.9rem; max-width: 42rem; }
-.factors__head .kicker { margin-bottom: 0; }
-.factors__title { font-family: var(--f-display); font-size: clamp(2.1rem, 4.4vw, 4.4rem); font-weight: 560; line-height: 0.98; letter-spacing: -0.03em; font-variation-settings: "SOFT" 100, "WONK" 1; }
-/* the lede is set in the display serif, large: it is read first, so it must be the easiest thing to read */
-.factors__lede { font-family: var(--f-display); font-size: clamp(1.3rem, 1.75vw, 1.8rem); font-weight: 420; line-height: 1.2; letter-spacing: -0.012em; font-variation-settings: "SOFT" 100; max-width: 31rem; text-wrap: balance; }
-.factors__lede em { white-space: nowrap; font-style: italic; font-variation-settings: "SOFT" 100, "WONK" 1; text-decoration: underline wavy var(--sun); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.factors__head {
+  grid-area: head;
+  display: grid;
+  grid-template-columns: minmax(0, 1.53fr) minmax(0, 1fr);
+  column-gap: clamp(2rem, 4vw, 5rem);
+  row-gap: .7rem;
+  align-items: end;
+}
+.factors__head .kicker { grid-column: 1 / -1; margin: 0; }
+.factors__title { font: 550 clamp(2.7rem, 4.9vw, 5.3rem)/.98 var(--f-display);
+  letter-spacing: -.05em; text-wrap: balance; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.factors__lede { font: 440 clamp(1.05rem, 1.45vw, 1.35rem)/1.35 var(--f-body); max-width: 32ch; text-wrap: pretty; }
 /* ---------- 2. the mobile: root, rod, threads, beads ------------------------------------ */
 .factors__tree { grid-area: tree; position: relative; }
 .factors__families { list-style: none; margin: 0.9rem 0 0; padding: 1.5rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem 0.6rem; border-top: 2px solid currentColor; }
@@ -106,50 +114,33 @@
 }
 
 /* ---------- 3. the panel: stage (drawing) and cards ------------------------------------------ */
-.factors__cards { grid-area: cards; display: grid; gap: 0.9rem; }
-.factors__panel { display: grid; }
-.factors__deck { display: grid; gap: 1rem; }
-/* the stage: one drawing at a time, always the same shape, so that the page never changes height */
-.factors__stage { position: relative; background: #ecdfc4; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; transition: background-color 0.4s; }
+.factors__cards { grid-area: cards; display: grid; align-self: center; gap: .85rem; min-width: 0; }
+.factors__panel, .factors__deck { display: grid; min-width: 0; }
+.factors__stage { position: relative; color: var(--paper); cursor: pointer; touch-action: pan-y; user-select: none; }
 .factors__stage[hidden] { display: none; }
-.factors__stage[data-family="genetics"] { background: #ffe9a6; }
-.factors__stage[data-family="environment"] { background: #c4eee2; }
-.factors__stage[data-family="development"] { background: #ffd6cc; }
-.factors__stage[data-family="lifestyle"] { background: #e4dcff; }
-.factors__stage svg { display: block; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; }
-.factors__stage:focus-visible { outline: 3px solid var(--sun); outline-offset: -3px; }
-/* room for two lines, whatever the drawing: a hint must never change the height of the page */
-.factors__hint { box-sizing: border-box; min-height: calc(2 * 1.35em + 0.6rem); padding: 0 1.1rem 0.6rem; text-transform: none; font-size: 0.72rem; line-height: 1.35; color: var(--ink); opacity: 0.8; }
-html.motion .factors__stage svg.is-in { animation: factor-in 0.5s var(--ease) both; }
-@keyframes factor-in { from { opacity: 0; transform: scale(0.9) rotate(-2.5deg); } to { opacity: 1; transform: none; } }
+.factors__stage > svg { display: block; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; }
+.factors__stage:focus-visible { outline: 2px solid var(--tint-genetics); outline-offset: 4px; }
+.factors__hint { padding: .5rem 0 1rem; text-align: center; text-transform: none; font-size: .82rem; line-height: 1.4; color: #e3dcff; }
+html.motion .factors__stage > svg.is-in { animation: ink-arrives .45s var(--ease) both; }
+@keyframes ink-arrives { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-.factor { display: grid; gap: 0.6rem; align-content: start; padding: clamp(1.1rem, 1.8vw, 1.7rem); border-radius: var(--radius); background: var(--paper); color: var(--ink); }
-.factor__family { display: flex; align-items: center; gap: 0.45rem; opacity: 0.8; }
-.factor__family::before { content: ""; flex: none; width: 0.85rem; height: 0.85rem; border-radius: 50%; background: center / contain no-repeat; }
-.factor__name { font-family: var(--f-display); font-size: clamp(1.5rem, 2.2vw, 2.15rem); font-weight: 560; line-height: 1; letter-spacing: -0.02em; }
-.factor__tag { font-family: var(--f-display); font-style: italic; font-size: 1.12rem; line-height: 1.1; color: #c8361c; }
-.factor__number { display: grid; gap: 0.25rem; margin-top: 0.1rem; }
-.factor__number b { font-family: var(--f-display); font-size: clamp(2.6rem, 4.4vw, 4.1rem); font-weight: 560; line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-.factor__number b.is-word { font-style: italic; font-size: clamp(2.1rem, 3.4vw, 3.1rem); letter-spacing: -0.03em; }
-.factor__number span { text-transform: none; opacity: 0.8; }
-.factor__text { font-size: 0.98rem; line-height: 1.42; }
-.factor__catch { padding-left: 0.8rem; border-left: 3px solid var(--coral); font-size: 0.92rem; line-height: 1.4; }
-.factor__catch span { display: block; color: #c8361c; }
-.factor__ref { text-transform: none; }
-.factor__ref a { color: inherit; }
+.factor { display: grid; align-content: start; gap: .6rem; padding: 1rem 0 0;
+  border-top: 1px solid #ffffff50; color: var(--paper); }
+.factor__name { font: 530 clamp(1.65rem, 2.55vw, 2.85rem)/1.02 var(--f-display); letter-spacing: -.035em; text-wrap: balance; }
+.factor__text { max-width: 52ch; font: 430 clamp(1rem, 1.15vw, 1.2rem)/1.43 var(--f-body); }
+.factor__ref { font-size: .81rem; text-transform: none; color: #e0daf9; line-height: 1.4; }
+.factor__ref a { text-decoration-thickness: 1px; text-underline-offset: .21em; }
 .factors__nav { display: none; }
-
-/* with JavaScript: one card at a time, under its drawing, in one paper panel. All the cards
-   share one cell of the grid, so the tallest one sets the height and the page below never
-   moves when another node is picked. */
-html.js .factors__panel { border-radius: var(--radius); overflow: hidden; background: var(--paper); color: var(--ink); }
-html.js .factors__deck { gap: 0; }
-html.js .factor { grid-area: 1 / 1; visibility: hidden; border-radius: 0; background: none; }
-html.js .factor.is-current { visibility: visible; }
-html.js .factors__nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; text-transform: none; }
-.factors__nav button { width: 2.9rem; height: 2.9rem; border: 1.5px solid currentColor; border-radius: 50%; font-size: 1.2rem; line-height: 1; transition: background-color 0.2s, color 0.2s, transform 0.15s; }
+/* All captions share a grid cell so the controls stay still between selections. */
+.is-live .factor { grid-area: 1 / 1; visibility: hidden; }
+.is-live .factor.is-current { visibility: visible; }
+.is-live .factors__nav { display: flex; align-items: center; justify-content: flex-end; gap: .75rem; }
+.factors__nav button { width: 2.75rem; height: 2.75rem; border: 1px solid #ffffff75; border-radius: 50%;
+  font-size: 1.2rem; transition: background-color .18s, color .18s; }
 .factors__nav button:hover { background: var(--paper); color: var(--deep); }
-.factors__nav button:active { transform: scale(0.92); }
+.factors__nav [data-factors-count] { font-variant-numeric: tabular-nums; min-width: 4.3em; text-align: center; }
+.factors__nav .factors__return { display: none; }
+
 /* without JavaScript: every card, as a list under the tree */
 html.no-js .factors { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "tree" "cards"; }
 html.no-js .factors__deck { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
@@ -161,15 +152,19 @@ html.no-js .factor { scroll-margin-top: calc(var(--bar-h) + 1rem); }
 @media (min-width: 1150px) {
   .family__leaves .bead { font-size: 0.94rem; padding-right: 0.55rem; }
 }
-@media (min-width: 1150px) and (min-height: 560px) {
-  .factors__tree { position: sticky; top: calc(var(--bar-h) + 0.8rem); }
+@media (min-width: 1150px) {
+  .factors__tree { align-self: center; }
 }
 
 /* ---------- 4. medium and small screens ---------------------------------------------------- */
 /* below 1150 px the four threads need the whole width: the panel goes under the mobile */
 @media (max-width: 1149px) {
   .factors { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "tree" "cards"; padding: calc(var(--bar-h) + 4vh) var(--pad) 10vh; gap: 1.6rem; }
-  .factors__cards { max-width: 34rem; width: 100%; justify-self: center; }
+  .factors__head { grid-template-columns: 1fr; }
+  .factors__lede { max-width: 45ch; }
+  .factors__nav .factors__return { display: inline-block; order: -1; width: auto; margin-right: auto;
+    border: 0; border-radius: 0; text-decoration: underline; text-underline-offset: .2em; font: inherit; }
+  .factors__cards { max-width: 36rem; width: 100%; justify-self: center; }
   .family__name { font-size: clamp(1.25rem, 2.6vw, 1.7rem); }
 }
 /* on a phone: two threads per row. The rod would not reach the second row, so each thread stands on its own */

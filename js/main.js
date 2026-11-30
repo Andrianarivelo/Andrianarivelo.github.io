@@ -613,18 +613,16 @@
     ScrollTrigger.create({ trigger: '.board', start: 'top 70%', once: true, onEnter: () => toy.drop(CONFIG.toy.autoDrop) });
   }
 
-  // ---- 02 (to know more): the threads drop from the rod, then sway gently while they are on screen -------------
+  // The canopy appears from its roots. The labels stay still once they can be picked.
   function sceneFactors() {
     const section = $('.factors');
     if (!section) return;
     reveals(section);
-    const threads = $$('.family', section);
-    const once = { trigger: $('.factors__tree', section), start: 'top 80%', once: true };
-    gsap.from(threads, { y: -46, autoAlpha: 0, duration: 0.9, ease: 'bounce.out', stagger: 0.12, scrollTrigger: once });
-    gsap.from($$('.bead', section), { scale: 0.5, autoAlpha: 0, duration: 0.45, ease: 'back.out(2)', stagger: 0.035, delay: 0.3, scrollTrigger: once });
-    // a hanging mobile is never quite still (transforms only: the layout does not move)
-    const sway = threads.map((thread, index) => gsap.fromTo(thread, { rotation: -0.8 }, { rotation: 0.8, duration: 2.7 + index * 0.45, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true }));
-    ScrollTrigger.create({ trigger: section, start: 'top bottom', end: 'bottom top', onToggle: (self) => sway.forEach((tween) => (self.isActive ? tween.play() : tween.pause())) });
+    const tree = $('.factors__tree', section);
+    gsap.from(tree, {
+      clipPath: 'inset(100% -1rem -1rem -1rem)', duration: 1.05, ease: 'power2.out',
+      clearProps: 'clipPath', scrollTrigger: { trigger: tree, start: 'top 88%', once: true },
+    });
   }
 
   // ---- 03 scales: horizontal journey on desktop, simple stack on mobile ------------------------------------------
