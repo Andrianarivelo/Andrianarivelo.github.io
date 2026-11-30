@@ -16,10 +16,10 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/main.css?v=24">
-  <link rel="stylesheet" href="./css/visit.css?v=24">
-  <link rel="stylesheet" href="./css/guide.css?v=24">
-  <link rel="stylesheet" href="./css/factors.css?v=24">
+  <link rel="stylesheet" href="./css/main.css?v=25">
+  <link rel="stylesheet" href="./css/visit.css?v=25">
+  <link rel="stylesheet" href="./css/guide.css?v=25">
+  <link rel="stylesheet" href="./css/factors.css?v=25">
   <!-- flag JavaScript support before first paint (the page is fully readable without it) -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
@@ -55,7 +55,7 @@
     <ol class="index__list">
       <li><a href="#question"><span class="mono">01</span>The question</a></li>
       <li><a href="#model"><span class="mono">02</span>A toy model</a></li>
-      <li><a href="#factors"><span class="mono">02+</span>To know more</a></li>
+      <li><a href="#factors"><span class="mono">02+</span>Vulnerability factors</a></li>
       <li><a href="#approach"><span class="mono">03</span>Where I look</a></li>
       <li><a href="#guide"><span class="mono">03+</span>Field guide</a></li>
       <li><a href="#path"><span class="mono">04</span>The path</a></li>
@@ -173,48 +173,49 @@
       </div>
     </section>
 
-    <!-- factors:start  ====================== 02 TO KNOW MORE (the factors, one bead each) ======================
-         The four families and fourteen factors are the author's own tree. Each card rests on one reference
-         (see SOURCES.md). tools/scan.sh treats this block separately. -->
-    <section class="factors chapter" id="factors" data-bg="#2433a6" data-fg="#f6efe2" data-label="02 / to know more">
+    <!-- factors:start  ====================== 02 VULNERABILITY FACTORS (a mobile: every node can be picked) ======================
+         The four families and their factors are the author's own tree. Each factor card rests on one reference
+         (see SOURCES.md). The drawings are in js/factor-scenes.js. tools/scan.sh treats this block separately. -->
+    <section class="factors chapter" id="factors" data-bg="#2433a6" data-fg="#f6efe2" data-label="02 / vulnerability factors">
       <div class="factors__head">
-        <p class="kicker mono">02 / to know more</p>
-        <h2 class="factors__title" data-reveal>What are the pegs made of?</h2>
-        <p class="factors__lede" data-reveal>For the curious. Research sorts the influences on psychiatric vulnerability into four families. Pick a bead: one solid study, the number it found, and the catch.</p>
+        <p class="kicker mono">02 / vulnerability factors</p>
+        <h2 class="factors__title" data-reveal>Every peg has a name.</h2>
+        <p class="factors__lede" data-reveal>Research sorts the influences on psychiatric vulnerability into four families. Pick any marble of this mobile: a drawing to play with, one solid study, the figure it found, and the catch.</p>
         <p class="factors__note mono" data-reveal>Each figure comes from one study of one disorder, in its own unit. They are examples, not a comparison, and none of them predicts anything about one person.</p>
       </div>
 
       <div class="factors__tree" data-factors>
-        <p class="factors__root mono">psychiatric vulnerability</p>
+        <a class="bead bead--root" href="#factor-vulnerability" data-factor="vulnerability">psychiatric vulnerability</a>
         <ul class="factors__families">
           <li class="family family--genetics">
-            <h3 class="family__name">Genetics</h3>
+            <h3 class="family__name"><a class="bead bead--family" href="#factor-genetics" data-factor="genetics">Genetics</a></h3>
             <ul class="family__leaves">
               <li><a class="bead" href="#factor-heredity" data-factor="heredity">Heredity</a></li>
               <li><a class="bead" href="#factor-mutations" data-factor="mutations">Mutations</a></li>
+              <li><a class="bead" href="#factor-epigenetics" data-factor="epigenetics">Epigenetics</a></li>
             </ul>
           </li>
           <li class="family family--environment">
-            <h3 class="family__name">Environment</h3>
+            <h3 class="family__name"><a class="bead bead--family" href="#factor-environment" data-factor="environment">Environment</a></h3>
             <ul class="family__leaves">
-              <li><a class="bead" href="#factor-social-environment" data-factor="social-environment">Social environment</a></li>
+              <li><a class="bead" href="#factor-people" data-factor="people">Social environment</a></li>
               <li><a class="bead" href="#factor-socioeconomic" data-factor="socioeconomic">Socioeconomic conditions</a></li>
               <li><a class="bead" href="#factor-pollution" data-factor="pollution">Pollution</a></li>
-              <li><a class="bead" href="#factor-stress" data-factor="stress">Stress</a></li>
+              <li><a class="bead" href="#factor-life-events" data-factor="life-events">Stress</a></li>
               <li><a class="bead bead--ghost" href="#factor-early-life" data-factor="early-life"><span>Early-life adversity<small>shared with development</small></span></a></li>
             </ul>
           </li>
           <li class="family family--development">
-            <h3 class="family__name">Development</h3>
+            <h3 class="family__name"><a class="bead bead--family" href="#factor-development" data-factor="development">Development</a></h3>
             <ul class="family__leaves">
               <li><a class="bead" href="#factor-early-life" data-factor="early-life">Early-life adversity</a></li>
               <li><a class="bead" href="#factor-prenatal" data-factor="prenatal">Prenatal environment</a></li>
-              <li><a class="bead" href="#factor-adolescence" data-factor="adolescence">Adolescence</a></li>
+              <li><a class="bead" href="#factor-teens" data-factor="teens">Adolescence</a></li>
               <li><a class="bead" href="#factor-aging" data-factor="aging">Aging</a></li>
             </ul>
           </li>
           <li class="family family--lifestyle">
-            <h3 class="family__name">Lifestyle</h3>
+            <h3 class="family__name"><a class="bead bead--family" href="#factor-lifestyle" data-factor="lifestyle">Lifestyle</a></h3>
             <ul class="family__leaves">
               <li><a class="bead" href="#factor-nutrition" data-factor="nutrition">Nutrition</a></li>
               <li><a class="bead" href="#factor-sleep" data-factor="sleep">Sleep</a></li>
@@ -226,138 +227,194 @@
       </div>
 
       <div class="factors__cards">
-        <div class="factors__deck" aria-live="polite">
-          <article class="factor" id="factor-heredity" data-card="heredity" data-family="genetics">
-            <p class="factor__family mono">Genetics</p>
-            <h3 class="factor__name">Heredity</h3>
-            <p class="factor__tag">What runs in families.</p>
-            <p class="factor__number"><b data-figure="81" data-decimals="0" data-suffix=" %">81 %</b><span class="mono">heritability of the liability to schizophrenia, pooled from 12 twin studies</span></p>
-            <p class="factor__text">Twins let researchers split liability into an inherited part and an environmental part. Pooled over twelve studies, most of the liability to schizophrenia follows the genes, and a part shared by siblings who grow up together is there too (11 %).</p>
-            <p class="factor__catch"><span class="mono">the catch</span>Heritability describes a population, not a person, and it does not say which genes are involved.</p>
-            <p class="factor__ref mono"><a href="https://doi.org/10.1001/archpsyc.60.12.1187" target="_blank" rel="noopener">Sullivan, Kendler &amp; Neale, 2003</a></p>
-          </article>
-          <article class="factor" id="factor-mutations" data-card="mutations" data-family="genetics">
-            <p class="factor__family mono">Genetics</p>
-            <h3 class="factor__name">Mutations</h3>
-            <p class="factor__tag">Missing or doubled stretches of DNA.</p>
-            <p class="factor__number"><b data-figure="8" data-decimals="0" data-suffix="">8</b><span class="mono">regions of the genome where a deleted or duplicated stretch is firmly tied to schizophrenia (21,094 patients, 20,227 controls)</span></p>
-            <p class="factor__text">One kind of mutation removes or repeats a whole stretch of DNA. Comparing more than 41,000 genomes, this study found such copy number variants a little more often in patients, and more often in genes of the synapse.</p>
-            <p class="factor__catch"><span class="mono">the catch</span>Taken together, the excess in patients is small: an odds ratio of 1.11.</p>
-            <p class="factor__ref mono"><a href="https://doi.org/10.1038/ng.3725" target="_blank" rel="noopener">Marshall et al., 2017</a></p>
-          </article>
-          <article class="factor" id="factor-social-environment" data-card="social-environment" data-family="environment">
-            <p class="factor__family mono">Environment</p>
-            <h3 class="factor__name">Social environment</h3>
-            <p class="factor__tag">Where, and among whom, one lives.</p>
-            <p class="factor__number"><b data-figure="2.7" data-decimals="1" data-suffix="×">2.7×</b><span class="mono">relative risk of schizophrenia in first-generation migrants (40 estimates pooled)</span></p>
-            <p class="factor__text">Migration is one of the best documented examples. The risk is raised in people who migrated and in their children too (relative risk 4.5). For the authors, the pattern across groups points to a role of adversity in everyday life.</p>
-            <p class="factor__catch"><span class="mono">the catch</span>The studies differ a lot from one another (significant heterogeneity), and a relative risk says nothing about any one person.</p>
-            <p class="factor__ref mono"><a href="https://doi.org/10.1176/appi.ajp.162.1.12" target="_blank" rel="noopener">Cantor-Graae &amp; Selten, 2005</a></p>
-          </article>
-          <article class="factor" id="factor-socioeconomic" data-card="socioeconomic" data-family="environment">
-            <p class="factor__family mono">Environment</p>
-            <h3 class="factor__name">Socioeconomic conditions</h3>
-            <p class="factor__tag">Money and mind, in both directions.</p>
-            <p class="factor__number"><b class="is-word">both ways</b><span class="mono">a review: no single number</span></p>
-            <p class="factor__text">People who live in poverty are disproportionately affected by depression and anxiety. The evidence gathered here runs in both directions: losing income harms mental health, and mental illness reduces employment and income. Cash transfers improve mental health.</p>
-            <p class="factor__catch"><span class="mono">the catch</span>How these effects come about is the open question: the mechanisms are still poorly understood.</p>
-            <p class="factor__ref mono"><a href="https://doi.org/10.1126/science.aay0214" target="_blank" rel="noopener">Ridley, Rao, Schilbach &amp; Patel, 2020</a></p>
-          </article>
-          <article class="factor" id="factor-pollution" data-card="pollution" data-family="environment">
-            <p class="factor__family mono">Environment</p>
-            <h3 class="factor__name">Pollution</h3>
-            <p class="factor__tag">The air of cities.</p>
-            <p class="factor__number"><b data-figure="1.71" data-decimals="2" data-suffix="×">1.71×</b><span class="mono">odds of psychotic experiences in the teenagers most exposed to nitrogen dioxide (top quarter of 2,063 British adolescents)</span></p>
-            <p class="factor__text">Growing up in a city is a well-established risk factor for psychosis. In this cohort followed from birth to 18, nitrogen oxides statistically explained 60 % of the link between city life and psychotic experiences.</p>
-            <p class="factor__catch"><span class="mono">the catch</span>One cohort, and an association. Psychotic experiences such as hearing voices are not an illness: 30 % of these teenagers reported at least one.</p>
-            <p class="factor__ref mono"><a href="https://doi.org/10.1001/jamapsychiatry.2019.0056" target="_blank" rel="noopener">Newbury et al., 2019</a></p>
-          </article>
-          <article class="factor" id="factor-stress" data-card="stress" data-family="environment">
-            <p class="factor__family mono">Environment</p>
-            <h3 class="factor__name">Stress</h3>
-            <p class="factor__tag">When life hits.</p>
-            <p class="factor__number"><b data-figure="5.64" data-decimals="2" data-suffix="×">5.64×</b><span class="mono">odds that a major depression starts in the month of a stressful life event (female twins, 316 onsets)</span></p>
-            <p class="factor__text">Comparing twins sharpens the question of cause. Within identical pairs, who share their genes, the odds ratio is still 3.58: the events themselves matter.</p>
-            <p class="factor__catch"><span class="mono">the catch</span>About one third of the association is not causal. People prone to depression also find themselves more often in high-risk situations.</p>
-            <p class="factor__ref mono"><a href="https://doi.org/10.1176/ajp.156.6.837" target="_blank" rel="noopener">Kendler, Karkowski &amp; Prescott, 1999</a></p>
-          </article>
-          <article class="factor" id="factor-early-life" data-card="early-life" data-family="development">
-            <p class="factor__family mono">Development · also Environment</p>
-            <h3 class="factor__name">Early-life adversity</h3>
-            <p class="factor__tag">Childhood, when it goes wrong.</p>
-            <p class="factor__number"><b data-figure="2.78" data-decimals="2" data-suffix="×">2.78×</b><span class="mono">odds of psychosis after childhood adversity (36 studies pooled)</span></p>
-            <p class="factor__text">Abuse, neglect, bullying, the death of a parent. The association shows up in every study design, including those that followed children forward in time. The authors estimate a population attributable risk of 33 %.</p>
-            <p class="factor__catch"><span class="mono">the catch</span>These are observational studies: they show an association and cannot, by themselves, prove a cause.</p>
-            <p class="factor__ref mono"><a href="https://doi.org/10.1093/schbul/sbs050" target="_blank" rel="noopener">Varese et al., 2012</a></p>
-          </article>
-          <article class="factor" id="factor-prenatal" data-card="prenatal" data-family="development">
-            <p class="factor__family mono">Development</p>
-            <h3 class="factor__name">Prenatal environment</h3>
-            <p class="factor__tag">Before the first breath.</p>
-            <p class="factor__number"><b class="is-word">in utero</b><span class="mono">a review: no single number</span></p>
-            <p class="factor__text">Infections during pregnancy have been linked to a higher risk of schizophrenia in the child, years later. The field moved from counting cases after epidemics to biomarkers measured in individual pregnancies, which point to specific infections.</p>
-            <p class="factor__catch"><span class="mono">the catch</span>How an infection in the womb changes the developing brain is still being worked out.</p>
-            <p class="factor__ref mono"><a href="https://doi.org/10.1176/appi.ajp.2009.09030361" target="_blank" rel="noopener">Brown &amp; Derkits, 2010</a></p>
-          </article>
-          <article class="factor" id="factor-adolescence" data-card="adolescence" data-family="development">
-            <p class="factor__family mono">Development</p>
-            <h3 class="factor__name">Adolescence</h3>
-            <p class="factor__tag">The age when most of it begins.</p>
-            <p class="factor__number"><b data-figure="14.5" data-decimals="1" data-suffix="">14.5</b><span class="mono">years: the peak age at onset of mental disorders worldwide (192 studies, 708,561 people)</span></p>
-            <p class="factor__text">By the age of 25, 62.5 % of mental disorders have already begun. Substance use disorders and schizophrenia-spectrum disorders peak a little later, around 20.</p>
-            <p class="factor__catch"><span class="mono">the catch</span>An age of onset is a calendar, not a cause: it says when illness tends to appear, not why.</p>
-            <p class="factor__ref mono"><a href="https://doi.org/10.1038/s41380-021-01161-7" target="_blank" rel="noopener">Solmi et al., 2022</a></p>
-          </article>
-          <article class="factor" id="factor-aging" data-card="aging" data-family="development">
-            <p class="factor__family mono">Development</p>
-            <h3 class="factor__name">Aging</h3>
-            <p class="factor__tag">The late chapters.</p>
-            <p class="factor__number"><b class="is-word">late life</b><span class="mono">a review: no single number</span></p>
-            <p class="factor__text">In older people, depression mainly affects those who live with a chronic illness or with cognitive impairment. Vascular, inflammatory, endocrine and immune changes wear down the circuits of mood, and bereavement, disability and impoverishment add their weight.</p>
-            <p class="factor__catch"><span class="mono">the catch</span>Age itself is hard to tell apart from the diseases and the losses that travel with it.</p>
-            <p class="factor__ref mono"><a href="https://doi.org/10.1016/S0140-6736(05)66665-2" target="_blank" rel="noopener">Alexopoulos, 2005</a></p>
-          </article>
-          <article class="factor" id="factor-nutrition" data-card="nutrition" data-family="lifestyle">
-            <p class="factor__family mono">Lifestyle</p>
-            <h3 class="factor__name">Nutrition</h3>
-            <p class="factor__tag">What is on the plate.</p>
-            <p class="factor__number"><b data-figure="0.67" data-decimals="2" data-suffix="×">0.67×</b><span class="mono">relative risk of depression with the highest versus the lowest adherence to a Mediterranean diet (4 longitudinal studies)</span></p>
-            <p class="factor__text">Below 1 means protection. Across 41 studies, a healthy diet goes with less depression, and diets scored as less inflammatory show the same trend.</p>
-            <p class="factor__catch"><span class="mono">the catch</span>Observational studies only. They are a good reason to run trials, not a substitute for them.</p>
-            <p class="factor__ref mono"><a href="https://doi.org/10.1038/s41380-018-0237-8" target="_blank" rel="noopener">Lassale et al., 2019</a></p>
-          </article>
-          <article class="factor" id="factor-sleep" data-card="sleep" data-family="lifestyle">
-            <p class="factor__family mono">Lifestyle</p>
-            <h3 class="factor__name">Sleep</h3>
-            <p class="factor__tag">Nights that go wrong.</p>
-            <p class="factor__number"><b data-figure="2.6" data-decimals="1" data-suffix="×">2.6×</b><span class="mono">odds of a later depression in people with insomnia (21 longitudinal studies)</span></p>
-            <p class="factor__text">Insomnia often comes before depression. People with insomnia who were not depressed had about twice the risk of becoming so, compared with people who slept well.</p>
-            <p class="factor__catch"><span class="mono">the catch</span>The studies did not always take other intervening variables into account.</p>
-            <p class="factor__ref mono"><a href="https://doi.org/10.1016/j.jad.2011.01.011" target="_blank" rel="noopener">Baglioni et al., 2011</a></p>
-          </article>
-          <article class="factor" id="factor-activity" data-card="activity" data-family="lifestyle">
-            <p class="factor__family mono">Lifestyle</p>
-            <h3 class="factor__name">Physical activity</h3>
-            <p class="factor__tag">Moving, a little protection.</p>
-            <p class="factor__number"><b data-figure="0.83" data-decimals="2" data-suffix="×">0.83×</b><span class="mono">odds of developing depression with high versus low physical activity (49 prospective studies, 266,939 people)</span></p>
-            <p class="factor__text">Below 1 again: protection. It holds in the young, in adults and in older people, and in every region of the world that was studied.</p>
-            <p class="factor__catch"><span class="mono">the catch</span>The authors found significant publication bias. Correcting for it did not change the size of the association.</p>
-            <p class="factor__ref mono"><a href="https://doi.org/10.1176/appi.ajp.2018.17111194" target="_blank" rel="noopener">Schuch et al., 2018</a></p>
-          </article>
-          <article class="factor" id="factor-substance-use" data-card="substance-use" data-family="lifestyle">
-            <p class="factor__family mono">Lifestyle</p>
-            <h3 class="factor__name">Substance use</h3>
-            <p class="factor__tag">The dose matters.</p>
-            <p class="factor__number"><b data-figure="3.9" data-decimals="1" data-suffix="×">3.9×</b><span class="mono">odds of psychosis in the heaviest cannabis users compared with non-users (10 studies, 66,816 people)</span></p>
-            <p class="factor__text">The more cannabis, the higher the risk: every study included found the same dose-response pattern.</p>
-            <p class="factor__catch"><span class="mono">the catch</span>In the words of the authors, a causal link cannot be unequivocally established.</p>
-            <p class="factor__ref mono"><a href="https://doi.org/10.1093/schbul/sbw003" target="_blank" rel="noopener">Marconi et al., 2016</a></p>
-          </article>
+        <div class="factors__panel">
+          <div class="factors__stage" data-factors-stage tabindex="0" role="button" aria-label="Drawing to play with" hidden>
+            <svg viewBox="0 0 320 200" aria-hidden="true" focusable="false"></svg>
+            <p class="factors__hint mono" data-factors-hint></p>
+          </div>
+          <div class="factors__deck" aria-live="polite">
+            <article class="factor factor--node" id="factor-vulnerability" data-card="vulnerability" data-family="root">
+              <p class="factor__family mono">the whole mobile</p>
+              <h3 class="factor__name">Psychiatric vulnerability</h3>
+              <p class="factor__tag">Not a switch. A sum.</p>
+              <p class="factor__number"><b data-figure="4" data-decimals="0" data-suffix="">4</b><span class="mono">families of influences, fifteen factors: every marble of the mobile can be picked</span></p>
+              <p class="factor__text">In the model of the previous chapter, many small influences add up. Some push towards illness and some push away from it. This mobile gives them names and sorts them into four families.</p>
+              <p class="factor__catch"><span class="mono">keep in mind</span>It is a way of sorting, not a recipe. The families overlap, and no factor decides alone.</p>
+              <p class="factor__ref mono"><a href="https://doi.org/10.1111/j.1469-1809.1965.tb00500.x" target="_blank" rel="noopener">Falconer, 1965</a></p>
+            </article>
+            <article class="factor factor--node" id="factor-genetics" data-card="genetics" data-family="genetics">
+              <p class="factor__family mono">a family of three</p>
+              <h3 class="factor__name">Genetics</h3>
+              <p class="factor__tag">What is written, and how it is read.</p>
+              <p class="factor__number"><b data-figure="3" data-decimals="0" data-suffix="">3</b><span class="mono">threads: what is inherited, what changes, and the marks that tune the genes</span></p>
+              <p class="factor__text">The DNA received from two parents, the rare changes that appear in it, and the chemical marks that turn genes up or down. In psychiatry no single gene makes an illness: many variants each count for a little.</p>
+              <p class="factor__catch"><span class="mono">keep in mind</span>Genetic does not mean decided in advance: the three other families act on the same person.</p>
+            </article>
+            <article class="factor" id="factor-heredity" data-card="heredity" data-family="genetics">
+              <p class="factor__family mono">Genetics</p>
+              <h3 class="factor__name">Heredity</h3>
+              <p class="factor__tag">What runs in families.</p>
+              <p class="factor__number"><b data-figure="81" data-decimals="0" data-suffix=" %">81 %</b><span class="mono">heritability of the liability to schizophrenia, pooled from 12 twin studies</span></p>
+              <p class="factor__text">Twins let researchers split liability into an inherited part and an environmental part. Pooled over twelve studies, most of the liability to schizophrenia follows the genes, and a part shared by siblings who grow up together is there too (11 %).</p>
+              <p class="factor__catch"><span class="mono">the catch</span>Heritability describes a population, not a person, and it does not say which genes are involved.</p>
+              <p class="factor__ref mono"><a href="https://doi.org/10.1001/archpsyc.60.12.1187" target="_blank" rel="noopener">Sullivan, Kendler &amp; Neale, 2003</a></p>
+            </article>
+            <article class="factor" id="factor-mutations" data-card="mutations" data-family="genetics">
+              <p class="factor__family mono">Genetics</p>
+              <h3 class="factor__name">Mutations</h3>
+              <p class="factor__tag">Missing or doubled stretches of DNA.</p>
+              <p class="factor__number"><b data-figure="8" data-decimals="0" data-suffix="">8</b><span class="mono">regions of the genome where a deleted or duplicated stretch is firmly tied to schizophrenia (21,094 patients, 20,227 controls)</span></p>
+              <p class="factor__text">One kind of mutation removes or repeats a whole stretch of DNA. Comparing more than 41,000 genomes, this study found such copy number variants a little more often in patients, and more often in genes of the synapse.</p>
+              <p class="factor__catch"><span class="mono">the catch</span>Taken together, the excess in patients is small: an odds ratio of 1.11.</p>
+              <p class="factor__ref mono"><a href="https://doi.org/10.1038/ng.3725" target="_blank" rel="noopener">Marshall et al., 2017</a></p>
+            </article>
+            <article class="factor" id="factor-epigenetics" data-card="epigenetics" data-family="genetics">
+              <p class="factor__family mono">Genetics</p>
+              <h3 class="factor__name">Epigenetics</h3>
+              <p class="factor__tag">The same text, read differently.</p>
+              <p class="factor__number"><b data-figure="1714" data-decimals="0" data-suffix="">1,714</b><span class="mono">people whose DNA methylation was measured across the whole genome, in three independent groups</span></p>
+              <p class="factor__text">Chemical marks on the DNA, such as methylation, turn genes up or down without changing the sequence. This study found many places where the marks differ consistently between people with schizophrenia and the others, in the same regions as the genetic associations.</p>
+              <p class="factor__catch"><span class="mono">the catch</span>Marks measured once the illness is there can be its trace as well as its cause. The authors ruled out one confounder, smoking.</p>
+              <p class="factor__ref mono"><a href="https://doi.org/10.1186/s13059-016-1041-x" target="_blank" rel="noopener">Hannon et al., 2016</a></p>
+            </article>
+            <article class="factor factor--node" id="factor-environment" data-card="environment" data-family="environment">
+              <p class="factor__family mono">a family of four, and one shared</p>
+              <h3 class="factor__name">Environment</h3>
+              <p class="factor__tag">Everything that comes from outside.</p>
+              <p class="factor__number"><b data-figure="4" data-decimals="0" data-suffix="">4</b><span class="mono">threads, plus one shared with development: people, means, air, events</span></p>
+              <p class="factor__text">The people around, the means to live, the air that is breathed, the blows of life. Unlike the genes, these differ from one place to another and from one moment to the next.</p>
+              <p class="factor__catch"><span class="mono">keep in mind</span>Genes and environment are not rivals: the events a person meets depend partly on that person.</p>
+            </article>
+            <article class="factor" id="factor-people" data-card="people" data-family="environment">
+              <p class="factor__family mono">Environment</p>
+              <h3 class="factor__name">Social environment</h3>
+              <p class="factor__tag">Where, and among whom, one lives.</p>
+              <p class="factor__number"><b data-figure="2.7" data-decimals="1" data-suffix="×">2.7×</b><span class="mono">relative risk of schizophrenia in first-generation migrants (40 estimates pooled)</span></p>
+              <p class="factor__text">Migration is one of the best documented examples. The risk is raised in people who migrated and in their children too (relative risk 4.5). For the authors, the pattern across groups points to a role of adversity in everyday life.</p>
+              <p class="factor__catch"><span class="mono">the catch</span>The studies differ a lot from one another (significant heterogeneity), and a relative risk says nothing about any one person.</p>
+              <p class="factor__ref mono"><a href="https://doi.org/10.1176/appi.ajp.162.1.12" target="_blank" rel="noopener">Cantor-Graae &amp; Selten, 2005</a></p>
+            </article>
+            <article class="factor" id="factor-socioeconomic" data-card="socioeconomic" data-family="environment">
+              <p class="factor__family mono">Environment</p>
+              <h3 class="factor__name">Socioeconomic conditions</h3>
+              <p class="factor__tag">Money and mind, in both directions.</p>
+              <p class="factor__number"><b class="is-word">both ways</b><span class="mono">a review: no single number</span></p>
+              <p class="factor__text">People who live in poverty are disproportionately affected by depression and anxiety. The evidence gathered here runs in both directions: losing income harms mental health, and mental illness reduces employment and income. Cash transfers improve mental health.</p>
+              <p class="factor__catch"><span class="mono">the catch</span>How these effects come about is the open question: the mechanisms are still poorly understood.</p>
+              <p class="factor__ref mono"><a href="https://doi.org/10.1126/science.aay0214" target="_blank" rel="noopener">Ridley, Rao, Schilbach &amp; Patel, 2020</a></p>
+            </article>
+            <article class="factor" id="factor-pollution" data-card="pollution" data-family="environment">
+              <p class="factor__family mono">Environment</p>
+              <h3 class="factor__name">Pollution</h3>
+              <p class="factor__tag">The air of cities.</p>
+              <p class="factor__number"><b data-figure="1.71" data-decimals="2" data-suffix="×">1.71×</b><span class="mono">odds of psychotic experiences in the teenagers most exposed to nitrogen dioxide (top quarter of 2,063 British adolescents)</span></p>
+              <p class="factor__text">Growing up in a city is a well-established risk factor for psychosis. In this cohort followed from birth to 18, nitrogen oxides statistically explained 60 % of the link between city life and psychotic experiences.</p>
+              <p class="factor__catch"><span class="mono">the catch</span>One cohort, and an association. Psychotic experiences such as hearing voices are not an illness: 30 % of these teenagers reported at least one.</p>
+              <p class="factor__ref mono"><a href="https://doi.org/10.1001/jamapsychiatry.2019.0056" target="_blank" rel="noopener">Newbury et al., 2019</a></p>
+            </article>
+            <article class="factor" id="factor-life-events" data-card="life-events" data-family="environment">
+              <p class="factor__family mono">Environment</p>
+              <h3 class="factor__name">Stress</h3>
+              <p class="factor__tag">When life hits.</p>
+              <p class="factor__number"><b data-figure="5.64" data-decimals="2" data-suffix="×">5.64×</b><span class="mono">odds that a major depression starts in the month of a stressful life event (female twins, 316 onsets)</span></p>
+              <p class="factor__text">Comparing twins sharpens the question of cause. Within identical pairs, who share their genes, the odds ratio is still 3.58: the events themselves matter.</p>
+              <p class="factor__catch"><span class="mono">the catch</span>About one third of the association is not causal. People prone to depression also find themselves more often in high-risk situations.</p>
+              <p class="factor__ref mono"><a href="https://doi.org/10.1176/ajp.156.6.837" target="_blank" rel="noopener">Kendler, Karkowski &amp; Prescott, 1999</a></p>
+            </article>
+            <article class="factor factor--node" id="factor-development" data-card="development" data-family="development">
+              <p class="factor__family mono">a family of four</p>
+              <h3 class="factor__name">Development</h3>
+              <p class="factor__tag">When matters as much as what.</p>
+              <p class="factor__number"><b data-figure="4" data-decimals="0" data-suffix="">4</b><span class="mono">windows: before birth, childhood, the teenage years, late life</span></p>
+              <p class="factor__text">The brain is built, and rebuilt, over decades. The same influence does not weigh the same before birth, at five, at fifteen or at eighty.</p>
+              <p class="factor__catch"><span class="mono">keep in mind</span>A sensitive period is a window, not a verdict.</p>
+            </article>
+            <article class="factor" id="factor-early-life" data-card="early-life" data-family="development">
+              <p class="factor__family mono">Development · also Environment</p>
+              <h3 class="factor__name">Early-life adversity</h3>
+              <p class="factor__tag">Childhood, when it goes wrong.</p>
+              <p class="factor__number"><b data-figure="2.78" data-decimals="2" data-suffix="×">2.78×</b><span class="mono">odds of psychosis after childhood adversity (36 studies pooled)</span></p>
+              <p class="factor__text">Abuse, neglect, bullying, the death of a parent. The association shows up in every study design, including those that followed children forward in time. The authors estimate a population attributable risk of 33 %.</p>
+              <p class="factor__catch"><span class="mono">the catch</span>These are observational studies: they show an association and cannot, by themselves, prove a cause.</p>
+              <p class="factor__ref mono"><a href="https://doi.org/10.1093/schbul/sbs050" target="_blank" rel="noopener">Varese et al., 2012</a></p>
+            </article>
+            <article class="factor" id="factor-prenatal" data-card="prenatal" data-family="development">
+              <p class="factor__family mono">Development</p>
+              <h3 class="factor__name">Prenatal environment</h3>
+              <p class="factor__tag">Before the first breath.</p>
+              <p class="factor__number"><b class="is-word">in utero</b><span class="mono">a review: no single number</span></p>
+              <p class="factor__text">Infections during pregnancy have been linked to a higher risk of schizophrenia in the child, years later. The field moved from counting cases after epidemics to biomarkers measured in individual pregnancies, which point to specific infections.</p>
+              <p class="factor__catch"><span class="mono">the catch</span>How an infection in the womb changes the developing brain is still being worked out.</p>
+              <p class="factor__ref mono"><a href="https://doi.org/10.1176/appi.ajp.2009.09030361" target="_blank" rel="noopener">Brown &amp; Derkits, 2010</a></p>
+            </article>
+            <article class="factor" id="factor-teens" data-card="teens" data-family="development">
+              <p class="factor__family mono">Development</p>
+              <h3 class="factor__name">Adolescence</h3>
+              <p class="factor__tag">The age when most of it begins.</p>
+              <p class="factor__number"><b data-figure="14.5" data-decimals="1" data-suffix="">14.5</b><span class="mono">years: the peak age at onset of mental disorders worldwide (192 studies, 708,561 people)</span></p>
+              <p class="factor__text">By the age of 25, 62.5 % of mental disorders have already begun. Substance use disorders and schizophrenia-spectrum disorders peak a little later, around 20.</p>
+              <p class="factor__catch"><span class="mono">the catch</span>An age of onset is a calendar, not a cause: it says when illness tends to appear, not why.</p>
+              <p class="factor__ref mono"><a href="https://doi.org/10.1038/s41380-021-01161-7" target="_blank" rel="noopener">Solmi et al., 2022</a></p>
+            </article>
+            <article class="factor" id="factor-aging" data-card="aging" data-family="development">
+              <p class="factor__family mono">Development</p>
+              <h3 class="factor__name">Aging</h3>
+              <p class="factor__tag">The late chapters.</p>
+              <p class="factor__number"><b class="is-word">late life</b><span class="mono">a review: no single number</span></p>
+              <p class="factor__text">In older people, depression mainly affects those who live with a chronic illness or with cognitive impairment. Vascular, inflammatory, endocrine and immune changes wear down the circuits of mood, and bereavement, disability and impoverishment add their weight.</p>
+              <p class="factor__catch"><span class="mono">the catch</span>Age itself is hard to tell apart from the diseases and the losses that travel with it.</p>
+              <p class="factor__ref mono"><a href="https://doi.org/10.1016/S0140-6736(05)66665-2" target="_blank" rel="noopener">Alexopoulos, 2005</a></p>
+            </article>
+            <article class="factor factor--node" id="factor-lifestyle" data-card="lifestyle" data-family="lifestyle">
+              <p class="factor__family mono">a family of four</p>
+              <h3 class="factor__name">Lifestyle</h3>
+              <p class="factor__tag">The everyday.</p>
+              <p class="factor__number"><b data-figure="4" data-decimals="0" data-suffix="">4</b><span class="mono">habits: eating, sleeping, moving, and what one takes</span></p>
+              <p class="factor__text">What is repeated day after day. In the studies shown here, two of these habits go with less depression (a healthy diet, physical activity) and two with more illness (insomnia, heavy cannabis use).</p>
+              <p class="factor__catch"><span class="mono">keep in mind</span>Illness shapes habits too: poor sleep can be an early sign as much as a cause.</p>
+            </article>
+            <article class="factor" id="factor-nutrition" data-card="nutrition" data-family="lifestyle">
+              <p class="factor__family mono">Lifestyle</p>
+              <h3 class="factor__name">Nutrition</h3>
+              <p class="factor__tag">What is on the plate.</p>
+              <p class="factor__number"><b data-figure="0.67" data-decimals="2" data-suffix="×">0.67×</b><span class="mono">relative risk of depression with the highest versus the lowest adherence to a Mediterranean diet (4 longitudinal studies)</span></p>
+              <p class="factor__text">Below 1 means protection. Across 41 studies, a healthy diet goes with less depression, and diets scored as less inflammatory show the same trend.</p>
+              <p class="factor__catch"><span class="mono">the catch</span>Observational studies only. They are a good reason to run trials, not a substitute for them.</p>
+              <p class="factor__ref mono"><a href="https://doi.org/10.1038/s41380-018-0237-8" target="_blank" rel="noopener">Lassale et al., 2019</a></p>
+            </article>
+            <article class="factor" id="factor-sleep" data-card="sleep" data-family="lifestyle">
+              <p class="factor__family mono">Lifestyle</p>
+              <h3 class="factor__name">Sleep</h3>
+              <p class="factor__tag">Nights that go wrong.</p>
+              <p class="factor__number"><b data-figure="2.6" data-decimals="1" data-suffix="×">2.6×</b><span class="mono">odds of a later depression in people with insomnia (21 longitudinal studies)</span></p>
+              <p class="factor__text">Insomnia often comes before depression. People with insomnia who were not depressed had about twice the risk of becoming so, compared with people who slept well.</p>
+              <p class="factor__catch"><span class="mono">the catch</span>The studies did not always take other intervening variables into account.</p>
+              <p class="factor__ref mono"><a href="https://doi.org/10.1016/j.jad.2011.01.011" target="_blank" rel="noopener">Baglioni et al., 2011</a></p>
+            </article>
+            <article class="factor" id="factor-activity" data-card="activity" data-family="lifestyle">
+              <p class="factor__family mono">Lifestyle</p>
+              <h3 class="factor__name">Physical activity</h3>
+              <p class="factor__tag">Moving, a little protection.</p>
+              <p class="factor__number"><b data-figure="0.83" data-decimals="2" data-suffix="×">0.83×</b><span class="mono">odds of developing depression with high versus low physical activity (49 prospective studies, 266,939 people)</span></p>
+              <p class="factor__text">Below 1 again: protection. It holds in the young, in adults and in older people, and in every region of the world that was studied.</p>
+              <p class="factor__catch"><span class="mono">the catch</span>The authors found significant publication bias. Correcting for it did not change the size of the association.</p>
+              <p class="factor__ref mono"><a href="https://doi.org/10.1176/appi.ajp.2018.17111194" target="_blank" rel="noopener">Schuch et al., 2018</a></p>
+            </article>
+            <article class="factor" id="factor-substance-use" data-card="substance-use" data-family="lifestyle">
+              <p class="factor__family mono">Lifestyle</p>
+              <h3 class="factor__name">Substance use</h3>
+              <p class="factor__tag">The dose matters.</p>
+              <p class="factor__number"><b data-figure="3.9" data-decimals="1" data-suffix="×">3.9×</b><span class="mono">odds of psychosis in the heaviest cannabis users compared with non-users (10 studies, 66,816 people)</span></p>
+              <p class="factor__text">The more cannabis, the higher the risk: every study included found the same dose-response pattern.</p>
+              <p class="factor__catch"><span class="mono">the catch</span>In the words of the authors, a causal link cannot be unequivocally established.</p>
+              <p class="factor__ref mono"><a href="https://doi.org/10.1093/schbul/sbw003" target="_blank" rel="noopener">Marconi et al., 2016</a></p>
+            </article>
+          </div>
         </div>
         <p class="factors__nav mono">
-          <button type="button" data-factors-prev aria-label="Previous factor">&larr;</button>
-          <span data-factors-count>1 / 14</span>
-          <button type="button" data-factors-next aria-label="Next factor">&rarr;</button>
+          <button type="button" data-factors-prev aria-label="Previous node">&larr;</button>
+          <span data-factors-count>1 / 20</span>
+          <button type="button" data-factors-next aria-label="Next node">&rarr;</button>
         </p>
       </div>
     </section>
@@ -1214,18 +1271,19 @@
   <script src="./js/vendor/SplitText.min.js"></script>
   <script src="./js/vendor/DrawSVGPlugin.min.js"></script>
   <script src="./js/vendor/lenis.min.js"></script>
-  <script src="./js/sequence.js?v=24"></script>
-  <script src="./js/molecules-data.js?v=24"></script>
-  <script src="./js/molecule-viewer.js?v=24"></script>
-  <script src="./js/hero-data.js?v=24"></script>
-  <script src="./js/hero-scene.js?v=24"></script>
-  <script src="./js/toy-model.js?v=24"></script>
-  <script src="./js/factors.js?v=24"></script>
-  <script src="./js/portrait.js?v=24"></script>
-  <script src="./js/behavior-scene.js?v=24"></script>
-  <script src="./js/neuron-scene.js?v=24"></script>
-  <script src="./js/guide.js?v=24"></script>
-  <script src="./js/visit.js?v=24"></script>
-  <script src="./js/main.js?v=24"></script>
+  <script src="./js/sequence.js?v=25"></script>
+  <script src="./js/molecules-data.js?v=25"></script>
+  <script src="./js/molecule-viewer.js?v=25"></script>
+  <script src="./js/hero-data.js?v=25"></script>
+  <script src="./js/hero-scene.js?v=25"></script>
+  <script src="./js/toy-model.js?v=25"></script>
+  <script src="./js/factor-scenes.js?v=25"></script>
+  <script src="./js/factors.js?v=25"></script>
+  <script src="./js/portrait.js?v=25"></script>
+  <script src="./js/behavior-scene.js?v=25"></script>
+  <script src="./js/neuron-scene.js?v=25"></script>
+  <script src="./js/guide.js?v=25"></script>
+  <script src="./js/visit.js?v=25"></script>
+  <script src="./js/main.js?v=25"></script>
 </body>
 </html>

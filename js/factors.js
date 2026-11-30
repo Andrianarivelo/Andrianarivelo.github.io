@@ -1,21 +1,23 @@
 /**
- * factors.js - the "to know more" explorer, between the toy model and the three axes.
+ * factors.js - the "vulnerability factors" explorer, between the toy model and the three axes.
  *
  * WHAT IT IS
- *   A classification, drawn as a hanging mobile: four families of influences on
- *   psychiatric vulnerability (genetics, environment, development, lifestyle), each
- *   a thread of beads. Picking a bead shows one card: one solid study, the number it
- *   found (when there is one), and the catch.
+ *   A classification, drawn as a hanging mobile: psychiatric vulnerability at the top, four
+ *   families under it (genetics, environment, development, lifestyle), and their factors as
+ *   beads on four threads. EVERY node can be picked: the root, the families and the factors.
+ *   Picking one shows, on the other side:
+ *     - a small drawing to play with (js/factor-scenes.js), on a stage above the card
+ *     - its card: for a factor, one solid study, the figure it found (when there is one) and the catch
  *
  * WHERE THE CONTENT LIVES
- *   Everything is written in index.html (the beads are links, the cards are articles).
+ *   The text is written in index.html (the nodes are links, the cards are articles).
  *   Without JavaScript the page shows all the cards and the links jump to them.
- *   This script only turns that list into "one card at a time".
+ *   This script turns that list into "one card at a time" and runs the drawings.
  *
  * WHAT IT DOES NOT SAY
- *   The numbers are examples from single studies of single disorders, in different
- *   units (heritability, odds ratio, relative risk, age). They are never drawn on a
- *   common scale and the layout implies no order between families.
+ *   The figures are examples from single studies of single disorders, in different units
+ *   (heritability, odds ratio, relative risk, age). They are never drawn on a common scale and
+ *   the layout implies no order between families.
  *
  * Usage:
  *   const explorer = new FactorExplorer(section);
@@ -29,24 +31,38 @@
   // PARAMETERS
   // --------------------------------------------------------------------------
   const CONFIG = {
-    countUp: 0.9,          // seconds for the number of a card to count up
+    countUp: 0.9,          // seconds for the figure of a card to count up
     stagger: 0.06,         // seconds between the lines of a card as they come in
     rise: 14,              // pixels the lines of a card travel when they come in
     pluck: 3.2,            // degrees: how far a thread swings when one of its beads is picked
-    inView: 0.6,           // if less than this share of the card is on screen after a pick, the page scrolls to it
-    margin: 20,            // pixels left between the card and the edge of the window after that scroll
+    inView: 0.6,           // when the panel is under the mobile: if less than this share of the drawing is on screen
+                           // after a pick, the page scrolls to it
+    topRoom: 90,           // pixels kept above the drawing after that scroll (the top bar)
+    drag: 5,               // pixels of sideways movement before a press counts as a drag
+    stage: { width: 320, height: 200, left: 30, right: 290 },   // drawing units; a drag runs from left to right
+    keyStep: 0.1,          // how far an arrow key moves a sliding drawing (0 to 1)
   };
+  const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
   class FactorExplorer {
     /** @param {HTMLElement} section the <section id="factors"> element */
     constructor(section) {
       this.section = section;
-      this.animate = false;
-      this.beads = Array.from(section.querySelectorAll('[data-factor]'));        // 15 beads: one factor hangs on two threads
-      this.cards = Array.from(section.querySelectorAll('[data-card]'));          // 14 cards
+      this.moving = false;                               // see the "animate" property below
+      this.beads = Array.from(section.querySelectorAll('[data-factor]'));        // every node of the mobile (one factor hangs on two threads)
+      this.cards = Array.from(section.querySelectorAll('[data-card]'));
       this.order = this.cards.map((card) => card.dataset.card);
       this.counter = section.querySelector('[data-factors-count]');
+      this.panel = section.querySelector('.factors__panel');
+      this.stage = section.querySelector('[data-factors-stage]');
+      this.svg = this.stage ? this.stage.querySelector('svg') : null;
+      this.hint = section.querySelector('[data-factors-hint]');
       this.current = null;
+      this.sketch = null;                                // the drawing being shown (FactorSketch)
+      this.scene = null;                                 // how to play with it: { hint, tap, slide, points }
+      this.ring = null;                                  // shows a keyboard user where Enter will act
+      this.fraction = 0.5;                               // position of a sliding drawing, 0 to 1
+      this.cursor = 0;                                   // which of its points a keyboard user is on
 
       this.beads.forEach((bead) => {
         bead.addEventListener('click', (event) => {
@@ -54,7 +70,7 @@
           this.select(bead.dataset.factor, bead);
           this.bringIntoView();
         });
-        // arrow keys walk along the beads, in the order of the page
+        // arrow keys walk along the nodes, in the order of the page
         bead.addEventListener('keydown', (event) => {
           const move = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
           if (!move) return;
@@ -68,24 +84,18 @@
       const next = section.querySelector('[data-factors-next]');
       if (previous) previous.addEventListener('click', () => this.step(-1));
       if (next) next.addEventListener('click', () => this.step(1));
+      if (this.svg && window.FACTOR_SCENES && window.FactorSketch) this.bindStage();
 
       section.classList.add('is-live');
-      this.select(this.order[0]);                        // neutral start: the first factor of the tree
+      this.select(this.order[0]);                        // neutral start: the top of the tree
     }
 
-    /**
-     * On a phone the card sits under the tree. After a pick, if most of it is off screen,
-     * scroll just enough to show it (its buttons then lead to the next and previous factors).
-     */
-    bringIntoView() {
-      const card = this.cards.find((candidate) => candidate.dataset.card === this.current);
-      const box = card.getBoundingClientRect();
-      const shown = Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0);
-      if (shown >= box.height * CONFIG.inView) return;
-      const below = box.bottom > window.innerHeight;
-      const top = window.scrollY + (below ? box.bottom - window.innerHeight + CONFIG.margin + 70 : box.top - CONFIG.margin - 80);   // 70 / 80: room for the buttons and for the top bar
-      if (window.__lenis) window.__lenis.scrollTo(top, { duration: 0.8 });
-      else window.scrollTo({ top, behavior: this.animate ? 'smooth' : 'auto' });
+    /** Animation allowed? Switching it on redraws the current drawing so that it comes alive. */
+    get animate() { return this.moving; }
+
+    set animate(value) {
+      this.moving = Boolean(value);
+      if (this.current) this.draw(this.current);
     }
 
     /** Go to the next (+1) or previous (-1) card, in the order of the tree. */
@@ -95,9 +105,26 @@
     }
 
     /**
-     * Show the card of one factor.
+     * On a phone or a narrow window the drawing and the card sit under the mobile. After a pick,
+     * if most of the drawing is off screen, scroll just enough to show it.
+     */
+    bringIntoView() {
+      const target = this.stage && !this.stage.hidden ? this.stage : this.panel;
+      const tree = this.section.querySelector('.factors__tree');
+      if (!target || !tree) return;
+      const box = target.getBoundingClientRect();
+      if (box.left >= tree.getBoundingClientRect().right - 4) return;      // wide screen: the panel is beside the mobile, nothing to do
+      const shown = Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0);
+      if (shown >= box.height * CONFIG.inView) return;
+      const top = window.scrollY + box.top - CONFIG.topRoom;
+      if (window.__lenis) window.__lenis.scrollTo(top, { duration: 0.8 });
+      else window.scrollTo({ top, behavior: this.moving ? 'smooth' : 'auto' });
+    }
+
+    /**
+     * Show the card and the drawing of one node.
      * @param {string} slug   value of data-card / data-factor
-     * @param {HTMLElement} [from] the bead that was picked (its thread swings)
+     * @param {HTMLElement} [from] the node that was picked (its thread swings)
      */
     select(slug, from) {
       const card = this.cards.find((candidate) => candidate.dataset.card === slug);
@@ -111,23 +138,37 @@
       });
       this.cards.forEach((candidate) => candidate.classList.toggle('is-current', candidate === card));
       if (this.counter) this.counter.textContent = `${this.order.indexOf(slug) + 1} / ${this.order.length}`;
+      if (changed) this.draw(slug);
 
-      const gsap = this.animate && window.gsap;
+      const gsap = this.moving && window.gsap;
       if (!gsap) return;
-      // every thread that carries this factor swings a little, like a mobile that has been touched
-      const threads = new Set(this.beads.filter((bead) => bead.dataset.factor === slug).map((bead) => bead.closest('.family__leaves')));
+      // every thread that carries this node swings a little, like a mobile that has been touched
+      // (a factor swings its own thread, the head of a family the thread under it, the root all four)
+      const threads = new Set();
+      this.beads.filter((bead) => bead.dataset.factor === slug).forEach((bead) => {
+        const family = bead.closest('.family');
+        if (bead.closest('.family__leaves')) threads.add(bead.closest('.family__leaves'));
+        else if (family) threads.add(family.querySelector('.family__leaves'));
+        else this.section.querySelectorAll('.family__leaves').forEach((thread) => threads.add(thread));
+      });
       threads.forEach((thread) => {
-        const side = from && from.closest('.family__leaves') !== thread ? -1 : 1;
+        const side = from && from.closest('.family__leaves') && from.closest('.family__leaves') !== thread ? -1 : 1;
         gsap.fromTo(thread, { rotation: CONFIG.pluck * side }, { rotation: 0, duration: 1.4, ease: 'elastic.out(1, 0.3)', overwrite: true });
       });
       if (!changed) return;
-      // the lines of the card rise one after the other, and the number counts up
+      // the lines of the card rise one after the other, and the figure counts up
       gsap.fromTo(Array.from(card.children), { y: CONFIG.rise, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out', stagger: CONFIG.stagger, overwrite: true });
       const number = card.querySelector('[data-figure]');
       if (number) this.countUp(gsap, number);
     }
 
-    /** Count from 0 to the value written in the page, keeping its decimals and its unit. */
+    /** Text of a figure: thousands are grouped, decimals and unit are kept. */
+    format(value, decimals, suffix) {
+      const text = decimals === 0 && value >= 1000 ? Math.round(value).toLocaleString('en-US') : value.toFixed(decimals);
+      return text + suffix;
+    }
+
+    /** Count from 0 to the value written in the page. */
     countUp(gsap, element) {
       const target = Number(element.dataset.figure);
       const decimals = Number(element.dataset.decimals || 0);
@@ -135,8 +176,95 @@
       const proxy = { value: 0 };
       gsap.to(proxy, {
         value: target, duration: CONFIG.countUp, ease: 'power2.out', overwrite: true,
-        onUpdate: () => { element.textContent = proxy.value.toFixed(decimals) + suffix; },
-        onComplete: () => { element.textContent = target.toFixed(decimals) + suffix; },
+        onUpdate: () => { element.textContent = this.format(proxy.value, decimals, suffix); },
+        onComplete: () => { element.textContent = this.format(target, decimals, suffix); },
+      });
+    }
+
+    // ------------------------------------------------------------ the drawing ----
+    /** Throw away the current drawing and build the one of this node. */
+    draw(slug) {
+      if (!this.svg || !window.FACTOR_SCENES || !window.FactorSketch) return;
+      if (this.sketch) this.sketch.destroy();
+      this.sketch = null;
+      this.scene = null;
+      this.ring = null;
+      this.fraction = 0.5;
+      this.cursor = 0;
+      const card = this.cards.find((candidate) => candidate.dataset.card === slug);
+      const build = window.FACTOR_SCENES[slug];
+      this.stage.hidden = false;
+      this.stage.dataset.family = card.dataset.family || 'root';
+      if (!build) { this.hint.textContent = ''; return; }
+      this.sketch = new window.FactorSketch(this.svg, this.moving);
+      this.scene = build(this.sketch) || {};
+      this.hint.textContent = this.scene.hint || '';
+      this.stage.setAttribute('aria-label', `Drawing to play with: ${card.querySelector('.factor__name').textContent}. ${this.scene.hint || ''}`);
+      this.ring = this.sketch.node('circle', { r: 17, fill: 'none', stroke: '#15102e', 'stroke-width': 2, 'stroke-dasharray': '4 4', opacity: 0 });
+      if (this.moving) {                                 // the drawing pops in (the class is restarted at every pick)
+        this.svg.classList.remove('is-in');
+        this.svg.getBoundingClientRect();
+        this.svg.classList.add('is-in');
+      }
+    }
+
+    /** Pointer and keyboard on the stage: one protocol for every drawing. */
+    bindStage() {
+      const { svg, stage } = this;
+      const size = CONFIG.stage;
+      const position = (event) => {
+        const box = svg.getBoundingClientRect();
+        return { x: ((event.clientX - box.left) / box.width) * size.width, y: ((event.clientY - box.top) / box.height) * size.height };
+      };
+      const toFraction = (x) => clamp((x - size.left) / (size.right - size.left), 0, 1);
+      let press = null;
+      svg.addEventListener('pointerdown', (event) => {
+        press = { x: event.clientX, dragged: false };
+        if (event.pointerType !== 'touch') svg.setPointerCapture(event.pointerId);
+      });
+      svg.addEventListener('pointermove', (event) => {
+        if (!press || !this.scene || !this.scene.slide) return;
+        if (Math.abs(event.clientX - press.x) > CONFIG.drag) press.dragged = true;
+        if (!press.dragged) return;
+        this.fraction = toFraction(position(event).x);
+        this.scene.slide(this.fraction);
+      });
+      svg.addEventListener('pointerup', (event) => {
+        if (!press || !this.scene) { press = null; return; }
+        const point = position(event);
+        if (!press.dragged) {
+          if (this.scene.tap) this.scene.tap(point.x, point.y);
+          else if (this.scene.slide) { this.fraction = toFraction(point.x); this.scene.slide(this.fraction); }
+        }
+        press = null;
+      });
+      svg.addEventListener('pointercancel', () => { press = null; });
+      // keyboard: arrows choose (a place, or a position along a slide), Enter or Space acts
+      stage.addEventListener('keydown', (event) => {
+        if (!this.scene) return;
+        const move = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
+        const points = this.scene.points;
+        if (move) {
+          event.preventDefault();
+          if (points) {
+            this.cursor = (this.cursor + move + points.length) % points.length;
+            this.ring.setAttribute('cx', points[this.cursor][0]);
+            this.ring.setAttribute('cy', points[this.cursor][1]);
+            this.ring.setAttribute('opacity', 1);
+          } else if (this.scene.slide) {
+            this.fraction = clamp(this.fraction + move * CONFIG.keyStep, 0, 1);
+            this.scene.slide(this.fraction);
+          }
+        } else if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          if (this.scene.tap) {
+            const [x, y] = points ? points[this.cursor] : [size.width / 2, size.height / 2];
+            this.scene.tap(x, y);
+          } else if (this.scene.slide) {
+            this.fraction = this.fraction >= 1 ? 0 : clamp(this.fraction + 0.25, 0, 1);
+            this.scene.slide(this.fraction);
+          }
+        }
       });
     }
   }

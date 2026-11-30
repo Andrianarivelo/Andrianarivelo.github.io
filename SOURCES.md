@@ -24,50 +24,29 @@ Every entry links to its DOI. The site shows no citation count, h-index, funding
 - The risk landscape with marbles is an illustration in the spirit of Waddington's landscape metaphor. It is a picture, not a model fitted to data. On the first page its marbles are simulated on the very shape of the picture: a marble settles in the valley on whose side of the crest it lands, and the share that reaches each valley is set by where the page drops them (about three in four on the side of the wide valley). It is a toy to play with, not a result.
 - The interactive board is a Galton board: the bin of a marble follows a binomial law B(10, p). The "expected" share is the exact binomial tail probability. It contains no data and predicts nothing about anyone. Marbles can be placed by hand; one released below the top peg receives fewer than ten pushes, so it is ringed and excluded from the percentage, which keeps the comparison with the binomial value exact.
 
-## "To know more": the factors
+## Vulnerability factors
 
-The tree (four families, fourteen factors) is the author's own classification. Each card rests on one reference, found on PubMed and matched by DOI on Crossref on 2026-11-30. Every figure on a card was read in the abstract of its reference. The figures concern different disorders and use different units (heritability, odds ratio, relative risk, age): they are examples and are never compared with one another. Cards whose reference is a narrative review carry no figure. In tree order:
+The tree (four families, fifteen factors) is the author's own classification. Each factor card rests on one reference, found on PubMed and matched by DOI on Crossref on 2026-11-30. Every figure on a card was read in the abstract of its reference. The figures concern different disorders and use different units (heritability, odds ratio, relative risk, age, sample size): they are examples and are never compared with one another. Cards whose reference is a narrative review carry no figure. The cards of the root and of the four families are definitions and carry no figure beyond a count of threads; the root card points to the liability-threshold model cited above.
+
+The drawings (one per node, `js/factor-scenes.js`) are illustrations drawn in the browser. Three of them show a figure: it is the figure of the card, at the level the study reports it (relative risks of the two generations; shares of disorders begun by the ages of 14, 18 and 25; odds for the heaviest use against none, drawn to scale). Nothing is interpolated. The other drawings show no quantity.
+
+Factor cards, in tree order:
 
 - First card: Sullivan PF, Kendler KS, Neale MC (2003). *Arch Gen Psychiatry* 60:1187-1192. https://doi.org/10.1001/archpsyc.60.12.1187
 - Second card: Marshall CR et al. (2017). *Nat Genet* 49:27-35. https://doi.org/10.1038/ng.3725
-- Third card: Cantor-Graae E, Selten JP (2005). *Am J Psychiatry* 162:12-24. https://doi.org/10.1176/appi.ajp.162.1.12
-- Fourth card: Ridley M, Rao G, Schilbach F, Patel V (2020). *Science* 370:eaay0214. https://doi.org/10.1126/science.aay0214
-- Fifth card: Newbury JB et al. (2019). *JAMA Psychiatry* 76:614-623. https://doi.org/10.1001/jamapsychiatry.2019.0056
-- Sixth card: Kendler KS, Karkowski LM, Prescott CA (1999). *Am J Psychiatry* 156:837-841. https://doi.org/10.1176/ajp.156.6.837
-- Seventh card: Varese F et al. (2012). *Schizophr Bull* 38:661-671. https://doi.org/10.1093/schbul/sbs050
-- Eighth card: Brown AS, Derkits EJ (2010). *Am J Psychiatry* 167:261-280. https://doi.org/10.1176/appi.ajp.2009.09030361
-- Ninth card: Solmi M et al. (2022). *Mol Psychiatry* 27:281-295. https://doi.org/10.1038/s41380-021-01161-7
-- Tenth card: Alexopoulos GS (2005). *Lancet* 365:1961-1970. https://doi.org/10.1016/S0140-6736(05)66665-2
-- Eleventh card: Lassale C et al. (2019). *Mol Psychiatry* 24:965-986. https://doi.org/10.1038/s41380-018-0237-8
-- Twelfth card: Baglioni C et al. (2011). *J Affect Disord* 135:10-19. https://doi.org/10.1016/j.jad.2011.01.011
-- Thirteenth card: Schuch FB et al. (2018). *Am J Psychiatry* 175:631-648. https://doi.org/10.1176/appi.ajp.2018.17111194
-- Fourteenth card: Marconi A et al. (2016). *Schizophr Bull* 42:1262-1269. https://doi.org/10.1093/schbul/sbw003
-
-## "A short field guide": dopamine, stimulants, schizophrenia
-
-Every statement of this chapter is limited to what the abstract of its reference states; each abstract was read
-and each DOI checked against the Crossref record. No dose, no route of administration and no effect in a person
-is described anywhere in the chapter. The drawing of the brain is a diagram made for this site, not an atlas:
-the shapes are drawn by hand, the positions are schematic, and the travelling marbles stand for signalling, not
-for a measured quantity.
-
-- Dopamine cells as a teaching signal: Schultz W, Dayan P, Montague PR (1997). *Science* 275:1593-1599. https://doi.org/10.1126/science.275.5306.1593
-- Dopamine in the ventral striatum after drugs misused by people (rats, brain dialysis): Di Chiara G, Imperato A (1988). *PNAS* 85:5274-5278. https://doi.org/10.1073/pnas.85.14.5274
-- Cocaine and the dopamine transporter (correlation of potencies, rat striatum; the site is "proposed" by the authors): Ritz MC, Lamb RJ, Goldberg SR, Kuhar MJ (1987). *Science* 237:1219-1223. https://doi.org/10.1126/science.2820058
-- Amphetamines, redistribution from the vesicles and reverse transport: Sulzer D, Sonders MS, Poulsen NW, Galli A (2005). *Prog Neurobiol* 75:406-433. https://doi.org/10.1016/j.pneurobio.2005.04.003
-- Synthetic cathinones, their relation to cathinone of *Catha edulis* and the split between substrates and blockers: Baumann MH, Walters HM, Niello M, Sitte HH (2018). *Handb Exp Pharmacol*, chapter, pages 113-142. https://doi.org/10.1007/164_2018_178
-- Mephedrone as a transporter substrate (rat tissue and rats): Baumann MH et al. (2012). *Neuropsychopharmacology* 37:1192-1203. https://doi.org/10.1038/npp.2011.304
-- MDPV as a transporter blocker (rat tissue, cells, rats): Baumann MH et al. (2013). *Neuropsychopharmacology* 38:552-562. https://doi.org/10.1038/npp.2012.204
-- The three stages of the addiction cycle and their circuits: Koob GF, Volkow ND (2016). *Lancet Psychiatry* 3:760-773. https://doi.org/10.1016/S2215-0366(16)00104-8
-- Prevalence of schizophrenia (median lifetime prevalence 4.0 per 1,000; 188 studies, 46 countries, literature to 2002): Saha S, Chant D, Welham J, McGrath J (2005). *PLoS Med* 2:e141. https://doi.org/10.1371/journal.pmed.0020141
-- Age at onset (peak 20.5 years, median 25 years for the schizophrenia spectrum; 192 studies): Solmi M et al. (2022). *Mol Psychiatry* 27:281-295. https://doi.org/10.1038/s41380-021-01161-7
-- The three families of symptoms and the circuits tied to them: McCutcheon RA, Reis Marques T, Howes OD (2020). *JAMA Psychiatry* 77:201-210. https://doi.org/10.1001/jamapsychiatry.2019.3360
-- Dopamine hypothesis, version III (presynaptic striatal function; stated by its authors as a hypothesis): Howes OD, Kapur S (2009). *Schizophr Bull* 35:549-562. https://doi.org/10.1093/schbul/sbp006
-- Dopamine release measured after amphetamine (15 patients, 15 volunteers; release inferred from reduced D2 radiotracer binding, -19.5 % against -7.6 %): Laruelle M et al. (1996). *PNAS* 93:9235-9240. https://doi.org/10.1073/pnas.93.17.9235
-- D2 receptor occupancy and clinical improvement (22 patients, one medicine, limited to it by the authors): Kapur S, Zipursky R, Jones C, Remington G, Houle S (2000). *Am J Psychiatry* 157:514-520. https://doi.org/10.1176/appi.ajp.157.4.514
-- Ketamine in 19 healthy volunteers: Krystal JH et al. (1994). *Arch Gen Psychiatry* 51:199-214. https://doi.org/10.1001/archpsyc.1994.03950030035004
-- Psychosis induced by amphetamines compared with acute psychosis (narrative review, hedged wording): Bramness JG et al. (2012). *BMC Psychiatry* 12:221. https://doi.org/10.1186/1471-244X-12-221
-- Common variants associated with schizophrenia (287 loci; 76,755 cases and 243,649 controls): Trubetskoy V et al. (2022). *Nature* 604:502-508. https://doi.org/10.1038/s41586-022-04434-5
+- Third card: Hannon E et al. (2016). *Genome Biol* 17:176. https://doi.org/10.1186/s13059-016-1041-x
+- Fourth card: Cantor-Graae E, Selten JP (2005). *Am J Psychiatry* 162:12-24. https://doi.org/10.1176/appi.ajp.162.1.12
+- Fifth card: Ridley M, Rao G, Schilbach F, Patel V (2020). *Science* 370:eaay0214. https://doi.org/10.1126/science.aay0214
+- Sixth card: Newbury JB et al. (2019). *JAMA Psychiatry* 76:614-623. https://doi.org/10.1001/jamapsychiatry.2019.0056
+- Seventh card: Kendler KS, Karkowski LM, Prescott CA (1999). *Am J Psychiatry* 156:837-841. https://doi.org/10.1176/ajp.156.6.837
+- Eighth card: Varese F et al. (2012). *Schizophr Bull* 38:661-671. https://doi.org/10.1093/schbul/sbs050
+- Ninth card: Brown AS, Derkits EJ (2010). *Am J Psychiatry* 167:261-280. https://doi.org/10.1176/appi.ajp.2009.09030361
+- Tenth card: Solmi M et al. (2022). *Mol Psychiatry* 27:281-295. https://doi.org/10.1038/s41380-021-01161-7
+- Eleventh card: Alexopoulos GS (2005). *Lancet* 365:1961-1970. https://doi.org/10.1016/S0140-6736(05)66665-2
+- Twelfth card: Lassale C et al. (2019). *Mol Psychiatry* 24:965-986. https://doi.org/10.1038/s41380-018-0237-8
+- Thirteenth card: Baglioni C et al. (2011). *J Affect Disord* 135:10-19. https://doi.org/10.1016/j.jad.2011.01.011
+- Fourteenth card: Schuch FB et al. (2018). *Am J Psychiatry* 175:631-648. https://doi.org/10.1176/appi.ajp.2018.17111194
+- Fifteenth card: Marconi A et al. (2016). *Schizophr Bull* 42:1262-1269. https://doi.org/10.1093/schbul/sbw003
 
 ## Molecule gallery
 
