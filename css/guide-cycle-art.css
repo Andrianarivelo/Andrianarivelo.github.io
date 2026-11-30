@@ -1,0 +1,71 @@
+/* Three impressions from a single portrait plate, registered on the chapter's ink orbit. */
+.guide__print .cycle-etching {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+.cycle-figure {
+  filter: brightness(1.19) contrast(1.06);
+  transform-box: fill-box;
+  transform-origin: 50% 92%;
+}
+.cycle-plate { opacity: 1; }
+.guide__print[data-cycle-active] .cycle-plate { opacity: .88; }
+.guide__print[data-cycle-active="1"] .cycle-plate--1,
+.guide__print[data-cycle-active="2"] .cycle-plate--2,
+.guide__print[data-cycle-active="3"] .cycle-plate--3 { opacity: 1; }
+.guide__print[data-cycle-active="1"] .cycle-figure--1,
+.guide__print[data-cycle-active="2"] .cycle-figure--2,
+.guide__print[data-cycle-active="3"] .cycle-figure--3 { filter: brightness(1.27) contrast(1.06); }
+
+@media (prefers-reduced-motion:no-preference) {
+  .cycle-plate { transition: opacity .55s ease; }
+  .guide__print.is-in-view[data-cycle-active="1"] .cycle-forearm {
+    transform-box: view-box;
+    transform-origin: 147px 325px;
+    animation: cycle-palm 4.1s ease-in-out infinite;
+  }
+  .guide__print.is-in-view[data-cycle-active="1"] .cycle-cue__glint {
+    animation: cycle-glint 4.1s ease-in-out infinite;
+  }
+  .guide__print.is-in-view[data-cycle-active="2"] .cycle-figure--2 {
+    animation: cycle-inhale 5.5s ease-in-out infinite;
+  }
+  .guide__print.is-in-view[data-cycle-active="2"] .cycle-trace--inward {
+    animation: cycle-fold 5.5s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .guide__print.is-in-view[data-cycle-active="3"] .cycle-figure--3 {
+    animation: cycle-look 4.8s ease-in-out infinite;
+  }
+  .guide__print.is-in-view[data-cycle-active="3"] .cycle-trace--attention {
+    animation: cycle-sight 4.8s ease-in-out infinite;
+  }
+}
+@keyframes cycle-palm {
+  0%, 76%, 100% { transform: rotate(0); }
+  42% { transform: rotate(-6deg); }
+}
+@keyframes cycle-glint {
+  0%, 75%, 100% { transform: translate(0,0) rotate(0); }
+  42% { transform: translate(-2px,4px) rotate(11deg); }
+}
+@keyframes cycle-inhale {
+  0%, 100% { transform: scale(1) rotate(0); }
+  50% { transform: scale(1.006,1.016) rotate(-.6deg); }
+}
+@keyframes cycle-fold {
+  0%, 100% { transform: scaleX(1); opacity: .58; }
+  50% { transform: scaleX(.95); opacity: 1; }
+}
+@keyframes cycle-look {
+  0%, 24%, 100% { transform: rotate(0); }
+  60%, 76% { transform: rotate(1.5deg) translateX(1.5px); }
+}
+@keyframes cycle-sight {
+  0%, 22%, 100% { stroke-dashoffset: 10; opacity: .4; }
+  62%, 78% { stroke-dashoffset: 0; opacity: 1; }
+}

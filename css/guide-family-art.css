@@ -1,0 +1,75 @@
+/* Individual engraved plates; only the sound, handled prop and remembered
+   shapes move. The existing guide observer suspends these layers offscreen. */
+.guide__family .guide-etching {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 33rem;
+  margin-inline: auto;
+  overflow: visible;
+}
+.guide-etching .recall-token { opacity: .7; }
+.guide-etching .voice-answer { opacity: .76; }
+.guide-etching .garden-can {
+  transform-box: view-box;
+  transform-origin: 207.2px 168.1px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.motion .voice-phrase { animation: etch-syllables 7.8s linear infinite; }
+  html.motion .voice-answer { animation: etch-near-voice 7.8s ease-in-out infinite; }
+  html.motion .voice-tail { animation: etch-resonance 7.8s ease-in-out infinite; }
+  html.motion .garden-can { animation: etch-heft 8.6s ease-in-out infinite; }
+  html.motion .can-weight { animation: etch-ground 8.6s ease-in-out infinite; }
+  html.motion .recall-token {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: etch-recall 8.8s ease-in-out infinite;
+  }
+  html.motion .recall-token--one { --return-x: 36px; --return-y: 60px; }
+  html.motion .recall-token--two { --return-x: 25px; --return-y: 61px; animation-delay: .48s; }
+  html.motion .recall-token--three {
+    --return-x: 12px;
+    --return-y: 66px;
+    animation-name: etch-slip;
+    animation-delay: .96s;
+  }
+}
+@keyframes etch-syllables {
+  0%, 74%, 100% { opacity: .30; stroke-dasharray: 4 2; stroke-dashoffset: 0; }
+  12%, 38% { opacity: .96; stroke-dasharray: 40 2; stroke-dashoffset: -8; }
+  26% { opacity: .58; stroke-dasharray: 15 3; stroke-dashoffset: -13; }
+  50% { opacity: .95; stroke-dasharray: 29 1; stroke-dashoffset: -17; }
+}
+@keyframes etch-near-voice {
+  0%, 18%, 81%, 100% { opacity: .22; transform: translateX(-6px); }
+  30%, 52% { opacity: .88; transform: translateX(1px); }
+  42% { opacity: .51; transform: translateX(-1px); }
+  65% { opacity: .46; transform: translateX(4px); }
+}
+@keyframes etch-resonance {
+  0%, 67%, 100% { opacity: .18; transform: translateY(0); }
+  34%, 49% { opacity: .64; transform: translateY(3px); }
+}
+@keyframes etch-heft {
+  0%, 28%, 79%, 100% { transform: translateY(0) rotate(0); }
+  37% { transform: translateY(-.7px) rotate(1.3deg); }
+  46%, 55% { transform: translateY(-2.2px) rotate(-3.1deg); }
+  69% { transform: translateY(0) rotate(.65deg); }
+}
+@keyframes etch-ground {
+  0%, 27%, 74%, 100% { opacity: .45; }
+  46%, 56% { opacity: .12; }
+}
+@keyframes etch-recall {
+  0%, 7%, 94%, 100% { opacity: 0; transform: translate(var(--return-x), var(--return-y)) scale(.72); }
+  20% { opacity: .5; }
+  36%, 67% { opacity: .9; transform: translate(0,0) scale(1); }
+  84% { opacity: .12; transform: translate(-2px,-3px) scale(.96); }
+}
+@keyframes etch-slip {
+  0%, 7%, 84%, 100% { opacity: 0; transform: translate(var(--return-x), var(--return-y)) rotate(0); }
+  20% { opacity: .5; }
+  35%, 46% { opacity: .85; transform: translate(0,0) rotate(0); }
+  59% { opacity: .45; transform: translate(3px,-3px) rotate(6deg); }
+  71% { opacity: 0; transform: translate(7px,-8px) rotate(13deg); }
+}

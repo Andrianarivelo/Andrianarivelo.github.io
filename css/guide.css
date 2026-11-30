@@ -50,11 +50,20 @@
 
 /* ---------- 4. the cycle ---------------------------------------------------------------------- */
 .guide__ring { padding-bottom: 1.6rem; }
-.guide__print { position: relative; aspect-ratio: 600 / 370; }
-.guide__ringpicture { display: block; width: 100%; height: auto; }
+.guide__print { position: relative; container-type: inline-size; aspect-ratio: 600 / 370; --stage-ink: #f3bd46; }
+.guide__print[data-cycle-active="2"] { --stage-ink: #d3b4df; }
+.guide__print[data-cycle-active="3"] { --stage-ink: #b7cba7; }
 .guide__orbit { display: none; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .guide.is-live .guide__orbit { display: block; }
-.guide__orbit circle { fill: var(--paper); stroke: var(--night); stroke-width: 1.7; }
+.guide__orbit [data-cycle-trail] { stroke: var(--stage-ink); stroke-width: 1.8; stroke-linecap: round; }
+.guide__orbit circle { fill: var(--stage-ink); stroke: var(--night); stroke-width: 1; }
+.guide__station::before {
+  content: ""; position: absolute; width: 30cqw; height: 23cqw;
+  left: 50%; bottom: 100%; transform: translateX(-50%);
+}
+.guide.is-live .guide__print:not(.is-in-view) *, .guide.is-live .guide__family:not(.is-in-view) * {
+  animation-play-state: paused !important;
+}
 .guide__station {
   position: absolute; left: var(--x); top: var(--y); transform: translateX(-50%);
   display: inline-flex; align-items: flex-start; gap: .38em; min-height: 2.5rem;
@@ -90,7 +99,6 @@
 .guide__third { display: grid; gap: clamp(2rem, 5vh, 3.4rem); }
 .guide__families { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.4rem, 3vw, 3.5rem); }
 .guide__family { min-width: 0; }
-.guide__family img { width: 100%; height: auto; }
 .guide__family figcaption { margin-top: .55rem; padding-top: .8rem; border-top: 1px solid rgba(246,239,226,.32); }
 .guide__family h4 { margin: 0 0 .45rem; font: 560 clamp(1.4rem, 2.2vw, 2.1rem)/1.1 var(--f-display); letter-spacing: -.025em; }
 .guide__family p { max-width: 35ch; font-size: .96em; line-height: 1.4; }
@@ -129,5 +137,5 @@
 
 @media (max-width: 540px) {
   .guide__family { display: block; }
-  .guide__family img { max-width: 25rem; margin-inline: auto; }
+  .guide__family .guide-etching { max-width: 25rem; margin-inline: auto; }
 }

@@ -277,8 +277,8 @@
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && indexOpen) { toggleIndex(false); indexButton.focus(); } });
 
   // ---- in-page links (bar, index, panels) go through the smooth scroller --------------------------
-  // (the beads of the "to know more" explorer are links too, but they pick a card instead of travelling)
-  $$('a[href^="#"]:not([data-factor])').forEach((link) => link.addEventListener('click', (event) => {
+  // Factor and cycle links select an illustration in place when the page is interactive.
+  $$('a[href^="#"]:not([data-factor], .guide__station)').forEach((link) => link.addEventListener('click', (event) => {
     const target = link.getAttribute('href');
     if (target.length < 2 || !$(target)) return;
     event.preventDefault();

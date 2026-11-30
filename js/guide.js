@@ -293,9 +293,11 @@
   class CycleRing {
     /** Register each printed portrait with its point on the curved guide. */
     constructor(stage, { onStation }) {
+      this.print = $('.guide__print', stage);
       this.buttons = $$('[data-station]', stage);
       this.path = $('[data-cycle-path]', stage);
       this.marker = $('[data-cycle-marker]', stage);
+      this.trail = $('[data-cycle-trail]', stage);
       this.length = this.path.getTotalLength();
       this.onStation = onStation;
       this.progress = 0;
@@ -316,6 +318,7 @@
     /** Light the label and reveal the text as soon as the reader chooses a stage. */
     select(index, animate) {
       this.station = index;
+      this.print.dataset.cycleActive = String(index + 1);
       this.buttons.forEach((button, number) => {
         button.classList.toggle('is-on', number === index);
         if (number === index) button.setAttribute('aria-current', 'step');
@@ -326,7 +329,9 @@
 
     /** Move the ink dot along the same curve as the arrows in the print. */
     put() {
-      const point = this.path.getPointAtLength((this.progress % 1) * this.length);
+      const position = this.progress % 1;
+      const point = this.path.getPointAtLength(position * this.length);
+      this.trail.setAttribute('stroke-dashoffset', 0.029 - position);
       this.marker.setAttribute('cx', point.x);
       this.marker.setAttribute('cy', point.y);
     }
@@ -355,6 +360,7 @@
 
     setActive(active) {
       this.running = active;
+      this.print.classList.toggle('is-in-view', active);
       if (active) this.move?.resume();
       else this.move?.pause();
       this.schedule();
@@ -380,6 +386,12 @@
       new IntersectionObserver((entries) => map.setActive(entries[entries.length - 1].isIntersecting), { threshold: 0.05 }).observe(mapStage);
       Object.assign(parts, { map, places });
     }
+    // Each print starts its gesture on entry and holds it when the reader scrolls past.
+    const familyVisibility = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle('is-in-view', entry.isIntersecting));
+    }, { threshold: 0.12 });
+    $$('.guide__family', section).forEach((figure) => familyVisibility.observe(figure));
+
     const ringStage = $('[data-guide-cycle]', section);
     if (ringStage) {
       const stages = new CardStack($$('[data-stage]', section), 'stage');
