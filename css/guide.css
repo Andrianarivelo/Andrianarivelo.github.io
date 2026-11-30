@@ -1,100 +1,126 @@
 /* ==========================================================================
    guide.css - the "field guide" chapter (section #guide)
 
-   Three parts, each a picture on one side and one card at a time on the other:
+   Pictures first, a few words each:
      1. tokens and section layout
-     2. the map of the pathways
-     3. the ring of the three stages
-     4. cards, figures and references
-     5. small screens
-   Without JavaScript, or with reduced motion, every card is shown and the
-   pictures are replaced by the plain lists they stand for.
+     2. a scene: a picture and a few words side by side
+     3. the map (clay brain + canvas)
+     4. the cycle (clay ring + marble + three stations)
+     5. cards (one at a time)
+     6. the three families (rows of marbles) and the numbers
+     7. small screens
+   Without JavaScript, or with reduced motion, the pictures are plain images,
+   every line is visible and nothing moves (no class "is-live" on the section).
    ========================================================================== */
 
 /* ---------- 1. tokens and section layout ------------------------------------------------ */
 #guide {
   --night: #1b1333;                    /* background of this chapter (paper text on it) */
+  --veil: rgba(246, 239, 226, 0.07);   /* faint panel on the night background */
   --sec-bg: var(--night); --sec-fg: var(--paper);
 }
-.guide { display: grid; gap: clamp(2.6rem, 6vh, 5rem); padding: calc(var(--bar-h) + 6vh) var(--pad) 10vh; }
-.guide__head { display: grid; gap: 0.9rem; max-width: 46rem; }
+.guide { display: grid; gap: clamp(4.5rem, 13vh, 9rem); padding: calc(var(--bar-h) + 7vh) var(--pad) 13vh; }
+.guide__head { display: grid; gap: 1rem; }
 .guide__head .kicker { margin-bottom: 0; }
-.guide__title { font-family: var(--f-display); font-size: clamp(2.1rem, 4.4vw, 4.4rem); font-weight: 560; line-height: 0.98; letter-spacing: -0.03em; font-variation-settings: "SOFT" 100, "WONK" 1; }
-.guide__lede { font-size: var(--fs-body); max-width: 36rem; }
-.guide__note { opacity: 0.72; max-width: 38rem; text-transform: none; }
-
-/* a part: a picture and the cards side by side */
-.guide__part { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.6rem, 3.5vw, 4rem); align-items: start; }
-.guide__part--wide { grid-template-columns: minmax(0, 1fr); }
-.guide__partname { display: flex; align-items: baseline; gap: 0.7rem; margin-bottom: 1rem; }
-.guide__partname b { font-family: var(--f-display); font-size: clamp(1.4rem, 2.4vw, 2.1rem); font-weight: 560; letter-spacing: -0.02em; }
-.guide__hint { display: none; opacity: 0.72; text-transform: none; margin-top: 0.7rem; }
-.guide.has-live .guide__hint { display: block; }
-
-/* ---------- 2. the map of the pathways --------------------------------------------------- */
-.guide__map { position: relative; }
-.guide__canvas { display: none; }
-.guide__map.is-live .guide__canvas { display: block; width: 100%; height: auto; aspect-ratio: 1 / 0.88; }
-.guide__canvas.is-over { cursor: pointer; }
-/* the plain list that stands for the map when nothing is animated */
-.guide__places { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
-.guide__place { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.85rem; border: 1.5px solid currentColor; border-radius: 99px; font-size: 0.8rem; line-height: 1; text-decoration: none; transition: background-color 0.2s, color 0.2s, transform 0.15s; }
-.guide__place:hover { transform: translateY(-2px); }
-.guide__place i { width: 0.7rem; height: 0.7rem; border-radius: 50%; flex: none; }
-.guide__place .i-accumbens { background: var(--coral); }
-.guide__place .i-cortex { background: var(--jade); }
-.guide__place .i-striatum { background: var(--lilac); }
-.guide__place .i-source { background: var(--sun); }
-
-/* ---------- 3. the ring of the three stages ---------------------------------------------- */
-.guide__ring { display: grid; gap: 0.5rem; }
-.guide__stage {
-  display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); align-items: baseline; gap: 0.9rem;
-  padding: 0.9rem 1rem; border: 1.5px solid currentColor; border-radius: 1.2rem; text-align: left;
-  text-decoration: none; transition: background-color 0.35s var(--ease), color 0.35s var(--ease), transform 0.35s var(--ease);
-}
-.guide__stage b { font-family: var(--f-display); font-size: clamp(1.1rem, 1.8vw, 1.45rem); font-weight: 560; letter-spacing: -0.01em; }
-.guide__stage span { opacity: 0.72; }
-.guide__ring.is-live .guide__stage.is-on { background: var(--paper); color: var(--night); transform: translateX(0.6rem); }
-.guide__ring.is-live .guide__stage.is-on span { opacity: 0.8; }
-.guide__arrow { justify-self: center; opacity: 0.45; font-size: 1.1rem; line-height: 1; }
-.guide__arrow--loop { display: flex; align-items: center; gap: 0.5rem; font-size: var(--fs-small); text-transform: none; }
-
-/* ---------- 4. cards, figures and references --------------------------------------------- */
-/* all the cards of a part share one grid cell, so the page keeps its height when the card changes */
-.guide__cards { display: grid; }
-.guide__cards > * { grid-area: 1 / 1; }
-.guide__card { display: grid; align-content: start; gap: 0.75rem; }
-.guide__cards .guide__card { visibility: hidden; opacity: 0; transition: opacity 0.3s; }
-.guide__cards .guide__card.is-on { visibility: visible; opacity: 1; }
-.guide__cardname { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
-.guide__cardname b { font-family: var(--f-display); font-size: clamp(1.3rem, 2.2vw, 1.9rem); font-weight: 560; letter-spacing: -0.02em; }
-.guide__tag { opacity: 0.72; text-transform: none; }
-.guide__card p { max-width: 34rem; }
-.guide__ref { opacity: 0.72; text-transform: none; }
+.guide__lede { font-size: clamp(1.15rem, 1.6vw, 1.6rem); max-width: 30rem; }
+.guide__ref { opacity: 0.66; text-transform: none; }
 .guide__ref a { text-decoration: underline; text-underline-offset: 3px; }
 
-/* a row of figures, each from one study */
-.guide__figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem 1.6rem; margin-top: 0.4rem; }
-.guide__figure { display: grid; gap: 0.35rem; padding-top: 0.8rem; border-top: 2px solid currentColor; }
-.guide__figure b { font-family: var(--f-display); font-size: clamp(1.8rem, 3.4vw, 2.9rem); font-weight: 560; line-height: 1; letter-spacing: -0.02em; }
-.guide__figure span { opacity: 0.74; text-transform: none; }
+/* ---------- 2. a scene: a picture and a few words ----------------------------------------- */
+.guide__scene { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 5rem); align-items: center; }
+.guide__scene--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+.guide__scene--flip .guide__picture { order: 2; }
+.guide__side { display: grid; gap: 1.1rem; align-content: center; }
+.guide__num { opacity: 0.6; }
+.guide__name { font-family: var(--f-display); font-size: clamp(1.9rem, 3.6vw, 3.6rem); font-weight: 560; line-height: 1; letter-spacing: -0.03em; font-variation-settings: "SOFT" 100, "WONK" 1; }
 
-/* the three families of symptoms, and the two explanations */
-.guide__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.2rem 1.6rem; }
-.guide__box { display: grid; align-content: start; gap: 0.5rem; padding: 1.1rem 1.2rem; border: 1.5px solid currentColor; border-radius: 1.2rem; }
-.guide__box h4 { font-family: var(--f-display); font-size: clamp(1.1rem, 1.8vw, 1.4rem); font-weight: 560; letter-spacing: -0.01em; }
-.guide__box p { font-size: 0.97rem; }
+/* ---------- 3. the map ---------------------------------------------------------------------- */
+.guide__map { position: relative; aspect-ratio: 100 / 64; }
+.guide__float { position: absolute; inset: 0; }
+.guide__brain { display: block; width: 100%; height: 100%; object-fit: contain; }
+.guide__canvas { display: none; }
+.guide.is-live .guide__canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.guide__canvas.is-over { cursor: pointer; }
+/* the names of the regions: one small button each */
+.guide__picks { display: none; }
+.guide.is-live .guide__picks { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.guide__pick { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.42rem 0.9rem; border: 1.5px solid currentColor; border-radius: 99px; font-size: 0.82rem; font-weight: 650; line-height: 1; transition: background-color 0.25s, color 0.25s, transform 0.2s; }
+.guide__pick:hover { transform: translateY(-2px); }
+.guide__pick.is-on { background: var(--paper); color: var(--night); border-color: var(--paper); }
+.guide__pick i { width: 0.72rem; height: 0.72rem; border-radius: 50%; border: 1.5px solid var(--ink); flex: none; }
 
-/* without animation (no JavaScript, or reduced motion) the cards simply follow one another */
-html:not(.motion) .guide__cards { gap: 2.2rem; }
-html:not(.motion) .guide__cards > * { grid-area: auto; }
-html:not(.motion) .guide__cards .guide__card { visibility: visible; opacity: 1; }
+/* ---------- 4. the cycle ---------------------------------------------------------------------- */
+.guide__ring { position: relative; aspect-ratio: 1200 / 744; }
+.guide__ringpicture { display: block; width: 100%; height: 100%; object-fit: contain; }
+.guide__marble, .guide__station { display: none; }
+/* "translate" and "scale" are used on their own, so that GSAP stays free to animate "transform" */
+.guide.is-live .guide__marble {
+  display: block; position: absolute; z-index: 2; width: 10%; aspect-ratio: 1; translate: -50% -50%; scale: var(--depth, 1);
+  background: url("../assets/img/marble-paper.webp") center / contain no-repeat; pointer-events: none;
+  filter: drop-shadow(0 0.5rem 0.5rem rgba(8, 5, 22, 0.45));
+}
+.guide.is-live .guide__station {
+  display: grid; place-items: center; position: absolute; z-index: 3; width: clamp(2.1rem, 3.4vw, 2.9rem); aspect-ratio: 1; translate: -50% -50%;
+  border-radius: 50%; border: 2px solid var(--ink); background: var(--ink); color: var(--paper);
+  font-family: var(--f-display); font-size: clamp(1rem, 1.5vw, 1.35rem); font-weight: 600; line-height: 1;
+  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+.guide.is-live .guide__station:hover { box-shadow: 0 0 0 4px rgba(246, 239, 226, 0.35); }
+.guide.is-live .guide__station.is-on { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 5px rgba(246, 239, 226, 0.3); }
 
-/* ---------- 5. small screens -------------------------------------------------------------- */
+/* ---------- 5. cards ------------------------------------------------------------------------------ */
+.guide__cards { display: grid; gap: 1.6rem; }
+.guide__card { display: grid; align-content: start; gap: 0.5rem; }
+.guide__card b { font-family: var(--f-display); font-size: clamp(1.25rem, 1.9vw, 1.7rem); font-weight: 560; letter-spacing: -0.02em; }
+.guide__card .mono { opacity: 0.66; text-transform: none; }
+.guide__card p { max-width: 24rem; }
+/* live: the cards share one grid cell, so the page keeps its height when the card changes */
+.guide.is-live .guide__cards { gap: 0; }
+.guide.is-live .guide__cards > * { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
+.guide.is-live .guide__cards > .is-on { visibility: visible; opacity: 1; }
+/* three lines of text between two scenes */
+.guide__aside { display: grid; gap: 0.6rem; max-width: 46rem; padding-left: 1.4rem; border-left: 3px solid var(--coral); }
+.guide__aside p { font-size: clamp(1.05rem, 1.35vw, 1.3rem); }
+.guide__aside .guide__ref { font-size: var(--fs-small); }
+
+/* ---------- 6. the three families and the numbers --------------------------------------------- */
+.guide__third { display: grid; gap: clamp(2rem, 5vh, 3.4rem); }
+.guide__families { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.guide__family { display: grid; justify-items: center; gap: 0.7rem; padding: 2.2rem 1rem 1.8rem; border-radius: 1.6rem; background: var(--veil); text-align: center; }
+.guide__row { display: flex; align-items: center; justify-content: center; gap: 0.45rem; height: 4.6rem; }
+.guide__row i { width: clamp(1.5rem, 2.9vw, 2.6rem); aspect-ratio: 1; flex: none; background: url("../assets/img/marble-paper.webp") center / contain no-repeat; }
+.guide__row .is-ghost { background-image: url("../assets/img/marble-coral.webp"); opacity: 0.55; }
+.guide__row--lilac i { background-image: url("../assets/img/marble-lilac.webp"); }
+.guide__row--sun i { background-image: url("../assets/img/marble-sun.webp"); }
+.guide__family b { font-family: var(--f-display); font-size: clamp(1.4rem, 2.3vw, 2.1rem); font-weight: 560; letter-spacing: -0.02em; }
+.guide__family .mono { opacity: 0.7; text-transform: none; }
+
+.guide__numbers { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; }
+.guide__number { display: grid; gap: 0.6rem; }
+.guide__number b { font-family: var(--f-display); font-size: clamp(2.6rem, 6vw, 5.4rem); font-weight: 560; line-height: 0.95; letter-spacing: -0.03em; }
+.guide__number .mono { opacity: 0.7; text-transform: none; max-width: 22rem; }
+/* 1,000 dots (50 x 20) drawn by a repeated gradient; the lit ones are real elements on top */
+.guide__dots { position: relative; aspect-ratio: 50 / 20; background-image: radial-gradient(circle, rgba(246, 239, 226, 0.42) 0 27%, transparent 31%); background-size: 2% 5%; }
+.guide__dots i { position: absolute; width: 2%; height: 5%; background: radial-gradient(circle, var(--coral) 0 44%, transparent 48%); }
+
+.guide__lines { display: grid; gap: 0.9rem; max-width: 50rem; }
+.guide__lines li { display: grid; grid-template-columns: 1.3rem minmax(0, 1fr); gap: 0.8rem; align-items: start; }
+.guide__lines li::before { content: ""; width: 1.1rem; aspect-ratio: 1; margin-top: 0.28em; background: url("../assets/img/marble-coral.webp") center / contain no-repeat; }
+.guide__lines li:nth-child(2)::before { background-image: url("../assets/img/marble-jade.webp"); }
+.guide__lines li:nth-child(3)::before { background-image: url("../assets/img/marble-sun.webp"); }
+.guide__lines b { font-weight: 700; }
+.guide__note { opacity: 0.6; text-transform: none; }
+
+/* ---------- 7. small screens -------------------------------------------------------------------- */
 @media (max-width: 900px) {
-  .guide__part { grid-template-columns: minmax(0, 1fr); }
-  .guide__map.is-live .guide__canvas { aspect-ratio: 1 / 0.82; }
-  .guide__stage { grid-template-columns: 2rem minmax(0, 1fr); padding: 0.75rem 0.85rem; }
-  .guide__ring.is-live .guide__stage.is-on { transform: none; }
+  .guide { gap: 4.5rem; }
+  .guide__scene, .guide__scene--flip { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .guide__scene--flip .guide__picture { order: 0; }
+  .guide__map { margin-inline: calc(var(--pad) * -0.6); }
+  .guide__families { grid-template-columns: minmax(0, 1fr); }
+  .guide__family { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; justify-items: start; text-align: left; padding: 1.1rem 1.2rem; column-gap: 1rem; row-gap: 0.1rem; }
+  .guide__family .guide__row { grid-row: span 2; height: 3.6rem; justify-self: center; gap: 0.3rem; }
+  .guide__family b { align-self: end; }
+  .guide__family .mono { align-self: start; }
+  .guide__numbers { grid-template-columns: minmax(0, 1fr); align-items: start; }
 }

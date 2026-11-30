@@ -798,6 +798,7 @@
       model: () => sceneModel(),
       factors: () => sceneFactors(),
       approach: () => sceneScales(isDesktop),
+      guide: () => (window.GuideScenes ? window.GuideScenes.build(isDesktop, visitApi) : undefined),
       path: () => scenePath(),
       papers: () => sceneLists(),
       tools: () => sceneTools(),
