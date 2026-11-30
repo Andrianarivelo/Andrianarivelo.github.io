@@ -6,7 +6,9 @@
  *   Drag to turn it yourself. Hover an atom to read its name. Click an atom to
  *   light up every atom of the same element and count them. The buttons under
  *   the model switch molecule: the atoms of the old one shrink away and the
- *   new one pops into place.
+ *   new one pops into place. After inactivity a protein render enters underneath
+ *   the molecule, which follows a curved path and rests at its illustrated pocket.
+ *   Input reopens the inspection view. Still mode offers both views without motion.
  *
  * HOW IT WORKS
  *   Structures come from window.MOLECULES (js/molecules-data.js, real 3D
@@ -24,7 +26,7 @@
  *   viewer.setActive(true);    // draw only while visible
  *   viewer.show('serotonin');
  *
- * Requires GSAP (window.gsap) for its ticker.
+ * Animated mode uses the GSAP ticker. Still mode is event-driven.
  */
 (function () {
   'use strict';
@@ -52,11 +54,27 @@
     grow: 0.75,               // seconds for the new one to pop in
     highlight: 1.6,           // seconds a clicked element stays lit
     pixelRatio: 2,
+    dockWait: 3.5,            // seconds of inactivity before the zoom out
+    dockDuration: 4.6,        // from the inspection view to the illustrated pocket
+    releaseDuration: 0.72,    // return to inspection after input
+    targetSize: 0.96,         // square artwork relative to the drawing canvas
+    targetTop: 0.035,
+    pocketY: 0.36,            // registration point shared by the five Blender renders
+    boundMagnification: 1.8, // enlarge bound ligands for visibility while preserving differences in size
+    boundPitch: 0.48,
+    targets: {
+      dopamine: { art: 'd2', angstroms: 59.06, angle: 56.1 },
+      serotonin: { art: '5ht', angstroms: 75.66, angle: 52.1 },
+      ethanol: { art: 'adh', angstroms: 85.76 },
+      cocaine: { art: 'dat', angstroms: 103.64, angle: 54.3 },
+      mdma: { art: 'sert', angstroms: 80.59 },
+      mephedrone: { art: 'dat', angstroms: 103.64 },
+    },
   };
 
   class MoleculeViewer {
     /** @param {HTMLElement} wrapper element holding the canvas, the tabs and the list of texts */
-    constructor(wrapper) {
+    constructor(wrapper, { still = false } = {}) {
       this.wrapper = wrapper;
       this.canvas = wrapper.querySelector('.molecules__canvas');
       this.context = this.canvas.getContext('2d');
@@ -76,11 +94,18 @@
       this.pointer = null;
       this.time = 0;
       this.sprites = {};
+      this.targets = new Map();
+      this.reduced = still || !window.gsap || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.dock = 0;                    // continuous progress, reusable in reverse on input
+      this.lastInput = 0;
+      this.dragging = false;
+      this.presented = false;
+      this.selectedAtom = -1;
       this.tick = this.tick.bind(this);
 
       Object.values(CONFIG.elements).forEach((element) => {
         const image = new Image();
-        image.onload = () => { this.sprites[element.sprite] = image; if (!this.active) this.draw(); };
+        image.onload = () => { this.sprites[element.sprite] = image; this.draw(); };
         image.src = `./assets/img/marble-${element.sprite}.webp`;
       });
 
@@ -113,22 +138,61 @@
       this.canvas.height = Math.round(width * ratio);
       this.size = this.canvas.width;
       this.ratio = ratio;
-      if (!this.active) this.draw();
+      this.draw();
     }
 
     setActive(active) {
-      if (active === this.active || !window.gsap) return;
+      if (active === this.active || this.reduced) return;
       this.active = active;
       if (active) window.gsap.ticker.add(this.tick);
       else window.gsap.ticker.remove(this.tick);
     }
 
-    begin() { /* nothing to start: the gallery is driven by the visitor */ }
+    /** The wait begins when the panel actually reaches the reader. */
+    begin() {
+      if (this.presented) return;
+      this.presented = true;
+      this.lastInput = this.time;
+    }
+
+    /** Fetch the target of the chosen tab; the two DAT molecules share one render. */
+    loadTarget() {
+      const target = CONFIG.targets[this.currentId];
+      if (!target || this.targets.has(target.art)) return;
+      const image = new Image();
+      this.targets.set(target.art, image);
+      image.onload = () => {
+        if (CONFIG.targets[this.currentId]?.art !== target.art) return;
+        this.lastInput = this.time;
+        if (this.reduced) this.dock = this.inspectingStill ? 0 : 1;
+        this.draw();
+      };
+      image.src = './assets/binding/' + target.art + '.webp';
+    }
+
+    /** A pointer or keyboard action reopens the model at inspection scale. */
+    inspect() {
+      this.lastInput = this.time;
+      if (this.reduced) {
+        this.inspectingStill = true;
+        this.dock = 0;
+      }
+    }
 
     // ------------------------------------------------------------ molecules ----
     /** Switch to another molecule with a shrink-then-grow transition. */
     show(id) {
-      if (!this.data[id] || id === this.currentId) return;
+      if (!this.data[id]) return;
+      if (this.reduced || !this.active) {
+        this.leaving = null;
+        this.select(id, true);
+        return;
+      }
+      if (id === this.currentId) {
+        this.leaving = null;
+        this.inspect();
+        return;
+      }
       this.leaving = { until: this.time + CONFIG.swap, next: id };
     }
 
@@ -136,8 +200,15 @@
     select(id, instant = false) {
       if (!id || !this.data[id]) return;
       this.currentId = id;
+      this.lastInput = this.time;
+      this.inspectingStill = false;
+      this.selectedAtom = -1;
+      this.dock = this.reduced ? 1 : 0;
+      this.projected = null;
       this.molecule = this.data[id];
       this.extent = Math.max(...this.molecule.atoms.map((a) => Math.hypot(a[1], a[2], a[3]) + CONFIG.elements[a[0]].radius));
+      this.boundYaw = Math.round(this.yaw / (2 * Math.PI)) * 2 * Math.PI;
+      this.boundRoll = this.registrationAngle(CONFIG.targets[id]);
       this.appear = instant ? 1 : 0;
       this.hover = -1;
       this.lit = null;
@@ -148,7 +219,31 @@
         this.buttons[index].setAttribute('aria-selected', String(current));
       });
       if (this.count) this.count.textContent = `${this.molecule.atoms.length} atoms. Click one.`;
+      this.loadTarget();
       if (!this.active) this.draw();
+    }
+
+    /** Align the model's long axis to the observed ligand in a render when available.
+     * This registers an illustration; it does not fit atomic coordinates to a binding site.
+     */
+    registrationAngle(target) {
+      if (!Number.isFinite(target?.angle)) return 0;
+      const cp = Math.cos(CONFIG.boundPitch);
+      const sp = Math.sin(CONFIG.boundPitch);
+      const heavy = this.molecule.atoms.filter(atom => atom[0] !== 'H').map(([,x,y,z]) => {
+        const perspective = CONFIG.perspective / (CONFIG.perspective - y * sp - z * cp);
+        return [x * perspective, (-y * cp + z * sp) * perspective];
+      });
+      const meanX = heavy.reduce((sum, p) => sum + p[0], 0) / heavy.length;
+      const meanY = heavy.reduce((sum, p) => sum + p[1], 0) / heavy.length;
+      let xx = 0, yy = 0, xy = 0;
+      heavy.forEach(([x,y]) => {
+        xx += (x - meanX) ** 2;
+        yy += (y - meanY) ** 2;
+        xy += (x - meanX) * (y - meanY);
+      });
+      const difference = target.angle * Math.PI / 180 - .5 * Math.atan2(2 * xy, xx - yy);
+      return .5 * Math.atan2(Math.sin(2 * difference), Math.cos(2 * difference));
     }
 
     bindPointer() {
@@ -159,14 +254,26 @@
         this.pointer = { x: ((event.clientX - box.left) / box.width) * this.size, y: ((event.clientY - box.top) / box.height) * this.size };
       };
       canvas.addEventListener('pointerdown', (event) => {
-        drag = { x: event.clientX, y: event.clientY, moved: 0, touch: event.pointerType === 'touch' };
         place(event);
+        // Remember the atom under the finger before the inspection view expands.
+        drag = { x: event.clientX, y: event.clientY, moved: 0, touch: event.pointerType === 'touch', atom: this.atomAt(this.pointer) };
+        this.inspect();
+        this.selectedAtom = -1;
+        this.dragging = true;
+        if (this.reduced) this.draw();
         if (!drag.touch) canvas.setPointerCapture(event.pointerId);
         canvas.classList.add('is-grabbing');
       });
       canvas.addEventListener('pointermove', (event) => {
         place(event);
-        if (!drag) return;
+        this.selectedAtom = -1;
+        // A quiet pointer can stay over the illustration while idle docking runs.
+        if (drag || !this.reduced) this.inspect();
+        if (!drag) {
+          this.hover = this.atomAt(this.pointer);
+          if (this.reduced) this.draw();
+          return;
+        }
         const dx = event.clientX - drag.x;
         const dy = event.clientY - drag.y;
         drag.moved += Math.abs(dx) + Math.abs(dy);
@@ -175,19 +282,65 @@
         if (!drag.touch) this.pitch = Math.max(-0.2, Math.min(1.45, this.pitch + dy * 0.01));
         drag.x = event.clientX;
         drag.y = event.clientY;
+        if (this.reduced) this.draw();
       });
       const end = (event) => {
         canvas.classList.remove('is-grabbing');
         if (drag && drag.moved < 7 && event.type === 'pointerup') {
           place(event);
-          const index = this.atomAt(this.pointer);
+          const index = drag.atom >= 0 ? drag.atom : this.atomAt(this.pointer);
           if (index >= 0) this.light(this.molecule.atoms[index][0]);
         }
         drag = null;
+        this.dragging = false;
+        this.lastInput = this.time;
+        if (this.reduced) this.draw();
       };
       canvas.addEventListener('pointerup', end);
       canvas.addEventListener('pointercancel', end);
-      canvas.addEventListener('pointerleave', () => { this.pointer = null; this.hover = -1; });
+      canvas.addEventListener('pointerleave', () => {
+        this.pointer = null;
+        this.hover = -1;
+        if (this.reduced && !this.dragging) {
+          this.inspectingStill = false;
+          this.dock = 1;
+          this.draw();
+        }
+      });
+      // Arrow keys explore the atoms in the same order as the structure data.
+      canvas.tabIndex = 0;
+      canvas.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight Enter Escape');
+      canvas.addEventListener('keydown', (event) => {
+        if (!this.molecule || !['ArrowLeft', 'ArrowRight', 'Enter', 'Escape'].includes(event.key)) return;
+        event.preventDefault();
+        if (event.key === 'Escape') {
+          this.selectedAtom = -1;
+          this.inspectingStill = false;
+          this.dock = this.reduced ? 1 : this.dock;
+          this.lastInput = this.time - CONFIG.dockWait;
+        } else {
+          this.inspect();
+          const n = this.molecule.atoms.length;
+          if (event.key === 'ArrowLeft') this.selectedAtom = this.selectedAtom < 0 ? n - 1 : (this.selectedAtom + n - 1) % n;
+          else if (event.key === 'ArrowRight') this.selectedAtom = (this.selectedAtom + 1) % n;
+          else if (this.selectedAtom < 0) this.selectedAtom = 0;
+          const element = this.molecule.atoms[this.selectedAtom][0];
+          if (event.key === 'Enter') this.light(element);
+          else if (this.count) this.count.textContent = CONFIG.elements[element].name + ', atom ' + (this.selectedAtom + 1) + ' of ' + n;
+        }
+        this.hover = this.selectedAtom;
+        this.draw();
+      });
+      canvas.addEventListener('blur', () => {
+        this.selectedAtom = -1;
+        this.lastInput = this.time;
+        if (this.reduced) {
+          this.inspectingStill = false;
+          this.dock = 1;
+          this.hover = -1;
+          this.draw();
+        }
+      });
     }
 
     /** Light up every atom of one element and say how many there are. */
@@ -214,7 +367,17 @@
       const dt = Math.min(0.05, (deltaTime || 16.7) / 1000);
       this.time += dt;
       this.yawSpeed += (CONFIG.spin - this.yawSpeed) * Math.min(1, dt * 1.2);
-      this.yaw += this.yawSpeed * dt;
+      const target = this.targets.get(CONFIG.targets[this.currentId]?.art);
+      const ready = target && target.complete && target.naturalWidth;
+      const idle = this.presented && ready && !this.dragging && !this.leaving &&
+        this.time - this.lastInput > CONFIG.dockWait && this.selectedAtom < 0;
+      // A settled plate is a still image. Resume drawing only when its state changes.
+      if (idle && this.dock === 1 && this.appear === 1 && !this.lit && this.hover < 0) return;
+      if (idle && this.dock === 0) this.boundYaw = Math.round(this.yaw / (2 * Math.PI)) * 2 * Math.PI;
+      this.dock = idle ? Math.min(1, this.dock + dt / CONFIG.dockDuration)
+        : Math.max(0, this.dock - dt / CONFIG.releaseDuration);
+      // The ligand settles into a fixed pose once it reaches the illustrated target.
+      if (!this.dragging) this.yaw += this.yawSpeed * dt * (1 - this.dock) ** 2;
       if (this.leaving) {
         this.appear = Math.max(0, (this.leaving.until - this.time) / CONFIG.swap);
         if (this.time >= this.leaving.until) { const { next } = this.leaving; this.leaving = null; this.select(next); }
@@ -223,7 +386,7 @@
       }
       if (this.lit && this.time > this.lit.until) this.lit = null;
       this.draw();
-      this.hover = this.pointer ? this.atomAt(this.pointer) : -1;
+      this.hover = this.selectedAtom >= 0 ? this.selectedAtom : (idle ? -1 : this.atomAt(this.pointer));
       this.canvas.classList.toggle('is-over', this.hover >= 0);
     }
 
@@ -234,11 +397,33 @@
       if (!size || !molecule) return;
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.clearRect(0, 0, size, size);
-      const unit = (size * CONFIG.fill) / this.extent;                 // pixels per angstrom
-      const cy = Math.cos(this.yaw);
-      const sy = Math.sin(this.yaw);
-      const cp = Math.cos(this.pitch);
-      const sp = Math.sin(this.pitch);
+      const target = CONFIG.targets[this.currentId];
+      const plate = this.targets.get(target?.art);
+      const t = plate && plate.complete && plate.naturalWidth ? this.dock : 0;
+      const smooth = t * t * (3 - 2 * t);
+      const arch = Math.sin(Math.PI * smooth);
+      const pocketY = CONFIG.targetTop + CONFIG.targetSize * CONFIG.pocketY;
+      // The protein enters from below while the ligand travels to the pocket from above.
+      if (smooth > 0) {
+        const side = size * CONFIG.targetSize;
+        c.globalAlpha = Math.min(1, smooth * 2.4) * (this.leaving ? this.appear : 1);
+        c.drawImage(plate, (size - side) / 2, size * (CONFIG.targetTop + .48 * (1 - smooth)), side, side);
+        c.globalAlpha = 1;
+      }
+      const centreX = size * (.5 - .13 * arch);
+      const centreY = size * (.5 + (pocketY - .5) * smooth - .20 * arch);
+      const boundRadius = target ? Math.max(.07, this.extent * CONFIG.targetSize * CONFIG.boundMagnification / target.angstroms) : CONFIG.fill;
+      const radius = CONFIG.fill + (boundRadius - CONFIG.fill) * smooth;
+      const unit = size * radius / this.extent;
+      // Use the nearest whole turn so the final registration never unwinds the model.
+      const yaw = this.yaw + smooth * (this.boundYaw - this.yaw);
+      const pitch = this.pitch + smooth * (CONFIG.boundPitch - this.pitch);
+      const cy = Math.cos(yaw);
+      const sy = Math.sin(yaw);
+      const cp = Math.cos(pitch);
+      const sp = Math.sin(pitch);
+      const rollCos = Math.cos(this.boundRoll * smooth);
+      const rollSin = Math.sin(this.boundRoll * smooth);
       const count = molecule.atoms.length;
       // each atom grows a little after the previous one ("pop" with a small overshoot)
       const growth = (index) => {
@@ -256,7 +441,8 @@
         const z = y0 * sp + atom[3] * cp;
         const k = CONFIG.perspective / (CONFIG.perspective - z);
         const element = CONFIG.elements[atom[0]];
-        return { x: size / 2 + x * unit * k, y: size / 2 - y * unit * k, z, k, r: element.radius * unit * k * growth(index), element, symbol: atom[0], index };
+        return { x: centreX + (x * rollCos + y * rollSin) * unit * k,
+          y: centreY + (x * rollSin - y * rollCos) * unit * k, z, k, r: element.radius * unit * k * growth(index), element, symbol: atom[0], index };
       });
 
       // atoms and bonds in one list, the farthest first
@@ -298,7 +484,7 @@
         const p = item.atom;
         if (p.r < 0.5) return;
         const lit = this.lit && this.lit.element === p.symbol;
-        const pulse = lit ? 1 + 0.16 * Math.sin((this.time * 9) + p.index) : 1;
+        const pulse = lit && !this.reduced ? 1 + 0.16 * Math.sin((this.time * 9) + p.index) : 1;
         const r = p.r * pulse;
         if (lit) {                                                       // halo around the atoms of the chosen element
           c.globalAlpha = 0.35;

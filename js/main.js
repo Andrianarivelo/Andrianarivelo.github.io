@@ -104,6 +104,15 @@
   const factors = factorsSection && window.FactorExplorer ? new window.FactorExplorer(factorsSection) : null;
   window.__factors = factors;   // used by the tests in tools/
 
+  // The target gallery can show still binding poses without the animation libraries.
+  const moleculesElement = $('[data-molecules]');
+  let molecules = null;
+  if (moleculesElement && window.MoleculeViewer && window.MOLECULES) {
+    moleculesElement.classList.add('is-live');
+    molecules = new window.MoleculeViewer(moleculesElement, { still: staticMode });
+    window.__molecules = molecules;
+  }
+
   if (staticMode) {
     // plain document: show one frame of each sequence, keep the index usable, and stop here
     Object.values(sequences).forEach((sequence) => sequence.loadFirst());
@@ -360,13 +369,7 @@
     runWhileVisible(arenaElement, arena);
     window.__arena = arena;   // used by the tests in tools/
   }
-  const moleculesElement = $('[data-molecules]');
-  if (moleculesElement && window.MoleculeViewer && window.MOLECULES) {
-    moleculesElement.classList.add('is-live');
-    const molecules = new window.MoleculeViewer(moleculesElement);
-    runWhileVisible(moleculesElement, molecules);
-    window.__molecules = molecules;
-  }
+  if (molecules) runWhileVisible(moleculesElement, molecules);
   const neuronElement = $('[data-neuron]');
   if (neuronElement && window.NeuronScene) {
     neuronElement.classList.add('is-live');
