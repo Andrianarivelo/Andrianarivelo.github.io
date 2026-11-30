@@ -129,6 +129,10 @@
     // ---- the brain drawing (units of its own 100 x 64 box, front of the brain on the left) ----
     brain: {
       box: [100, 64],
+      // the picture: a clay mouse brain rendered with Blender (blender/scripts/mouse_brain.py). It fills the
+      // box exactly; the positions of the regions below come from blender/renders/mouse_brain/regions.json.
+      // The flat shapes further down are only drawn if the picture cannot be loaded.
+      image: './assets/img/mouse-brain.webp',
       width: 0.74,                     // width of the drawing, as a fraction of the canvas
       dive: 9,                         // how much it grows during the dive
       fill: '#f6efe2',
@@ -146,15 +150,15 @@
       // faint inner lines: corpus callosum, folds of the cerebellum
       lines: 'M28 28 C35 19.5 52 18.5 60 27 M78 31 L71 21 M78 31 L76.5 13.5 M78 31 L84.5 13.5 M78 31 L90.5 22 M78 31 L90 32.5 M78 31 L83.5 39.5 M78 31 L72 38.5',
       regions: {
-        mpfc: { at: [27, 22], label: 'mPFC', full: 'medial prefrontal cortex', text: [27, 2.6], colour: 'lilac' },
-        nac: { at: [33, 40], label: 'NAc', full: 'nucleus accumbens', text: [20, 57.5], colour: 'paper' },
-        vta: { at: [60, 46.5], label: 'VTA', full: 'ventral tegmental area', text: [63, 61.5], colour: 'cobalt' },
+        mpfc: { at: [27.3, 22.6], label: 'mPFC', full: 'medial prefrontal cortex', text: [27, 2.6], colour: 'lilac' },
+        nac: { at: [34.4, 36], label: 'NAc', full: 'nucleus accumbens', text: [21, 54.5], colour: 'paper' },
+        vta: { at: [60.7, 36], label: 'VTA', full: 'ventral tegmental area', text: [64, 57.5], colour: 'cobalt' },
       },
       marker: 2.7,                     // radius of a region marker
       // the two pathways that end in the accumbens (cubic curves: start, two handles, end)
       paths: {
-        cortex: { points: [[28, 25.2], [25, 30], [27.5, 34], [31.3, 36.7]], colour: '#ffc531' },
-        dopamine: { points: [[56.8, 46.9], [50, 50.5], [42, 44.5], [36.6, 40.9]], colour: '#4a5cf0' },
+        cortex: { points: [[28.2, 25.7], [26.5, 29], [28.5, 32], [32.2, 33.6]], colour: '#ffc531' },
+        dopamine: { points: [[57.5, 36.6], [51, 41], [43, 40.5], [37.7, 36.9]], colour: '#4a5cf0' },
       },
       pulse: 1.1,                      // seconds for a pulse to run along a pathway
       caption: 'mouse brain, side view',
@@ -459,6 +463,15 @@
         image.onload = () => { this.sprites[name] = image; if (!this.active) this.draw(); };
         image.src = `./assets/img/marble-${name}.webp`;
       });
+      // the picture of the brain; if it cannot be loaded the flat drawing is used instead
+      this.brainImage = null;
+      this.brainFlat = !CONFIG.brain.image;
+      if (CONFIG.brain.image) {
+        const picture = new Image();
+        picture.onload = () => { this.brainImage = picture; if (!this.active) this.draw(); };
+        picture.onerror = () => { this.brainFlat = true; if (!this.active) this.draw(); };
+        picture.src = CONFIG.brain.image;
+      }
       const traces = wrapper.querySelector('[data-neuron-traces]');
       this.strip = traces ? new RecordingStrip(traces) : null;
       this.resize();
@@ -1071,17 +1084,22 @@
       c.translate(size / 2, size / 2);
       c.scale(scale, scale);
       c.translate(-pivot[0], -pivot[1]);
-      // a soft shadow under the drawing, then the four shapes with an ink outline
-      c.lineWidth = (1.7 * px) / scale;
-      c.strokeStyle = '#15102e';
-      this.brainShapes.forEach((shape) => {
-        c.fillStyle = shape.colour;
-        c.fill(shape.path);
-        c.stroke(shape.path);
-      });
-      c.globalAlpha = alpha * 0.3;
-      c.lineWidth = (1.2 * px) / scale;
-      c.stroke(this.brainLines);
+      if (this.brainImage) {
+        // the rendered picture fills the box of the drawing exactly
+        c.drawImage(this.brainImage, 0, 0, B.box[0], B.box[1]);
+      } else if (this.brainFlat) {
+        // fallback: the four flat shapes with an ink outline, and their faint inner lines
+        c.lineWidth = (1.7 * px) / scale;
+        c.strokeStyle = '#15102e';
+        this.brainShapes.forEach((shape) => {
+          c.fillStyle = shape.colour;
+          c.fill(shape.path);
+          c.stroke(shape.path);
+        });
+        c.globalAlpha = alpha * 0.3;
+        c.lineWidth = (1.2 * px) / scale;
+        c.stroke(this.brainLines);
+      }
       // the two pathways, with an arrow head on the accumbens side
       c.globalAlpha = alpha;
       Object.keys(B.paths).forEach((name) => {
