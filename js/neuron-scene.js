@@ -329,17 +329,17 @@
         c.fill();
         // contact on the central neuron: a small marble that flashes on arrival
         const end = projected[projected.length - 1];
-        const bouton = Math.max(3, end[2] * 0.1) * (1 + axon.flash * 0.9);
+        const knob = Math.max(3, end[2] * 0.1) * (1 + axon.flash * 0.9);
         if (axon.flash > 0.02) {
           c.globalAlpha = axon.flash * 0.55;
           c.fillStyle = '#ffffff';
           c.beginPath();
-          c.arc(end[0], end[1], bouton * 2.6, 0, Math.PI * 2);
+          c.arc(end[0], end[1], knob * 2.6, 0, Math.PI * 2);
           c.fill();
           c.globalAlpha = 1;
         }
         const sprite = this.sprites[axon.colour];
-        if (sprite) c.drawImage(sprite, end[0] - bouton, end[1] - bouton, bouton * 2, bouton * 2);
+        if (sprite) c.drawImage(sprite, end[0] - knob, end[1] - knob, knob * 2, knob * 2);
       });
 
       // --- cells, the farthest first
