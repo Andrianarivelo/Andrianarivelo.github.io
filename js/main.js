@@ -382,6 +382,13 @@
     runWhileVisible(arenaElement, arena);
     window.__arena = arena;   // used by the tests in tools/
   }
+  const moleculesElement = $('[data-molecules]');
+  if (moleculesElement && window.MoleculeViewer && window.MOLECULES) {
+    moleculesElement.classList.add('is-live');
+    const molecules = new window.MoleculeViewer(moleculesElement);
+    runWhileVisible(moleculesElement, molecules);
+    window.__molecules = molecules;
+  }
   const neuronElement = $('[data-neuron]');
   if (neuronElement && window.NeuronScene) {
     neuronElement.classList.add('is-live');

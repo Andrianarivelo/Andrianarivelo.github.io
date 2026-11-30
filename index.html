@@ -16,8 +16,8 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/main.css?v=8">
-  <link rel="stylesheet" href="./css/visit.css?v=8">
+  <link rel="stylesheet" href="./css/main.css?v=9">
+  <link rel="stylesheet" href="./css/visit.css?v=9">
   <!-- flag JavaScript support before first paint (the page is fully readable without it) -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
@@ -181,13 +181,54 @@
         </article>
 
         <article class="panel">
-          <div class="panel__prop">
-            <canvas class="seq" data-seq="dopamine" data-frames="48" width="720" height="720" role="img" aria-label="Ball-and-stick model of the dopamine molecule, rotating"></canvas>
+          <div class="panel__prop molecules" data-molecules>
+            <canvas class="seq" data-seq="dopamine" data-frames="1" width="600" height="600" role="img" aria-label="Ball-and-stick model of the dopamine molecule"></canvas>
+            <canvas class="molecules__canvas" data-live-canvas role="img" aria-label="Interactive ball-and-stick model of the selected molecule. It turns slowly; it can be turned by dragging, and clicking an atom highlights every atom of the same element."></canvas>
+            <p class="molecules__count mono" data-molecule-count aria-live="polite"></p>
+            <div class="molecules__tabs" role="tablist" aria-label="Choose a molecule"></div>
+            <ul class="molecules__list">
+              <li class="molecule" data-molecule="dopamine" data-label="Dopamine">
+                <p class="molecule__head"><strong class="molecule__name">Dopamine</strong> <span class="molecule__formula mono">C<sub>8</sub>H<sub>11</sub>NO<sub>2</sub></span></p>
+                <p class="molecule__tag">The teaching signal.</p>
+                <p class="molecule__text">Dopamine neurons fire when things turn out better than predicted. That brief burst tells the rest of the brain: whatever you just did, remember it.</p>
+                <p class="molecule__src mono"><a href="https://doi.org/10.1126/science.275.5306.1593" target="_blank" rel="noopener">Schultz, Dayan &amp; Montague, 1997</a></p>
+              </li>
+              <li class="molecule" data-molecule="serotonin" data-label="Serotonin">
+                <p class="molecule__head"><strong class="molecule__name">Serotonin</strong> <span class="molecule__formula mono">C<sub>10</sub>H<sub>12</sub>N<sub>2</sub>O</span></p>
+                <p class="molecule__tag">The many-handed one.</p>
+                <p class="molecule__text">Best known for tuning neural activity and a wide range of mental processes. Yet most of the body’s serotonin works outside the brain.</p>
+                <p class="molecule__src mono"><a href="https://doi.org/10.1146/annurev.med.60.042307.110802" target="_blank" rel="noopener">Berger, Gray &amp; Roth, 2009</a></p>
+              </li>
+              <li class="molecule" data-molecule="ethanol" data-label="Alcohol">
+                <p class="molecule__head"><strong class="molecule__name">Alcohol</strong> <span class="molecule__note mono">ethanol</span> <span class="molecule__formula mono">C<sub>2</sub>H<sub>6</sub>O</span></p>
+                <p class="molecule__tag">Nine atoms, many targets.</p>
+                <p class="molecule__text">The smallest molecule here, and the least picky. Ethanol acts on many molecular targets in neurons at once, and those actions explain its two faces: stimulant first, depressant after.</p>
+                <p class="molecule__src mono"><a href="https://doi.org/10.1016/j.neuron.2017.10.032" target="_blank" rel="noopener">Abrahao, Salinas &amp; Lovinger, 2017</a></p>
+              </li>
+              <li class="molecule" data-molecule="cocaine" data-label="Cocaine">
+                <p class="molecule__head"><strong class="molecule__name">Cocaine</strong> <span class="molecule__formula mono">C<sub>17</sub>H<sub>21</sub>NO<sub>4</sub></span></p>
+                <p class="molecule__tag">The cork.</p>
+                <p class="molecule__text">It binds the dopamine transporter, the pump that clears dopamine from the synapse, and blocks it. The more strongly a cocaine-like drug does this, the more readily animals work to obtain it.</p>
+                <p class="molecule__src mono"><a href="https://doi.org/10.1126/science.2820058" target="_blank" rel="noopener">Ritz, Lamb, Goldberg &amp; Kuhar, 1987</a></p>
+              </li>
+              <li class="molecule" data-molecule="mdma" data-label="MDMA">
+                <p class="molecule__head"><strong class="molecule__name">MDMA</strong> <span class="molecule__formula mono">C<sub>11</sub>H<sub>15</sub>NO<sub>2</sub></span></p>
+                <p class="molecule__tag">The pump in reverse.</p>
+                <p class="molecule__text">It acts directly on the serotonin transporter and makes it run backwards: serotonin flows out of the cell instead of being taken back in.</p>
+                <p class="molecule__src mono"><a href="https://doi.org/10.1073/pnas.89.5.1817" target="_blank" rel="noopener">Rudnick &amp; Wall, 1992</a></p>
+              </li>
+              <li class="molecule" data-molecule="mephedrone" data-label="Mephedrone">
+                <p class="molecule__head"><strong class="molecule__name">Mephedrone</strong> <span class="molecule__note mono">a cathinone</span> <span class="molecule__formula mono">C<sub>11</sub>H<sub>15</sub>NO</span></p>
+                <p class="molecule__tag">A cousin of MDMA.</p>
+                <p class="molecule__text">One of the synthetic cathinones. Like MDMA, it is carried by the monoamine transporters and raises dopamine and serotonin outside the cells, serotonin most of all.</p>
+                <p class="molecule__src mono"><a href="https://doi.org/10.1038/npp.2011.304" target="_blank" rel="noopener">Baumann et al., 2012</a></p>
+              </li>
+            </ul>
           </div>
           <div class="panel__body">
             <p class="panel__num mono">scale 1</p>
             <h3 class="panel__title">Molecules</h3>
-            <p>Receptors that talk to each other. We showed that cocaine drives dopamine and glutamate receptors to pair up in the nucleus accumbens, and that pulling them apart blocks its rewarding effects while sparing natural reward.</p>
+            <p>Six small molecules, and the receptors that listen to them. We showed that cocaine drives dopamine and glutamate receptors to pair up in the nucleus accumbens, and that pulling them apart blocks its rewarding effects while sparing natural reward.</p>
             <p class="panel__link"><a href="https://doi.org/10.1126/sciadv.abg5970" target="_blank" rel="noopener" data-cursor="read">Science Advances, 2021</a></p>
             <ul class="tags mono"><li>dopamine</li><li>glutamate</li><li>receptor heteromers</li><li>signaling</li></ul>
           </div>
@@ -781,12 +822,14 @@
   <script src="./js/vendor/SplitText.min.js"></script>
   <script src="./js/vendor/DrawSVGPlugin.min.js"></script>
   <script src="./js/vendor/lenis.min.js"></script>
-  <script src="./js/sequence.js?v=8"></script>
-  <script src="./js/toy-model.js?v=8"></script>
-  <script src="./js/portrait.js?v=8"></script>
-  <script src="./js/behavior-scene.js?v=8"></script>
-  <script src="./js/neuron-scene.js?v=8"></script>
-  <script src="./js/visit.js?v=8"></script>
-  <script src="./js/main.js?v=8"></script>
+  <script src="./js/sequence.js?v=9"></script>
+  <script src="./js/molecules-data.js?v=9"></script>
+  <script src="./js/molecule-viewer.js?v=9"></script>
+  <script src="./js/toy-model.js?v=9"></script>
+  <script src="./js/portrait.js?v=9"></script>
+  <script src="./js/behavior-scene.js?v=9"></script>
+  <script src="./js/neuron-scene.js?v=9"></script>
+  <script src="./js/visit.js?v=9"></script>
+  <script src="./js/main.js?v=9"></script>
 </body>
 </html>

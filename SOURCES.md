@@ -24,6 +24,18 @@ Every entry links to its DOI. The site shows no citation count, h-index, funding
 - The risk landscape with marbles is an illustration in the spirit of Waddington's landscape metaphor. It is a picture, not a model fitted to data.
 - The interactive board is a Galton board: the bin of a marble follows a binomial law B(10, p). The "expected" share is the exact binomial tail probability. It contains no data and predicts nothing about anyone. Marbles can be placed by hand; one released below the top peg receives fewer than ten pushes, so it is ringed and excluded from the percentage, which keeps the comparison with the binomial value exact.
 
+## Molecule gallery
+
+- Structures: 3D conformer records from PubChem (National Library of Medicine, https://pubchem.ncbi.nlm.nih.gov), downloaded once and stored in `js/molecules-data.js`; the page requests nothing from PubChem. Each record was checked against its molecular formula by counting atoms: dopamine CID 681 (C8H11NO2), serotonin CID 5202 (C10H12N2O), ethanol CID 702 (C2H6O), cocaine CID 446220 (C17H21NO4), MDMA CID 1615 (C11H15NO2), mephedrone CID 45266826 (C11H15NO). Mephedrone stands for the cathinone family.
+- Each description is limited to what the abstract of its reference states. No dose, no effect on the user and no preparation is described.
+  - Dopamine as a prediction signal: Schultz W, Dayan P, Montague PR (1997). *Science* 275:1593-1599. https://doi.org/10.1126/science.275.5306.1593
+  - Serotonin: Berger M, Gray JA, Roth BL (2009). *Annual Review of Medicine* 60:355-366. https://doi.org/10.1146/annurev.med.60.042307.110802
+  - Ethanol: Abrahao KP, Salinas AG, Lovinger DM (2017). *Neuron* 96:1223-1238. https://doi.org/10.1016/j.neuron.2017.10.032
+  - Cocaine and the dopamine transporter: Ritz MC, Lamb RJ, Goldberg SR, Kuhar MJ (1987). *Science* 237:1219-1223. https://doi.org/10.1126/science.2820058
+  - MDMA and the serotonin transporter: Rudnick G, Wall SC (1992). *PNAS* 89:1817-1821. https://doi.org/10.1073/pnas.89.5.1817
+  - Mephedrone: Baumann MH, et al. (2012). *Neuropsychopharmacology* 37:1192-1203. https://doi.org/10.1038/npp.2011.304
+- Atom colours follow the usual convention (carbon dark, hydrogen light, oxygen red, nitrogen blue), drawn with the marble renders of the site.
+
 ## "Come visit us"
 
 - Address (4 avenue de l'Observatoire, 75006 Paris) and public transport (RER B Luxembourg or Port-Royal, bus 38, 82, 83): faculty page https://pharmacie.u-paris.fr/venir-a-la-faculte/ (read 2026-11-30).
@@ -42,7 +54,7 @@ Every entry links to its DOI. The site shows no citation count, h-index, funding
 ## Illustrations
 
 - Brain, dopamine molecule, medium spiny neuron, toy mouse, risk landscape and marbles: original procedural 3D models, rendered with Blender (Cycles) for this site. No external 3D model or image generator was used. They are conceptual illustrations, not anatomical or experimental figures.
-- The dopamine model is built from standard bond lengths and angles (C8H11NO2); it is a didactic model, not an energy-minimised conformation.
+- The dopamine render (shown as a still image when animations are off) is built from standard bond lengths and angles (C8H11NO2); it is a didactic model, not an energy-minimised conformation.
 - Circuits panel: an animation drawn in the browser (canvas). Neurons are grown procedurally from a fixed random seed and projected in 3D; cell bodies and contacts reuse the marble renders. The colours are decoration and do not stand for cell types or signals. It is an illustration, not a reconstruction of real cells. The Blender neuron render remains as the still image shown without animation.
 - Behavior panel: an animation drawn in the browser (canvas). The animals are small rule-following agents (explore, sniff, follow, eat, drink, rest); every colour follows the same rules and the colours only tell the animals apart. It is an illustration, not a recording and not a simulation fitted to data. The toy mouse render remains as the still image shown without animation.
 - Facade of the faculty, botanical garden vignette, maps: original vector drawings generated for this site. The facade is a simplified elevation, not an architectural survey. No photograph is reproduced or traced.
