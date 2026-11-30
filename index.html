@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="./css/guide.css?v=30">
   <link rel="stylesheet" href="./css/factors.css?v=autumn-gust-1">
   <link rel="stylesheet" href="./css/factor-botany.css?v=field-studies-1">
-  <link rel="stylesheet" href="./css/compute.css?v=30">
+  <link rel="stylesheet" href="./css/compute.css?v=studio-crt-1">
   <!-- flag JavaScript support before first paint (the page is fully readable without it) -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
@@ -719,25 +719,35 @@
              (fixed seed, no real data). The still image is made from the same seed by tools/build_compute_still.mjs. -->
         <article class="panel">
           <div class="panel__prop compute" data-compute>
-            <img src="./assets/img/compute.webp" width="1600" height="1280" alt="Four pictures of one simulated cohort of sixty individuals. A table of nine measures per individual. A ring where lines join measures that are correlated across scales. A map where individuals fall into three groups. A small neural network that places each individual between resilient and vulnerable." loading="lazy">
-            <div class="compute__tabs" role="tablist" aria-label="Steps of the analysis"></div>
-            <canvas class="compute__canvas" data-live-canvas role="img" aria-label="An animated analysis of a simulated cohort of sixty individuals, shown as sixty marbles, in four steps. Measure: a table with one column per individual and nine measures, three for molecules, three for circuits, three for behavior. Link: the nine measures on a ring, joined by a line when two measures of different scales are correlated. Group: a map where similar individuals are neighbours, on which the k-means algorithm looks for groups step by step. Predict: a small neural network learns to place each individual between resilient and vulnerable, with one lane for the individuals it trained on and one for those it never saw. Pointing at a marble follows that individual in every step."></canvas>
-            <div class="compute__opts mono">
-              <p data-compute-opt="0">point at a marble (or tap it) to follow one individual</p>
-              <p data-compute-opt="1" hidden>point at a measure (or tap it) to read its correlations</p>
-              <p data-compute-opt="2" hidden>
-                <span>groups</span>
-                <button type="button" class="compute__k" data-compute-k="2" aria-pressed="false">2<i></i></button>
-                <button type="button" class="compute__k" data-compute-k="3" aria-pressed="true">3<i></i></button>
-                <button type="button" class="compute__k" data-compute-k="4" aria-pressed="false">4<i></i></button>
-                <button type="button" class="compute__k" data-compute-k="5" aria-pressed="false">5<i></i></button>
-                <span class="compute__key">bar: how well separated</span>
-                <button type="button" class="compute__act" data-compute-action="restart">new start</button>
-              </p>
-              <p data-compute-opt="3" hidden>
-                <button type="button" class="compute__act" data-compute-action="train">train again</button>
-                <button type="button" class="compute__act" data-compute-action="shuffle" aria-pressed="false">shuffle the outcomes</button>
-              </p>
+            <div class="compute__machine">
+              <div class="compute__case">
+                <div class="compute__tube">
+                  <img src="./assets/img/compute.webp" width="1600" height="1280" alt="Four pictures of one simulated cohort of sixty individuals. A table of nine measures per individual. A ring where lines join measures that are correlated across scales. A map where individuals fall into three groups. A small neural network that places each individual between resilient and vulnerable." loading="lazy">
+                  <canvas class="compute__canvas" data-live-canvas role="img" aria-label="An animated analysis of a simulated cohort of sixty individuals, shown as sixty marbles, in four steps. Measure: a table with one column per individual and nine measures, three for molecules, three for circuits, three for behavior. Link: the nine measures on a ring, joined by a line when two measures of different scales are correlated. Group: a map where similar individuals are neighbours, on which the k-means algorithm looks for groups step by step. Predict: a small neural network learns to place each individual between resilient and vulnerable, with one lane for the individuals it trained on and one for those it never saw. Pointing at a marble follows that individual in every step."></canvas>
+                </div>
+                <div class="compute__fascia">
+                  <div class="compute__tabs" role="tablist" aria-label="Steps of the analysis"></div>
+                  <div class="compute__drive" aria-hidden="true"><i></i></div>
+                </div>
+                <div class="compute__opts mono">
+                  <p data-compute-opt="0">point at a marble (or tap it) to follow one individual</p>
+                  <p data-compute-opt="1" hidden>point at a measure (or tap it) to read its correlations</p>
+                  <p data-compute-opt="2" hidden>
+                    <span>groups</span>
+                    <button type="button" class="compute__k" data-compute-k="2" aria-pressed="false">2<i></i></button>
+                    <button type="button" class="compute__k" data-compute-k="3" aria-pressed="true">3<i></i></button>
+                    <button type="button" class="compute__k" data-compute-k="4" aria-pressed="false">4<i></i></button>
+                    <button type="button" class="compute__k" data-compute-k="5" aria-pressed="false">5<i></i></button>
+                    <span class="compute__key">bar: how well separated</span>
+                    <button type="button" class="compute__act" data-compute-action="restart">new start</button>
+                  </p>
+                  <p data-compute-opt="3" hidden>
+                    <button type="button" class="compute__act" data-compute-action="train">train again</button>
+                    <button type="button" class="compute__act" data-compute-action="shuffle" aria-pressed="false">shuffle the outcomes</button>
+                  </p>
+                </div>
+              </div>
+              <div class="compute__keyboard" aria-hidden="true"></div>
             </div>
             <ol class="compute__list">
               <li class="compute__step" data-compute-step="measure" data-label="1 measure"><strong>Measure.</strong> Sixty simulated individuals, one column each. Nine measures per individual, three at each scale: yellow is high, blue is low.</li>
@@ -1479,7 +1489,7 @@
   <script src="./js/portrait.js?v=30"></script>
   <script src="./js/behavior-scene.js?v=30"></script>
   <script src="./js/neuron-scene.js?v=glass-tip-1"></script>
-  <script src="./js/compute-scene.js?v=30"></script>
+  <script src="./js/compute-scene.js?v=studio-crt-1"></script>
   <script src="./js/guide.js?v=30"></script>
   <script src="./js/visit.js?v=30"></script>
   <script src="./js/main.js?v=protein-encounters-1"></script>

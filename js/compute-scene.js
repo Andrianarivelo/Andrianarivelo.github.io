@@ -1320,10 +1320,14 @@
       if (this.step === 3) {
         const about = this.shuffled ? 'outcomes shuffled: ' : '';
         status = fit.done ? `${about}trained, ${fit.pass} passes` : `${about}learning, pass ${fit.pass} of ${CONFIG.network.passes}`;
+        if (W / this.ratio < 370) {
+          const prefix = this.shuffled ? 'shuffled / ' : '';
+          status = fit.done ? prefix + 'trained' : prefix + 'pass ' + fit.pass + '/' + CONFIG.network.passes;
+        }
       }
       this.text(status, 0.03 * W, 0.062 * H, { weight: 700 });
       // badge
-      const label = 'simulated data';
+      const label = W / this.ratio < 370 ? 'simulated' : 'simulated data';
       const ctx = this.context;
       ctx.font = `700 ${Math.round(this.font * 0.9)}px "JetBrains Mono", ui-monospace, Consolas, monospace`;
       const width = ctx.measureText(label).width + 2.4 * unit;
