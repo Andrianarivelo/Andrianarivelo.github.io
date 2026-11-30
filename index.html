@@ -17,7 +17,7 @@
   <link rel="preload" href="./assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/main.css?v=16">
-  <link rel="stylesheet" href="./css/visit.css?v=16">
+  <link rel="stylesheet" href="./css/visit.css?v=19">
   <!-- flag JavaScript support before first paint (the page is fully readable without it) -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
@@ -487,9 +487,20 @@
       <figure class="about__portrait portrait-wrap" data-portrait-wrap>
         <div class="portrait" data-portrait>
           <img src="./assets/img/portrait.webp" width="800" height="800" alt="Portrait of Andry Andrianarivelo in a laboratory" loading="lazy">
-          <canvas class="portrait__canvas" aria-hidden="true"></canvas>
+          <canvas class="portrait__canvas" data-live-canvas aria-hidden="true"></canvas>
         </div>
-        <figcaption class="portrait__hint mono"><span>made of marbles. push them around, click to change.</span><span class="portrait__mode" data-portrait-mode>marbles</span></figcaption>
+        <figcaption class="portrait__hint mono">
+          <p class="portrait__line"><span data-portrait-hint>a puzzle. drag the pieces home, or click one and it finds its place.</span><span class="portrait__mode" data-portrait-mode aria-live="polite">puzzle</span></p>
+          <p class="portrait__looks" role="group" aria-label="Ways to draw the portrait">
+            <button type="button" class="portrait__look portrait__look--solve" data-portrait-solve>solve it</button>
+            <button type="button" class="portrait__look" data-look="puzzle" aria-pressed="true">puzzle</button>
+            <button type="button" class="portrait__look" data-look="marbles" aria-pressed="false">marbles</button>
+            <button type="button" class="portrait__look" data-look="pop" aria-pressed="false">pop art</button>
+            <button type="button" class="portrait__look" data-look="vasarely" aria-pressed="false">op art</button>
+            <button type="button" class="portrait__look" data-look="halftone" aria-pressed="false">halftone</button>
+            <button type="button" class="portrait__look" data-look="photo" aria-pressed="false">photo</button>
+          </p>
+        </figcaption>
       </figure>
       <div class="about__text">
         <p class="kicker mono">07 / about</p>
@@ -841,7 +852,7 @@
   <script src="./js/molecules-data.js?v=16"></script>
   <script src="./js/molecule-viewer.js?v=16"></script>
   <script src="./js/toy-model.js?v=16"></script>
-  <script src="./js/portrait.js?v=16"></script>
+  <script src="./js/portrait.js?v=19"></script>
   <script src="./js/behavior-scene.js?v=16"></script>
   <script src="./js/neuron-scene.js?v=16"></script>
   <script src="./js/visit.js?v=16"></script>

@@ -176,11 +176,21 @@ html.motion .place__credit { position: absolute; left: 0; right: 0; top: 100%; m
 .portrait img { width: 100%; height: 100%; object-fit: cover; }
 .portrait__canvas { display: none; }
 .portrait__hint { display: none; }
-.portrait.is-live { border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%; rotate: -3deg; box-shadow: 1.2rem 1.4rem 0 var(--ink); overflow: hidden; background: var(--ink); cursor: pointer; touch-action: pan-y; }
+.portrait.is-live { border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%; rotate: -3deg; box-shadow: 1.2rem 1.4rem 0 var(--ink); overflow: hidden; background: var(--ink); cursor: pointer; touch-action: pan-y; transition: border-radius 1s cubic-bezier(0.65, 0, 0.35, 1); }
+/* while it is a jigsaw the frame is almost square, so that no piece hides in a rounded corner */
+.portrait.is-live.is-puzzle { border-radius: 7%; cursor: default; }
 .portrait.is-live img { position: absolute; inset: 0; opacity: 0; border-radius: 0; rotate: none; box-shadow: none; pointer-events: none; }
 .portrait.is-live .portrait__canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
-.portrait-wrap.is-live .portrait__hint { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; text-transform: none; opacity: 0.8; }
-.portrait__mode { font-weight: 700; }
+.portrait-wrap.is-live .portrait__hint { display: grid; gap: 0.7rem; margin-top: 2rem; text-transform: none; }
+.portrait__line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; min-height: 2.9em; opacity: 0.8; }
+.portrait__mode { font-weight: 700; white-space: nowrap; }
+/* the looks of the portrait: one small button each */
+.portrait__looks { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.portrait__look { padding: 0.32rem 0.7rem; border: 1.5px solid currentColor; border-radius: 99px; font-size: 0.74rem; line-height: 1; transition: background-color 0.2s, color 0.2s, transform 0.15s; }
+.portrait__look:hover { transform: translateY(-2px); }
+.portrait__look.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.portrait__look--solve { background: var(--sun); border-color: var(--ink); color: var(--ink); font-weight: 700; }
+.portrait__look[hidden] { display: none; }
 
 /* ---------- 6b. LIVING SCENES OF THE "THREE SCALES" CHAPTER (canvas, with a still image as fallback) ---- */
 .arena__canvas, .arena__tools, .arena__score, .arena__ethogram, .arena__done, .panel__hint, .cellscene__canvas { display: none; }

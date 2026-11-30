@@ -24,7 +24,7 @@ Open http://localhost:8000/. Any static file server works.
 | `js/molecule-viewer.js`, `js/molecules-data.js` | The Molecules panel: six molecules to turn by hand. The texts are in `index.html` (one `<li data-molecule>` each); the 3D data file is generated from PubChem records and must not be edited by hand. |
 | `js/neuron-scene.js` | The Circuits panel: a turning neuron with blinking synapses that zooms out to a small network you can play (click a neuron to fire it, three inputs make the middle one fire). Parameters at the top. |
 | `js/behavior-scene.js` | The Behavior panel: a game in an enclosure seen from above. Tools (treat, ball, wheel, new thing, clap, lights, one more animal in or out) make the mice react; the player ticks a list of 13 behaviours. Parameters at the top. |
-| `js/portrait.js` | The portrait rebuilt out of marbles (pointer physics, photo lens, three renderings). |
+| `js/portrait.js` | The portrait as a toy: a jigsaw to assemble first (drag, click or tap; it finishes itself when nobody plays), then marbles pushed by the pointer, with a photo lens and eight looks reached by clicking (marbles, three pop art palettes, two op art palettes with a bulge under the pointer, halftone, photo). Parameters and palettes at the top. |
 | `js/visit.js` | Animations of the "Come visit us" chapters: Paris map, neighbourhood plan, facade, garden. |
 | `css/visit.css` | Styles of those chapters, of their drawings and of the portrait. |
 | `js/vendor/` | GSAP 3.15.1 and Lenis 1.3.29, vendored (no CDN). |
