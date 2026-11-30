@@ -9,7 +9,8 @@
   const MODEL = { trials: 10, pMin: 0.36, pMax: 0.55, slipAt: 6, swimAt: 8 };
   const STAGE = {
     duration: 4.8,
-    lip: [449, 220],
+    lip: [476, 220],
+    fracture: { outer: 404, inner: 218, toe: [442, 298] },
     shelves: [[303, 420, 318], [267, 379, 371], [214, 327, 432]],
     river: [410, 692, 514],
     swimFrame: 1 / 30,
@@ -19,6 +20,10 @@
   if (!art) return;
   const figure = art.closest('figure');
   const fragment = art.querySelector('[data-fragment]');
+  const fixedCut = art.querySelector('[data-bedrock-cut]');
+  const looseCut = art.querySelector('[data-slide-cut]');
+  const faultInk = art.querySelector('[data-fault-ink]');
+  let faultX = STAGE.fracture.outer;
   const swimmers = new window.RiverSwimmers(art.querySelector('[data-river-performance]'));
   const umbrella = art.querySelector('[data-crossing-umbrella]');
   const canopy = umbrella.querySelector('[data-canopy]');
@@ -72,9 +77,28 @@
     return [mix(left, right, (column + 0.5) / columns) + row * 3, y - row * 2.4];
   }
 
+  /** Slice the same woodcut along two complementary edges. The inclined seam
+   * crosses the plateau, runs through the rock face and exits above the ledges. */
+  function cutCliff(intensity) {
+    const { inner, outer, toe } = STAGE.fracture;
+    faultX = mix(outer, inner, intensity);
+    const deck = [[-13, 85], [-8, 102], [-12, 118], [-6, 132], [-10, 149],
+      [-3, 170], [-7, 186], [1, 202], [0, 218]];
+    const surface = deck.map(([dx, y]) => [faultX + dx, y]);
+    const exposed = [[0.08, 230], [0.24, 238], [0.21, 248], [0.51, 259],
+      [0.60, 273], [0.85, 283], [1, toe[1]]].map(([ratio, y]) => [mix(faultX, toe[0], ratio), y]);
+    const seam = [...surface, ...exposed];
+    const edge = 'M' + (faultX - 13) + ' 0L' + seam.map(p => p.join(' ')).join('L');
+    fixedCut.setAttribute('d', edge + 'H760V590H0V0Z');
+    looseCut.setAttribute('d', edge + 'H760V0Z');
+    // Keep the preview ink inside the rock surface; the clips continue into open air.
+    faultInk.setAttribute('d', 'M' + [...surface, ...exposed.slice(0, 2)].map(p => p.join(' ')).join('L'));
+  }
+
   /** Assign nested outcomes. Swimmers are included in the group that lost its footing. */
   function distribute() {
     const intensity = (Number(load.value) + Number(events.value)) / 200;
+    cutCliff(intensity);
     const { slip, inWater } = counts(mix(MODEL.pMin, MODEL.pMax, intensity));
     const caught = slip - inWater;
     countAbove.textContent = String(people.length - slip);
@@ -126,13 +150,13 @@
     const { x, y, scale, id } = person;
     const start = 0.18 + (id % 6) * 0.045;
     const approach = smooth(step(t, start, person.launch - 0.18));
-    const edgeX = STAGE.lip[0] + (id % 8) * 4;
+    const edgeX = Math.min(STAGE.lip[0], Math.max(faultX + 9, x + 17 + id % 13));
     const edgeY = STAGE.lip[1] - (id % 4) * 3;
     if (person.outcome === 'above') {
       // The double take travels through the rows from the broken edge to the back.
       const recoil = step(t, start + (449 - x) / 420, 1.75 + (449 - x) / 420);
       const hop = Math.abs(Math.sin(recoil * Math.PI * 2)) * (1 - recoil);
-      const safeX = Math.min(x - (2 + id % 4), 373 + id % 14);
+      const safeX = Math.min(x - (2 + id % 4), faultX - 18 - id % 7);
       pose(person, mix(x, safeX, approach), y - hop * (4 + id % 7),
         -12 * hop + 5 * Math.sin(recoil * Math.PI), scale);
       return;
@@ -177,7 +201,7 @@
     const split = step(t, 0.38, 2.13);
     const quake = Math.sin(t * 43) * Math.sin(Math.PI * step(t, 0, 0.74)) * 1.7;
     const drop = split * split;
-    fragment.setAttribute('transform', 'translate(' + (quake + 70 * split) + ' ' + (233 * drop) + ') rotate(' + (49 * split) + ' 410 221)');
+    fragment.setAttribute('transform', 'translate(' + (quake + 70 * split) + ' ' + (233 * drop) + ') rotate(' + (49 * split) + ' ' + faultX + ' 221)');
     fragment.setAttribute('opacity', String(1 - smooth(step(t, 1.73, 2.3))));
     people.forEach(p => drawPerson(p, t));
   }

@@ -267,10 +267,23 @@
       <figure class="cliff-scene" data-reveal>
         <button class="cliff-scene__art" type="button" data-crossing="ready" aria-label="Break the cliff beneath the crowd" aria-describedby="crossing-cue">
           <svg viewBox="0 30 760 545" aria-hidden="true" focusable="false">
-            <use href="./assets/img/crossing-cliff.svg?v=river-bathers-1#water"/>
-            <use href="./assets/img/crossing-cliff.svg?v=river-bathers-1#headland"/>
-            <use href="./assets/img/crossing-cliff.svg?v=river-bathers-1#shard" data-fragment/>
-            <use href="./assets/img/crossing-cliff.svg?v=river-bathers-1#shelves"/>
+            <use href="./assets/img/crossing-cliff.svg?v=moving-fault-1#water"/>
+            <defs>
+              <g id="crossing-rock-print">
+                <use href="./assets/img/crossing-cliff.svg?v=moving-fault-1#headland"/>
+                <use href="./assets/img/crossing-cliff.svg?v=moving-fault-1#shard"/>
+              </g>
+              <clipPath id="crossing-bedrock" clipPathUnits="userSpaceOnUse"><path data-bedrock-cut d="M0 0H401V221L446 300H760V590H0Z"/></clipPath>
+              <clipPath id="crossing-slide" clipPathUnits="userSpaceOnUse"><path data-slide-cut d="M401 0V221L446 300H760V0Z"/></clipPath>
+            </defs>
+            <use href="#crossing-rock-print" clip-path="url(#crossing-bedrock)"/>
+            <g data-fragment>
+              <g clip-path="url(#crossing-slide)">
+                <use href="#crossing-rock-print"/>
+                <path data-fault-ink fill="none" stroke="#483b38" stroke-width="2.8" stroke-linejoin="bevel"/>
+              </g>
+            </g>
+            <use href="./assets/img/crossing-cliff.svg?v=moving-fault-1#shelves"/>
             <g data-travellers>
                 <use href="./assets/img/crossing-people.svg?v=river-bathers-1#walker-0" transform="translate(44.5 83.7) scale(0.625)" data-skin="#b77859" data-shirt="#587d83"/>
                 <use href="./assets/img/crossing-people.svg?v=river-bathers-1#walker-1" transform="translate(81.8 84.4) scale(0.608)" data-skin="#644439" data-shirt="#d28050"/>
@@ -1448,7 +1461,7 @@
   <script src="./js/hero-data.js?v=30"></script>
   <script src="./js/hero-scene.js?v=30"></script>
   <script src="./js/river-swimming.js?v=river-bathers-1"></script>
-  <script src="./js/toy-model.js?v=river-bathers-1"></script>
+  <script src="./js/toy-model.js?v=moving-fault-1"></script>
   <script src="./js/factor-scenes.js?v=field-studies-1"></script>
   <script src="./js/factors.js?v=autumn-gust-1"></script>
   <script src="./js/factors-tree.js?v=field-studies-1"></script>
