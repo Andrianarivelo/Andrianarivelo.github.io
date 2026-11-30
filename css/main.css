@@ -321,17 +321,17 @@ html:not(.motion) .bar__index[aria-expanded="true"] { background: var(--coral); 
 .model__ref { opacity: 0.8; text-transform: none; }
 .model__lab { display: grid; gap: 1.6rem; max-width: 40rem; justify-self: end; width: 100%; }
 /* the board, its buttons included, always fits in the window: its width is limited by the window height */
-.board { background: var(--ink); color: var(--paper); border-radius: var(--radius); padding: 0.6rem; box-shadow: 0 1.6rem 3rem -1.4rem rgba(21, 16, 46, 0.55); width: min(100%, 78vh, 78svh); }
-.board__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; padding: 0.35rem 0.4rem 0.8rem; }
-.board__bar .btn { padding: 0.75rem 1.25rem; border-color: var(--paper); color: var(--paper); }
-.board__bar .btn:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-.board__bar .btn--solid { background: var(--coral); border-color: var(--coral); color: var(--ink); }
-.board__bar .btn--solid:hover { background: var(--sun); border-color: var(--sun); color: var(--ink); }
+/* A screen print on a slightly warmer sheet than the surrounding chapter. */
+.board { background: #f8f1df; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 0.3rem; padding: 0.5rem; box-shadow: 0.25rem 0.3rem 0 #d9cdb5; width: min(100%, 78vh, 78svh); }
+.board__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin: 0 0.35rem; padding: 0.4rem 0 0.7rem; border-bottom: 1px solid var(--ink); }
+.board__bar .btn { padding: 0.65rem 1rem; border: 1.5px solid var(--ink); color: var(--ink); font-family: var(--f-body); }
+.board__bar .btn:hover { background: var(--ink); color: var(--paper); }
+.board__bar .btn--solid { background: var(--coral); }
 .board__bar .btn--solid:active { transform: scale(0.96); }
-.board__live { margin-left: auto; padding-right: 0.5rem; opacity: 0.85; text-transform: none; }
-.board__live span { color: var(--coral); font-weight: 700; font-size: 1.15em; }
-/* pan-y: a vertical swipe over the board still scrolls the page; taps and mouse drags move marbles */
-.board__canvas { width: 100%; height: auto; border-radius: calc(var(--radius) - 0.5rem); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.model__lab .mono { font-family: var(--f-body); letter-spacing: normal; text-transform: none; font-size: 0.9rem; }
+.board__live { margin-left: auto; padding-right: 0.3rem; }
+.board__live span { font-family: var(--f-display); font-weight: 650; color: #a33624; font-size: 1.35em; }
+.board__canvas { display: block; width: 100%; height: auto; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .board__canvas.is-over { cursor: pointer; }
 .board__canvas.is-grabbing { cursor: grabbing; }
 .controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem 2rem; align-items: start; }
@@ -341,10 +341,11 @@ html:not(.motion) .bar__index[aria-expanded="true"] { background: var(--coral); 
 .slider__ends { display: flex; justify-content: space-between; opacity: 0.7; }
 .slider__ends i { font-style: normal; }
 .slider input { -webkit-appearance: none; appearance: none; width: 100%; height: 2.2rem; background: transparent; margin: 0; cursor: grab; }
-.slider input::-webkit-slider-runnable-track { height: 0.5rem; border-radius: 99px; background: linear-gradient(90deg, var(--jade), var(--sun) 55%, var(--coral)); }
-.slider input::-moz-range-track { height: 0.5rem; border-radius: 99px; background: linear-gradient(90deg, var(--jade), var(--sun) 55%, var(--coral)); }
-.slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 2.2rem; height: 2.2rem; margin-top: -0.85rem; border: 0; border-radius: 50%; background: url("../assets/img/marble-ink.webp") center / cover; box-shadow: 0 0.3rem 0.6rem rgba(21, 16, 46, 0.4); transition: transform 0.25s var(--ease); }
-.slider input::-moz-range-thumb { width: 2.2rem; height: 2.2rem; border: 0; border-radius: 50%; background: url("../assets/img/marble-ink.webp") center / cover; box-shadow: 0 0.3rem 0.6rem rgba(21, 16, 46, 0.4); }
+/* Each slider uses the same ink line and printed disc as the game. */
+.slider input::-webkit-slider-runnable-track { height: 3px; background: var(--ink); }
+.slider input::-moz-range-track { height: 3px; background: var(--ink); }
+.slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 1.5rem; height: 1.5rem; margin-top: calc(1.5px - 0.75rem); border: 2px solid var(--ink); border-radius: 48% 52% 46% 54%; background: var(--sun); box-shadow: 2px 2px 0 var(--ink); }
+.slider input::-moz-range-thumb { box-sizing: border-box; width: 1.5rem; height: 1.5rem; border: 2px solid var(--ink); border-radius: 48% 52% 46% 54%; background: var(--sun); box-shadow: 2px 2px 0 var(--ink); }
 .slider input:active { cursor: grabbing; }
 .slider input:active::-webkit-slider-thumb { transform: scale(1.2); }
 .readout { display: grid; gap: 0.2rem; }

@@ -54,11 +54,12 @@
     maxMarbles: 300,          // the board is cleared before exceeding this number
     // timing (seconds)
     dropInterval: 0.035,      // delay between two marbles of a batch
+    chuteDuration: 0.29,      // roll along the stagehand's folded paper before the first peg
     hopDuration: 0.15,        // time to fall from one peg row to the next
     landDuration: 0.55,
-    // geometry, in logical pixels (the canvas is 640 x 600 and scales with CSS)
+    // geometry, in logical pixels (the canvas is 640 x 588 and scales with CSS)
     width: 640,
-    height: 600,
+    height: 588,
     pegSpacingX: 52,
     pegSpacingY: 27,
     pegTop: 86,
@@ -67,23 +68,17 @@
     heldRadius: 12,           // while in the hand
     restRadius: 6.4,          // once stacked in a bin
     perLayer: 4,              // marbles side by side in one bin
-    floor: 586,
+    floor: 557,
     grabReach: 20,            // how close to a marble a press must be to take it (the nearest one wins)
     clickSlop: 7,             // a press that moved less than this (screen px) is a click, not a drag
-    tray: { x: 548, y: 44, w: 76, h: 30 },   // where fresh marbles wait to be taken
+    tray: { x: 536, y: 8, w: 80, h: 32 },   // where fresh marbles wait to be taken
     tapSlop: 12,              // a touch that moved less than this is a tap
     // colours
     colors: {
-      board: '#15102e', peg: '#f6efe2', falling: '#f6efe2', safe: '#12a58c', ill: '#ff5436',
-      line: 'rgba(246,239,226,0.16)', text: '#f6efe2', ring: '#f6efe2',
+      board: '#f8f1df', ink: '#211937', falling: '#f3bb35', safe: '#388e7c', ill: '#be412e',
+      line: '#c3b9a3', text: '#211937', ring: '#211937',
     },
-    sprites: {                // Blender marbles, drawn instead of flat discs when loaded
-      falling: './assets/img/marble-paper.webp',
-      safe: './assets/img/marble-jade.webp',
-      ill: './assets/img/marble-coral.webp',
-    },
-    font: '600 13px "JetBrains Mono", ui-monospace, monospace',
-    hint: 'take one',
+    stagehands: './assets/img/toy-stagehands.svg',
   };
 
   /** n choose k. */
@@ -124,7 +119,11 @@
       this.hover = null;                                  // marble under the pointer (highlighted)
       this.press = null;                                  // current mouse press: where it started, what it took
       this.touchStart = null;
-      this.sprites = {};
+      this.paperTime = 0;
+      this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const type = getComputedStyle(canvas);
+      this.labelFont = '550 20px ' + type.getPropertyValue('--f-body').trim();
+      this.figureFont = 'italic 560 22px ' + type.getPropertyValue('--f-display').trim();
       this.tick = this.tick.bind(this);
 
       // crisp rendering on high-density screens (capped at 2x for performance)
@@ -133,11 +132,12 @@
       canvas.height = CONFIG.height * ratio;
       this.context.scale(ratio, ratio);
 
-      Object.entries(CONFIG.sprites).forEach(([key, url]) => {
-        const image = new Image();
-        image.onload = () => { this.sprites[key] = image; this.draw(); };
-        image.src = url;
-      });
+      const stagehands = new Image();
+      stagehands.onload = () => { this.stagehands = stagehands; this.draw(); };
+      stagehands.src = CONFIG.stagehands;
+      // Canvas does not repaint automatically when the page's web fonts arrive.
+      Promise.all([document.fonts.load(this.labelFont), document.fonts.load(this.figureFont)])
+        .then(() => this.draw());
 
       this.bindPointer();
       this.draw();
@@ -234,7 +234,13 @@
 
     /** Create one marble at the top of the board. */
     spawn() {
-      this.release(this.createMarble(this.config.width / 2 + (Math.random() - 0.5) * 6, 22));
+      const marble = this.createMarble(313, 46);
+      this.release(marble);
+      // The approach along the folded sheet precedes all ten random pushes.
+      marble.path.unshift({ x: 158, y: 36, chute: true });
+      marble.firstDuration = this.config.chuteDuration;
+      marble.x = marble.path[0].x;
+      marble.y = marble.path[0].y;
     }
 
     createMarble(x, y) {
@@ -432,6 +438,8 @@
       const dt = Math.min(0.05, (deltaTime || 16.7) / 1000);
       const { dropInterval, hopDuration } = this.config;
 
+      if (!this.reducedMotion.matches) this.paperTime += dt;
+
       // release queued marbles
       this.sinceDrop += dt;
       while (this.queue > 0 && this.sinceDrop >= dropInterval) {
@@ -457,9 +465,10 @@
             const from = marble.path[marble.segment];
             const to = marble.path[marble.segment + 1];
             const t = marble.t;
-            const hop = marble.segment === 0 ? 0 : 7;   // no hop on the very first stretch: the marble was simply let go
+            const hop = from.row === undefined ? 0 : 7;   // only a peg sends the marble upward
             // sideways: smooth; downwards: small hop off the peg, then accelerating fall
-            marble.x = from.x + (to.x - from.x) * (0.5 - 0.5 * Math.cos(Math.PI * t));
+            const travel = from.chute ? t : 0.5 - 0.5 * Math.cos(Math.PI * t);
+            marble.x = from.x + (to.x - from.x) * travel;
             marble.y = from.y + (to.y - from.y) * t * t - hop * Math.sin(Math.PI * t) * (1 - t);
           }
         } else if (marble.state === 'landing') {
@@ -510,25 +519,83 @@
     drawMarble(context, marble) {
       const settled = marble.state === 'resting' || marble.state === 'landing';
       const key = settled ? (marble.ill ? 'ill' : 'safe') : 'falling';
-      const sprite = this.sprites[key];
       const r = marble.radius;
       context.globalAlpha = marble.alpha;
-      if (sprite) {
-        context.drawImage(sprite, marble.x - r * 1.12, marble.y - r * 1.12, r * 2.24, r * 2.24);
-      } else {
-        context.fillStyle = this.config.colors[key];
-        context.beginPath();
-        context.arc(marble.x, marble.y, r, 0, Math.PI * 2);
-        context.fill();
-      }
+      context.fillStyle = this.config.colors[key];
+      context.strokeStyle = this.config.colors.ink;
+      context.lineWidth = r * 0.19;
+      context.beginPath();
+      context.ellipse(marble.x, marble.y, r * 0.96, r * 0.91, -0.22, 0, Math.PI * 2);
+      context.fill();
+      context.stroke();
+      // A broken ivory crescent reads as a cut in the ink at either size.
+      context.beginPath();
+      context.arc(marble.x, marble.y, r * 0.56, 3.45, 4.65);
+      context.strokeStyle = this.config.colors.board;
+      context.stroke();
       if (settled && !marble.counted) {                 // placed by hand below the first row: ringed, not counted
         context.strokeStyle = this.config.colors.ring;
         context.lineWidth = 1.6;
         context.beginPath();
-        context.arc(marble.x, marble.y, r + 0.4, 0, Math.PI * 2);
+        context.arc(marble.x, marble.y, r + 2.2, 0, Math.PI * 2);
         context.stroke();
       }
       context.globalAlpha = 1;
+    }
+
+    /** Rock each half of the two-colour print about its character's planted foot. */
+    drawStagehands(ctx) {
+      if (!this.stagehands) return;
+      const beat = this.reducedMotion.matches ? 0 : Math.sin(this.paperTime * 4.2);
+      for (const [left, pivot, tilt] of [[0, 48, 0.010], [320, 528, -0.034]]) {
+        ctx.save();
+        ctx.translate(pivot, 238);
+        ctx.rotate(beat * tilt);
+        ctx.translate(-pivot, -238);
+        ctx.drawImage(this.stagehands, left, 0, 320, 265, left, 0, 320, 265);
+        ctx.restore();
+      }
+    }
+
+    /** Each peg is a small ink acrobat. The crown marks the point of contact. */
+    drawPeg(ctx, row, index, pulse) {
+      const pose = (row * 3 + index * 7) % 5;
+      const side = (row + index) % 2 ? -1 : 1;
+      const kick = this.reducedMotion.matches ? 0 : pulse;
+      ctx.save();
+      ctx.translate(this.pegX(row, index), this.pegY(row) + 10);
+      ctx.scale(side, 1);
+      ctx.rotate(kick * 0.47);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = this.config.colors.ink;
+      ctx.fillStyle = this.config.colors.ink;
+      // Head, two raised hands, and offset feet keep the silhouettes distinct.
+      ctx.beginPath();
+      ctx.ellipse(0, -11, 2.6, 3.0, -0.25, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.lineWidth = 1.65;
+      ctx.beginPath();
+      ctx.moveTo(-1, -6);
+      ctx.quadraticCurveTo(-5, -6 + pose, -7, -11 + pose * 1.7);
+      ctx.moveTo(1, -6);
+      ctx.quadraticCurveTo(6, -7, 7 + kick * 2, -13 + (pose % 3) * 2 - kick * 3);
+      ctx.moveTo(-1, -1);
+      ctx.lineTo(-2, 2);
+      ctx.lineTo(-4 - pose % 3, 3);
+      ctx.moveTo(1, -1);
+      ctx.lineTo(3 + pose % 2, 2);
+      ctx.lineTo(6, 1 - pose % 3);
+      ctx.stroke();
+      ctx.fillStyle = ['#b64832', '#376b63', '#30263d', '#a96f20', '#3a424e'][pose];
+      ctx.beginPath();
+      ctx.moveTo(-1.7, -8);
+      ctx.quadraticCurveTo(1.8, -9.1, 2.7, -6);
+      ctx.lineTo(3.2, -0.4);
+      ctx.lineTo(-3.1, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
     }
 
     draw() {
@@ -539,15 +606,39 @@
       context.fillStyle = colors.board;
       context.fillRect(0, 0, c.width, c.height);
 
-      const binTop = this.pegY(c.rows - 1) + c.pegSpacingY * 0.75;
+      const binTop = this.pegY(c.rows - 1) + c.pegSpacingY * 1.92;
       const half = c.pegSpacingX / 2;
       const thresholdX = this.binX(c.thresholdBin) - half;
       const rightEdge = this.binX(c.rows) + half;
 
+      this.drawStagehands(context);
+
       // zone beyond the threshold
-      context.fillStyle = 'rgba(255,84,54,0.16)';
+      context.fillStyle = '#f1d6be';
       context.fillRect(thresholdX, binTop, rightEdge - thresholdX, c.floor - binTop + 6);
 
+      // Etched diagonals keep the tail distinct even without colour.
+      context.save();
+      context.beginPath();
+      context.rect(thresholdX, binTop, rightEdge - thresholdX, c.floor + 6 - binTop);
+      context.clip();
+      context.strokeStyle = '#d4ae92';
+      context.lineWidth = 0.8;
+      context.beginPath();
+      for (let x = thresholdX - c.height; x < rightEdge; x += 10) {
+        context.moveTo(x, c.floor + 6);
+        context.lineTo(x + c.floor + 6 - binTop, binTop);
+      }
+      context.stroke();
+      context.restore();
+
+      // Bin numbers give the horizontal scale in rightward pushes.
+      context.font = this.labelFont;
+      context.textAlign = 'center';
+      context.fillStyle = colors.text;
+      for (let bin = 0; bin <= c.rows; bin += 1) {
+        context.fillText(String(bin), this.binX(bin), c.height - 4);
+      }
       // bin separators and floor
       context.strokeStyle = colors.line;
       context.lineWidth = 1.5;
@@ -570,41 +661,33 @@
       context.lineTo(thresholdX, c.floor + 6);
       context.stroke();
       context.setLineDash([]);
-      context.font = c.font;
+      context.font = this.figureFont;
       context.fillStyle = colors.ill;
       context.textAlign = 'left';
-      context.fillText('threshold', thresholdX + 8, binTop - 14);
+      context.fillText('Threshold', thresholdX + 8, binTop - 14);
       context.fillStyle = colors.text;
-      context.globalAlpha = 0.7;
-      context.fillText('liability', this.binX(0) - half, binTop - 14);
-      context.fillText(`push right: ${Math.round(this.p * 100)} %`, this.binX(0) - half, 30);
+      context.fillText('Liability', this.binX(0) - half, binTop - 14);
+      context.font = this.labelFont;
+      context.fillText(`Push right  ${Math.round(this.p * 100)}%`, this.binX(0) - half, 30);
       context.textAlign = 'right';
-      context.fillText(c.hint, c.tray.x - 10, 30);
-      context.globalAlpha = 1;
-      // tray of fresh marbles
-      context.strokeStyle = colors.text;
-      context.globalAlpha = 0.5;
+      context.fillText('Take one', c.tray.x - 10, 30);
+      const tray = c.tray;
+      context.strokeStyle = colors.ink;
       context.lineWidth = 1.5;
       context.beginPath();
-      context.roundRect ? context.roundRect(c.tray.x, c.tray.y - c.tray.h / 2 - 8, c.tray.w, c.tray.h, 15) : context.rect(c.tray.x, c.tray.y - c.tray.h / 2 - 8, c.tray.w, c.tray.h);
+      context.moveTo(tray.x + 2, tray.y + 17);
+      context.quadraticCurveTo(tray.x + 5, tray.y + 33, tray.x + 18, tray.y + 30);
+      context.lineTo(tray.x + tray.w - 14, tray.y + 30);
+      context.quadraticCurveTo(tray.x + tray.w - 3, tray.y + 31, tray.x + tray.w - 1, tray.y + 17);
       context.stroke();
-      context.globalAlpha = 1;
       for (let i = 0; i < 3; i += 1) {
-        this.drawMarble(context, { x: c.tray.x + 16 + i * 22, y: c.tray.y - 8, radius: 8.5, alpha: 1, state: 'falling', counted: true });
+        this.drawMarble(context, { x: tray.x + 18 + i * 22, y: tray.y + 18, radius: 8.5, alpha: 1, state: 'falling', counted: true });
       }
-
-      // pegs (pulse when hit)
       for (let row = 0; row < c.rows; row += 1) {
         for (let index = 0; index <= row; index += 1) {
-          const pulse = this.pegPulse.get(`${row}:${index}`) || 0;
-          context.fillStyle = pulse > 0 ? colors.ill : colors.peg;
-          context.globalAlpha = 0.55 + 0.45 * pulse;
-          context.beginPath();
-          context.arc(this.pegX(row, index), this.pegY(row), c.pegRadius * (1 + 0.9 * pulse), 0, Math.PI * 2);
-          context.fill();
+          this.drawPeg(context, row, index, this.pegPulse.get(`${row}:${index}`) || 0);
         }
       }
-      context.globalAlpha = 1;
 
       // marbles (the ones fading out after a reset, then the live ones, the held one last)
       if (this.leaving) this.leaving.forEach((marble) => this.drawMarble(context, marble));
