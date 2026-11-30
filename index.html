@@ -17,7 +17,7 @@
   <link rel="preload" href="./assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/main.css?v=4">
-  <link rel="stylesheet" href="./css/visit.css?v=3">
+  <link rel="stylesheet" href="./css/visit.css?v=4">
   <!-- flag JavaScript support before first paint (the page is fully readable without it) -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
@@ -207,13 +207,18 @@
         </article>
 
         <article class="panel">
-          <div class="panel__prop panel__prop--mouse">
+          <div class="panel__prop panel__prop--mouse arena" data-arena>
             <img src="./assets/img/mouse.webp" width="1200" height="900" alt="A glazed toy mouse figurine" loading="lazy">
+            <canvas class="arena__canvas" data-live-canvas role="img" aria-label="Animation of an enclosure seen from above. One white mouse explores alone, then black and white mice and one red mouse join it. They walk up to each other and sniff, follow one another, eat at a feeder, drink at a bottle and rest in a nest."></canvas>
+            <p class="arena__legend mono" aria-hidden="true">
+              <span data-state="explore">explore</span><span data-state="sniff">sniff</span><span data-state="follow">follow</span><span data-state="eat">eat</span><span data-state="drink">drink</span><span data-state="rest">rest</span>
+            </p>
           </div>
           <div class="panel__body">
             <p class="panel__num mono">scale 3</p>
             <h3 class="panel__title">Behavior</h3>
             <p>Measured, not guessed. Machine vision turns hours of video into numbers, animal by animal, because group averages hide the very individuals who matter most.</p>
+            <p class="panel__hint mono">Click the enclosure to drop a treat.</p>
             <p class="panel__link"><a href="#tools" data-cursor="see">The tools I build for this</a></p>
             <ul class="tags mono"><li>individual differences</li><li>machine vision</li><li>quantitative behavior</li></ul>
           </div>
@@ -777,6 +782,7 @@
   <script src="./js/sequence.js?v=3"></script>
   <script src="./js/toy-model.js?v=4"></script>
   <script src="./js/portrait.js?v=3"></script>
+  <script src="./js/behavior-scene.js?v=1"></script>
   <script src="./js/visit.js?v=3"></script>
   <script src="./js/main.js?v=4"></script>
 </body>

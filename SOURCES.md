@@ -43,6 +43,7 @@ Every entry links to its DOI. The site shows no citation count, h-index, funding
 
 - Brain, dopamine molecule, medium spiny neuron, toy mouse, risk landscape and marbles: original procedural 3D models, rendered with Blender (Cycles) for this site. No external 3D model or image generator was used. They are conceptual illustrations, not anatomical or experimental figures.
 - The dopamine model is built from standard bond lengths and angles (C8H11NO2); it is a didactic model, not an energy-minimised conformation.
+- Behavior panel: an animation drawn in the browser (canvas). The animals are small rule-following agents (explore, sniff, follow, eat, drink, rest); every colour follows the same rules and the colours only tell the animals apart. It is an illustration, not a recording and not a simulation fitted to data. The toy mouse render remains as the still image shown without animation.
 - Facade of the faculty, botanical garden vignette, maps: original vector drawings generated for this site. The facade is a simplified elevation, not an architectural survey. No photograph is reproduced or traced.
 - Portrait and application logos: supplied by the author. The "marbles" and "halftone" renderings of the portrait are computed in the browser from that same photograph.
 

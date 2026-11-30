@@ -182,6 +182,16 @@ html.motion .place__credit { position: absolute; left: 0; right: 0; top: 100%; m
 .portrait-wrap.is-live .portrait__hint { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; text-transform: none; opacity: 0.8; }
 .portrait__mode { font-weight: 700; }
 
+/* ---------- 6b. LIVING SCENES OF THE "THREE SCALES" CHAPTER (canvas, with a still image as fallback) ---- */
+.arena__canvas, .arena__legend, .panel__hint { display: none; }
+.arena.is-live { width: min(100%, 88vh, 46rem); }
+.arena.is-live img { display: none; }
+.arena.is-live .arena__canvas { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; cursor: pointer; touch-action: pan-y; }
+.arena.is-live .arena__legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin-top: 0.7rem; }
+.arena__legend span { padding: 0.28rem 0.7rem; border: 1.5px solid currentColor; border-radius: 99px; opacity: 0.35; transition: opacity 0.3s, background-color 0.3s, color 0.3s; }
+.arena__legend span.is-on { opacity: 1; background: var(--ink); color: var(--paper); border-color: var(--ink); }
+html.motion .panel__hint { display: block; opacity: 0.75; text-transform: none; }
+
 /* ---------- 7. SMALL SCREENS ---------------------------------------------------------------------- */
 @media (max-width: 899px) {
   .place__stage, .faculty__info, .faculty__garden { grid-template-columns: 1fr; }

@@ -357,6 +357,22 @@
     $('[data-portrait-wrap]').classList.add('is-live');
   }
 
+  // ---- living scenes of the "three scales" chapter: they run only while they are on screen ---------------
+  /** Start a scene when its element enters the window, pause it when it leaves (works in the horizontal track too). */
+  const runWhileVisible = (element, scene) => {
+    new IntersectionObserver((entries) => scene.setActive(entries[0].isIntersecting), { threshold: 0.12 }).observe(element);
+  };
+  const arenaElement = $('[data-arena]');
+  if (arenaElement && window.BehaviorScene) {
+    arenaElement.classList.add('is-live');
+    const chips = $$('.arena__legend [data-state]', arenaElement);
+    const arena = new window.BehaviorScene(arenaElement, {
+      onStates: (states) => chips.forEach((chip) => chip.classList.toggle('is-on', states.has(chip.dataset.state))),
+    });
+    runWhileVisible(arenaElement, arena);
+    window.__arena = arena;   // used by the tests in tools/
+  }
+
   // --------------------------------------------------------------------------
   // 5. SCROLL SCENES (rebuilt as a whole when the layout changes)
   // --------------------------------------------------------------------------
@@ -552,8 +568,10 @@
         y: 70, autoAlpha: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out',
         scrollTrigger: { containerAnimation: travel, trigger: panel, start: 'left 62%', toggleActions: 'play none none reverse' },
       });
-      gsap.fromTo(prop, { rotation: -10, scale: 0.78, yPercent: 8 }, {
-        rotation: 8, scale: 1.04, yPercent: -6, ease: 'none',
+      // a living scene (canvas) stays level: only still images tumble while they cross the screen
+      const live = prop.classList.contains('is-live');
+      gsap.fromTo(prop, { rotation: live ? 0 : -10, scale: live ? 0.9 : 0.78, yPercent: live ? 4 : 8 }, {
+        rotation: live ? 0 : 8, scale: live ? 1 : 1.04, yPercent: live ? -3 : -6, ease: 'none',
         scrollTrigger: { containerAnimation: travel, trigger: panel, start: 'left right', end: 'right left', scrub: true },
       });
     });

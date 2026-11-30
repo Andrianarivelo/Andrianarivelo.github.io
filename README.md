@@ -21,6 +21,7 @@ Open http://localhost:8000/. Any static file server works.
 | `js/main.js` | Animations (GSAP, ScrollTrigger, SplitText, Lenis). Every tunable value is in the `CONFIG` object at the top. |
 | `js/toy-model.js` | The interactive liability-threshold toy (a Galton board): batch drop, and marbles that can be taken, dragged and dropped. Model parameters at the top. |
 | `js/sequence.js` | Plays the pre-rendered 3D turntables on a canvas. |
+| `js/behavior-scene.js` | The Behavior panel: an enclosure seen from above with mice that explore, sniff, follow, eat, drink and rest. Parameters at the top. |
 | `js/portrait.js` | The portrait rebuilt out of marbles (pointer physics, photo lens, three renderings). |
 | `js/visit.js` | Animations of the "Come visit us" chapters: Paris map, neighbourhood plan, facade, garden. |
 | `css/visit.css` | Styles of those chapters, of their drawings and of the portrait. |
