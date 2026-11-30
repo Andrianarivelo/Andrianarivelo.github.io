@@ -35,8 +35,8 @@
       scrollLength: 7.5,       // pinned scroll distance, in viewport heights
       scrub: 0.6,
       crowd: 100,
-      // the 17 marbles (about one in six) that turn coral, scattered by hand
-      ill: [3, 11, 18, 24, 27, 35, 41, 46, 52, 58, 63, 69, 74, 77, 85, 90, 96],
+      // the 15 marbles (about 15 %) that turn coral, scattered by hand
+      ill: [3, 11, 18, 24, 27, 35, 46, 52, 58, 63, 69, 74, 85, 90, 96],
     },
     toy: { autoDrop: 70, batch: 100 },
     marquee: { duration: 26 },                          // seconds for one loop
@@ -443,7 +443,7 @@
     enter('most', 4.6);
     timeline.to(well, { autoAlpha: 0.2, scale: 0.72, duration: 0.8, stagger: { amount: 0.6, from: 'random' } }, 4.7);
     leave('most', 6.2);
-    // -- "About one in six will not."
+    // -- "About fifteen will not."
     enter('few', 6.7);
     timeline.to(ill.map((marble) => marble.firstChild), { opacity: 1, duration: 0.4, stagger: 0.05 }, 6.8);
     timeline.to(ill, { scale: 1.28, duration: 0.5, ease: 'back.out(3)', stagger: 0.05 }, 6.8);

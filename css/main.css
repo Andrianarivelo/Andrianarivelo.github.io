@@ -405,7 +405,7 @@ html.motion .film__lines { position: absolute; left: var(--pad); right: var(--pa
 html.motion .film__line { position: absolute; left: 0; top: 0; width: min(46vw, 42rem); visibility: hidden; }
 html.motion .film__line--big { left: 50%; width: min(100%, 62rem); text-align: center; text-wrap: balance; }
 html.motion .film__crowd { position: absolute; right: var(--pad); top: 50%; width: min(42vw, 72vh); gap: 4.5%; transform: translateY(-50%); }
-html.motion .film__twins { position: absolute; right: calc(var(--pad) + 6vw); top: 50%; width: min(26vw, 50vh); gap: 1.4rem; transform: translateY(-50%); visibility: hidden; }
+html.motion .film__twins { position: absolute; right: calc(var(--pad) + 9vw); top: 50%; width: min(19vw, 33vh); gap: 2.6rem; transform: translateY(-50%); visibility: hidden; }
 html.motion .film__source { position: absolute; left: var(--pad); bottom: 5vh; visibility: hidden; }
 
 @media (min-width: 900px) {
@@ -447,7 +447,7 @@ html.motion .film__source { position: absolute; left: var(--pad); bottom: 5vh; v
   html.motion .film__line { width: 100%; }
   html.motion .film__line--big { left: 0; width: 100%; text-align: left; }
   html.motion .film__crowd { right: auto; left: 50%; top: auto; bottom: 13vh; width: min(72vw, 40vh); transform: translateX(-50%); }
-  html.motion .film__twins { right: auto; left: 50%; top: auto; bottom: 14vh; width: min(44vw, 30vh); transform: translateX(-50%); }
+  html.motion .film__twins { right: auto; left: 50%; top: auto; bottom: 12vh; width: min(40vw, 24vh); gap: 1.6rem; transform: translateX(-50%); }
   html.motion .film__source { bottom: 2.5vh; right: var(--pad); }
 }
 @media (max-width: 520px) {
