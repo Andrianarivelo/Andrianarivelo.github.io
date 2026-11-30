@@ -5,20 +5,16 @@
  *   1. MAP      a clay mouse brain (rendered with Blender). On top of it a canvas draws the
  *               dopamine fibres leaving the ventral tegmental area and the marbles that travel
  *               along them. Picking a region (on the picture or by its name) shows one line about it.
- *   2. CYCLE    a clay ring with three stations (rendered with Blender). A marble rolls from one
- *               station to the next and waits there; picking a station sends it there and holds it.
- *   3. FAMILIES three rows of marbles acting out the three families of symptoms:
- *               something added, something missing, a thread that is lost.
+ *   2. CYCLE    Three portraits on a printed loop. Pick a stage label to hold its description.
+ *   3. FAMILIES Three animated prints illustrate examples of schizophrenia symptoms.
  *   4. NUMBERS  a field of 1,000 dots with a few lit, and an age that counts up.
  *
  * WHERE THE CONTENT LIVES
- *   Every word is in index.html. Without JavaScript, or with reduced motion, the two pictures
- *   are plain images, every line of text is visible and nothing moves.
+ *   The captions live in index.html. The static layout keeps every stage readable.
  *
  * WHAT IT DOES NOT SAY
  *   The brain is a toy, not an atlas: the places of the regions are schematic. The travelling
- *   marbles stand for signalling, not for a measured quantity. The rows of marbles are
- *   metaphors for words of the clinic, not simulations of anything.
+ *   marbles stand for signalling. The human figures illustrate individual examples.
  *
  * HOW IT IS STARTED
  *   js/main.js calls GuideScenes.build(isDesktop, api) inside its gsap.matchMedia(), in page
@@ -52,14 +48,9 @@
       paper: '#f6efe2',
     },
     cycle: {
-      // where the ring falls in the picture (from blender/renders/cycle/layout.json), fractions of the image
-      centre: [0.5, 0.4653],
-      radius: [0.3191, 0.3302],
-      stations: [215, 325, 90],       // angle of each station on the ring, degrees (0 = right, 90 = back)
-      lift: 0.07,                     // the marble sits on the track: raised by this fraction of the image height
-      roll: 1.5,                      // seconds from one station to the next
-      dwell: 3.4,                     // seconds spent at a station
-      depth: 0.16,                    // how much smaller the marble looks at the back of the ring
+      stops: [0, 0.323, 0.674],       // fractions along the clockwise path beside each portrait
+      travel: 1.15,                   // seconds for one third of the loop
+      dwell: 6.5,                     // reading time before the next stage
     },
     countUp: 1.1,                     // seconds the age takes to count up
   };
@@ -297,126 +288,77 @@
   }
 
   // --------------------------------------------------------------------------
-  // 3. THE CYCLE: a marble that rolls from station to station
+  // 3. THE CYCLE
   // --------------------------------------------------------------------------
   class CycleRing {
-    /**
-     * @param {HTMLElement} stage  element holding the picture of the ring, the marble and the station buttons
-     * @param {{onStation?: function(number, boolean)}} options
-     */
-    constructor(stage, options = {}) {
-      this.stage = stage;
-      this.marble = $('[data-cycle-marble]', stage);
+    /** Register each printed portrait with its point on the curved guide. */
+    constructor(stage, { onStation }) {
       this.buttons = $$('[data-station]', stage);
-      this.onStation = options.onStation || (() => {});
-      this.angle = CONFIG.cycle.stations[0];       // where the marble is, degrees on the ring
-      this.station = 0;
-      this.held = false;                           // true once the visitor has picked a station
+      this.path = $('[data-cycle-path]', stage);
+      this.marker = $('[data-cycle-marker]', stage);
+      this.length = this.path.getTotalLength();
+      this.onStation = onStation;
+      this.progress = 0;
       this.running = false;
-      this.call = null;
+      this.held = false;
+      this.station = 0;
       this.buttons.forEach((button, index) => {
-        // each button sits on its station
-        const [x, y] = this.place(CONFIG.cycle.stations[index]);
-        button.style.left = `${x * 100}%`;
-        button.style.top = `${y * 100}%`;
-        button.addEventListener('click', () => { this.held = true; this.go(index); });
+        button.addEventListener('click', (event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          this.held = true;
+          this.go(index);
+        });
       });
-      this.put();
-      this.arrive(0, false);
+      this.select(0, false);
     }
 
-    /** Position on the ring for an angle, as fractions of the picture. */
-    place(degrees) {
-      const C = CONFIG.cycle;
-      const angle = degrees * Math.PI / 180;
-      return [C.centre[0] + C.radius[0] * Math.cos(angle), C.centre[1] - C.radius[1] * Math.sin(angle)];
-    }
-
-    /** Put the marble where this.angle says, a little smaller when it is at the back. */
-    put() {
-      const C = CONFIG.cycle;
-      const [x, y] = this.place(this.angle);
-      const back = (Math.sin(this.angle * Math.PI / 180) + 1) / 2;         // 0 at the front, 1 at the back
-      this.marble.style.left = `${x * 100}%`;
-      this.marble.style.top = `${(y - C.lift) * 100}%`;
-      this.marble.style.setProperty('--depth', String(1 - C.depth * back));
-    }
-
-    /** The marble is at a station: light it and show its card. */
-    arrive(index, animate) {
+    /** Light the label and reveal the text as soon as the reader chooses a stage. */
+    select(index, animate) {
       this.station = index;
       this.buttons.forEach((button, number) => {
         button.classList.toggle('is-on', number === index);
-        button.setAttribute('aria-pressed', String(number === index));
+        if (number === index) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
       });
       this.onStation(index, animate);
     }
 
-    /** Roll to a station, always forwards round the ring. */
+    /** Move the ink dot along the same curve as the arrows in the print. */
+    put() {
+      const point = this.path.getPointAtLength((this.progress % 1) * this.length);
+      this.marker.setAttribute('cx', point.x);
+      this.marker.setAttribute('cy', point.y);
+    }
+
+    /** Pick up from the current point, including when a second choice interrupts a move. */
     go(index) {
-      if (this.call) this.call.kill();
-      if (!gsap) { this.angle = CONFIG.cycle.stations[index]; this.put(); this.arrive(index, false); return; }
-      let goal = CONFIG.cycle.stations[index];
-      while (goal <= this.angle + 1) goal += 360;                          // forwards only
-      const turn = goal - this.angle;
-      gsap.to(this, {
-        angle: goal, duration: CONFIG.cycle.roll * Math.max(0.6, turn / 120), ease: 'power2.inOut', overwrite: true,
-        onUpdate: () => this.put(),
-        onComplete: () => {
-          this.angle = CONFIG.cycle.stations[index];
-          this.put();
-          this.arrive(index, true);
-          gsap.fromTo(this.marble, { y: -10 }, { y: 0, duration: 0.5, ease: 'bounce.out' });      // it settles on the station
-          if (this.running && !this.held) this.call = gsap.delayedCall(CONFIG.cycle.dwell, () => this.go((index + 1) % this.buttons.length));
-        },
+      this.call?.kill();
+      this.move?.kill();
+      let goal = CONFIG.cycle.stops[index];
+      this.progress %= 1;
+      if (goal < this.progress - 0.0001) goal += 1;
+      this.select(index, true);
+      this.move = gsap.to(this, {
+        progress: goal, duration: CONFIG.cycle.travel * Math.abs(goal - this.progress) * 3,
+        ease: 'sine.inOut', onUpdate: () => this.put(), onComplete: () => this.schedule(),
       });
     }
 
-    /** Roll by itself while the ring is on screen, until the visitor picks a station. */
+    /** Give the reader time with the current scene. A manual selection holds it in place. */
+    schedule() {
+      this.call?.kill();
+      if (this.running && !this.held) {
+        this.call = gsap.delayedCall(CONFIG.cycle.dwell, () => this.go((this.station + 1) % this.buttons.length));
+      }
+    }
+
     setActive(active) {
-      if (active === this.running) return;
       this.running = active;
-      if (this.call) this.call.kill();
-      if (active && !this.held && gsap) this.call = gsap.delayedCall(CONFIG.cycle.dwell * 0.6, () => this.go((this.station + 1) % this.buttons.length));
+      if (active) this.move?.resume();
+      else this.move?.pause();
+      this.schedule();
     }
-  }
-
-  // --------------------------------------------------------------------------
-  // 4. THE FAMILIES: three rows of marbles
-  // --------------------------------------------------------------------------
-  /** One looping timeline per row. They are paused until the rows are on screen. */
-  function familyLoops(section) {
-    const loops = [];
-    // something added: marbles that were not there appear among the others, then go
-    const added = $('[data-family="positive"]', section);
-    if (added) {
-      const ghosts = $$('.is-ghost', added);
-      loops.push(gsap.timeline({ repeat: -1, repeatDelay: 0.5, paused: true })
-        .fromTo(ghosts, { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.5, stagger: 0.28, ease: 'back.out(2.4)' })
-        .to(ghosts, { y: -5, duration: 0.5, yoyo: true, repeat: 1, stagger: 0.1, ease: 'sine.inOut' })
-        .to(ghosts, { scale: 0, autoAlpha: 0, duration: 0.4, stagger: 0.12, ease: 'power2.in' }, '+=0.5'));
-    }
-    // something missing: the marbles fade and sink one after the other, then return
-    const missing = $('[data-family="negative"]', section);
-    if (missing) {
-      const marbles = $$('i', missing);
-      loops.push(gsap.timeline({ repeat: -1, repeatDelay: 0.6, paused: true })
-        .to(marbles, { autoAlpha: 0.16, scale: 0.72, y: 6, duration: 0.7, stagger: 0.22, ease: 'power2.inOut' })
-        .to(marbles, { autoAlpha: 1, scale: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out' }, '+=0.9'));
-    }
-    // a thread that is lost: a light runs along the row and goes out before the end
-    const thread = $('[data-family="cognitive"]', section);
-    if (thread) {
-      const marbles = $$('i', thread);
-      const timeline = gsap.timeline({ repeat: -1, repeatDelay: 0.7, paused: true });
-      marbles.forEach((marble, index) => {
-        const strength = Math.max(0, 1 - index / (marbles.length - 1.6));            // weaker at each step, gone before the last
-        timeline.to(marble, { scale: 1 + 0.38 * strength, filter: `brightness(${1 + 0.9 * strength})`, y: -7 * strength, duration: 0.22, ease: 'power2.out' }, index * 0.3)
-          .to(marble, { scale: 1, filter: 'brightness(1)', y: 0, duration: 0.4, ease: 'power2.inOut' }, index * 0.3 + 0.24);
-      });
-      loops.push(timeline);
-    }
-    return loops;
   }
 
   // --------------------------------------------------------------------------
@@ -478,21 +420,10 @@
         gsap.fromTo(mapStage, { y: 30 }, { y: -30, ease: 'none', scrollTrigger: { trigger: mapStage, start: 'top bottom', end: 'bottom top', scrub: true } });
       }
 
-      // ---- the ring spins into place and the marble drops on it ----
-      const ringStage = $('[data-guide-cycle]', section);
-      if (ringStage) {
-        gsap.timeline({ scrollTrigger: { trigger: ringStage, start: 'top 72%', once: true } })
-          .from($('.guide__ringpicture', ringStage), { rotation: -40, scale: 0.7, autoAlpha: 0, duration: 1.1, ease: 'back.out(1.5)' })
-          .from($('[data-cycle-marble]', ringStage), { yPercent: -420, autoAlpha: 0, duration: 0.9, ease: 'bounce.out' }, '-=0.35')
-          .from($$('[data-station]', ringStage), { scale: 0, autoAlpha: 0, duration: 0.45, stagger: 0.12, ease: 'back.out(2.2)' }, '-=0.5');
-      }
-
-      // ---- the three rows of marbles: they come in, then loop while they are on screen ----
+      // The portraits carry their own motion. Reveal each complete print as it enters.
       const families = $('.guide__families', section);
       if (families) {
-        gsap.from($$('.guide__family', families), { y: 50, autoAlpha: 0, duration: 0.8, stagger: 0.14, ease: 'power3.out', scrollTrigger: { trigger: families, start: 'top 80%', once: true } });
-        const loops = familyLoops(section);
-        window.ScrollTrigger.create({ trigger: families, start: 'top bottom', end: 'bottom top', onToggle: (self) => loops.forEach((loop) => (self.isActive ? loop.play() : loop.pause())) });
+        gsap.from($$('.guide__family', families), { y: 18, duration: 0.65, stagger: 0.09, ease: 'power2.out', scrollTrigger: { trigger: families, start: 'top 85%', once: true } });
       }
 
       // ---- the numbers: the lit dots pop one by one, the age counts up ----

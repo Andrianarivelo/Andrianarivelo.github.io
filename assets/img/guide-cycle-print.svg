@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 370" fill="none">
+  <style>
+    /* Each movement belongs to a figure: a second reach, a breath, a glance. */
+    @media (prefers-reduced-motion:no-preference) {
+      .repeat {animation:reach 6s ease-in-out infinite;transform-origin:121px 141px}
+      .breath {animation:breathe 7s ease-in-out infinite;transform-origin:446px 147px}
+      .signal {animation:signal 5.2s ease-in-out infinite;transform-origin:358px 243px}
+      @keyframes reach {0%,35%,65%,100% {transform:rotate(0)} 50% {transform:rotate(-4deg)}}
+      @keyframes breathe {0%,100% {transform:translateY(0)} 50% {transform:translateY(1.7px)}}
+      @keyframes signal {0%,40%,100% {opacity:.68} 65% {opacity:1}}
+    }
+  </style>
+  <defs>
+    <!-- A repeatable portrait block, cut out at the collar. -->
+    <g id="profile">
+      <path d="M-19 10q-9-5-11-18-2-12 6-21 8-10 23-10 14 0 21 9l2 9-2 8 7 11-6 3-1 5-3 2-1 6-6 4-9-2-3 13-16-5 5-14z" fill="#edb995"/>
+      <path d="M-26 7q-8-12-5-24 0-9 10-17l6-3 7-5 9 2 6-1 9 5 5 5 1 4-2 6-8-1-2-4-8 7-6-2-4 9-5 1-3 10-4 2z" fill="#272036" stroke="#f1dcc7" stroke-width="1.1"/>
+      <path d="M-25-18q4-13 18-15m-17 19q5-10 14-13m-8 13q6-10 15-14m2 5 6-5" stroke="#bfa9cd" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M1-13q7-7 16-4l-2 3-6-1-6 4zM5-7q4-5 11-4l-3 3-4 1zM18-7l4 4-4 1-3-1zM12 5l8-2-3 4-4 1zm-25-11q2-4 6 0l-2 1-2-1-1 4-2-1zm5 19q8 6 15 3L0 22l-5 3z" fill="#392736"/>
+      <path d="M-16-6q1-6 7-4l4 4-1 8-4 4-5-3z" fill="#e6ac88"/>
+      <path d="M-14-4q3-5 6 1l-4 1 2 4" stroke="#684650" stroke-width="1.3"/>
+      <path d="M-10 3c-6-1-9 5-6 10 3 4 9 2 9-3" stroke="#f9cb52" stroke-width="2.3" stroke-linecap="round"/>
+    </g>
+    <g id="cue">
+      <path d="M-12 1l6-6 2-10 7 8 10-1-5 9 2 10-10-3-8 4 1-9z" fill="#f3bd46"/>
+      <path d="M-8 1l7-1 3-9 1 10-5 4zm12 2 4-4-2 6z" fill="#ffebaa"/>
+    </g>
+    <pattern id="fiber" patternUnits="userSpaceOnUse" width="21" height="19">
+      <path d="M1 4l4-1m6 11 2-.8m4-8 2-.6M5 18l1-.8" stroke="#1c1530" stroke-width="1.1" opacity=".53"/>
+      <path d="M7 3l2-.5m7 13 3-1" stroke="#ffedce" stroke-width=".8" opacity=".5"/>
+    </pattern>
+  </defs>
+
+  <!-- Three broken impressions of one directional line. -->
+  <path d="M104 68C156 20 326 10 432 62C537 115 495 216 361 263C269 297 140 263 102 192C76 143 71 99 104 68Z" stroke="#cfb4a1" stroke-width="2.5"/>
+  <path d="M169 36q52-16 97-11m30-1q55 4 93 21M492 146q-9 39-41 64m-52 36-32 16M194 267q-32-14-53-33m-34-47q-17-35-20-62" stroke="#dea96e" stroke-width=".8" stroke-linecap="round"/>
+  <path d="M254 20l22 4-22 8 7-6zM460 191l-12 21 21-12-11 3zM129 239l-12-23 23 14-12-3z" fill="#f2ca75"/>
+
+  <!-- Reward. A forearm reaches toward the same little spark a second time. -->
+  <path d="M53 117q8-30 30-46 12-9 32-16l3 5q-29 12-45 38l4-2-8 25-11 9z" fill="#915c54" opacity=".8"/>
+  <path d="M59 134l18-22-9 18 11-5-11 12zM161 67l9-10-2 8 10-3-12 9z" fill="#e09064"/>
+  <path d="M76 155q9-22 22-38l9-17 21 3 13 14 6 18-10 18-27 4z" fill="#d5684a" stroke="#21182c" stroke-width="2"/>
+  <path d="M77 155q11-24 30-41l-1 11-14 17 18-9 10 16 15 3-28 4z" fill="#9c4544"/>
+  <path d="M77 154q11-25 31-41l23 18 4 21-26 5z" fill="url(#fiber)"/>
+  <use xlink:href="#profile" transform="translate(126 86) rotate(-8) scale(.83)"/>
+  <path d="M102 107l10-6 9 7 12 1 5 8-18 1-8-7-8 2z" fill="#aad3b2"/>
+  <path d="M107 110l8 3 3 16-4 7-4-13z" fill="#75a897"/>
+  <path d="M91 141q12-21 20-23l10 5 7 17-5 9-14-6-8 6z" fill="#e78256" stroke="#392236" stroke-width="1.6"/>
+  <g class="repeat">
+    <path d="M115 137l11-6 9 5 18-4 10-10 8 1 6-4 4 1-5 5 12-4 1 2-11 6 7-1 1 2-14 7-9 1-22 11-12 2-11-5z" fill="#edb995" stroke="#322234" stroke-width="1.7"/>
+    <path d="M125 131l7 3-1 11-7 5-4-3 5-7z" fill="#9dc3a4"/>
+    <path d="M163 134l7-5 8-2m-42 17 13-4" stroke="#80574f" stroke-width="1.1"/>
+  </g>
+  <use xlink:href="#cue" transform="translate(180 99) rotate(5) scale(.86)"/>
+  <path d="M158 105q-3-10 5-15m-4 20q-6-7-5-14m36-11 5-5m-1 18 7-1" stroke="#f4d786" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Withdrawal. The shoulders round, the gaze drops, the arms form a closed shape. -->
+  <path d="M390 150l4-23 13-20 1-22 16-17 27-4 23 14 18 22 5 28 10 14-8 17-24 6-58-4z" fill="#645575"/>
+  <path d="M398 144l7-24 5-12m68-20 8 18m4 7 5 17m-73 29 62 3" stroke="#ad94ac" stroke-width="1.1"/>
+  <g class="breath">
+    <path d="M399 163q4-23 17-41l21-12 20-4 19 6q14 11 17 38l4 10-22 6-51-1z" fill="#c5684d" stroke="#251b31" stroke-width="2"/>
+    <path d="M401 159q7-22 25-38l15-3 4 13-22 31z" fill="#a14b47"/>
+    <use xlink:href="#profile" transform="translate(446 107) rotate(-23) scale(-.74 .74)"/>
+    <path d="M441 127l11-2 10-10 11 1-6 10-14 8-12-2z" fill="#b0c9a7"/>
+    <path d="M458 129l6-5 4 10-5 17-4-4z" fill="#78a291"/>
+    <path d="M475 124q8-4 13 3l3 22-6 7-33-2-14-8 5-10 17 4 15 1z" fill="#d77b5c" stroke="#44303b" stroke-width="1.7"/>
+    <path d="M420 131l8-6 8 8-3 10 13-1 16-3 8 5-2 7-25 7-18 1-11-8z" fill="#cc7054" stroke="#43303b" stroke-width="1.7"/>
+    <path d="M442 139l-14-8-7 1-6 6 3 2 7-2 8 6 6 1zm19 1 14-4 7 3-6 1-6 6-7 2z" fill="#e6ae90"/>
+    <path d="M406 160l11-22 8-7 6 5-10 17 21 4-7 7z" fill="url(#fiber)"/>
+  </g>
+  <path d="M385 114l-5 7m7-3-4 8m114-32 4 8" stroke="#a28ca6" stroke-width="1.3" stroke-linecap="round"/>
+
+  <!-- Anticipation. The hand stays against the cheek as the eyes follow the cue. -->
+  <path d="M215 313q5-14 21-29l1-15 13-15 10-24 23-7 20 9 8 14-7 16 6 15 11 19 12 11-14 7-62 7z" fill="#5b7876" opacity=".85"/>
+  <path d="M211 317l14-18 13-9m-17 23 12-10m88 12 12-2" stroke="#9ab4a2" stroke-width="1.3"/>
+  <path d="M229 321q6-21 20-40l13-18 19-1 13 14 10 19 14 17-13 9-34 2z" fill="#d77852" stroke="#2b2132" stroke-width="1.8"/>
+  <path d="M230 321q12-29 30-48l10 5-6 14-16 18 21-9 16 17-22 6z" fill="#a14d46"/>
+  <path d="M233 318l19-36 17-13 11 9-30 42z" fill="url(#fiber)"/>
+  <use xlink:href="#profile" transform="translate(287 253) rotate(-5) scale(.83)"/>
+  <path d="M262 268l13-3 7 7 11 3-2 6-15-1-8-7-7 1z" fill="#b7cba7"/>
+  <path d="M264 273l6 1-1 15-6 8-2-5z" fill="#6c998b"/>
+  <path d="M276 296l12-5 5-11 1-7-4-6 2-3 7 8 2 6-3 13-7 16-11 4z" fill="#efb997" stroke="#382637" stroke-width="1.6"/>
+  <path d="M295 270l-3-10 2-2 5 11 3 7-2 5-2-5z" fill="#efb997"/>
+  <path d="M256 308l13-14q8-7 14-2l9 12-6 9-16 4z" fill="#d17555" stroke="#4b3242" stroke-width="1.5"/>
+  <g class="signal">
+    <path d="M311 254q13-7 27-9m-20 13 15-6" stroke="#d3bd8e" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 4 1 4"/>
+    <use xlink:href="#cue" transform="translate(357 238) scale(.86)"/>
+    <path d="M353 219l-1-7m19 17 6-3m-7 21 6 4" stroke="#efc969" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+</svg>

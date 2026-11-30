@@ -18,7 +18,7 @@
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/main.css?v=river-crossing-1">
   <link rel="stylesheet" href="./css/visit.css?v=glass-tip-1">
-  <link rel="stylesheet" href="./css/guide.css?v=30">
+  <link rel="stylesheet" href="./css/guide.css?v=human-prints-1">
   <link rel="stylesheet" href="./css/factors.css?v=autumn-gust-1">
   <link rel="stylesheet" href="./css/factor-botany.css?v=field-studies-1">
   <link rel="stylesheet" href="./css/compute.css?v=studio-crt-1">
@@ -835,32 +835,38 @@
       </div>
 
       <!-- ---------- two: the cycle ---------- -->
-      <div class="guide__scene guide__scene--flip">
+      <div class="guide__scene guide__scene--flip" id="addiction-cycle">
         <div class="guide__picture guide__ring" data-guide-cycle>
-          <img class="guide__ringpicture" src="./assets/img/cycle.webp" width="1200" height="744" loading="lazy" alt="A clay ring resting on three coloured stations: the three stages of the addiction cycle.">
-          <span class="guide__marble" data-cycle-marble aria-hidden="true"></span>
-          <button type="button" class="guide__station" data-station aria-pressed="true" aria-label="Stage one: binge and intoxication">1</button>
-          <button type="button" class="guide__station" data-station aria-pressed="false" aria-label="Stage two: withdrawal and negative affect">2</button>
-          <button type="button" class="guide__station" data-station aria-pressed="false" aria-label="Stage three: preoccupation and anticipation">3</button>
+          <div class="guide__print">
+            <img class="guide__ringpicture" src="./assets/img/guide-cycle-print.svg" width="600" height="370" loading="lazy" alt="The same person appears three times around a loop: reaching, drawing inward and turning toward a cue.">
+            <svg class="guide__orbit" viewBox="0 0 600 370" aria-hidden="true">
+              <path data-cycle-path fill="none" d="M104 68 C156 20 326 10 432 62 C537 115 495 216 361 263 C269 297 140 263 102 192 C76 143 71 99 104 68 Z"/>
+              <circle data-cycle-marker r="5" cx="104" cy="68"/>
+            </svg>
+            <a class="guide__station" data-station href="#guide-intoxication" aria-label="Stage 1. Binge and intoxication"><i>1</i><span>Binge /<br>intoxication</span></a>
+            <a class="guide__station" data-station href="#guide-withdrawal" aria-label="Stage 2. Withdrawal and negative affect"><i>2</i><span>Withdrawal /<br>negative affect</span></a>
+            <a class="guide__station" data-station href="#guide-anticipation" aria-label="Stage 3. Preoccupation and anticipation"><i>3</i><span>Preoccupation /<br>anticipation</span></a>
+          </div>
         </div>
         <div class="guide__side">
           <p class="guide__num mono">two</p>
-          <h3 class="guide__name">A cycle, not a line</h3>
-          <div class="guide__cards" aria-live="polite">
-            <div class="guide__card" data-stage="1">
-              <b>1. Binge, intoxication</b>
+          <h3 class="guide__name">The addiction cycle</h3>
+          <p class="guide__intro">These three stages can overlap and recur. Select a stage to explore it.</p>
+          <div class="guide__cards" data-cycle-cards>
+            <div class="guide__card" data-stage="1" id="guide-intoxication">
+              <b>1. Binge and intoxication</b>
               <span class="mono">basal ganglia</span>
-              <p>Taking. Dopamine and opioid signals change.</p>
+              <p>Reward can reinforce taking a substance. With repetition, the places and routines around use can become powerful cues.</p>
             </div>
-            <div class="guide__card" data-stage="2">
-              <b>2. Withdrawal, negative affect</b>
+            <div class="guide__card" data-stage="2" id="guide-withdrawal">
+              <b>2. Withdrawal and negative affect</b>
               <span class="mono">extended amygdala</span>
-              <p>Between takings. Reward signalling drops.</p>
+              <p>As the effects wear off, stress can rise and everyday rewards can feel muted. Relief from distress can motivate further use.</p>
             </div>
-            <div class="guide__card" data-stage="3">
-              <b>3. Preoccupation, anticipation</b>
-              <span class="mono">prefrontal cortex, insula</span>
-              <p>Wanting. Then round again.</p>
+            <div class="guide__card" data-stage="3" id="guide-anticipation">
+              <b>3. Preoccupation and anticipation</b>
+              <span class="mono">prefrontal cortex and insula</span>
+              <p>A familiar cue can bring back craving and pull attention toward the substance, even after time away.</p>
             </div>
           </div>
           <p class="guide__ref mono"><a href="https://doi.org/10.1016/S2215-0366(16)00104-8" target="_blank" rel="noopener">Koob &amp; Volkow, 2016</a></p>
@@ -868,29 +874,33 @@
       </div>
 
       <!-- ---------- three: schizophrenia ---------- -->
-      <div class="guide__third">
+      <div class="guide__third" id="schizophrenia-symptoms">
         <div class="guide__side">
           <p class="guide__num mono">three</p>
           <h3 class="guide__name">Schizophrenia, three families of symptoms</h3>
+          <p class="guide__intro">Experiences vary from person to person. Each scene illustrates one possible symptom.</p>
         </div>
         <div class="guide__families">
-          <div class="guide__family">
-            <p class="guide__row" data-family="positive" aria-hidden="true"><i></i><i class="is-ghost"></i><i></i><i></i><i class="is-ghost"></i><i></i><i class="is-ghost"></i></p>
-            <b>Positive</b>
-            <span class="mono">something added</span>
-          </div>
-          <div class="guide__family">
-            <p class="guide__row guide__row--lilac" data-family="negative" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></p>
-            <b>Negative</b>
-            <span class="mono">something missing</span>
-          </div>
-          <div class="guide__family">
-            <p class="guide__row guide__row--sun" data-family="cognitive" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></p>
-            <b>Cognitive</b>
-            <span class="mono">a thread that is lost</span>
-          </div>
+          <figure class="guide__family">
+            <img src="./assets/img/guide-symptoms-positive.svg" width="320" height="175" loading="lazy" alt="">
+            <figcaption><h4>Positive symptoms</h4>
+              <p>A person may hear a voice when nobody is speaking. This is one form of hallucination.</p>
+            </figcaption>
+          </figure>
+          <figure class="guide__family">
+            <img src="./assets/img/guide-symptoms-negative.svg" width="320" height="175" loading="lazy" alt="">
+            <figcaption><h4>Negative symptoms</h4>
+              <p>When motivation diminishes, starting a familiar task can take real effort, even something as ordinary as watering a plant.</p>
+            </figcaption>
+          </figure>
+          <figure class="guide__family">
+            <img src="./assets/img/guide-symptoms-cognitive.svg" width="320" height="175" loading="lazy" alt="">
+            <figcaption><h4>Cognitive symptoms</h4>
+              <p>Working memory helps us hold a sequence in mind. When it is affected, the order can slip away while choosing the next piece.</p>
+            </figcaption>
+          </figure>
         </div>
-        <p class="guide__ref mono"><a href="https://doi.org/10.1001/jamapsychiatry.2019.3360" target="_blank" rel="noopener">McCutcheon, Reis Marques &amp; Howes, 2020</a></p>
+        <p class="guide__ref mono"><a href="https://doi.org/10.1001/jamapsychiatry.2019.3360" target="_blank" rel="noopener">McCutcheon, Reis Marques &amp; Howes, 2020</a> &middot; <a href="https://www.nimh.nih.gov/health/publications/schizophrenia" target="_blank" rel="noopener">National Institute of Mental Health</a></p>
 
         <div class="guide__numbers">
           <div class="guide__number">
@@ -1490,7 +1500,7 @@
   <script src="./js/behavior-scene.js?v=30"></script>
   <script src="./js/neuron-scene.js?v=glass-tip-1"></script>
   <script src="./js/compute-scene.js?v=studio-crt-1"></script>
-  <script src="./js/guide.js?v=30"></script>
+  <script src="./js/guide.js?v=human-prints-1"></script>
   <script src="./js/visit.js?v=30"></script>
   <script src="./js/main.js?v=protein-encounters-1"></script>
 </body>

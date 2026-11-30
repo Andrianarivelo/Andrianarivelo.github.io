@@ -5,12 +5,11 @@
      1. tokens and section layout
      2. a scene: a picture and a few words side by side
      3. the map (clay brain + canvas)
-     4. the cycle (clay ring + marble + three stations)
+     4. the addiction cycle and its three stage labels
      5. cards (one at a time)
-     6. the three families (rows of marbles) and the numbers
+     6. three illustrated symptom families and the numbers
      7. small screens
-   Without JavaScript, or with reduced motion, the pictures are plain images,
-   every line is visible and nothing moves (no class "is-live" on the section).
+   The static layout shows every caption. The illustrated prints respect reduced motion.
    ========================================================================== */
 
 /* ---------- 1. tokens and section layout ------------------------------------------------ */
@@ -50,24 +49,28 @@
 .guide__pick i { width: 0.72rem; height: 0.72rem; border-radius: 50%; border: 1.5px solid var(--ink); flex: none; }
 
 /* ---------- 4. the cycle ---------------------------------------------------------------------- */
-.guide__ring { position: relative; aspect-ratio: 1200 / 744; }
-.guide__ringpicture { display: block; width: 100%; height: 100%; object-fit: contain; }
-.guide__marble, .guide__station { display: none; }
-/* "translate" and "scale" are used on their own, so that GSAP stays free to animate "transform" */
-.guide.is-live .guide__marble {
-  display: block; position: absolute; z-index: 2; width: 10%; aspect-ratio: 1; translate: -50% -50%; scale: var(--depth, 1);
-  background: url("../assets/img/marble-paper.webp") center / contain no-repeat; pointer-events: none;
-  filter: drop-shadow(0 0.5rem 0.5rem rgba(8, 5, 22, 0.45));
+.guide__ring { padding-bottom: 1.6rem; }
+.guide__print { position: relative; aspect-ratio: 600 / 370; }
+.guide__ringpicture { display: block; width: 100%; height: auto; }
+.guide__orbit { display: none; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.guide.is-live .guide__orbit { display: block; }
+.guide__orbit circle { fill: var(--paper); stroke: var(--night); stroke-width: 1.7; }
+.guide__station {
+  position: absolute; left: var(--x); top: var(--y); transform: translateX(-50%);
+  display: inline-flex; align-items: flex-start; gap: .38em; min-height: 2.5rem;
+  padding: .12em .22em; font-size: clamp(.74rem, 1.04vw, 1.05rem);
+  font-weight: 580; line-height: 1.08; color: var(--paper); text-decoration: none;
+  width: max-content; white-space: nowrap;
 }
-.guide.is-live .guide__station {
-  display: grid; place-items: center; position: absolute; z-index: 3; width: clamp(2.1rem, 3.4vw, 2.9rem); aspect-ratio: 1; translate: -50% -50%;
-  border-radius: 50%; border: 2px solid var(--ink); background: var(--ink); color: var(--paper);
-  font-family: var(--f-display); font-size: clamp(1rem, 1.5vw, 1.35rem); font-weight: 600; line-height: 1;
-  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
-}
-.guide.is-live .guide__station:hover { box-shadow: 0 0 0 4px rgba(246, 239, 226, 0.35); }
-.guide.is-live .guide__station.is-on { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 5px rgba(246, 239, 226, 0.3); }
-
+.guide__station[data-station]:nth-of-type(1) { --x: 22%; --y: 45.7%; --accent: #f3bd46; }
+.guide__station[data-station]:nth-of-type(2) { --x: 75.15%; --y: 49.8%; --accent: #bfa9cd; }
+.guide__station[data-station]:nth-of-type(3) { --x: 47.7%; --y: 91.8%; --accent: #b7cba7; }
+.guide__station span { background: var(--night); box-shadow: .14em 0 var(--night), -.14em 0 var(--night); }
+.guide__station i { background: var(--night); padding: .08em .35em; border: 1px solid var(--accent); color: var(--accent); border-radius: 50%; font: 600 .85em/1.1 var(--f-mono); }
+.guide__station.is-on i { color: var(--night); background: var(--accent); text-shadow: none; }
+.guide__station.is-on span, .guide__station:hover span { color: var(--accent); text-decoration: underline; text-underline-offset: .15em; }
+.guide__intro { max-width: 39em; }
+[data-cycle-cards] .guide__card { scroll-margin-top: calc(var(--bar-h) + 1rem); }
 /* ---------- 5. cards ------------------------------------------------------------------------------ */
 .guide__cards { display: grid; gap: 1.6rem; }
 .guide__card { display: grid; align-content: start; gap: 0.5rem; }
@@ -85,16 +88,12 @@
 
 /* ---------- 6. the three families and the numbers --------------------------------------------- */
 .guide__third { display: grid; gap: clamp(2rem, 5vh, 3.4rem); }
-.guide__families { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.guide__family { display: grid; justify-items: center; gap: 0.7rem; padding: 2.2rem 1rem 1.8rem; border-radius: 1.6rem; background: var(--veil); text-align: center; }
-.guide__row { display: flex; align-items: center; justify-content: center; gap: 0.45rem; height: 4.6rem; }
-.guide__row i { width: clamp(1.5rem, 2.9vw, 2.6rem); aspect-ratio: 1; flex: none; background: url("../assets/img/marble-paper.webp") center / contain no-repeat; }
-.guide__row .is-ghost { background-image: url("../assets/img/marble-coral.webp"); opacity: 0.55; }
-.guide__row--lilac i { background-image: url("../assets/img/marble-lilac.webp"); }
-.guide__row--sun i { background-image: url("../assets/img/marble-sun.webp"); }
-.guide__family b { font-family: var(--f-display); font-size: clamp(1.4rem, 2.3vw, 2.1rem); font-weight: 560; letter-spacing: -0.02em; }
-.guide__family .mono { opacity: 0.7; text-transform: none; }
-
+.guide__families { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.4rem, 3vw, 3.5rem); }
+.guide__family { min-width: 0; }
+.guide__family img { width: 100%; height: auto; }
+.guide__family figcaption { margin-top: .55rem; padding-top: .8rem; border-top: 1px solid rgba(246,239,226,.32); }
+.guide__family h4 { margin: 0 0 .45rem; font: 560 clamp(1.4rem, 2.2vw, 2.1rem)/1.1 var(--f-display); letter-spacing: -.025em; }
+.guide__family p { max-width: 35ch; font-size: .96em; line-height: 1.4; }
 .guide__numbers { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; }
 .guide__number { display: grid; gap: 0.6rem; }
 .guide__number b { font-family: var(--f-display); font-size: clamp(2.6rem, 6vw, 5.4rem); font-weight: 560; line-height: 0.95; letter-spacing: -0.03em; }
@@ -117,10 +116,18 @@
   .guide__scene, .guide__scene--flip { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
   .guide__scene--flip .guide__picture { order: 0; }
   .guide__map { margin-inline: calc(var(--pad) * -0.6); }
-  .guide__families { grid-template-columns: minmax(0, 1fr); }
-  .guide__family { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; justify-items: start; text-align: left; padding: 1.1rem 1.2rem; column-gap: 1rem; row-gap: 0.1rem; }
-  .guide__family .guide__row { grid-row: span 2; height: 3.6rem; justify-self: center; gap: 0.3rem; }
-  .guide__family b { align-self: end; }
-  .guide__family .mono { align-self: start; }
+  #addiction-cycle .guide__side { display: contents; }
+  #addiction-cycle { gap: 1rem; }
+  #addiction-cycle .guide__picture { order: 1; }
+  #addiction-cycle .guide__cards, #addiction-cycle .guide__ref { order: 2; }
+  .guide__ring { width: min(100%, 38rem); justify-self: center; }
+  .guide__families { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+  .guide__family { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 1.2rem; }
+  .guide__family figcaption { margin: 0; }
   .guide__numbers { grid-template-columns: minmax(0, 1fr); align-items: start; }
+}
+
+@media (max-width: 540px) {
+  .guide__family { display: block; }
+  .guide__family img { max-width: 25rem; margin-inline: auto; }
 }
