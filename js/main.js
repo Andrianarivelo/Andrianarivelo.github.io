@@ -372,6 +372,13 @@
     runWhileVisible(arenaElement, arena);
     window.__arena = arena;   // used by the tests in tools/
   }
+  const neuronElement = $('[data-neuron]');
+  if (neuronElement && window.NeuronScene) {
+    neuronElement.classList.add('is-live');
+    const neuron = new window.NeuronScene(neuronElement);
+    runWhileVisible(neuronElement, neuron);
+    window.__neuron = neuron;
+  }
 
   // --------------------------------------------------------------------------
   // 5. SCROLL SCENES (rebuilt as a whole when the layout changes)

@@ -183,7 +183,11 @@ html.motion .place__credit { position: absolute; left: 0; right: 0; top: 100%; m
 .portrait__mode { font-weight: 700; }
 
 /* ---------- 6b. LIVING SCENES OF THE "THREE SCALES" CHAPTER (canvas, with a still image as fallback) ---- */
-.arena__canvas, .arena__legend, .panel__hint { display: none; }
+.arena__canvas, .arena__legend, .panel__hint, .cellscene__canvas { display: none; }
+.cellscene.is-live { width: min(100%, 82vh, 46rem); }
+.cellscene.is-live img { display: none; }
+.cellscene.is-live .cellscene__canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; cursor: grab; touch-action: pan-y; }
+.cellscene__canvas.is-grabbing { cursor: grabbing; }
 .arena.is-live { width: min(100%, 88vh, 46rem); }
 .arena.is-live img { display: none; }
 .arena.is-live .arena__canvas { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; cursor: pointer; touch-action: pan-y; }

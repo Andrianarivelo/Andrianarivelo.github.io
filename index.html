@@ -17,7 +17,7 @@
   <link rel="preload" href="./assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/main.css?v=4">
-  <link rel="stylesheet" href="./css/visit.css?v=4">
+  <link rel="stylesheet" href="./css/visit.css?v=5">
   <!-- flag JavaScript support before first paint (the page is fully readable without it) -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
@@ -194,13 +194,15 @@
         </article>
 
         <article class="panel">
-          <div class="panel__prop panel__prop--neuron">
+          <div class="panel__prop panel__prop--neuron cellscene" data-neuron>
             <img src="./assets/img/neuron.webp" width="1000" height="1000" alt="A cream-coloured medium spiny neuron with coral dendritic spines" loading="lazy">
+            <canvas class="cellscene__canvas" data-live-canvas role="img" aria-label="Animation of a neuron turning slowly. Small synapses blink on its dendrites in different colours. The view then pulls back: six other neurons appear, each connected to the first one by an axon along which signals travel."></canvas>
           </div>
           <div class="panel__body">
             <p class="panel__num mono">scale 2</p>
             <h3 class="panel__title">Circuits</h3>
             <p>Neurons at work, in the living brain. I record and perturb their activity while animals move and learn, with electrophysiology, optogenetics and fiber photometry.</p>
+            <p class="panel__hint mono">Drag to turn it. Click to zoom in or out.</p>
             <p class="panel__link"><a href="https://doi.org/10.1038/s41467-026-74823-1" target="_blank" rel="noopener" data-cursor="read">Nature Communications, 2026</a></p>
             <ul class="tags mono"><li>in vivo electrophysiology</li><li>optogenetics</li><li>photometry</li><li>reward circuits</li></ul>
           </div>
@@ -783,6 +785,7 @@
   <script src="./js/toy-model.js?v=4"></script>
   <script src="./js/portrait.js?v=3"></script>
   <script src="./js/behavior-scene.js?v=1"></script>
+  <script src="./js/neuron-scene.js?v=1"></script>
   <script src="./js/visit.js?v=3"></script>
   <script src="./js/main.js?v=4"></script>
 </body>
