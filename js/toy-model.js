@@ -13,9 +13,10 @@
  *   whole distribution drifts and the tail beyond the threshold grows.
  *
  * PLAYING WITH IT
- *   - Press on the board to take a new marble, drag it and let go: it falls
- *     from where it was released.
- *   - Press on a marble already lying in a bin to pick it up and drop it again.
+ *   - Click a marble (lying in a bin, or still falling): it sticks to the
+ *     pointer. Click again where it should fall. Press, drag and release works too.
+ *   - Click the little tray at the top right to take a fresh marble the same way.
+ *   - Click anywhere else on the board: a new marble falls from that spot.
  *   - On a touch screen: tap to drop a marble where you tap; tap a lying marble
  *     to pick it up, then tap where it should fall. Vertical swipes still
  *     scroll the page.
@@ -67,7 +68,9 @@
     restRadius: 6.4,          // once stacked in a bin
     perLayer: 4,              // marbles side by side in one bin
     floor: 586,
-    grabReach: 11,            // how close to a lying marble a press must be to pick it up
+    grabReach: 20,            // how close to a marble a press must be to take it (the nearest one wins)
+    clickSlop: 7,             // a press that moved less than this (screen px) is a click, not a drag
+    tray: { x: 548, y: 44, w: 76, h: 30 },   // where fresh marbles wait to be taken
     tapSlop: 12,              // a touch that moved less than this is a tap
     // colours
     colors: {
@@ -80,7 +83,7 @@
       ill: './assets/img/marble-coral.webp',
     },
     font: '600 13px "JetBrains Mono", ui-monospace, monospace',
-    hint: 'grab, drag, drop',
+    hint: 'take one',
   };
 
   /** n choose k. */
@@ -118,6 +121,8 @@
       this.sinceDrop = 0;
       this.running = false;
       this.held = null;                                   // marble currently in the hand
+      this.hover = null;                                  // marble under the pointer (highlighted)
+      this.press = null;                                  // current mouse press: where it started, what it took
       this.touchStart = null;
       this.sprites = {};
       this.tick = this.tick.bind(this);
@@ -240,7 +245,11 @@
 
     /** Let a marble go from its current position. */
     release(marble) {
-      const { path, bin, counted } = this.route(marble.x, marble.y);
+      const routed = this.route(marble.x, marble.y);
+      const { path, bin } = routed;
+      // a marble that had gone through every row and is simply put back in its own bin is still counted
+      const counted = routed.counted || (marble.home !== undefined && marble.home.counted && marble.home.bin === bin);
+      marble.home = undefined;
       const first = path[1];
       // the first stretch can be long: its duration grows with the square root of the height (free fall)
       const stretch = Math.max(1, Math.abs(first.y - marble.y) / this.config.pegSpacingY);
@@ -253,9 +262,10 @@
       this.start();
     }
 
-    /** Take a lying marble out of its bin; the top marble of that bin fills the hole. */
+    /** Take a marble out of its bin (or out of its fall); the top marble of that bin fills the hole. */
     lift(marble) {
       const { bin, slotIndex } = marble;
+      marble.home = marble.state === 'falling' ? undefined : { bin, counted: marble.counted };
       const mates = this.marbles.filter((other) => other !== marble && other.bin === bin && other.state !== 'held');
       const top = mates.reduce((best, other) => (other.slotIndex > (best ? best.slotIndex : -1) ? other : best), null);
       if (top && top.slotIndex > slotIndex) {
@@ -300,12 +310,21 @@
       };
     }
 
-    /** The lying marble under a point, if any (the one on top wins). */
+    /** The marble nearest to a point, within reach (lying, bouncing or falling), or null. */
     lyingAt(point) {
-      const reach = this.config.grabReach;
-      return this.marbles
-        .filter((m) => m.state === 'resting' && Math.hypot(m.x - point.x, m.y - point.y) <= reach)
-        .sort((a, b) => b.slotIndex - a.slotIndex)[0] || null;
+      let best = null;
+      let bestDistance = this.config.grabReach;
+      this.marbles.forEach((marble) => {
+        if (marble === this.held || marble.state === 'held') return;
+        const distance = Math.hypot(marble.x - point.x, marble.y - point.y);
+        if (distance <= bestDistance) { best = marble; bestDistance = distance; }
+      });
+      return best;
+    }
+
+    inTray(point) {
+      const t = this.config.tray;
+      return point.x >= t.x - 6 && point.x <= t.x + t.w + 6 && point.y >= t.y - 6 && point.y <= t.y + t.h + 6;
     }
 
     /** Take the lying marble under the point, or a new one. */
@@ -339,14 +358,30 @@
           return;
         }
         if (event.button !== 0) return;
-        this.take(point);
+        if (this.held) {
+          // a marble is already in the hand (taken with a click): this press puts it down
+          this.press = { x: event.clientX, y: event.clientY, placing: true };
+        } else {
+          const sticky = Boolean(this.lyingAt(point)) || this.inTray(point);
+          this.take(point);
+          this.press = { x: event.clientX, y: event.clientY, sticky };
+        }
+        this.hover = null;
         canvas.setPointerCapture(event.pointerId);
         canvas.classList.add('is-grabbing');
         event.preventDefault();
       });
       canvas.addEventListener('pointermove', (event) => {
-        if (event.pointerType === 'touch' || !this.held) return;
-        Object.assign(this.held, this.local(event));
+        if (event.pointerType === 'touch') return;
+        const point = this.local(event);
+        if (this.held) { Object.assign(this.held, point); return; }   // follows the pointer, button held or not
+        const under = this.lyingAt(point);
+        canvas.classList.toggle('is-over', Boolean(under) || this.inTray(point));
+        if (under !== this.hover) { this.hover = under; if (!this.running) this.draw(); }
+      });
+      canvas.addEventListener('pointerleave', () => {
+        canvas.classList.remove('is-over');
+        if (this.hover) { this.hover = null; if (!this.running) this.draw(); }
       });
       const finish = (event) => {
         canvas.classList.remove('is-grabbing');
@@ -367,7 +402,13 @@
           }
           return;
         }
+        const press = this.press;
+        this.press = null;
         if (event.type === 'pointercancel') { if (this.held) this.letGo({ x: this.held.x, y: this.held.y }); return; }
+        if (!press || !this.held) return;
+        const moved = Math.hypot(event.clientX - press.x, event.clientY - press.y);
+        // a click (no movement) on a marble or on the tray keeps it in the hand until the next click
+        if (press.sticky && moved < this.config.clickSlop) return;
         this.letGo(this.local(event));
       };
       canvas.addEventListener('pointerup', finish);
@@ -538,8 +579,19 @@
       context.fillText('liability', this.binX(0) - half, binTop - 14);
       context.fillText(`push right: ${Math.round(this.p * 100)} %`, this.binX(0) - half, 30);
       context.textAlign = 'right';
-      context.fillText(c.hint, rightEdge, 30);
+      context.fillText(c.hint, c.tray.x - 10, 30);
       context.globalAlpha = 1;
+      // tray of fresh marbles
+      context.strokeStyle = colors.text;
+      context.globalAlpha = 0.5;
+      context.lineWidth = 1.5;
+      context.beginPath();
+      context.roundRect ? context.roundRect(c.tray.x, c.tray.y - c.tray.h / 2 - 8, c.tray.w, c.tray.h, 15) : context.rect(c.tray.x, c.tray.y - c.tray.h / 2 - 8, c.tray.w, c.tray.h);
+      context.stroke();
+      context.globalAlpha = 1;
+      for (let i = 0; i < 3; i += 1) {
+        this.drawMarble(context, { x: c.tray.x + 16 + i * 22, y: c.tray.y - 8, radius: 8.5, alpha: 1, state: 'falling', counted: true });
+      }
 
       // pegs (pulse when hit)
       for (let row = 0; row < c.rows; row += 1) {
@@ -557,6 +609,13 @@
       // marbles (the ones fading out after a reset, then the live ones, the held one last)
       if (this.leaving) this.leaving.forEach((marble) => this.drawMarble(context, marble));
       this.marbles.forEach((marble) => { if (marble !== this.held) this.drawMarble(context, marble); });
+      if (this.hover && !this.held) {                   // the marble a click would take
+        context.strokeStyle = colors.text;
+        context.lineWidth = 2;
+        context.beginPath();
+        context.arc(this.hover.x, this.hover.y, this.hover.radius + 4.5, 0, Math.PI * 2);
+        context.stroke();
+      }
       if (this.held) {
         const marble = this.held;
         // a dashed plumb line shows where the marble will fall
