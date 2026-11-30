@@ -110,6 +110,7 @@
         });
       },
     });
+    window.__toy = toy;   // used by the tests in tools/
     const genes = $('[data-control="genes"]');
     const life = $('[data-control="life"]');
     const sync = () => toy.setFactors(Number(genes.value) / 100, Number(life.value) / 100);
@@ -260,14 +261,16 @@
     window.addEventListener('pointermove', () => gsap.to(cursor, { scale: REST, duration: 0.4 }), { once: true });
     document.addEventListener('pointerover', (event) => {
       const tagged = event.target.closest('[data-cursor]');
-      const clickable = event.target.closest('a, button, input, canvas[data-board]');
+      const clickable = event.target.closest('a, button, input');
+      // over a canvas the visitor plays with (board, portrait is separate), the decorative dot would trail behind the object in hand
+      const playing = event.target.closest('canvas[data-board], [data-live-canvas]');
       if (tagged) {
         label.textContent = tagged.dataset.cursor;
         gsap.to(cursor, { scale: 1, duration: 0.45, ease: 'back.out(2)', overwrite: 'auto' });
         gsap.to(label, { opacity: 1, duration: 0.2 });
       } else {
         gsap.to(label, { opacity: 0, duration: 0.15 });
-        gsap.to(cursor, { scale: clickable ? 0.42 : REST, duration: 0.35, ease: 'power3.out', overwrite: 'auto' });
+        gsap.to(cursor, { scale: playing ? 0 : (clickable ? 0.42 : REST), duration: 0.35, ease: 'power3.out', overwrite: 'auto' });
       }
     });
     document.addEventListener('pointerdown', () => gsap.to(cursor, { scale: '*=0.8', duration: 0.12, yoyo: true, repeat: 1 }));

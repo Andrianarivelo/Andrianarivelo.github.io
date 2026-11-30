@@ -22,7 +22,7 @@ Every entry links to its DOI. The site shows no citation count, h-index, funding
 - Liability-threshold model: Falconer DS (1965). *Annals of Human Genetics* 29(1):51-76. https://doi.org/10.1111/j.1469-1809.1965.tb00500.x
 - Its application to schizophrenia: Gottesman II, Shields J (1967). *PNAS* 58(1):199-205. https://doi.org/10.1073/pnas.58.1.199
 - The risk landscape with marbles is an illustration in the spirit of Waddington's landscape metaphor. It is a picture, not a model fitted to data.
-- The interactive board is a Galton board: the bin of a marble follows a binomial law B(10, p). The "expected" share is the exact binomial tail probability. It contains no data and predicts nothing about anyone.
+- The interactive board is a Galton board: the bin of a marble follows a binomial law B(10, p). The "expected" share is the exact binomial tail probability. It contains no data and predicts nothing about anyone. Marbles can be placed by hand; one released below the top peg receives fewer than ten pushes, so it is ringed and excluded from the percentage, which keeps the comparison with the binomial value exact.
 
 ## "Come visit us"
 

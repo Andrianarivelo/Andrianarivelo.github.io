@@ -12,9 +12,22 @@
  *   The two sliders (inherited load, life events) add up and shift p, so the
  *   whole distribution drifts and the tail beyond the threshold grows.
  *
+ * PLAYING WITH IT
+ *   - Press on the board to take a new marble, drag it and let go: it falls
+ *     from where it was released.
+ *   - Press on a marble already lying in a bin to pick it up and drop it again.
+ *   - On a touch screen: tap to drop a marble where you tap; tap a lying marble
+ *     to pick it up, then tap where it should fall. Vertical swipes still
+ *     scroll the page.
+ *
+ * WHAT IS COUNTED
+ *   The percentage and the "model expects" value describe marbles that went
+ *   through all ROWS rows of pegs. A marble released lower has received fewer
+ *   pushes: it is drawn with a ring and left out of the statistics, so the
+ *   comparison with the exact binomial tail stays true.
+ *
  * WHAT IT IS NOT
- *   It contains no data and makes no prediction about anyone. The expected
- *   share printed next to the board is the exact binomial tail probability.
+ *   It contains no data and makes no prediction about anyone.
  *
  * Usage:
  *   const toy = new ToyModel(canvas, { onStats: ({ count, share, expected }) => ... });
@@ -50,13 +63,16 @@
     pegTop: 86,
     pegRadius: 4.2,
     marbleRadius: 9,          // while falling
+    heldRadius: 12,           // while in the hand
     restRadius: 6.4,          // once stacked in a bin
     perLayer: 4,              // marbles side by side in one bin
     floor: 586,
+    grabReach: 11,            // how close to a lying marble a press must be to pick it up
+    tapSlop: 12,              // a touch that moved less than this is a tap
     // colours
     colors: {
       board: '#15102e', peg: '#f6efe2', falling: '#f6efe2', safe: '#12a58c', ill: '#ff5436',
-      line: 'rgba(246,239,226,0.16)', text: '#f6efe2',
+      line: 'rgba(246,239,226,0.16)', text: '#f6efe2', ring: '#f6efe2',
     },
     sprites: {                // Blender marbles, drawn instead of flat discs when loaded
       falling: './assets/img/marble-paper.webp',
@@ -64,6 +80,7 @@
       ill: './assets/img/marble-coral.webp',
     },
     font: '600 13px "JetBrains Mono", ui-monospace, monospace',
+    hint: 'grab, drag, drop',
   };
 
   /** n choose k. */
@@ -79,6 +96,8 @@
     for (let k = threshold; k <= n; k += 1) total += choose(n, k) * p ** k * (1 - p) ** (n - k);
     return total;
   }
+
+  const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
   class ToyModel {
     /**
@@ -98,6 +117,8 @@
       this.queue = 0;                                     // marbles still to be released
       this.sinceDrop = 0;
       this.running = false;
+      this.held = null;                                   // marble currently in the hand
+      this.touchStart = null;
       this.sprites = {};
       this.tick = this.tick.bind(this);
 
@@ -113,8 +134,7 @@
         image.src = url;
       });
 
-      // a click or tap on the board drops one marble
-      canvas.addEventListener('click', () => this.drop(1));
+      this.bindPointer();
       this.draw();
       this.report();
     }
@@ -132,8 +152,8 @@
     }
 
     setFactors(genes, life) {
-      this.genes = Math.min(1, Math.max(0, genes));
-      this.life = Math.min(1, Math.max(0, life));
+      this.genes = clamp(genes, 0, 1);
+      this.life = clamp(life, 0, 1);
       this.report();
       this.draw();
     }
@@ -157,59 +177,201 @@
       const layer = Math.floor(n / perLayer);
       const column = n % perLayer;
       const step = restRadius * 2 + 0.4;
-      const shift = layer % 2 ? 0 : 0;   // straight stacks read better than staggered ones at this size
       return {
-        x: this.binX(bin) + (column - (perLayer - 1) / 2) * step + shift,
+        x: this.binX(bin) + (column - (perLayer - 1) / 2) * step,
         y: floor - restRadius - layer * (restRadius * 2 - 1.2),
       };
     }
 
+    /**
+     * Path of a marble released at (x, y): the list of points it will visit and
+     * the bin it ends in. The marble falls straight down to the first row of
+     * pegs that lies below it AND spans its x position, lands on the nearest peg
+     * of that row, then is pushed left or right at every remaining row.
+     * @returns {{path: Array, bin: number, counted: boolean}}
+     */
+    route(x, y) {
+      const { rows, pegRadius, marbleRadius, pegSpacingX, pegSpacingY } = this.config;
+      const p = this.p;
+      const path = [{ x, y }];
+      let entry = -1;                                   // row on which the marble first lands
+      let rights = 0;
+      for (let row = 0; row < rows; row += 1) {
+        const pegLevel = this.pegY(row) - pegRadius - marbleRadius;
+        if (pegLevel <= y + 2) continue;                // this row is above the release point
+        const first = this.pegX(row, 0);
+        if (x < first - pegSpacingX / 2 || x > this.pegX(row, row) + pegSpacingX / 2) continue;   // falls beside the row
+        entry = row;
+        rights = clamp(Math.round((x - first) / pegSpacingX), 0, row);
+        break;
+      }
+      if (entry === -1) {
+        // no peg under the marble: straight into the bin below it
+        const bin = clamp(Math.round((x - this.binX(0)) / pegSpacingX), 0, rows);
+        path.push({ x: this.binX(bin), y: Math.max(y, this.pegY(rows - 1) + pegSpacingY * 0.9) });
+        return { path, bin, counted: false };
+      }
+      for (let row = entry; row < rows; row += 1) {
+        path.push({ x: this.pegX(row, rights), y: this.pegY(row) - pegRadius - marbleRadius, row, index: rights });
+        if (Math.random() < p) rights += 1;
+      }
+      path.push({ x: this.binX(rights), y: this.pegY(rows - 1) + pegSpacingY * 0.9 });
+      return { path, bin: rights, counted: entry === 0 };
+    }
+
     // -------------------------------------------------------------- actions ----
-    /** Release n marbles, one after the other. */
+    /** Release n marbles from the top, one after the other. */
     drop(n) {
       if (this.marbles.length + this.queue + n > this.config.maxMarbles) this.reset(true);
       this.queue += n;
       this.start();
     }
 
-    /** Create one marble and decide its whole path (a sequence of left/right pushes). */
+    /** Create one marble at the top of the board. */
     spawn() {
-      const { rows, pegRadius, marbleRadius } = this.config;
-      const p = this.p;
-      const path = [{ x: this.config.width / 2 + (Math.random() - 0.5) * 6, y: 22 }];
-      let rights = 0;
-      for (let row = 0; row < rows; row += 1) {
-        // the marble sits on top of peg (row, rights), then is pushed left or right
-        path.push({ x: this.pegX(row, rights), y: this.pegY(row) - pegRadius - marbleRadius, row, index: rights });
-        if (Math.random() < p) rights += 1;
-      }
-      const bin = rights;
-      const slotIndex = this.binCount[bin];
-      this.binCount[bin] += 1;
-      // last waypoint: just below the last peg row, above the bin
-      path.push({ x: this.binX(bin), y: this.pegY(rows - 1) + this.config.pegSpacingY * 0.9 });
-      this.marbles.push({
-        path, segment: 0, t: 0, x: path[0].x, y: path[0].y, radius: marbleRadius,
-        state: 'falling', bin, slotIndex, alpha: 1,
-        ill: bin >= this.config.thresholdBin,
+      this.release(this.createMarble(this.config.width / 2 + (Math.random() - 0.5) * 6, 22));
+    }
+
+    createMarble(x, y) {
+      const marble = { x, y, radius: this.config.marbleRadius, alpha: 1, state: 'held', bin: -1, slotIndex: -1, counted: true, ill: false, path: null, segment: 0, t: 0 };
+      this.marbles.push(marble);
+      return marble;
+    }
+
+    /** Let a marble go from its current position. */
+    release(marble) {
+      const { path, bin, counted } = this.route(marble.x, marble.y);
+      const first = path[1];
+      // the first stretch can be long: its duration grows with the square root of the height (free fall)
+      const stretch = Math.max(1, Math.abs(first.y - marble.y) / this.config.pegSpacingY);
+      Object.assign(marble, {
+        path, bin, counted, segment: 0, t: 0, state: 'falling', radius: this.config.marbleRadius,
+        firstDuration: this.config.hopDuration * Math.sqrt(stretch),
+        slotIndex: this.binCount[bin], ill: bin >= this.config.thresholdBin,
       });
+      this.binCount[bin] += 1;
+      this.start();
+    }
+
+    /** Take a lying marble out of its bin; the top marble of that bin fills the hole. */
+    lift(marble) {
+      const { bin, slotIndex } = marble;
+      const mates = this.marbles.filter((other) => other !== marble && other.bin === bin && other.state !== 'held');
+      const top = mates.reduce((best, other) => (other.slotIndex > (best ? best.slotIndex : -1) ? other : best), null);
+      if (top && top.slotIndex > slotIndex) {
+        top.slotIndex = slotIndex;
+        if (top.state === 'resting' || top.state === 'landing') {
+          const target = this.slot(bin, slotIndex);
+          top.state = 'landing';
+          window.gsap.to(top, { x: target.x, y: target.y, duration: 0.3, ease: 'power2.out', overwrite: true, onComplete: () => { top.state = 'resting'; this.report(); } });
+        }
+      }
+      this.binCount[bin] -= 1;
+      window.gsap.killTweensOf(marble);
+      Object.assign(marble, { state: 'held', bin: -1, slotIndex: -1, radius: this.config.heldRadius });
+      this.report();
     }
 
     /** Remove every marble (with a short fade unless instant). */
     reset(instant = false) {
       this.queue = 0;
+      this.held = null;
       const leaving = this.marbles;
       this.marbles = [];
       this.binCount.fill(0);
       if (!instant && leaving.length && window.gsap) {
         this.leaving = leaving;
         window.gsap.to(leaving, {
-          alpha: 0, y: '+=30', duration: 0.4, stagger: { amount: 0.25, from: 'random' }, ease: 'power2.in',
+          alpha: 0, y: '+=30', duration: 0.4, stagger: { amount: 0.25, from: 'random' }, ease: 'power2.in', overwrite: true,
           onUpdate: () => this.draw(), onComplete: () => { this.leaving = null; this.draw(); },
         });
       }
       this.report();
       this.draw();
+    }
+
+    // -------------------------------------------------------------- pointer ----
+    /** Pointer position in the logical coordinates of the board. */
+    local(event) {
+      const box = this.canvas.getBoundingClientRect();
+      return {
+        x: clamp(((event.clientX - box.left) / box.width) * this.config.width, 14, this.config.width - 14),
+        y: clamp(((event.clientY - box.top) / box.height) * this.config.height, 14, this.config.floor - 8),
+      };
+    }
+
+    /** The lying marble under a point, if any (the one on top wins). */
+    lyingAt(point) {
+      const reach = this.config.grabReach;
+      return this.marbles
+        .filter((m) => m.state === 'resting' && Math.hypot(m.x - point.x, m.y - point.y) <= reach)
+        .sort((a, b) => b.slotIndex - a.slotIndex)[0] || null;
+    }
+
+    /** Take the lying marble under the point, or a new one. */
+    take(point) {
+      const lying = this.lyingAt(point);
+      if (lying) this.lift(lying);
+      else if (this.marbles.length + this.queue >= this.config.maxMarbles) this.reset(true);
+      const marble = lying || this.createMarble(point.x, point.y);
+      Object.assign(marble, { x: point.x, y: point.y, radius: this.config.heldRadius, state: 'held' });
+      this.held = marble;
+      this.start();
+      return marble;
+    }
+
+    letGo(point) {
+      if (!this.held) return;
+      const marble = this.held;
+      this.held = null;
+      Object.assign(marble, { x: point.x, y: point.y });
+      this.release(marble);
+    }
+
+    bindPointer() {
+      const { canvas } = this;
+      canvas.addEventListener('pointerdown', (event) => {
+        if (!window.gsap) return;
+        const point = this.local(event);
+        if (event.pointerType === 'touch') {
+          // touch: decide on release whether it was a tap (a swipe scrolls the page)
+          this.touchStart = { x: event.clientX, y: event.clientY, point };
+          return;
+        }
+        if (event.button !== 0) return;
+        this.take(point);
+        canvas.setPointerCapture(event.pointerId);
+        canvas.classList.add('is-grabbing');
+        event.preventDefault();
+      });
+      canvas.addEventListener('pointermove', (event) => {
+        if (event.pointerType === 'touch' || !this.held) return;
+        Object.assign(this.held, this.local(event));
+      });
+      const finish = (event) => {
+        canvas.classList.remove('is-grabbing');
+        if (event.pointerType === 'touch') {
+          const start = this.touchStart;
+          this.touchStart = null;
+          if (!start || event.type === 'pointercancel') return;
+          if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > this.config.tapSlop) return;
+          const point = this.local(event);
+          if (this.held) {                              // second tap: place the marble taken earlier
+            this.letGo(point);
+          } else if (this.lyingAt(point)) {             // tap on a lying marble: pick it up, it waits above the bins
+            const marble = this.take(point);
+            marble.y = Math.max(40, point.y - 46);
+          } else {                                      // tap elsewhere: a new marble falls from there
+            this.take(point);
+            this.letGo(point);
+          }
+          return;
+        }
+        if (event.type === 'pointercancel') { if (this.held) this.letGo({ x: this.held.x, y: this.held.y }); return; }
+        this.letGo(this.local(event));
+      };
+      canvas.addEventListener('pointerup', finish);
+      canvas.addEventListener('pointercancel', finish);
     }
 
     // ------------------------------------------------------------ animation ----
@@ -238,11 +400,11 @@
       }
       if (this.queue === 0) this.sinceDrop = Math.min(this.sinceDrop, dropInterval);
 
-      let active = this.queue > 0;
+      let active = this.queue > 0 || Boolean(this.held);   // keep drawing while a marble is in the hand
       this.marbles.forEach((marble) => {
         if (marble.state === 'falling') {
           active = true;
-          marble.t += dt / hopDuration;
+          marble.t += dt / (marble.segment === 0 ? marble.firstDuration : hopDuration);
           while (marble.t >= 1 && marble.state === 'falling') {
             marble.t -= 1;
             marble.segment += 1;
@@ -254,9 +416,10 @@
             const from = marble.path[marble.segment];
             const to = marble.path[marble.segment + 1];
             const t = marble.t;
+            const hop = marble.segment === 0 ? 0 : 7;   // no hop on the very first stretch: the marble was simply let go
             // sideways: smooth; downwards: small hop off the peg, then accelerating fall
             marble.x = from.x + (to.x - from.x) * (0.5 - 0.5 * Math.cos(Math.PI * t));
-            marble.y = from.y + (to.y - from.y) * t * t - 7 * Math.sin(Math.PI * t) * (1 - t);
+            marble.y = from.y + (to.y - from.y) * t * t - hop * Math.sin(Math.PI * t) * (1 - t);
           }
         } else if (marble.state === 'landing') {
           active = true;
@@ -279,26 +442,33 @@
       marble.state = 'landing';
       window.gsap.to(marble, {
         x: target.x, y: target.y, radius: this.config.restRadius,
-        duration: this.config.landDuration, ease: 'bounce.out',
-        onComplete: () => { marble.state = 'resting'; this.report(); },
+        duration: this.config.landDuration, ease: 'bounce.out', overwrite: true,
+        onComplete: () => {
+          // its slot may have changed while it was bouncing (a marble below was picked up)
+          const settled = this.slot(marble.bin, marble.slotIndex);
+          Object.assign(marble, { x: settled.x, y: settled.y, state: 'resting' });
+          this.report();
+        },
       });
     }
 
-    /** Send the statistics to the page. */
+    /** Send the statistics to the page (only marbles that crossed every row of pegs are counted). */
     report() {
-      const resting = this.marbles.filter((m) => m.state === 'resting');
+      const resting = this.marbles.filter((m) => m.state === 'resting' && m.counted);
       const ill = resting.filter((m) => m.ill).length;
       this.onStats({
         count: resting.length,
         share: resting.length ? ill / resting.length : 0,
         expected: this.expected,
         p: this.p,
+        placed: this.marbles.filter((m) => !m.counted && m.state === 'resting').length,
       });
     }
 
     // -------------------------------------------------------------- drawing ----
     drawMarble(context, marble) {
-      const key = marble.state === 'resting' || marble.state === 'landing' ? (marble.ill ? 'ill' : 'safe') : 'falling';
+      const settled = marble.state === 'resting' || marble.state === 'landing';
+      const key = settled ? (marble.ill ? 'ill' : 'safe') : 'falling';
       const sprite = this.sprites[key];
       const r = marble.radius;
       context.globalAlpha = marble.alpha;
@@ -309,6 +479,13 @@
         context.beginPath();
         context.arc(marble.x, marble.y, r, 0, Math.PI * 2);
         context.fill();
+      }
+      if (settled && !marble.counted) {                 // placed by hand below the first row: ringed, not counted
+        context.strokeStyle = this.config.colors.ring;
+        context.lineWidth = 1.6;
+        context.beginPath();
+        context.arc(marble.x, marble.y, r + 0.4, 0, Math.PI * 2);
+        context.stroke();
       }
       context.globalAlpha = 1;
     }
@@ -361,7 +538,7 @@
       context.fillText('liability', this.binX(0) - half, binTop - 14);
       context.fillText(`push right: ${Math.round(this.p * 100)} %`, this.binX(0) - half, 30);
       context.textAlign = 'right';
-      context.fillText('tap to drop one', rightEdge, 30);
+      context.fillText(c.hint, rightEdge, 30);
       context.globalAlpha = 1;
 
       // pegs (pulse when hit)
@@ -377,9 +554,29 @@
       }
       context.globalAlpha = 1;
 
-      // marbles (the ones fading out after a reset, then the live ones)
+      // marbles (the ones fading out after a reset, then the live ones, the held one last)
       if (this.leaving) this.leaving.forEach((marble) => this.drawMarble(context, marble));
-      this.marbles.forEach((marble) => this.drawMarble(context, marble));
+      this.marbles.forEach((marble) => { if (marble !== this.held) this.drawMarble(context, marble); });
+      if (this.held) {
+        const marble = this.held;
+        // a dashed plumb line shows where the marble will fall
+        context.strokeStyle = colors.text;
+        context.globalAlpha = 0.35;
+        context.lineWidth = 1.2;
+        context.setLineDash([3, 5]);
+        context.beginPath();
+        context.moveTo(marble.x, marble.y + marble.radius);
+        context.lineTo(marble.x, c.floor);
+        context.stroke();
+        context.setLineDash([]);
+        context.globalAlpha = 1;
+        this.drawMarble(context, marble);
+        context.strokeStyle = colors.text;
+        context.lineWidth = 2;
+        context.beginPath();
+        context.arc(marble.x, marble.y, marble.radius + 5, 0, Math.PI * 2);
+        context.stroke();
+      }
     }
   }
 

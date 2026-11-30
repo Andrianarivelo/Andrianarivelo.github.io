@@ -287,7 +287,9 @@ html:not(.motion) .bar__index[aria-expanded="true"] { background: var(--coral); 
 .board__bar .btn--solid:active { transform: scale(0.96); }
 .board__live { margin-left: auto; padding-right: 0.5rem; opacity: 0.85; text-transform: none; }
 .board__live span { color: var(--coral); font-weight: 700; font-size: 1.15em; }
-.board__canvas { width: 100%; height: auto; border-radius: calc(var(--radius) - 0.5rem); touch-action: manipulation; }
+/* pan-y: a vertical swipe over the board still scrolls the page; taps and mouse drags move marbles */
+.board__canvas { width: 100%; height: auto; border-radius: calc(var(--radius) - 0.5rem); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.board__canvas.is-grabbing { cursor: grabbing; }
 .controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem 2rem; align-items: start; }
 .readout, .controls__note { grid-column: 1 / -1; }
 .slider { display: grid; gap: 0.5rem; }
