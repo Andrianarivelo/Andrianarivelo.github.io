@@ -16,6 +16,7 @@
  *     new thing  an unknown object that must be inspected         -> inspect
  *     clap       a sudden noise: everybody freezes, then hides    -> freeze, hide
  *     lights     dark = active animals, light = sleepy animals
+ *     friends    one more animal comes in through the tunnel, or one goes home
  *   The score belongs to the player (behaviours seen, time taken). Nothing is
  *   counted per animal, and every colour follows exactly the same rules.
  *
@@ -81,6 +82,10 @@
     bottle: { x: 760, y: 252, w: 34, h: 84, tip: [722, 294], spots: [[690, 284, 0.16], [690, 306, -0.16]] },
     nest: { x: 134, y: 478, r: 64, spots: [[120, 486], [150, 470], [132, 512]] },
     tunnel: { x: 756, y: 498, w: 44, h: 44, inside: [690, 512] },
+    minMice: 1,              // "remove a friend" never empties the enclosure
+    maxMice: 9,              // "add a friend" stops here
+    maxMiceSmall: 7,         // ... and here on a narrow screen
+    joinGap: 0.8,            // seconds between two arrivals asked for by the player
     maxTreats: 4,
     maxThings: 3,
     wheelRadius: 36,
@@ -97,7 +102,7 @@
   /** State of a mouse -> name in the checklist (errands count as exploring). */
   const BEHAVIOUR = {
     enter: 'explore', explore: 'explore', approach: 'explore', toFood: 'explore', toWater: 'explore', toRest: 'explore',
-    toTreat: 'explore', toThing: 'explore', toBall: 'explore', toWheel: 'explore', flee: 'freeze',
+    toTreat: 'explore', toThing: 'explore', toBall: 'explore', toWheel: 'explore', flee: 'freeze', leave: 'explore',
     sniff: 'sniff', follow: 'follow', eat: 'eat', drink: 'drink', groom: 'groom', rear: 'rear', rest: 'rest',
     inspect: 'inspect', play: 'play', run: 'run', freeze: 'freeze', hide: 'hide',
   };
@@ -125,6 +130,7 @@
       this.rings = [];                  // expanding rings of a clap
       this.dark = false;
       this.tool = 'treat';
+      this.home = [];                   // coats of the animals that went home, last one first to come back
       this.seen = new Set();            // behaviours observed so far (the score of the player)
       this.playTime = 0;
       this.complete = false;
@@ -222,7 +228,11 @@
         free(2).forEach((mouse) => this.send(mouse, 'toThing', thing));
       } else {
         if (this.treats.length >= CONFIG.maxTreats) this.treats.shift();
-        this.treats.push({ x, y, taken: null, age: 0 });
+        const treat = { x, y, taken: null, age: 0 };
+        this.treats.push(treat);
+        // the nearest animal that is free comes straight away (otherwise the first one to finish what it is doing)
+        const nearest = free(1)[0];
+        if (nearest) { this.release(nearest); treat.taken = nearest; nearest.state = 'toTreat'; nearest.target = treat; }
       }
     }
 
@@ -231,7 +241,7 @@
       this.begin();
       this.rings.push({ age: 0 });
       this.mice.forEach((mouse) => {
-        if (mouse.state === 'enter' || mouse.state === 'hide') return;
+        if (['enter', 'hide', 'leave'].includes(mouse.state)) return;
         this.release(mouse);
         mouse.state = 'freeze';
         mouse.timer = pick(CONFIG.freezeFor);
@@ -243,6 +253,46 @@
       this.dark = !this.dark;
       if (this.dark) this.mice.forEach((mouse) => { if (mouse.state === 'rest' || mouse.state === 'toRest') this.decide(mouse); });
       return this.dark;
+    }
+
+    /** How many animals are in the enclosure or on their way in (those leaving do not count). */
+    headcount() {
+      return this.mice.filter((mouse) => mouse.state !== 'leave').length + this.waiting.length;
+    }
+
+    /** Fewest and most animals the enclosure can hold (fewer on a narrow screen, where they are drawn larger). */
+    limits() {
+      return { min: CONFIG.minMice, max: this.small ? CONFIG.maxMiceSmall : CONFIG.maxMice };
+    }
+
+    /** One more animal comes in through the tunnel. Returns false when the enclosure is full. */
+    addFriend() {
+      this.begin();
+      if (this.headcount() >= this.limits().max) return false;
+      // whoever went home last comes back first; otherwise black and white alternate
+      const present = this.mice.map((mouse) => mouse.coat).concat(this.waiting.map((entry) => entry.coat));
+      const coat = this.home.length ? this.home.pop()
+        : present.filter((c) => c === 'white').length <= present.filter((c) => c === 'black').length ? 'white' : 'black';
+      // arrivals are spaced out so that two animals never come in on top of each other
+      const last = this.waiting.length ? this.waiting[this.waiting.length - 1].at : -Infinity;
+      this.waiting.push({ coat, at: Math.max(this.clock, last + CONFIG.joinGap) });
+      return true;
+    }
+
+    /** One animal walks back to the tunnel and goes home. Returns false when only one is left. */
+    removeFriend() {
+      this.begin();
+      if (this.headcount() <= this.limits().min) return false;
+      if (this.waiting.length) { this.home.push(this.waiting.pop().coat); return true; }   // someone who had not come in yet stays home
+      const candidates = this.mice.filter((mouse) => !['leave', 'enter'].includes(mouse.state));
+      const leaver = candidates[candidates.length - 1];                    // the last one to have come in
+      if (!leaver) return false;
+      this.release(leaver);
+      this.home.push(leaver.coat);
+      leaver.state = 'leave';
+      leaver.target = { x: CONFIG.tunnel.inside[0], y: CONFIG.tunnel.inside[1] };
+      leaver.timer = 12;
+      return true;
     }
 
     /** Start the observation again: the checklist and the timer are cleared, the animals carry on. */
@@ -275,7 +325,7 @@
 
     /** Is this mouse doing something that should not be interrupted? */
     busy(mouse) {
-      return ['eat', 'drink', 'sniff', 'rest', 'enter', 'toTreat', 'freeze', 'flee', 'hide', 'run', 'inspect', 'groom', 'rear'].includes(mouse.state);
+      return ['eat', 'drink', 'sniff', 'rest', 'enter', 'leave', 'toTreat', 'freeze', 'flee', 'hide', 'run', 'inspect', 'groom', 'rear'].includes(mouse.state);
     }
 
     /** Give back whatever the mouse was holding (a spot, the wheel, a partner). */
@@ -318,7 +368,7 @@
       const lively = this.dark ? 1.5 : 1;
       if (this.ball && roll < 0.16 * lively) { mouse.state = 'toBall'; mouse.timer = 7; return; }
       if (this.wheel && !this.wheel.rider && roll < 0.34 * lively) { mouse.state = 'toWheel'; mouse.timer = 8; return; }
-      const others = this.mice.filter((m) => m !== mouse && !['enter', 'rest', 'hide', 'freeze', 'flee'].includes(m.state));
+      const others = this.mice.filter((m) => m !== mouse && !['enter', 'leave', 'rest', 'hide', 'freeze', 'flee'].includes(m.state));
       if (roll < 0.62 && others.length) {
         mouse.state = 'approach';
         mouse.partner = others[Math.floor(Math.random() * others.length)];
@@ -433,7 +483,7 @@
             break;
           case 'approach': {
             const other = mouse.partner;
-            if (!other || mouse.timer <= 0 || ['rest', 'hide', 'freeze', 'flee'].includes(other.state)) { this.decide(mouse); break; }
+            if (!other || other.gone || mouse.timer <= 0 || ['rest', 'hide', 'freeze', 'flee', 'leave'].includes(other.state)) { this.decide(mouse); break; }
             const distance = this.steer(mouse, other.x, other.y, speed.approach, dt);
             if (distance < CONFIG.contact * this.size + 6) {
               if (this.busy(other)) { this.decide(mouse); break; }
@@ -455,7 +505,7 @@
           }
           case 'follow': {
             const other = mouse.partner;
-            if (!other || mouse.timer <= 0 || this.busy(other)) { this.decide(mouse); break; }
+            if (!other || other.gone || mouse.timer <= 0 || this.busy(other)) { this.decide(mouse); break; }
             const gap = 52 * this.size;
             this.steer(mouse, other.x - Math.cos(other.heading) * gap, other.y - Math.sin(other.heading) * gap, speed.follow, dt);
             break;
@@ -539,18 +589,30 @@
             mouse.moving = 0;
             if (mouse.timer <= 0) { mouse.state = 'explore'; this.newWaypoint(mouse); }
             break;
+          case 'leave': {
+            // walk to the mouth of the tunnel, then out through it
+            const t = CONFIG.tunnel;
+            if (!mouse.leaving) {
+              if (this.steer(mouse, mouse.target.x, mouse.target.y, speed.errand, dt) < 16 || mouse.timer <= 0) mouse.leaving = true;
+            } else {
+              this.steer(mouse, t.x + t.w + 60, t.y + t.h / 2, speed.enter, dt);
+              if (mouse.x > t.x + t.w + 20) mouse.gone = true;
+            }
+            break;
+          }
           default:
             this.decide(mouse);
         }
       });
 
+      this.mice = this.mice.filter((mouse) => !mouse.gone);
       this.separate();
 
       // stay inside the enclosure, drag the tail, record the trail
       const a = CONFIG.arena;
       const margin = 24 * this.size;
       this.mice.forEach((mouse) => {
-        if (mouse.state !== 'enter') {
+        if (mouse.state !== 'enter' && !mouse.leaving) {
           mouse.x = clamp(mouse.x, a.x + margin, a.x + a.w - margin);
           mouse.y = clamp(mouse.y, a.y + margin, a.y + a.h - margin);
         }
@@ -586,7 +648,7 @@
         for (let j = i + 1; j < this.mice.length; j += 1) {
           const p = this.mice[i];
           const q = this.mice[j];
-          if (p.state === 'enter' || q.state === 'enter' || p.state === 'hide' || q.state === 'hide' || p.state === 'flee' || q.state === 'flee') continue;
+          if ([p.state, q.state].some((state) => ['enter', 'hide', 'flee', 'leave'].includes(state))) continue;
           const dx = q.x - p.x;
           const dy = q.y - p.y;
           const distance = Math.hypot(dx, dy) || 0.01;

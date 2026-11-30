@@ -16,8 +16,8 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/main.css?v=10">
-  <link rel="stylesheet" href="./css/visit.css?v=10">
+  <link rel="stylesheet" href="./css/main.css?v=15">
+  <link rel="stylesheet" href="./css/visit.css?v=15">
   <!-- flag JavaScript support before first paint (the page is fully readable without it) -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
@@ -237,13 +237,17 @@
         <article class="panel">
           <div class="panel__prop panel__prop--neuron cellscene" data-neuron>
             <img src="./assets/img/neuron.webp" width="1000" height="1000" alt="A cream-coloured medium spiny neuron with coral dendritic spines" loading="lazy">
-            <canvas class="cellscene__canvas" data-live-canvas role="img" aria-label="Animation of a neuron turning slowly. Small synapses blink on its dendrites in different colours. The view then pulls back: six other neurons appear, each connected to the first one by an axon along which signals travel."></canvas>
+            <canvas class="cellscene__canvas" data-live-canvas role="img" aria-label="An interactive network of seven neurons. Clicking a neuron makes it fire: a wave of light runs along its dendrites and a signal travels to the neuron in the middle. Three signals in quick succession make the middle neuron fire in turn."></canvas>
+            <p class="cellscene__bar mono">
+              <button type="button" class="cellscene__zoom" data-neuron-zoom>zoom out</button>
+              <span aria-live="polite">spikes from the middle neuron: <b data-neuron-fired>0</b></span>
+            </p>
           </div>
           <div class="panel__body">
             <p class="panel__num mono">scale 2</p>
             <h3 class="panel__title">Circuits</h3>
             <p>Neurons at work, in the living brain. I record and perturb their activity while animals move and learn, with electrophysiology, optogenetics and fiber photometry.</p>
-            <p class="panel__hint mono">Drag to turn it. Click to zoom in or out.</p>
+            <p class="panel__hint mono">Play it: click a neuron and it fires. Three inputs in quick succession and the one in the middle fires back. Drag to turn.</p>
             <p class="panel__link"><a href="https://doi.org/10.1038/s41467-026-74823-1" target="_blank" rel="noopener" data-cursor="read">Nature Communications, 2026</a></p>
             <ul class="tags mono"><li>in vivo electrophysiology</li><li>optogenetics</li><li>photometry</li><li>reward circuits</li></ul>
           </div>
@@ -252,14 +256,17 @@
         <article class="panel">
           <div class="panel__prop panel__prop--mouse arena" data-arena>
             <img src="./assets/img/mouse.webp" width="1200" height="900" alt="A glazed toy mouse figurine" loading="lazy">
-            <canvas class="arena__canvas" data-live-canvas role="img" aria-label="A small game. An enclosure seen from above: one white mouse explores alone, then black and white mice and one red mouse join it. They sniff each other, follow, eat, drink, groom, rear up and rest. The buttons below put a treat, a ball, a wheel or an unknown object in the enclosure, make a sudden noise or switch the light, and the animals react. The goal is to observe all thirteen behaviours of the list."></canvas>
+            <canvas class="arena__canvas" data-live-canvas role="img" aria-label="A small game. An enclosure seen from above: one white mouse explores alone, then black and white mice and one red mouse join it. They sniff each other, follow, eat, drink, groom, rear up and rest. The buttons below put a treat, a ball, a wheel or an unknown object in the enclosure, make a sudden noise, switch the light, or let one more animal in or out, and the animals react. The goal is to observe all thirteen behaviours of the list."></canvas>
             <div class="arena__tools" role="toolbar" aria-label="Things to do in the enclosure">
               <button type="button" class="arena__tool is-on" data-tool="treat" aria-pressed="true"><i class="t-treat"></i>treat</button>
               <button type="button" class="arena__tool" data-tool="ball" aria-pressed="false"><i class="t-ball"></i>ball</button>
               <button type="button" class="arena__tool" data-tool="wheel" aria-pressed="false"><i class="t-wheel"></i>wheel</button>
               <button type="button" class="arena__tool" data-tool="thing" aria-pressed="false"><i class="t-thing"></i>new thing</button>
+              <span class="arena__break" aria-hidden="true"></span>
               <button type="button" class="arena__tool arena__tool--now" data-action="clap">clap!</button>
               <button type="button" class="arena__tool arena__tool--now" data-action="light">lights off</button>
+              <button type="button" class="arena__tool arena__tool--friend" data-action="add-friend" aria-label="Add a friend">+ friend</button>
+              <button type="button" class="arena__tool arena__tool--friend" data-action="remove-friend" aria-label="Remove a friend">− friend</button>
             </div>
             <p class="arena__score mono" aria-live="polite"><strong data-ethogram-count>0</strong> / 13 behaviours seen <span data-ethogram-time></span></p>
             <p class="arena__ethogram mono" aria-hidden="true"><span data-state="explore">explore</span><span data-state="sniff">sniff</span><span data-state="follow">follow</span><span data-state="eat">eat</span><span data-state="drink">drink</span><span data-state="groom">groom</span><span data-state="rear">rear</span><span data-state="rest">rest</span><span data-state="inspect">inspect</span><span data-state="play">play</span><span data-state="run">run</span><span data-state="freeze">freeze</span><span data-state="hide">hide</span></p>
@@ -830,14 +837,14 @@
   <script src="./js/vendor/SplitText.min.js"></script>
   <script src="./js/vendor/DrawSVGPlugin.min.js"></script>
   <script src="./js/vendor/lenis.min.js"></script>
-  <script src="./js/sequence.js?v=10"></script>
-  <script src="./js/molecules-data.js?v=10"></script>
-  <script src="./js/molecule-viewer.js?v=10"></script>
-  <script src="./js/toy-model.js?v=10"></script>
-  <script src="./js/portrait.js?v=10"></script>
-  <script src="./js/behavior-scene.js?v=10"></script>
-  <script src="./js/neuron-scene.js?v=10"></script>
-  <script src="./js/visit.js?v=10"></script>
-  <script src="./js/main.js?v=10"></script>
+  <script src="./js/sequence.js?v=15"></script>
+  <script src="./js/molecules-data.js?v=15"></script>
+  <script src="./js/molecule-viewer.js?v=15"></script>
+  <script src="./js/toy-model.js?v=15"></script>
+  <script src="./js/portrait.js?v=15"></script>
+  <script src="./js/behavior-scene.js?v=15"></script>
+  <script src="./js/neuron-scene.js?v=15"></script>
+  <script src="./js/visit.js?v=15"></script>
+  <script src="./js/main.js?v=15"></script>
 </body>
 </html>

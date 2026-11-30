@@ -409,6 +409,16 @@
     const lightButton = $('[data-action="light"]', arenaElement);
     lightButton.addEventListener('click', () => { lightButton.textContent = arena.toggleLight() ? 'lights on' : 'lights off'; });
     $('[data-action="again"]', arenaElement).addEventListener('click', () => { done.hidden = true; arena.resetGame(); });
+    // one more animal in, or one back home (never fewer than one, never more than the enclosure can hold)
+    const addFriend = $('[data-action="add-friend"]', arenaElement);
+    const removeFriend = $('[data-action="remove-friend"]', arenaElement);
+    const friendLimits = () => {
+      const count = arena.headcount();
+      addFriend.disabled = count >= arena.limits().max;
+      removeFriend.disabled = count <= arena.limits().min;
+    };
+    addFriend.addEventListener('click', () => { arena.addFriend(); friendLimits(); });
+    removeFriend.addEventListener('click', () => { arena.removeFriend(); friendLimits(); });
     runWhileVisible(arenaElement, arena);
     window.__arena = arena;   // used by the tests in tools/
   }
@@ -422,7 +432,18 @@
   const neuronElement = $('[data-neuron]');
   if (neuronElement && window.NeuronScene) {
     neuronElement.classList.add('is-live');
-    const neuron = new window.NeuronScene(neuronElement);
+    const zoomButton = $('[data-neuron-zoom]', neuronElement);
+    const firedText = $('[data-neuron-fired]', neuronElement);
+    const neuron = new window.NeuronScene(neuronElement, {
+      onState: ({ fired, wide }) => {
+        if (firedText.textContent !== String(fired)) {
+          firedText.textContent = String(fired);
+          gsap.fromTo(firedText, { scale: 1.9 }, { scale: 1, duration: 0.5, ease: 'back.out(3)' });
+        }
+        zoomButton.textContent = wide ? 'zoom in' : 'zoom out';
+      },
+    });
+    zoomButton.addEventListener('click', () => neuron.toggleZoom());
     runWhileVisible(neuronElement, neuron);
     window.__neuron = neuron;
   }
