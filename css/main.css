@@ -323,9 +323,19 @@ html:not(.motion) .bar__index[aria-expanded="true"] { background: var(--coral); 
 .cliff-scene__art { display: block; width: 100%; padding: 0; margin: 0; background: transparent; border: 0; box-shadow: none; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .cliff-scene__art svg { display: block; width: 100%; height: auto; overflow: visible; }
 .cliff-scene__art:focus-visible { outline: 2px dashed currentColor; outline-offset: 4px; }
-.cliff-scene__art[data-cliff-state="spilling"] { cursor: default; }
+.cliff-scene__art[data-crossing="falling"] { cursor: default; }
 .cliff-scene__cue { min-height: 1.4em; margin-top: 0.35rem; padding-right: 4%; text-align: right; font: italic 500 clamp(0.95rem, 1.25vw, 1.15rem)/1.4 var(--f-display); color: #56465a; }
-html:not(.js) .cliff-scene__cue { display: none; }
+html:not(.js) .crossing-controls { display: none; }
+.crossing-controls { font-family: var(--f-body); }
+.crossing-factors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 3.5rem); margin: 1.4rem 0 1rem; }
+.crossing-factors label { display: grid; font-weight: 680; }
+.crossing-factors input { width: 100%; margin: 0; height: 1.7rem; accent-color: #9c412d; cursor: pointer; }
+.crossing-factors span { display: flex; justify-content: space-between; font-size: .85rem; color: #56465a; font-weight: 450; }
+.crossing-factors i { font-style: normal; }
+.crossing-counts { display: flex; flex-wrap: wrap; column-gap: clamp(.85rem, 2vw, 2.2rem); row-gap: .35rem; align-items: baseline; border-top: 1px solid #b9aa96; padding-top: .5rem; font-size: clamp(.85rem, 1.1vw, 1.05rem); }
+.crossing-counts span { white-space: nowrap; }
+.crossing-counts b { font: 600 clamp(1.45rem, 2.6vw, 2.35rem)/1.1 var(--f-display); font-variant-numeric: lining-nums tabular-nums; }
+.crossing-counts span:last-child b { color: #94412c; }
 
 /* ---------- 5d. SCALES (where I look: three axes) -------------------------------------------------------- */
 .scales__track { display: grid; }

@@ -1,165 +1,184 @@
 /**
- * The cliff illustration has three poses: balanced, spilling, and settled.
- * The SVG supplies the opening print. A single clock choreographs the slip,
- * the roll to the lip, the airborne marbles, and the five bystanders.
+ * The crossing. Ten independent small pushes give a binomial liability.
+ * Two cutoffs turn that distribution into a repeatable, illustrated cohort.
+ * All probabilities and cutoffs below are creative toy parameters.
  */
 (() => {
   'use strict';
 
-  // Artwork coordinates are in the SVG's 720 by 580 viewBox, time in seconds.
+  const MODEL = { trials: 10, pMin: 0.36, pMax: 0.55, slipAt: 6, ferryAt: 8 };
   const STAGE = {
-    ankle: [224, 231], wrist: [292, 147], lip: [337, 123],
-    firstRelease: 0.67, releaseSpacing: 0.065, bowlRoll: 0.27,
-    reboundTime: 0.54, floorBounce: 0.35, runout: 0.39,
-    people: [
-      { head: [324, 432], foot: [329, 523] },
-      { head: [404, 403], foot: [410, 519] },
-      { head: [480, 454], foot: [475, 565] },
-      { head: [556, 388], foot: [559, 504] },
-      { head: [641, 436], foot: [650, 549] },
-    ],
+    duration: 4.8,
+    lip: [449, 220],
+    shelves: [[303, 420, 318], [267, 379, 371], [214, 327, 432]],
+    seats: [467, 603, 513],
   };
 
-  const art = document.querySelector('[data-cliff-state]');
+  const art = document.querySelector('[data-crossing]');
   if (!art) return;
-  const caption = document.getElementById('cliff-cue');
-  const carrier = art.querySelector('[data-carrier]');
-  const basin = art.querySelector('[data-basin]');
-  const load = art.querySelector('[data-bowl-load]');
-  const spilled = art.querySelector('[data-spilled]');
-  const crowd = [...art.querySelectorAll('[data-onlooker]')].map(node => {
-    const number = Number(node.getAttribute('href').split('crowd-')[1]);
-    return { node, ...STAGE.people[number - 1], number };
+  const figure = art.closest('figure');
+  const fragment = art.querySelector('[data-fragment]');
+  const ferry = art.querySelector('[data-ferry]');
+  const prow = art.querySelector('[data-prow]');
+  const load = figure.querySelector('[data-load]');
+  const events = figure.querySelector('[data-events]');
+  const cue = figure.querySelector('#crossing-cue');
+  const countAbove = figure.querySelector('[data-count-above]');
+  const countLedge = figure.querySelector('[data-count-ledge]');
+  const countFerry = figure.querySelector('[data-count-ferry]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const verb = window.matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click';
+  let animation = 0;
+
+  // Read the original print. Its SVG document order already gives the crowd depth.
+  const people = [...art.querySelector('[data-travellers]').children].map((node, id) => {
+    const m = node.transform.baseVal.consolidate().matrix;
+    return { node, id, x: m.e, y: m.f, scale: m.a, home: node.getAttribute('transform') };
   });
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const action = window.matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click';
-  const unit = n => Math.max(0, Math.min(1, n));
+
+  // Distance to the broken lip assigns outcomes consistently across slider values.
+  const edgeFirst = [...people].sort((a, b) => (b.x + b.y * 0.06) - (a.x + a.y * 0.06));
+  const unit = n => Math.min(1, Math.max(0, n));
   const mix = (a, b, t) => a + (b - a) * t;
+  const step = (t, a, b) => unit((t - a) / (b - a));
+  const smooth = t => t * t * (3 - 2 * t);
 
-  /** Smoothstep between two timing marks gives the paper figures a hinged motion. */
-  function ease(t, from, to) {
-    const u = unit((t - from) / (to - from));
-    return u * u * (3 - 2 * u);
-  }
-
-  /** Counterbalance first, tip forward, then catch the weight on the front foot. */
-  function lean(t) {
-    return -6 * ease(t, 0, 0.26) + 22 * ease(t, 0.26, 0.76)
-      - 14 * ease(t, 1.65, 2.45) + 3 * ease(t, 2.45, 2.78);
-  }
-
-  /** The wrist tips farther than the torso and recovers with an empty bowl. */
-  function tip(t) {
-    return -8 * ease(t, 0, 0.28) + 69 * ease(t, 0.28, 1.17)
-      - 38 * ease(t, 1.88, 2.72);
-  }
-
-  function hinge(node, angle, [x, y]) {
-    node.setAttribute('transform', 'rotate(' + angle + ' ' + x + ' ' + y + ')');
-  }
-
-  /** Apply the same two hinges as the SVG so marbles leave the moving lip exactly. */
-  function rotate([x, y], [cx, cy], degrees) {
-    const a = degrees * Math.PI / 180;
-    return [
-      cx + (x - cx) * Math.cos(a) - (y - cy) * Math.sin(a),
-      cy + (x - cx) * Math.sin(a) + (y - cy) * Math.cos(a),
-    ];
-  }
-
-  // Put the marbles nearest the rim into the air first, without changing paint order.
-  const marbles = [...load.children].map(node => ({
-    node, x: Number(node.getAttribute('x')), y: Number(node.getAttribute('y')),
-  })).sort((a, b) => b.x - a.x || a.y - b.y);
-  marbles.forEach((m, i) => {
-    m.release = STAGE.firstRelease + i * STAGE.releaseSpacing;
-    m.origin = rotate(rotate(STAGE.lip, STAGE.wrist, tip(m.release)), STAGE.ankle, lean(m.release));
-    m.person = (i * 3 + Math.floor(i / 5)) % STAGE.people.length;
-    const person = STAGE.people[m.person];
-    const side = i % 2 ? -1 : 1;
-    m.contact = [person.head[0] + side * (i % 6), person.head[1] - 8];
-    m.flight = 0.7 + 0.0007 * Math.abs(m.origin[0] - m.contact[0]);
-    m.floor = [m.contact[0] + side * (19 + i % 4 * 4), person.foot[1] + i % 4 * 3];
-    m.drift = side * (15 + i % 4 * 5);
-  });
-  const end = Math.max(...marbles.map(m => m.release + m.flight))
-    + STAGE.reboundTime + STAGE.floorBounce + STAGE.runout;
-
-  /** The same printed dot moves between layers once it clears the bowl. */
-  function place(m, parent, x, y) {
-    if (m.node.parentNode !== parent) parent.append(m.node);
-    m.node.setAttribute('x', x);
-    m.node.setAttribute('y', y);
-  }
-
-  /** A parabola meeting both endpoints with a controllable upward bow. */
-  function arc(from, to, u, lift) {
-    return [mix(from[0], to[0], u), mix(from[1], to[1], u) - 4 * lift * u * (1 - u)];
-  }
-
-  /** Roll, fall, glance off a head, bounce once on the ground, then roll to rest. */
-  function paintMarble(m, t) {
-    let age = t - m.release;
-    if (age < 0) {
-      const u = ease(age, -STAGE.bowlRoll, 0);
-      place(m, load, mix(m.x, STAGE.lip[0], u), mix(m.y, STAGE.lip[1], u));
-      return;
+  /** Rounded expected tail counts conserve the cohort and avoid random jitter on drag. */
+  function counts(p) {
+    const n = MODEL.trials;
+    let mass = (1 - p) ** n;
+    let slip = 0;
+    let aboard = 0;
+    for (let k = 0; k <= n; k++) {
+      if (k >= MODEL.slipAt) slip += mass;
+      if (k >= MODEL.ferryAt) aboard += mass;
+      mass *= ((n - k) / (k + 1)) * (p / (1 - p));
     }
-    let position;
-    if (age < m.flight) {
-      // A low initial vertical velocity makes gravity visible on the long drop.
-      position = arc(m.origin, m.contact, age / m.flight, (m.contact[1] - m.origin[1]) * 0.28);
-    } else if ((age -= m.flight) < STAGE.reboundTime) {
-      position = arc(m.contact, m.floor, age / STAGE.reboundTime, 43);
-    } else if ((age -= STAGE.reboundTime) < STAGE.floorBounce) {
-      position = arc(m.floor, [m.floor[0] + m.drift, m.floor[1]], age / STAGE.floorBounce, 14);
-    } else {
-      const u = unit((age - STAGE.floorBounce) / STAGE.runout);
-      position = [m.floor[0] + m.drift * (1 + 0.65 * (1 - (1 - u) ** 2)), m.floor[1]];
-    }
-    place(m, spilled, ...position);
+    return { slip: Math.round(people.length * slip), aboard: Math.round(people.length * aboard) };
   }
 
-  /** Each onlooker flinches when one of the marbles reaches their silhouette. */
-  function paint(t) {
-    hinge(carrier, lean(t), STAGE.ankle);
-    hinge(basin, tip(t), STAGE.wrist);
-    marbles.forEach(m => paintMarble(m, t));
-    crowd.forEach(person => {
-      let flinch = 0;
-      for (const m of marbles) {
-        if (m.person !== person.number - 1) continue;
-        const age = t - m.release - m.flight;
-        if (age >= 0 && age < 0.53) flinch += Math.sin(Math.PI * age / 0.53) * Math.exp(-2 * age);
+  /** Space each group along its supporting ledge; a second row handles large groups. */
+  function perch(index, total, [left, right, y], capacity) {
+    const row = Math.floor(index / capacity);
+    const column = index % capacity;
+    const columns = Math.min(capacity, total - row * capacity);
+    return [mix(left, right, (column + 0.5) / columns) + row * 3, y - row * 2.4];
+  }
+
+  /** Assign nested outcomes. The ferry passengers are included in everyone who fell. */
+  function distribute() {
+    const intensity = (Number(load.value) + Number(events.value)) / 200;
+    const { slip, aboard } = counts(mix(MODEL.pMin, MODEL.pMax, intensity));
+    const caught = slip - aboard;
+    countAbove.textContent = String(people.length - slip);
+    countLedge.textContent = String(caught);
+    countFerry.textContent = String(aboard);
+    edgeFirst.forEach((person, rank) => {
+      if (rank >= slip) {
+        person.outcome = 'above';
+      } else if (rank < aboard) {
+        person.outcome = 'ferry';
+        person.landing = perch(rank, aboard, STAGE.seats, 11);
+      } else {
+        person.outcome = 'ledge';
+        const i = rank - aboard;
+        const shelf = i % STAGE.shelves.length;
+        const total = Math.ceil((caught - shelf) / STAGE.shelves.length);
+        person.landing = perch(Math.floor(i / 3), total, STAGE.shelves[shelf], 10);
       }
-      hinge(person.node, Math.min(1, flinch) * (person.number % 2 ? -7 : 9), person.foot);
+      person.node.dataset.outcome = person.outcome;
+      person.launch = 0.93 + (person.id * 13 % 19) * 0.036 + (rank % 4) * 0.037;
     });
   }
 
-  function state(name) {
-    art.dataset.cliffState = name;
-    const settled = name === 'settled';
-    art.setAttribute('aria-label', settled ? 'Reset the cliff illustration' : 'Tip the bowl of marbles');
-    art.setAttribute('aria-disabled', String(name === 'spilling'));
-    caption.textContent = name === 'spilling' ? '' : action + (settled ? ' the drawing to reset.' : ' the drawing to tip the bowl.');
+  function pose(person, x, y, angle, scale) {
+    person.node.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + angle + ') scale(' + scale + ')');
   }
 
-  state('ready');
-  art.addEventListener('click', () => {
-    if (art.dataset.cliffState === 'spilling') return;
-    if (art.dataset.cliffState === 'settled') {
-      paint(0);
-      state('ready');
+  /** Follow each sheet of ink from its original place to its contact point. */
+  function drawPerson(person, t, boatX, boatY) {
+    const { x, y, scale, id } = person;
+    const towardsLip = smooth(step(t, 0.27, person.launch));
+    const edgeX = STAGE.lip[0] + (id % 8) * 4;
+    const edgeY = STAGE.lip[1] - (id % 4) * 3;
+    if (person.outcome === 'above') {
+      // The people who keep their footing step off the loosening seam.
+      const safeX = Math.min(x - (2 + id % 4), 373 + id % 14);
+      pose(person, mix(x, safeX, towardsLip), y, -5 * Math.sin(Math.PI * towardsLip), scale);
       return;
     }
-    state('spilling');
+    const aboard = person.outcome === 'ferry';
+    const flightTime = aboard ? 1.32 : 0.77 + (person.landing[1] - 318) * 0.002;
+    const flight = step(t, person.launch, person.launch + flightTime);
+    if (!flight) {
+      pose(person, mix(x, edgeX, towardsLip), mix(y, edgeY, towardsLip), 18 * towardsLip, scale);
+      return;
+    }
+    const targetX = person.landing[0] + (aboard ? boatX : 0);
+    const targetY = person.landing[1] + (aboard ? boatY : 0);
+    const sway = Math.sin(Math.PI * flight);
+    // On the lower shelves the first part arcs out beyond the overhang.
+    const fallX = mix(edgeX, targetX, flight) + (aboard ? 5 : 51) * sway;
+    const fallY = mix(edgeY, targetY, flight * flight) - 13 * sway;
+    const bounce = Math.sin(Math.PI * step(t, person.launch + flightTime, person.launch + flightTime + 0.25));
+    const angle = 18 * (1 - flight) + (id % 2 ? 40 : -42) * sway - 8 * bounce;
+    pose(person, fallX, fallY - 5 * bounce, angle, mix(scale, aboard ? 0.86 : 0.68, flight));
+  }
+
+  /** One short collapse, then the ferryman carries his passengers downstream. */
+  function draw(t) {
+    const split = step(t, 0.38, 2.13);
+    const quake = Math.sin(t * 43) * Math.sin(Math.PI * step(t, 0, 0.74)) * 1.7;
+    const drop = split * split;
+    fragment.setAttribute('transform', 'translate(' + (quake + 70 * split) + ' ' + (233 * drop) + ') rotate(' + (49 * split) + ' 410 221)');
+    fragment.setAttribute('opacity', String(1 - smooth(step(t, 1.73, 2.3))));
+    const depart = smooth(step(t, 3.13, STAGE.duration));
+    const boatX = depart * 25;
+    const boatY = -2 * Math.sin(t * 4) * Math.sin(Math.PI * t / STAGE.duration);
+    const boatPose = 'translate(' + boatX + ' ' + boatY + ')';
+    ferry.setAttribute('transform', boatPose);
+    prow.setAttribute('transform', boatPose);
+    people.forEach(p => drawPerson(p, t, boatX, boatY));
+  }
+
+  function state(name) {
+    art.dataset.crossing = name;
+    const moving = name === 'falling';
+    const settled = name === 'settled';
+    art.setAttribute('aria-disabled', String(moving));
+    art.setAttribute('aria-label', settled ? 'Restore the cliff and crowd' : 'Break the cliff beneath the crowd');
+    cue.textContent = moving ? 'The edge gives way.' : verb + (settled ? ' the drawing to reset.' : ' the drawing to break the cliff.');
+  }
+
+  /** Restore the exact static print, including the unbroken wedge of rock. */
+  function restore() {
+    cancelAnimationFrame(animation);
+    people.forEach(p => p.node.setAttribute('transform', p.home));
+    for (const node of [fragment, ferry, prow]) node.removeAttribute('transform');
+    fragment.removeAttribute('opacity');
+    state('ready');
+  }
+
+  function adjust() {
+    distribute();
+    if (art.dataset.crossing === 'settled') draw(STAGE.duration);
+    else if (art.dataset.crossing === 'falling') restore();
+  }
+
+  for (const control of [load, events]) control.addEventListener('input', adjust);
+  distribute();
+  state('ready');
+  art.addEventListener('click', () => {
+    if (art.dataset.crossing === 'falling') return;
+    if (art.dataset.crossing === 'settled') { restore(); return; }
+    state('falling');
     const start = performance.now();
     function frame(now) {
-      const t = reduced.matches ? end : Math.min(end, (now - start) / 1000);
-      paint(t);
-      if (t < end) requestAnimationFrame(frame);
+      const t = reduce.matches ? STAGE.duration : Math.min(STAGE.duration, (now - start) / 1000);
+      draw(t);
+      if (t < STAGE.duration) animation = requestAnimationFrame(frame);
       else state('settled');
     }
-    requestAnimationFrame(frame);
+    animation = requestAnimationFrame(frame);
   });
 })();
