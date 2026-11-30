@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Individual brush and contour studies. The untouched page supplies the negative space. -->
+  <symbol id="d0" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="translate(64 0) scale(-1 1) rotate(-6 32 44)">
+      <path d="M6 62Q9 52 23 48L30 56L24 61ZM31 56L41 47Q54 51 59 61L35 58Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M16 21Q14 32 19 36L24 42Q28 46 36 45L43 40Q47 31 45 19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 30Q8 23 14 19Q9 14 16 11Q16 5 23 8Q28 2 34 8Q42 3 46 10Q53 12 48 18Q50 23 44 26L42 16Q38 22 33 16Q25 23 23 18L18 26Z"/><path d="M20 24Q25 20 29 24L25 25ZM34 23Q40 19 44 22L40 24Z"/><path d="M31 25L29 33L34 33" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 37Q32 41 37 35" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="d1" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(5 32 44)">
+      <path d="M4 61L11 55L24 49Q25 56 34 56L42 48L50 51L60 59L51 62L34 60Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M18 18Q15 29 21 37Q28 48 35 44L43 39L46 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M13 33Q8 22 18 12Q20 4 38 7Q48 9 49 24L44 26L41 16Q35 19 22 18L19 33Z"/><path d="M21 23Q25 21 29 24L25 24ZM34 24L42 22L39 25Z"/><path d="M32 24Q31 28 34 32L30 33" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M27 37L35 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 24Q23 21 29 23Q31 31 24 30Q20 29 20 24ZM33 23Q37 20 44 22Q44 29 38 29Q33 29 33 23ZM29 24L33 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="d2" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(-2 32 44)">
+      <path d="M3 60Q9 54 22 49Q30 58 43 48L54 54L59 61Q33 57 3 60Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M18 21Q16 33 22 39L28 46L36 42Q46 40 45 21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M11 45L13 19Q15 6 30 5Q42 5 47 15L50 40L42 37L43 17Q35 22 21 20L20 42Z"/><path d="M21 24L28 20L28 23L23 25ZM34 21Q39 21 43 24L37 23Z"/><path d="M30 25L27 32Q30 35 34 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 37Q32 34 37 37" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="d3" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="translate(64 0) scale(-1 1) rotate(7 32 44)">
+      <path d="M9 61L13 53L25 47L33 53L42 47L55 52L57 59L33 55L25 62Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M18 24Q15 36 23 41Q30 46 37 44Q46 39 45 22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 28Q10 22 16 15Q24 6 42 9L46 15L40 19Q23 19 18 26ZM13 16Q7 14 10 8Q12 4 18 6Q22 11 17 14Z"/><path d="M21 25L29 22L28 25L24 26ZM35 22L43 20L41 24Z"/><path d="M32 24L34 31L31 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 36Q31 38 38 35" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M15 32Q8 34 13 39Q18 39 18 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="d4" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="translate(64 0) scale(-1 1) rotate(-4 32 44)">
+      <path d="M8 61L17 53L24 45L29 51L23 56L30 61ZM36 60L34 54L41 45L44 51L57 60Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M17 21Q16 32 20 34Q21 39 31 44L39 43Q46 39 46 21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 27Q10 13 24 7Q40 0 46 14L47 20L39 15L37 19L34 16L29 21L27 17L22 23L20 19Z"/><path d="M20 23L29 23L26 25ZM34 23Q39 20 43 23L37 25Z"/><path d="M31 25L29 33L34 33" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 37L32 36L35 37" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 36Q28 32 32 35Q35 32 39 35L35 37L31 36L27 38Z"/>
+    </g>
+  </symbol>
+  <symbol id="d5" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(1 32 44)">
+      <path d="M3 60Q9 54 22 49Q30 58 43 48L54 54L59 61Q33 57 3 60Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M17 23Q17 35 23 39L31 46L41 39L45 22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M13 22Q12 8 24 6Q39 0 48 14L46 21Q29 15 13 25ZM16 23L19 21L18 32L15 30Z"/><path d="M21 25L29 22L28 25L24 26ZM35 22L43 20L41 24Z"/><path d="M32 24Q31 28 34 32L30 33" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M27 37L35 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="d6" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(6 32 44)">
+      <path d="M9 61L13 53L25 47L33 53L42 47L55 52L57 59L33 55L25 62Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M18 22Q15 34 23 39Q27 48 40 42L45 33L44 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 26Q8 17 15 15Q11 6 21 9Q22 2 31 7Q39 4 42 11Q52 10 49 20L44 23L42 17Q33 17 29 14L24 21L21 18L16 29Z"/><path d="M20 23L29 23L26 25ZM34 23Q39 20 43 23L37 25Z"/><path d="M30 25L27 32Q30 35 34 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 37Q32 34 37 37" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 32L27 34M37 32L41 29" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="d7" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="translate(64 0) scale(-1 1) rotate(-6 32 44)">
+      <path d="M8 61L17 53L24 45L29 51L23 56L30 61ZM36 60L34 54L41 45L44 51L57 60Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M19 19Q16 32 22 37Q24 43 32 46L38 44L45 35L46 21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M15 28Q11 15 24 10Q34 7 38 10Q24 11 19 20L19 28ZM42 13L48 18L46 29L44 22Z"/><path d="M20 24Q25 20 29 24L25 25ZM34 23Q40 19 44 22L40 24Z"/><path d="M32 24L34 31L31 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 36Q31 38 38 35" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 18Q28 15 36 16M24 28L27 28M37 28L41 26M22 34L24 37" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="d8" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="translate(64 0) scale(-1 1) rotate(5 32 44)">
+      <path d="M6 62Q9 52 23 48L30 56L24 61ZM31 56L41 47Q54 51 59 61L35 58Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M17 20Q16 32 22 39Q26 47 36 42Q46 38 45 19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M13 23L13 15Q20 6 33 8Q48 8 48 18L43 22Q38 15 30 16L24 22L20 20L17 29Z"/><path d="M21 23Q25 21 29 24L25 24ZM34 24L42 22L39 25Z"/><path d="M31 25L29 33L34 33" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 37L32 36L35 37" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M21 25Q24 20 29 24Q30 29 26 30Q20 31 21 25ZM35 24Q38 19 43 22Q46 27 40 29Q35 30 35 24ZM30 25L35 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="d9" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(-2 32 44)">
+      <path d="M4 61L11 55L24 49Q25 56 34 56L42 48L50 51L60 59L51 62L34 60Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M18 20Q16 34 23 38L29 43L37 43L45 35L44 21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 32Q8 23 15 15L13 13L26 6L34 8L44 7L42 11L50 15L44 20Q34 15 27 19L23 18L18 30Z"/><path d="M21 24L28 20L28 23L23 25ZM34 21Q39 21 43 24L37 23Z"/><path d="M32 24Q31 28 34 32L30 33" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 37Q32 41 37 35" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="d10" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(7 32 44)">
+      <path d="M8 61L17 53L24 45L29 51L23 56L30 61ZM36 60L34 54L41 45L44 51L57 60Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M19 20Q17 31 20 37L29 46Q37 45 43 39Q46 32 44 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 25Q12 13 22 9Q39 4 45 16Q35 13 30 16L22 16L19 24L17 34L14 32Z"/><path d="M21 23Q25 21 29 24L25 24ZM34 24L42 22L39 25Z"/><path d="M30 25L27 32Q30 35 34 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 37Q32 34 37 37" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 30L24 32M37 30L41 28M22 33L24 35" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="d11" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="translate(64 0) scale(-1 1) rotate(-4 32 44)">
+      <path d="M6 62Q9 52 23 48L30 56L24 61ZM31 56L41 47Q54 51 59 61L35 58Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M17 24Q16 35 23 39L27 44Q33 48 41 39L45 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 20L15 11L25 8L30 5L40 7L48 15L48 22Q30 14 14 24ZM15 25L19 23L18 31L15 30Z"/><path d="M21 24L28 20L28 23L23 25ZM34 21Q39 21 43 24L37 23Z"/><path d="M32 24L34 31L31 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 36Q31 38 38 35" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="d12" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="translate(64 0) scale(-1 1) rotate(1 32 44)">
+      <path d="M4 61L11 55L24 49Q25 56 34 56L42 48L50 51L60 59L51 62L34 60Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M17 22L18 35L25 40Q30 47 39 41L46 32L45 19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M15 28Q9 19 15 12Q25 4 40 9Q49 12 48 21L43 22L42 16Q34 15 31 19Q28 23 23 20L20 29Z"/><path d="M21 25L29 22L28 25L24 26ZM35 22L43 20L41 24Z"/><path d="M31 25L29 33L34 33" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 37L32 36L35 37" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 32Q13 34 14 38Q18 39 18 35" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="d13" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(6 32 44)">
+      <path d="M3 60Q9 54 22 49Q30 58 43 48L54 54L59 61Q33 57 3 60Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M19 21Q17 31 23 38Q30 47 35 43L42 41Q46 37 46 22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 42Q14 31 11 22Q13 7 30 5Q43 4 47 17Q39 18 32 13L22 20L19 37Z"/><path d="M20 23L29 23L26 25ZM34 23Q39 20 43 23L37 25Z"/><path d="M32 24Q31 28 34 32L30 33" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 37Q32 41 37 35" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="d14" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(-6 32 44)">
+      <path d="M9 61L13 53L25 47L33 53L42 47L55 52L57 59L33 55L25 62Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M17 19Q14 33 24 39L30 45L41 38L45 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 30Q12 12 23 9Q34 3 43 10L47 16L41 15L44 19L34 17L36 20Q25 15 20 25L17 29Z"/><path d="M20 24Q25 20 29 24L25 25ZM34 23Q40 19 44 22L40 24Z"/><path d="M30 25L27 32Q30 35 34 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M27 37L35 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M19 30L24 35Q31 43 39 35L45 29L42 39L34 46L26 44L21 39Z"/>
+    </g>
+  </symbol>
+  <symbol id="d15" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="translate(64 0) scale(-1 1) rotate(5 32 44)">
+      <path d="M4 61L11 55L24 49Q25 56 34 56L42 48L50 51L60 59L51 62L34 60Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M18 22Q16 35 23 40L31 46L39 42Q46 38 46 23" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 22Q8 17 18 12Q20 3 32 5Q45 7 48 15Q56 19 48 21Q28 17 11 24Z"/><path d="M20 23L29 23L26 25ZM34 23Q39 20 43 23L37 25Z"/><path d="M32 24L34 31L31 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 36Q31 38 38 35" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="d16" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="translate(64 0) scale(-1 1) rotate(-2 32 44)">
+      <path d="M3 60Q9 54 22 49Q30 58 43 48L54 54L59 61Q33 57 3 60Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M19 20Q17 31 22 38L30 44L39 41L46 32L45 21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M13 20Q11 8 24 6Q40 3 46 11L49 17L44 20L42 16L39 19L35 14L30 21L26 15L19 24L16 29Z"/><path d="M20 24Q25 20 29 24L25 25ZM34 23Q40 19 44 22L40 24Z"/><path d="M31 25L29 33L34 33" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 37L32 36L35 37" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="d17" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(7 32 44)">
+      <path d="M9 61L13 53L25 47L33 53L42 47L55 52L57 59L33 55L25 62Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M18 22Q16 32 21 37Q25 43 34 45L41 39Q47 32 44 22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 32Q10 18 17 11Q27 3 37 7L47 14L44 18L39 14L31 17Q22 17 19 27L18 32ZM11 30L15 34L12 46L7 48Z"/><path d="M21 23Q25 21 29 24L25 24ZM34 24L42 22L39 25Z"/><path d="M32 24Q31 28 34 32L30 33" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 37Q32 41 37 35" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 33L13 40M45 31L47 38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="d18" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(-4 32 44)">
+      <path d="M8 61L17 53L24 45L29 51L23 56L30 61ZM36 60L34 54L41 45L44 51L57 60Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M16 20Q17 35 22 40L30 43L39 42L46 33L46 21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M13 20Q13 12 20 9Q27 6 32 8L38 6L47 12L49 21L44 24L42 17L33 13Q25 18 20 17L17 26Z"/><path d="M21 24L28 20L28 23L23 25ZM34 21Q39 21 43 24L37 23Z"/><path d="M30 25L27 32Q30 35 34 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M27 37L35 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="d19" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="translate(64 0) scale(-1 1) rotate(1 32 44)">
+      <path d="M6 62Q9 52 23 48L30 56L24 61ZM31 56L41 47Q54 51 59 61L35 58Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M19 21Q17 36 25 40L31 45L39 40Q45 36 45 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M13 24Q12 14 19 10Q26 6 33 9L40 6L45 10L43 13L49 14L44 18Q34 14 27 19L21 18L18 31Z"/><path d="M21 25L29 22L28 25L24 26ZM35 22L43 20L41 24Z"/><path d="M32 24L34 31L31 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 37Q32 34 37 37" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M27 34L25 36M37 33L39 35" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="d20" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="translate(64 0) scale(-1 1) rotate(6 32 44)">
+      <path d="M9 61L13 53L25 47L33 53L42 47L55 52L57 59L33 55L25 62Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M17 21Q16 33 21 38L30 45L38 42Q46 37 45 21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M11 32L13 20Q14 9 27 7Q37 2 44 10L50 31L46 37L41 16Q32 17 25 13L21 20L17 36Z"/><path d="M21 24L28 20L28 23L23 25ZM34 21Q39 21 43 24L37 23Z"/><path d="M31 25L29 33L34 33" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 37L32 36L35 37" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="d21" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(-6 32 44)">
+      <path d="M8 61L17 53L24 45L29 51L23 56L30 61ZM36 60L34 54L41 45L44 51L57 60Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M18 19Q15 34 23 39Q30 47 37 43L44 36L46 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 25Q13 8 29 7Q41 4 46 13L47 18L43 19L39 15Q27 12 20 19L17 30Z"/><path d="M21 25L29 22L28 25L24 26ZM35 22L43 20L41 24Z"/><path d="M32 24Q31 28 34 32L30 33" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 37Q32 41 37 35" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M25 35L29 33L32 35L36 33L39 35L36 37L31 36L26 37Z"/>
+    </g>
+  </symbol>
+  <symbol id="d22" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(5 32 44)">
+      <path d="M6 62Q9 52 23 48L30 56L24 61ZM31 56L41 47Q54 51 59 61L35 58Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M18 21Q17 33 22 38L30 44L39 41Q46 35 45 23" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M11 22Q18 7 32 9L40 11L46 16L53 15L51 20Q43 23 33 18Q24 16 15 26Z"/><path d="M20 23L29 23L26 25ZM34 23Q39 20 43 23L37 25Z"/><path d="M30 25L27 32Q30 35 34 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M27 37L35 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="d23" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="translate(64 0) scale(-1 1) rotate(-2 32 44)">
+      <path d="M4 61L11 55L24 49Q25 56 34 56L42 48L50 51L60 59L51 62L34 60Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M17 22Q15 34 24 40L29 45L38 43Q46 37 45 22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 34Q8 24 14 16Q12 6 24 8Q34 1 43 9L48 15L45 20Q40 14 36 17Q29 22 24 17L19 22L17 34Z"/><path d="M20 24Q25 20 29 24L25 25ZM34 23Q40 19 44 22L40 24Z"/><path d="M32 24L34 31L31 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 37Q32 34 37 37" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="d24" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="translate(64 0) scale(-1 1) rotate(7 32 44)">
+      <path d="M3 60Q9 54 22 49Q30 58 43 48L54 54L59 61Q33 57 3 60Z"/><path d="M25 41L24 48M39 41L40 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M17 19Q15 30 21 36L28 43Q36 47 41 39Q47 30 44 21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M13 27Q11 13 24 10Q32 7 38 10L45 14Q46 18 43 18Q37 14 32 15Q22 14 19 23L17 31Z"/><path d="M21 23Q25 21 29 24L25 24ZM34 24L42 22L39 25Z"/><path d="M31 25L29 33L34 33" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 36Q31 38 38 35" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M21 18L29 17M33 16L39 16M21 29L25 30M40 28L43 27" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </symbol>
+</svg>

@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <title>Twenty-five lithographic head studies</title>
+  <symbol id="c0" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(-7 32 34)">
+      <!-- Blunt fringe. The untouched support forms the light side of the face. -->
+      <path d="M13 34Q8 8 25 6Q43 1 50 16L52 37L43 32L43 21L19 20L20 33Z"/>
+      <path d="M17 23Q14 19 13 24Q12 30 18 32Q21 42 32 46Q41 44 45 34L46 22M23 41L22 48M38 43L40 49" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M19 25Q24 21 28 25L24 27ZM35 24Q40 20 44 23L39 26ZM31 26L33 33L29 34ZM26 38Q30 39 37 36Q33 42 26 38Z"/>
+      <path d="M3 60Q8 52 20 50L22 44Q29 48 39 45L42 50Q53 52 60 59L48 59L42 56L30 58L18 55L11 60Z"/>
+    </g>
+  </symbol>
+  <symbol id="c1" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="translate(64 0) scale(-1 1) rotate(3 32 34)">
+      <!-- Pompadour. The untouched support forms the light side of the face. -->
+      <path d="M16 31Q9 23 14 15Q9 16 6 11Q16 12 23 6Q43 -2 48 11Q50 19 44 20Q38 14 30 17Q21 20 20 30Z"/>
+      <path d="M18 24Q13 21 14 27Q15 31 20 32Q23 41 31 44L38 44Q44 42 44 37L47 35L46 32L51 30L46 23L44 17M24 39L23 47M38 44L40 49" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M36 24L45 21L46 24L41 26ZM26 33L33 29L32 32ZM34 38L44 35L40 39Z"/>
+      <path d="M4 59Q8 52 22 46L31 54L24 51L21 57L17 52L11 59ZM39 47L57 54L61 59L46 58L39 53L32 57Z"/>
+    </g>
+  </symbol>
+  <symbol id="c2" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(5 32 34)">
+      <!-- Elder with finely parted hair. The untouched support forms the light side of the face. -->
+      <path d="M12 30Q11 14 23 9Q32 5 41 10L45 14Q32 8 25 14Q17 17 20 25L16 32ZM41 11Q48 12 48 27L44 25Z"/>
+      <path d="M16 22Q13 22 14 28Q14 32 18 33L21 39L29 45Q34 48 39 43L45 36L46 23M23 41L22 48M39 43L40 49" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 25Q23 20 28 24L22 26ZM34 24Q39 19 44 23L39 25ZM29 26L33 33L28 34ZM25 38Q31 35 37 38L30 39ZM19 32L23 34L22 35ZM37 29L41 27L41 29Z"/>
+      <path d="M5 59Q10 51 22 47Q30 56 41 48Q51 49 59 59L46 58Q41 55 38 54Q31 59 26 54L20 51L14 57Z"/>
+    </g>
+  </symbol>
+  <symbol id="c3" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(5 32 34)">
+      <!-- Afro and open collar. The untouched support forms the light side of the face. -->
+      <path d="M13 33Q4 32 8 24Q0 17 10 14Q7 7 17 8Q18 1 26 5Q33 -1 39 5Q48 1 49 9Q57 10 53 16Q61 24 51 27Q53 35 45 34L43 22Q39 25 35 19Q28 24 25 19L19 25L20 33Z"/>
+      <path d="M17 23Q14 19 13 24Q12 30 18 32Q21 42 32 46Q41 44 45 34L46 22M23 41L22 48M38 43L40 49" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 25Q23 21 28 24Q24 27 18 25ZM34 24Q39 21 44 23Q41 26 34 24ZM30 25L32 32L28 33ZM25 37Q32 39 38 35Q32 44 25 37Z"/>
+      <path d="M4 59Q8 52 22 46L31 54L24 51L21 57L17 52L11 59ZM39 47L57 54L61 59L46 58L39 53L32 57Z"/>
+    </g>
+  </symbol>
+  <symbol id="c4" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(-3 32 34)">
+      <!-- High pointed quiff. The untouched support forms the light side of the face. -->
+      <path d="M13 30L15 15Q20 9 18 2Q25 5 27 9Q35 1 46 3L40 10L51 8Q49 18 39 20L26 17L20 31Z"/>
+      <path d="M17 26Q14 22 13 26Q12 31 19 33Q24 43 31 45Q39 47 41 42L44 37L46 35L45 31L51 29L46 21L44 16M24 40L23 48M39 44L41 49" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M36 24L45 21L46 24L41 26ZM26 33L33 29L32 32ZM34 38L44 35L40 39Z"/>
+      <path d="M4 59L12 53L22 49Q28 53 39 48L51 53L61 60L46 58L40 52Q28 57 21 52L12 59Z"/>
+    </g>
+  </symbol>
+  <symbol id="c5" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="translate(64 0) scale(-1 1) rotate(8 32 34)">
+      <!-- Chignon. The untouched support forms the light side of the face. -->
+      <path d="M15 31Q10 26 13 19Q3 18 6 10Q11 1 19 8Q27 3 35 8Q45 11 46 20Q35 18 26 13Q23 24 16 33Z"/>
+      <path d="M18 24Q13 21 14 27Q15 31 20 32Q23 41 31 44L38 44Q44 42 44 37L47 35L46 32L51 30L46 23L44 17M24 39L23 47M38 44L40 49" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M35 24Q40 20 45 23Q42 26 35 24ZM25 32L33 28L31 31ZM35 37Q39 37 44 34Q42 39 35 37Z"/>
+      <path d="M5 59Q10 51 22 47Q30 56 41 48Q51 49 59 59L46 58Q41 55 38 54Q31 59 26 54L20 51L14 57Z"/>
+    </g>
+  </symbol>
+  <symbol id="c6" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(-9 32 34)">
+      <!-- Painter's cap. The untouched support forms the light side of the face. -->
+      <path d="M10 22Q6 17 16 13Q16 8 28 8L31 5L35 6L34 9Q47 11 49 19L57 23Q44 26 36 21Q22 17 14 25Z"/>
+      <path d="M16 22Q13 22 14 28Q14 32 18 33L21 39L29 45Q34 48 39 43L45 36L46 23M23 41L22 48M39 43L40 49" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 23Q23 21 28 24L21 25ZM35 24Q41 19 44 23L39 26ZM30 27L34 34L28 34ZM26 38Q31 36 36 38L29 40Z"/>
+      <path d="M4 59Q8 52 22 46L31 54L24 51L21 57L17 52L11 59ZM39 47L57 54L61 59L46 58L39 53L32 57Z"/>
+    </g>
+  </symbol>
+  <symbol id="c7" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(2 32 34)">
+      <!-- Side shave. The untouched support forms the light side of the face. -->
+      <path d="M15 30Q10 23 16 15L22 19Q18 22 17 28ZM20 16Q21 6 32 4Q44 2 50 13L46 24Q40 16 31 16Z"/>
+      <path d="M17 23Q14 19 13 24Q12 30 18 32Q21 42 32 46Q41 44 45 34L46 22M23 41L22 48M38 43L40 49" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 25L26 22L29 25L23 26ZM34 25Q38 22 43 24L38 27ZM31 25L35 34L29 34ZM26 38L37 36L34 39Z"/>
+      <path d="M4 59L12 53L22 49Q28 53 39 48L51 53L61 60L46 58L40 52Q28 57 21 52L12 59Z"/>
+    </g>
+  </symbol>
+  <symbol id="c8" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(6 32 34)">
+      <!-- Low braid. The untouched support forms the light side of the face. -->
+      <path d="M14 31Q9 14 21 9Q34 1 44 13L47 20Q31 20 27 14Q23 23 20 31L16 34Q21 39 17 43Q19 50 14 54L12 59L9 56Q13 52 10 49Q8 45 11 41Q7 36 14 31Z"/>
+      <path d="M17 26Q14 22 13 26Q12 31 19 33Q24 43 31 45Q39 47 41 42L44 37L46 35L45 31L51 29L46 21L44 16M24 40L23 48M39 44L41 49" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M37 24Q41 20 46 22L42 25ZM29 29L34 27L33 30ZM36 37Q41 35 45 35L42 38Z"/>
+      <path d="M3 60Q8 52 20 50L22 44Q29 48 39 45L42 50Q53 52 60 59L48 59L42 56L30 58L18 55L11 60Z"/>
+    </g>
+  </symbol>
+  <symbol id="c9" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="translate(64 0) scale(-1 1) rotate(0 32 34)">
+      <!-- Deep widow's peak. The untouched support forms the light side of the face. -->
+      <path d="M12 30Q8 13 21 7Q34 2 44 11Q50 19 46 29L42 25L42 16L34 16L28 22L22 16L17 19L18 31Z"/>
+      <path d="M16 22Q13 22 14 28Q14 32 18 33L21 39L29 45Q34 48 39 43L45 36L46 23M23 41L22 48M39 43L40 49" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 25Q23 21 28 24Q24 27 18 25ZM34 24Q39 21 44 23Q41 26 34 24ZM30 25L32 32L28 33ZM25 37Q32 39 38 35Q32 44 25 37Z"/>
+      <path d="M5 59Q10 51 22 47Q30 56 41 48Q51 49 59 59L46 58Q41 55 38 54Q31 59 26 54L20 51L14 57Z"/>
+    </g>
+  </symbol>
+  <symbol id="c10" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(9 32 34)">
+      <!-- Windblown crop. The untouched support forms the light side of the face. -->
+      <path d="M13 30Q8 24 12 16L4 13L16 13L11 7Q20 11 28 7Q39 2 48 13L47 20Q38 20 32 15Q27 22 19 22L18 31Z"/>
+      <path d="M17 23Q14 19 13 24Q12 30 18 32Q21 42 32 46Q41 44 45 34L46 22M23 41L22 48M38 43L40 49" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 25L26 22L29 25L23 26ZM34 25Q38 22 43 24L38 27ZM31 25L35 34L29 34ZM26 38L37 36L34 39Z"/>
+      <path d="M4 59Q8 52 22 46L31 54L24 51L21 57L17 52L11 59ZM39 47L57 54L61 59L46 58L39 53L32 57Z"/>
+    </g>
+  </symbol>
+  <symbol id="c11" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(-4 32 34)">
+      <!-- Wrapped scarf. The untouched support forms the light side of the face. -->
+      <path d="M12 29Q5 17 15 9Q16 2 25 6Q37 -1 44 8Q52 14 47 26L43 24L39 16Q26 26 17 21L18 30ZM15 33Q13 40 7 48L13 48L7 57Q21 49 21 38Z"/>
+      <path d="M16 22Q13 22 14 28Q14 32 18 33L21 39L29 45Q34 48 39 43L45 36L46 23M23 41L22 48M39 43L40 49" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 23Q23 21 28 24L21 25ZM35 24Q41 19 44 23L39 26ZM30 27L34 34L28 34ZM26 38Q31 36 36 38L29 40Z"/>
+      <path d="M4 59L12 53L22 49Q28 53 39 48L51 53L61 60L46 58L40 52Q28 57 21 52L12 59Z"/>
+    </g>
+  </symbol>
+  <symbol id="c12" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(-4 32 34)">
+      <!-- Wave over forehead. The untouched support forms the light side of the face. -->
+      <path d="M11 31Q8 17 20 10Q27 4 38 7Q54 9 47 21Q39 28 33 19Q38 21 39 17Q31 13 23 21L18 31Z"/>
+      <path d="M18 24Q13 21 14 27Q15 31 20 32Q23 41 31 44L38 44Q44 42 44 37L47 35L46 32L51 30L46 23L44 17M24 39L23 47M38 44L40 49" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M36 24L45 21L46 24L41 26ZM26 33L33 29L32 32ZM34 38L44 35L40 39Z"/>
+      <path d="M3 60Q8 52 20 50L22 44Q29 48 39 45L42 50Q53 52 60 59L48 59L42 56L30 58L18 55L11 60Z"/>
+    </g>
+  </symbol>
+  <symbol id="c13" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="translate(64 0) scale(-1 1) rotate(5 32 34)">
+      <!-- Silver temples. The untouched support forms the light side of the face. -->
+      <path d="M13 32Q8 21 15 13Q15 23 19 24L17 32ZM19 11Q29 5 39 10L43 13Q31 8 20 14ZM42 13L48 16L47 31L43 27Z"/>
+      <path d="M17 23Q14 19 13 24Q12 30 18 32Q21 42 32 46Q41 44 45 34L46 22M23 41L22 48M38 43L40 49" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 25Q23 20 28 24L22 26ZM34 24Q39 19 44 23L39 25ZM29 26L33 33L28 34ZM25 38Q31 35 37 38L30 39ZM19 32L23 34L22 35ZM37 29L41 27L41 29Z"/>
+      <path d="M5 59Q10 51 22 47Q30 56 41 48Q51 49 59 59L46 58Q41 55 38 54Q31 59 26 54L20 51L14 57Z"/>
+    </g>
+  </symbol>
+  <symbol id="c14" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(-4 32 34)">
+      <!-- Long angular bob. The untouched support forms the light side of the face. -->
+      <path d="M8 46Q13 36 12 22Q12 6 27 5Q44 2 47 18L52 43L46 50L41 40L42 21Q33 20 26 13Q24 23 18 25L20 40L16 47Z"/>
+      <path d="M17 26Q14 22 13 26Q12 31 19 33Q24 43 31 45Q39 47 41 42L44 37L46 35L45 31L51 29L46 21L44 16M24 40L23 48M39 44L41 49" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M36 23Q41 21 46 24L40 25ZM29 29L34 27L32 30ZM35 38L44 34Q41 41 35 38Z"/>
+      <path d="M3 60Q8 52 20 50L22 44Q29 48 39 45L42 50Q53 52 60 59L48 59L42 56L30 58L18 55L11 60Z"/>
+    </g>
+  </symbol>
+  <symbol id="c15" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(-6 32 34)">
+      <!-- Short twists. The untouched support forms the light side of the face. -->
+      <path d="M13 29L10 22L12 16L9 14L14 12L15 7L22 8L25 3L31 6L36 3L40 7L46 6L47 12L51 16L47 23L42 20L40 16L35 19L31 16L26 20L21 18L19 27Z"/>
+      <path d="M16 22Q13 22 14 28Q14 32 18 33L21 39L29 45Q34 48 39 43L45 36L46 23M23 41L22 48M39 43L40 49" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M19 25Q24 21 28 25L24 27ZM35 24Q40 20 44 23L39 26ZM31 26L33 33L29 34ZM26 38Q30 39 37 36Q33 42 26 38Z"/>
+      <path d="M4 59Q8 52 22 46L31 54L24 51L21 57L17 52L11 59ZM39 47L57 54L61 59L46 58L39 53L32 57Z"/>
+    </g>
+  </symbol>
+  <symbol id="c16" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(0 32 34)">
+      <!-- Rolled fringe. The untouched support forms the light side of the face. -->
+      <path d="M11 28Q8 17 18 10Q26 3 42 7Q50 9 48 16Q48 24 38 23Q31 22 32 16Q34 11 40 14Q35 11 31 14Q25 19 20 18L18 29Z"/>
+      <path d="M17 23Q14 19 13 24Q12 30 18 32Q21 42 32 46Q41 44 45 34L46 22M23 41L22 48M38 43L40 49" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 25Q23 21 28 24Q24 27 18 25ZM34 24Q39 21 44 23Q41 26 34 24ZM30 25L32 32L28 33ZM25 37Q32 39 38 35Q32 44 25 37Z"/>
+      <path d="M3 60Q8 52 20 50L22 44Q29 48 39 45L42 50Q53 52 60 59L48 59L42 56L30 58L18 55L11 60Z"/>
+    </g>
+  </symbol>
+  <symbol id="c17" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="translate(64 0) scale(-1 1) rotate(4 32 34)">
+      <!-- Broad-brim hat. The untouched support forms the light side of the face. -->
+      <path d="M4 23Q12 18 16 18L19 7Q26 9 31 6Q39 2 42 8L46 17Q55 18 60 22Q45 23 36 20Q22 18 4 25Z"/>
+      <path d="M18 24Q13 21 14 27Q15 31 20 32Q23 41 31 44L38 44Q44 42 44 37L47 35L46 32L51 30L46 23L44 17M24 39L23 47M38 44L40 49" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M35 24L45 20L45 23L39 26ZM25 34L33 29L30 33ZM35 37L44 35L41 38Z"/>
+      <path d="M4 59Q8 52 22 46L31 54L24 51L21 57L17 52L11 59ZM39 47L57 54L61 59L46 58L39 53L32 57Z"/>
+    </g>
+  </symbol>
+  <symbol id="c18" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(-7 32 34)">
+      <!-- Shorn head. The untouched support forms the light side of the face. -->
+      <path d="M12 28Q10 16 17 11Q29 1 41 10Q45 13 45 18Q38 9 29 10Q18 11 16 22L17 27Z"/>
+      <path d="M17 26Q14 22 13 26Q12 31 19 33Q24 43 31 45Q39 47 41 42L44 37L46 35L45 31L51 29L46 21L44 16M24 40L23 48M39 44L41 49" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M35 24Q40 20 45 23Q42 26 35 24ZM25 32L33 28L31 31ZM35 37Q39 37 44 34Q42 39 35 37Z"/>
+      <path d="M4 59L12 53L22 49Q28 53 39 48L51 53L61 60L46 58L40 52Q28 57 21 52L12 59Z"/>
+    </g>
+  </symbol>
+  <symbol id="c19" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(4 32 34)">
+      <!-- Twin knots. The untouched support forms the light side of the face. -->
+      <path d="M12 30Q8 24 12 18Q2 14 9 6Q16 2 20 9Q31 5 40 10Q45 1 52 8Q57 16 48 19Q50 25 46 31L42 24L41 17Q31 20 29 14Q24 21 18 20L18 31Z"/>
+      <path d="M17 23Q14 19 13 24Q12 30 18 32Q21 42 32 46Q41 44 45 34L46 22M23 41L22 48M38 43L40 49" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 25Q23 21 28 24Q24 27 18 25ZM34 24Q39 21 44 23Q41 26 34 24ZM30 25L32 32L28 33ZM25 37Q32 39 38 35Q32 44 25 37Z"/>
+      <path d="M5 59Q10 51 22 47Q30 56 41 48Q51 49 59 59L46 58Q41 55 38 54Q31 59 26 54L20 51L14 57Z"/>
+    </g>
+  </symbol>
+  <symbol id="c20" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(7 32 34)">
+      <!-- Cropped at the ear. The untouched support forms the light side of the face. -->
+      <path d="M12 30Q9 21 13 14Q22 1 36 6Q43 6 48 15L43 20L31 13Q25 20 18 21L17 32Z"/>
+      <path d="M16 22Q13 22 14 28Q14 32 18 33L21 39L29 45Q34 48 39 43L45 36L46 23M23 41L22 48M39 43L40 49" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M19 25Q24 21 28 25L24 27ZM35 24Q40 20 44 23L39 26ZM31 26L33 33L29 34ZM26 38Q30 39 37 36Q33 42 26 38Z"/>
+      <path d="M4 59Q8 52 22 46L31 54L24 51L21 57L17 52L11 59ZM39 47L57 54L61 59L46 58L39 53L32 57Z"/>
+    </g>
+  </symbol>
+  <symbol id="c21" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="translate(64 0) scale(-1 1) rotate(-5 32 34)">
+      <!-- Low bun and loose lock. The untouched support forms the light side of the face. -->
+      <path d="M9 34Q2 34 3 27Q4 22 11 22Q12 9 25 6Q42 1 47 17Q39 16 35 12Q37 21 30 24Q34 18 29 14Q21 24 18 24L17 32Z"/>
+      <path d="M18 24Q13 21 14 27Q15 31 20 32Q23 41 31 44L38 44Q44 42 44 37L47 35L46 32L51 30L46 23L44 17M24 39L23 47M38 44L40 49" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M35 24Q40 20 45 23Q42 26 35 24ZM25 32L33 28L31 31ZM35 37Q39 37 44 34Q42 39 35 37Z"/>
+      <path d="M4 59L12 53L22 49Q28 53 39 48L51 53L61 60L46 58L40 52Q28 57 21 52L12 59Z"/>
+    </g>
+  </symbol>
+  <symbol id="c22" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(0 32 34)">
+      <!-- Short coiled hair. The untouched support forms the light side of the face. -->
+      <path d="M12 30Q9 25 12 21Q9 16 14 14Q13 10 18 9Q19 5 25 7Q30 2 34 6Q40 3 42 8Q48 6 48 12Q53 15 47 21Q43 20 41 17Q36 21 33 17Q29 21 25 17Q22 21 18 21L18 30Z"/>
+      <path d="M16 22Q13 22 14 28Q14 32 18 33L21 39L29 45Q34 48 39 43L45 36L46 23M23 41L22 48M39 43L40 49" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 25L26 22L29 25L23 26ZM34 25Q38 22 43 24L38 27ZM31 25L35 34L29 34ZM26 38L37 36L34 39Z"/>
+      <path d="M3 60Q8 52 20 50L22 44Q29 48 39 45L42 50Q53 52 60 59L48 59L42 56L30 58L18 55L11 60Z"/>
+    </g>
+  </symbol>
+  <symbol id="c23" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(3 32 34)">
+      <!-- Tucked bob in profile. The untouched support forms the light side of the face. -->
+      <path d="M9 38Q12 30 11 21Q10 7 24 5Q39 0 46 15Q38 14 31 12Q32 21 24 25Q21 31 23 39L18 44Z"/>
+      <path d="M17 26Q14 22 13 26Q12 31 19 33Q24 43 31 45Q39 47 41 42L44 37L46 35L45 31L51 29L46 21L44 16M24 40L23 48M39 44L41 49" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M35 24Q40 20 45 23Q42 26 35 24ZM25 32L33 28L31 31ZM35 37Q39 37 44 34Q42 39 35 37Z"/>
+      <path d="M4 59Q8 52 22 46L31 54L24 51L21 57L17 52L11 59ZM39 47L57 54L61 59L46 58L39 53L32 57Z"/>
+    </g>
+  </symbol>
+  <symbol id="c24" viewBox="0 0 64 64" fill="currentColor">
+    <g transform="rotate(-4 32 34)">
+      <!-- Widely parted waves. The untouched support forms the light side of the face. -->
+      <path d="M12 32Q5 24 11 17Q7 8 17 8Q23 0 30 8Q38 1 45 9Q53 13 48 22Q55 29 47 37L42 34L43 21Q33 21 30 12Q27 20 18 21L19 30Z"/>
+      <path d="M17 23Q14 19 13 24Q12 30 18 32Q21 42 32 46Q41 44 45 34L46 22M23 41L22 48M38 43L40 49" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 23Q23 21 28 24L21 25ZM35 24Q41 19 44 23L39 26ZM30 27L34 34L28 34ZM26 38Q31 36 36 38L29 40Z"/>
+      <path d="M3 60Q8 52 20 50L22 44Q29 48 39 45L42 50Q53 52 60 59L48 59L42 56L30 58L18 55L11 60Z"/>
+    </g>
+  </symbol>
+</svg>

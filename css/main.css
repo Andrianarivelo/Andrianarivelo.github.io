@@ -292,14 +292,16 @@ html:not(.motion) .bar__index[aria-expanded="true"] { background: var(--coral); 
 .film__line em { font-weight: 640; }
 .film__source { max-width: 46ch; font-size: .82rem; line-height: 1.45; text-transform: none; }
 .film__crowd, .film__twins, .film__balance { width: min(100%, 34rem); justify-self: center; }
-.film__crowd { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .45%;
-  aspect-ratio: 1; padding: 4.5%; position: relative; isolation: isolate; color: #2b2332; }
-.film__crowd::before { content: ""; z-index: -1; position: absolute; inset: 0; transform: rotate(-1.3deg);
-  background-color: #eddfc7;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%2377634f' opacity='.18' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E");
-  background-size: 9rem; box-shadow: .24rem .24rem 0 #796558; }
+.film__crowd {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  align-items: center;
+  aspect-ratio: 1;
+  gap: .9%;
+  color: #ebdcc7;
+}
 .sitter { width: 100%; height: auto; overflow: visible; }
-.sitter[data-ill] { color: #ae352c; }
+.sitter[data-ill] { color: #ff765e; }
 .ink-circle { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
 .film__twins { display: grid; gap: .75rem; }
 .twin { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; position: relative; align-items: end;
@@ -454,7 +456,6 @@ html.motion .film__lines { position: absolute; left: var(--pad); top: 49%; width
 html.motion .film__line { position: absolute; inset: 0 auto auto 0; width: 100%; visibility: hidden; }
 html.motion .film__crowd, html.motion .film__twins, html.motion .film__balance {
   position: absolute; right: 6vw; top: 51%; width: min(40vw, 71svh); transform: translateY(-50%); }
-html.motion .film__crowd { padding: min(1.55vw, 2.8svh); }
 html.motion .film__twins, html.motion .film__balance { visibility: hidden; }
 html.motion .film__source { position: absolute; left: var(--pad); bottom: 5svh; width: 42%; visibility: hidden; }
 @media (min-width: 900px) {
@@ -495,7 +496,6 @@ html.motion .film__source { position: absolute; left: var(--pad); bottom: 5svh; 
   html.motion .film__lines { top: max(4.5rem, 12svh); width: calc(100% - var(--pad) * 2); }
   html.motion .film__crowd, html.motion .film__twins, html.motion .film__balance {
     left: 50%; right: auto; top: 56%; width: min(78vw, 44svh); transform: translate(-50%, -50%); }
-  html.motion .film__crowd { padding: min(3vw, 1.8svh); }
   html.motion .film__source { bottom: max(1rem, 4svh); width: calc(100% - var(--pad) * 2); }
 
 }

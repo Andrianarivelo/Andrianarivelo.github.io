@@ -34,7 +34,7 @@
     film: {
       scrollLength: 5.4,       // pinned scroll distance, in viewport heights
       scrub: 0.6,
-      paperInk: '#2b2332', redInk: '#ae352c', twinInk: '#9bd9c3', coralInk: '#ff8168',
+      portraitInk: '#ebdcc7', redInk: '#ff765e', twinInk: '#9bd9c3', coralInk: '#ff8168',
     },
     toy: { autoDrop: 70, batch: 100 },
     marquee: { duration: 26 },                          // seconds for one loop
@@ -546,7 +546,7 @@
     const balance = $('.film__balance', film);
     const marks = $$('.ink-circle, .proof-mark', film);
 
-    gsap.set(prints, { opacity: 0, y: 8, color: ink.paperInk });
+    gsap.set(prints, { opacity: 0, y: 8, color: ink.portraitInk });
     gsap.set('.impression', { color: ink.twinInk });
     gsap.set(marks, { strokeDasharray: 1, strokeDashoffset: 1 });
     gsap.set($$('.film__line', film), { yPercent: isDesktop ? -50 : 0 });
@@ -574,10 +574,10 @@
       stagger: { amount: .88, grid: [10, 10], from: 'start' } }, 0);
     caption('drug', 2.18, 3.78);
     caption('few', 4.08, 6.8);
-    tl.to(prints.filter((face) => !face.hasAttribute('data-ill')), { opacity: .43, duration: .75 }, 4.1)
+    tl.to(prints.filter((face) => !face.hasAttribute('data-ill')), { opacity: .52, duration: .75 }, 4.1)
       .to(selected, { color: ink.redInk, duration: .45, stagger: .026 }, 4.16)
       .to($$('.ink-circle', plate), { strokeDashoffset: 0, duration: .56, stagger: .034 }, 4.24)
-      .to(plate, { autoAlpha: 0, rotation: -3, y: -20, duration: .56 }, 6.72);
+      .to(plate, { autoAlpha: 0, duration: .56 }, 6.72);
 
     // One matrix prints twice. The second impression moves into register,
     // leaving the drawing identical on the two sides of each pair.
