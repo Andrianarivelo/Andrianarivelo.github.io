@@ -19,7 +19,7 @@ Open http://localhost:8000/. Any static file server works.
 | `index.html` | All the content: hero, the question, toy model, where I look (three scales and computation), path, papers, tools, about, come visit, contact. Edit text and publications here. |
 | `css/main.css` | Styles. Design tokens (colours, type, spacing) are at the top. |
 | `js/main.js` | Animations (GSAP, ScrollTrigger, SplitText, Lenis). Every tunable value is in the `CONFIG` object at the top. |
-| `js/factors.js` | The "vulnerability factors" explorer: a mobile of four threads; every node (root, families, factors) has a card and a drawing. The text of the cards is in `index.html`. |
+| `js/factors.js` | The "vulnerability factors" explorer: a tree of four families (its wood is drawn by `js/factors-tree.js`); every node (root, families, factors) has a card and a drawing. The text of the cards is in `index.html`. |
 | `js/factor-scenes.js` | The drawings of that explorer: one small scene to play with per node (tap or drag). Parameters and colours at the top. |
 | `js/guide.js` | The "field guide" chapter: the map of the dopamine pathways drawn on a canvas, the ring of the three stages of the addiction cycle, and the figures that count up. The text of every card is in `index.html`. Parameters at the top. |
 | `js/toy-model.js` | The interactive liability-threshold toy (a Galton board): batch drop, and marbles that can be taken, dragged and dropped. Model parameters at the top. |

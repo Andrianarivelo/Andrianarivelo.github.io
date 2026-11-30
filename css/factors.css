@@ -1,7 +1,9 @@
 /* ==========================================================================
    factors.css - the "vulnerability factors" explorer (section #factors)
 
-   A hanging mobile: a rod, four threads (families), beads (factors).
+   A tree: roots and a trunk (the root label), four boughs (families), fruits (factors).
+   The wood is drawn by js/factors-tree.js; without it the same lists hang as a mobile
+   (a rod, four threads, beads).
    Every node can be picked: the root, the families, the factors.
    Picking one shows a drawing to play with and a card (beside the mobile on a
    wide screen, under it otherwise).
@@ -31,20 +33,9 @@
 .factors__title { font-family: var(--f-display); font-size: clamp(2.1rem, 4.4vw, 4.4rem); font-weight: 560; line-height: 0.98; letter-spacing: -0.03em; font-variation-settings: "SOFT" 100, "WONK" 1; }
 /* the lede is set in the display serif, large: it is read first, so it must be the easiest thing to read */
 .factors__lede { font-family: var(--f-display); font-size: clamp(1.3rem, 1.75vw, 1.8rem); font-weight: 420; line-height: 1.2; letter-spacing: -0.012em; font-variation-settings: "SOFT" 100; max-width: 31rem; text-wrap: balance; }
-.factors__lede em { font-style: italic; font-variation-settings: "SOFT" 100, "WONK" 1; text-decoration: underline wavy var(--sun); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
-/* what one marble gives: four short lines with a big numeral each, instead of one long sentence */
-.factors__gets { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, max-content); gap: 0.45rem 2rem; counter-reset: get; }
-.factors__gets li { counter-increment: get; display: flex; align-items: baseline; gap: 0.6rem; font-size: 1.04rem; line-height: 1.2; }
-.factors__gets li::before { content: counter(get); min-width: 1.15ch; font-family: var(--f-display); font-style: italic; font-weight: 560; font-size: 1.85rem; line-height: 1; font-variation-settings: "SOFT" 100, "WONK" 1; color: var(--tint-genetics); }
-.factors__gets li:nth-child(2)::before { color: var(--tint-environment); }
-.factors__gets li:nth-child(3)::before { color: var(--tint-development); }
-.factors__gets li:nth-child(4)::before { color: var(--tint-lifestyle); }
-/* the caveat: a slip of paper pinned under the text, in the body face (long lines of mono are hard to read) */
-.factors__note { max-width: 31rem; margin-top: 0.35rem; padding: 0.7rem 0.95rem 0.75rem; border: 1.5px dashed rgba(246, 239, 226, 0.6); border-radius: 0.9rem; font-size: 0.88rem; line-height: 1.45; rotate: -0.7deg; }
-.factors__note b { display: inline-block; margin-right: 0.6rem; padding: 0.16rem 0.55rem; border-radius: 99px; background: var(--paper); color: var(--deep); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; vertical-align: 0.12em; }
-
+.factors__lede em { white-space: nowrap; font-style: italic; font-variation-settings: "SOFT" 100, "WONK" 1; text-decoration: underline wavy var(--sun); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 /* ---------- 2. the mobile: root, rod, threads, beads ------------------------------------ */
-.factors__tree { grid-area: tree; }
+.factors__tree { grid-area: tree; position: relative; }
 .factors__families { list-style: none; margin: 0.9rem 0 0; padding: 1.5rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem 0.6rem; border-top: 2px solid currentColor; }
 .family { position: relative; min-width: 0; transform-origin: var(--string) -1.5rem; }
 /* the string that ties a family to the rod */
@@ -86,6 +77,33 @@
 .family .bead--ghost::before { background: var(--deep); border: 2px dashed currentColor; }
 .bead--ghost { font-style: italic; }
 .bead--ghost small { display: block; font-style: normal; font-size: 0.68rem; opacity: 0.7; font-family: var(--f-mono); }
+
+/* ---------- 2b. the tree (class added by js/factors-tree.js, which draws the wood) -------------
+   The same lists, stood up: the root at the bottom, the families above it, their factors above them.
+   Without that script the rod and the four threads above remain. */
+.factors__tree.is-tree { display: flex; flex-direction: column-reverse; padding-bottom: 1.9rem; }
+.factors__wood, .family__wood { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.factors__wood .wood, .family__wood .wood { fill: var(--paper); }
+.family__wood .leaf { fill: currentColor; }
+.family--genetics .family__wood { color: var(--tint-genetics); }
+.family--environment .family__wood { color: var(--tint-environment); }
+.family--development .family__wood { color: var(--tint-development); }
+.family--lifestyle .family__wood { color: var(--tint-lifestyle); }
+/* the root: at the foot of the trunk (its place sideways is set by the script) */
+.is-tree .bead--root { align-self: flex-start; margin-left: 0; }
+.is-tree .bead--root:not(.is-current):not(:hover) { background: var(--deep); }
+/* the families: no rod, no threads; 5.8rem under them for the trunk and its boughs */
+.is-tree .factors__families { margin: 0 0 5.8rem; padding: 0; border-top: 0; align-items: end; }
+.is-tree .family::before, .is-tree .family__leaves::before { display: none; }
+.is-tree .family { display: flex; flex-direction: column-reverse; }
+.is-tree .family__leaves { padding: 0 0 0.45rem; transform-origin: var(--string) 100%; }
+/* the crown: the two families in the middle climb higher than the two outside */
+@media (min-width: 640px) {
+  .is-tree .family:nth-child(2), .is-tree .family:nth-child(3) { margin-bottom: 3rem; }
+}
+@media (max-width: 639px) {
+  .is-tree .factors__families { row-gap: 2.6rem; margin-bottom: 4.4rem; padding-top: 0; }
+}
 
 /* ---------- 3. the panel: stage (drawing) and cards ------------------------------------------ */
 .factors__cards { grid-area: cards; display: grid; gap: 0.9rem; }
@@ -161,6 +179,4 @@ html.no-js .factor { scroll-margin-top: calc(var(--bar-h) + 1rem); }
   .family { transform-origin: var(--string) 0; }
   .family__leaves .bead { font-size: 0.94rem; padding-right: 0.6rem; }
   .family__name { font-size: 1.22rem; }
-  .factors__gets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; }
-  .factors__gets li { font-size: 0.98rem; }
 }

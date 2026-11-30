@@ -16,11 +16,11 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/main.css?v=29">
-  <link rel="stylesheet" href="./css/visit.css?v=29">
-  <link rel="stylesheet" href="./css/guide.css?v=29">
-  <link rel="stylesheet" href="./css/factors.css?v=29">
-  <link rel="stylesheet" href="./css/compute.css?v=29">
+  <link rel="stylesheet" href="./css/main.css?v=30">
+  <link rel="stylesheet" href="./css/visit.css?v=30">
+  <link rel="stylesheet" href="./css/guide.css?v=30">
+  <link rel="stylesheet" href="./css/factors.css?v=30">
+  <link rel="stylesheet" href="./css/compute.css?v=30">
   <!-- flag JavaScript support before first paint (the page is fully readable without it) -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
@@ -174,21 +174,14 @@
       </div>
     </section>
 
-    <!-- factors:start  ====================== 02 VULNERABILITY FACTORS (a mobile: every node can be picked) ======================
+    <!-- factors:start  ====================== 02 VULNERABILITY FACTORS (a tree: every node can be picked) ======================
          The four families and their factors are the author's own tree. Each factor card rests on one reference
          (see SOURCES.md). The drawings are in js/factor-scenes.js. tools/scan.sh treats this block separately. -->
     <section class="factors chapter" id="factors" data-bg="#2433a6" data-fg="#f6efe2" data-label="02 / vulnerability factors">
       <div class="factors__head">
         <p class="kicker mono">02 / vulnerability factors</p>
         <h2 class="factors__title" data-reveal>Every peg has a name.</h2>
-        <p class="factors__lede" data-reveal>Research sorts the influences on psychiatric vulnerability into <em>four families</em>. Pick any marble of this mobile and you get:</p>
-        <ol class="factors__gets" data-reveal>
-          <li>a drawing to play with</li>
-          <li>one solid study</li>
-          <li>the figure it found</li>
-          <li>the catch</li>
-        </ol>
-        <p class="factors__note" data-reveal><b class="mono">fine print</b>Each figure comes from one study of one disorder, in its own unit. They are examples, not a comparison, and none of them predicts anything about one person.</p>
+        <p class="factors__lede" data-reveal>Research sorts the influences on psychiatric vulnerability into <em>four families</em>. Pick any marble of this tree.</p>
       </div>
 
       <div class="factors__tree" data-factors>
@@ -241,11 +234,11 @@
           </div>
           <div class="factors__deck" aria-live="polite">
             <article class="factor factor--node" id="factor-vulnerability" data-card="vulnerability" data-family="root">
-              <p class="factor__family mono">the whole mobile</p>
+              <p class="factor__family mono">the whole tree</p>
               <h3 class="factor__name">Psychiatric vulnerability</h3>
               <p class="factor__tag">Not a switch. A sum.</p>
-              <p class="factor__number"><b data-figure="4" data-decimals="0" data-suffix="">4</b><span class="mono">families of influences, fifteen factors: every marble of the mobile can be picked</span></p>
-              <p class="factor__text">In the model of the previous chapter, many small influences add up. Some push towards illness and some push away from it. This mobile gives them names and sorts them into four families.</p>
+              <p class="factor__number"><b data-figure="4" data-decimals="0" data-suffix="">4</b><span class="mono">families of influences, fifteen factors: every marble of the tree can be picked</span></p>
+              <p class="factor__text">In the model of the previous chapter, many small influences add up. Some push towards illness and some push away from it. This tree gives them names and sorts them into four families.</p>
               <p class="factor__catch"><span class="mono">keep in mind</span>It is a way of sorting, not a recipe. The families overlap, and no factor decides alone.</p>
               <p class="factor__ref mono"><a href="https://doi.org/10.1111/j.1469-1809.1965.tb00500.x" target="_blank" rel="noopener">Falconer, 1965</a></p>
             </article>
@@ -1303,20 +1296,21 @@
   <script src="./js/vendor/SplitText.min.js"></script>
   <script src="./js/vendor/DrawSVGPlugin.min.js"></script>
   <script src="./js/vendor/lenis.min.js"></script>
-  <script src="./js/sequence.js?v=29"></script>
-  <script src="./js/molecules-data.js?v=29"></script>
-  <script src="./js/molecule-viewer.js?v=29"></script>
-  <script src="./js/hero-data.js?v=29"></script>
-  <script src="./js/hero-scene.js?v=29"></script>
-  <script src="./js/toy-model.js?v=29"></script>
-  <script src="./js/factor-scenes.js?v=29"></script>
-  <script src="./js/factors.js?v=29"></script>
-  <script src="./js/portrait.js?v=29"></script>
-  <script src="./js/behavior-scene.js?v=29"></script>
-  <script src="./js/neuron-scene.js?v=29"></script>
-  <script src="./js/compute-scene.js?v=29"></script>
-  <script src="./js/guide.js?v=29"></script>
-  <script src="./js/visit.js?v=29"></script>
-  <script src="./js/main.js?v=29"></script>
+  <script src="./js/sequence.js?v=30"></script>
+  <script src="./js/molecules-data.js?v=30"></script>
+  <script src="./js/molecule-viewer.js?v=30"></script>
+  <script src="./js/hero-data.js?v=30"></script>
+  <script src="./js/hero-scene.js?v=30"></script>
+  <script src="./js/toy-model.js?v=30"></script>
+  <script src="./js/factor-scenes.js?v=30"></script>
+  <script src="./js/factors.js?v=30"></script>
+  <script src="./js/factors-tree.js?v=30"></script>
+  <script src="./js/portrait.js?v=30"></script>
+  <script src="./js/behavior-scene.js?v=30"></script>
+  <script src="./js/neuron-scene.js?v=30"></script>
+  <script src="./js/compute-scene.js?v=30"></script>
+  <script src="./js/guide.js?v=30"></script>
+  <script src="./js/visit.js?v=30"></script>
+  <script src="./js/main.js?v=30"></script>
 </body>
 </html>
