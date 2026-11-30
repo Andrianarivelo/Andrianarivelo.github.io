@@ -202,21 +202,40 @@ html:not(.motion) .index { clip-path: none; }
 html:not(.motion) .bar__index[aria-expanded="true"] { background: var(--coral); color: var(--ink); }
 
 /* ---------- 4d. INDEX OVERLAY -------------------------------------------------------- */
+/* A table of contents: one ruled row per chapter. Two columns on wide screens, one on narrow
+   ones. The type follows the width AND the height of the window, so that ten rows always fit;
+   if the window is really short the panel scrolls. */
 .index {
+  --index-rule: rgba(246, 239, 226, 0.2);   /* hairline between two rows */
   position: fixed; inset: 0; z-index: 90; background: var(--ink); color: var(--paper);
-  display: grid; align-content: center; gap: 2rem; padding: calc(var(--bar-h) + 1rem) var(--pad) 2rem;
+  display: grid; grid-template-rows: 1fr auto; gap: 1.6rem; padding: calc(var(--bar-h) + 1.2rem) var(--pad) 1.6rem;
+  overflow-y: auto; overscroll-behavior: contain;
   clip-path: circle(0% at calc(100% - 5rem) 2.3rem);
 }
 .index[hidden] { display: none; }
-.index__list { display: grid; gap: 0.1rem; }
+.index__list { align-self: center; width: min(100%, 68rem); margin-inline: auto; columns: 2; column-gap: clamp(2.5rem, 7vw, 7rem); }
+.index__list li { break-inside: avoid; border-bottom: 1px solid var(--index-rule); }
 .index__list a {
-  display: flex; align-items: baseline; gap: 1.2rem; text-decoration: none;
-  font-family: var(--f-display); font-size: clamp(1.9rem, 7.2vh, 5rem); line-height: 1.08; letter-spacing: -0.03em;
-  font-variation-settings: "SOFT" 100, "WONK" 1; transition: color 0.25s, transform 0.5s var(--ease);
+  display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); align-items: baseline; padding: 0.72rem 0.2rem; text-decoration: none;
+  font-family: var(--f-display); font-size: clamp(1.35rem, min(2.4vw, 4.4vh), 2.3rem); line-height: 1.15; letter-spacing: -0.02em;
+  font-variation-settings: "SOFT" 100, "WONK" 1; transition: color 0.25s, padding-left 0.45s var(--ease);
 }
-.index__list a:hover { color: var(--sun); transform: translateX(1.2rem); font-style: italic; }
-.index__list .mono { opacity: 0.55; width: 2.2rem; }
-.index__foot { opacity: 0.7; }
+.index__list a:hover, .index__list a:focus-visible { color: var(--sun); padding-left: 0.9rem; font-style: italic; }
+.index__list .mono { opacity: 0.55; font-style: normal; transition: opacity 0.25s; }
+.index__list a:hover .mono, .index__list a:focus-visible .mono { opacity: 1; }
+.index__foot { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; width: min(100%, 68rem); margin-inline: auto; opacity: 0.7; overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .index__list { columns: 1; width: min(100%, 30rem); }
+  .index__list a { grid-template-columns: 2.9rem minmax(0, 1fr); padding: 0.55rem 0.1rem; font-size: clamp(1.2rem, min(5.4vw, 3.4vh), 2rem); }
+  .index__foot { width: min(100%, 30rem); }
+}
+/* a phone held sideways: wide but very short, so two columns again */
+@media (max-width: 900px) and (min-width: 560px) and (max-height: 520px) {
+  .index { gap: 0.8rem; padding-top: calc(var(--bar-h) + 0.2rem); padding-bottom: 0.9rem; }
+  .index__list, .index__foot { width: 100%; }
+  .index__list { columns: 2; column-gap: 2.5rem; }
+  .index__list a { padding: 0.4rem 0.1rem; font-size: clamp(1.05rem, 5.2vh, 1.4rem); }
+}
 
 /* ---------- 5a. HERO -------------------------------------------------------------------- */
 .hero {
