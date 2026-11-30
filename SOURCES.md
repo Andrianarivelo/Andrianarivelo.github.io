@@ -17,7 +17,7 @@ Every entry links to its DOI. The site shows no citation count, h-index, funding
 
 ## Scientific statements in "The question" and "A toy model"
 
-- "About fifteen": in the US National Comorbidity Survey, about 15 % of people who had ever used a controlled drug had become dependent (abstract of the article; about one third for tobacco and about 15 % for alcohol). Anthony JC, Warner LA, Kessler RC (1994). *Experimental and Clinical Psychopharmacology* 2(3):244-268. https://doi.org/10.1037/1064-1297.2.3.244
+- "About fifteen": in the US National Comorbidity Survey, about 15 % of people who had ever used a controlled drug had become dependent (abstract of the article). Anthony JC, Warner LA, Kessler RC (1994). *Experimental and Clinical Psychopharmacology* 2(3):244-268. https://doi.org/10.1037/1064-1297.2.3.244
 - "One time in three": probandwise concordance for schizophrenia of 33 % in monozygotic twins (7 % in dizygotic twins, heritability 79 %). Hilker R, et al. (2018). *Biological Psychiatry* 83(6):492-498. https://doi.org/10.1016/j.biopsych.2017.08.017
 - Liability-threshold model: Falconer DS (1965). *Annals of Human Genetics* 29(1):51-76. https://doi.org/10.1111/j.1469-1809.1965.tb00500.x
 - Its application to schizophrenia: Gottesman II, Shields J (1967). *PNAS* 58(1):199-205. https://doi.org/10.1073/pnas.58.1.199
