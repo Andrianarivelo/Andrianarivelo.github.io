@@ -375,10 +375,40 @@
   const arenaElement = $('[data-arena]');
   if (arenaElement && window.BehaviorScene) {
     arenaElement.classList.add('is-live');
-    const chips = $$('.arena__legend [data-state]', arenaElement);
+    // the game around the enclosure: checklist of behaviours, score, tools
+    const chips = $$('.arena__ethogram [data-state]', arenaElement);
+    const seenCount = $('[data-ethogram-count]', arenaElement);
+    const seenTime = $('[data-ethogram-time]', arenaElement);
+    const done = $('[data-ethogram-done]', arenaElement);
+    const clock = (seconds) => `${Math.floor(seconds / 60)} min ${String(Math.floor(seconds % 60)).padStart(2, '0')} s`;
     const arena = new window.BehaviorScene(arenaElement, {
-      onStates: (states) => chips.forEach((chip) => chip.classList.toggle('is-on', states.has(chip.dataset.state))),
+      onStates: (now, seen, seconds) => {
+        chips.forEach((chip) => {
+          chip.classList.toggle('is-now', now.has(chip.dataset.state));
+          chip.classList.toggle('is-seen', seen.has(chip.dataset.state));
+        });
+        seenCount.textContent = String(seen.size);
+        seenTime.textContent = seconds > 1 && seen.size < chips.length ? `· ${clock(seconds)}` : '';
+      },
+      onComplete: (seconds) => {
+        $('[data-ethogram-result]', arenaElement).textContent = `All 13 behaviours in ${clock(seconds)}.`;
+        done.hidden = false;
+        gsap.fromTo(done, { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.6, ease: 'back.out(2.2)' });
+        gsap.fromTo(chips, { y: 0 }, { y: -7, duration: 0.25, yoyo: true, repeat: 1, stagger: 0.04, ease: 'power2.out' });
+      },
     });
+    const tools = $$('[data-tool]', arenaElement);
+    tools.forEach((button) => button.addEventListener('click', () => {
+      arena.setTool(button.dataset.tool);
+      tools.forEach((other) => {
+        other.classList.toggle('is-on', other === button);
+        other.setAttribute('aria-pressed', String(other === button));
+      });
+    }));
+    $('[data-action="clap"]', arenaElement).addEventListener('click', () => arena.clap());
+    const lightButton = $('[data-action="light"]', arenaElement);
+    lightButton.addEventListener('click', () => { lightButton.textContent = arena.toggleLight() ? 'lights on' : 'lights off'; });
+    $('[data-action="again"]', arenaElement).addEventListener('click', () => { done.hidden = true; arena.resetGame(); });
     runWhileVisible(arenaElement, arena);
     window.__arena = arena;   // used by the tests in tools/
   }

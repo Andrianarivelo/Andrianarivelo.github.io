@@ -1,27 +1,36 @@
 /**
- * behavior-scene.js - a small enclosure seen from above, with mice that behave.
+ * behavior-scene.js - a small enclosure seen from above, and a game.
  *
  * STORY
  *   One white mouse explores alone. A few seconds later others come in through
- *   a tunnel, one by one: some black, some white, one red. From then on they
- *   explore, walk up to each other and sniff, follow one another, eat at the
- *   feeder, drink at the bottle and rest in the nest. A click (or tap) in the
- *   enclosure drops a treat that the nearest mouse comes to eat.
+ *   a tunnel, one by one: some black, some white, one red. They explore, walk
+ *   up to each other and sniff, follow one another, eat, drink, groom, rear up
+ *   against the walls and rest in the nest.
+ *
+ * THE GAME
+ *   The player is the observer. The goal is to see all 13 behaviours of the
+ *   list (the "ethogram"). Some appear by themselves. Others need the player:
+ *     treat      click in the enclosure: the nearest mouse comes and eats it
+ *     ball       a ball to chase and push around                 -> play
+ *     wheel      a running wheel                                  -> run
+ *     new thing  an unknown object that must be inspected         -> inspect
+ *     clap       a sudden noise: everybody freezes, then hides    -> freeze, hide
+ *     lights     dark = active animals, light = sleepy animals
+ *   The score belongs to the player (behaviours seen, time taken). Nothing is
+ *   counted per animal, and every colour follows exactly the same rules.
  *
  * HOW IT WORKS
  *   Each mouse is a tiny agent: a position, a heading, two needs (hunger and
- *   thirst) that grow with time, and a state (explore, toFood, eat, toWater,
- *   drink, approach, sniff, follow, toRest, rest, toTreat). At each frame it
- *   turns towards its target at a limited rate and moves forward. The tail is
- *   a chain of points dragged behind the body. Every colour behaves by the
- *   same rules: colours are only there to tell the animals apart.
- *
- *   It is an illustration, not a simulation of real data.
+ *   thirst) that grow with time, and a state. At each frame it turns towards
+ *   its target at a limited rate and moves forward. The tail is a chain of
+ *   points dragged behind the body. It is an illustration, not a simulation
+ *   of real data.
  *
  * Usage:
- *   const scene = new BehaviorScene(wrapper, { onStates: (set) => ... });
+ *   const scene = new BehaviorScene(wrapper, { onStates, onComplete });
  *   scene.setActive(true);     // draw only while visible
- *   scene.begin();             // start the story (once), when the panel is well on screen
+ *   scene.begin();             // start the story (once)
+ *   scene.setTool('ball'); scene.clap(); scene.toggleLight(); scene.resetGame();
  *
  * Requires GSAP (window.gsap) for its ticker.
  */
@@ -46,15 +55,25 @@
       red: { body: '#ff5436', ear: '#ffc9d6', tail: '#f0a3b6', eye: '#15102e', track: '#c8361c' },
     },
     ink: '#15102e',
-    speed: { explore: 74, approach: 104, follow: 90, errand: 96, enter: 88 },   // units per second
+    // the 13 behaviours of the game, in the order of the checklist
+    ethogram: ['explore', 'sniff', 'follow', 'eat', 'drink', 'groom', 'rear', 'rest', 'inspect', 'play', 'run', 'freeze', 'hide'],
+    speed: { explore: 74, approach: 104, follow: 90, errand: 96, enter: 88, cautious: 58, chase: 132, flee: 215 },   // units per second
+    darkBoost: 1.2,          // animals move faster in the dark
     turnRate: 4.4,           // radians per second
     hungerEvery: [20, 34],   // seconds for hunger (and thirst) to build up
     thirstEvery: [22, 36],
-    eatFor: [3.2, 5.0],
-    drinkFor: [2.6, 4.0],
+    eatFor: [3.0, 4.6],
+    drinkFor: [2.6, 3.8],
     sniffFor: [1.7, 2.7],
     followFor: [2.4, 4.0],
     restFor: [3.5, 6.5],
+    groomFor: [2.0, 3.2],
+    rearFor: [1.2, 1.9],
+    inspectFor: [2.2, 3.4],
+    playFor: [3.5, 5.5],
+    runFor: [4.0, 6.5],
+    freezeFor: [0.7, 1.2],
+    hideFor: [3.2, 5.2],
     contact: 60,             // distance between two bodies when they sniff nose to nose
     personal: 34,            // closer than this, bodies push each other apart
     trail: { every: 0.12, length: 34 },
@@ -63,6 +82,10 @@
     nest: { x: 134, y: 478, r: 64, spots: [[120, 486], [150, 470], [132, 512]] },
     tunnel: { x: 756, y: 498, w: 44, h: 44, inside: [690, 512] },
     maxTreats: 4,
+    maxThings: 3,
+    wheelRadius: 36,
+    ball: { radius: 12, kick: 250, friction: 1.5 },
+    thingColours: ['#4a5cf0', '#ffc531', '#c8b8ff', '#ff5436', '#12a58c'],
   };
 
   const TAU = Math.PI * 2;
@@ -71,22 +94,40 @@
   const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
   /** Smallest signed difference between two angles. */
   const turn = (from, to) => { let d = (to - from) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return d; };
+  /** State of a mouse -> name in the checklist (errands count as exploring). */
+  const BEHAVIOUR = {
+    enter: 'explore', explore: 'explore', approach: 'explore', toFood: 'explore', toWater: 'explore', toRest: 'explore',
+    toTreat: 'explore', toThing: 'explore', toBall: 'explore', toWheel: 'explore', flee: 'freeze',
+    sniff: 'sniff', follow: 'follow', eat: 'eat', drink: 'drink', groom: 'groom', rear: 'rear', rest: 'rest',
+    inspect: 'inspect', play: 'play', run: 'run', freeze: 'freeze', hide: 'hide',
+  };
 
   class BehaviorScene {
     /**
      * @param {HTMLElement} wrapper element holding the <canvas data-live-canvas>
-     * @param {{onStates?: function(Set<string>)}} options
+     * @param {{onStates?: function, onComplete?: function}} options
+     *        onStates(now: Set, seen: Set, seconds: number), onComplete(seconds: number)
      */
     constructor(wrapper, options = {}) {
       this.wrapper = wrapper;
       this.canvas = wrapper.querySelector('canvas');
       this.context = this.canvas.getContext('2d');
       this.onStates = options.onStates || (() => {});
+      this.onComplete = options.onComplete || (() => {});
       this.active = false;
       this.started = false;
       this.clock = 0;
       this.mice = [];
       this.treats = [];
+      this.things = [];                 // unknown objects placed by the player
+      this.ball = null;
+      this.wheel = null;
+      this.rings = [];                  // expanding rings of a clap
+      this.dark = false;
+      this.tool = 'treat';
+      this.seen = new Set();            // behaviours observed so far (the score of the player)
+      this.playTime = 0;
+      this.complete = false;
       this.sinceStates = 0;
       this.tick = this.tick.bind(this);
 
@@ -99,7 +140,7 @@
       this.resize();
       this.prepare();
       if (window.ResizeObserver) new ResizeObserver(() => this.resize()).observe(this.canvas);
-      this.canvas.addEventListener('click', (event) => this.dropTreat(event));
+      this.canvas.addEventListener('click', (event) => this.place(event));
       this.draw();
     }
 
@@ -134,10 +175,10 @@
 
     makeMouse(coat, x, y, heading) {
       const mouse = {
-        coat, x, y, heading, state: 'enter', timer: 0, target: { x, y }, partner: null, spot: null,
+        coat, x, y, heading, state: 'enter', timer: 0, target: { x, y }, partner: null, spot: null, thing: null,
         hunger: rand(0.2, 0.75), thirst: rand(0.1, 0.6),
         hungerRate: 1 / pick(CONFIG.hungerEvery), thirstRate: 1 / pick(CONFIG.thirstEvery),
-        gait: rand(0, TAU), bob: 0, moving: 0, trail: [], sinceTrail: 0, tail: [],
+        gait: rand(0, TAU), bob: 0, moving: 0, trail: [], sinceTrail: 0, tail: [], known: new Set(), orbit: 1,
       };
       for (let i = 0; i < 8; i += 1) mouse.tail.push({ x: x - Math.cos(heading) * (22 + i * 8), y: y - Math.sin(heading) * (22 + i * 8) });
       return mouse;
@@ -153,22 +194,75 @@
       }
     }
 
-    /** A click or tap in the enclosure drops a treat there. */
-    dropTreat(event) {
+    // ------------------------------------------------------- the player's tools ----
+    /** Choose what the next click in the enclosure puts down: 'treat', 'ball', 'wheel' or 'thing'. */
+    setTool(tool) {
+      this.tool = tool;
+    }
+
+    /** A click or tap in the enclosure puts down the current tool. */
+    place(event) {
       const box = this.canvas.getBoundingClientRect();
-      const x = ((event.clientX - box.left) / box.width) * CONFIG.width;
-      const y = ((event.clientY - box.top) / box.height) * CONFIG.height;
       const a = CONFIG.arena;
-      if (x < a.x + 20 || x > a.x + a.w - 20 || y < a.y + 20 || y > a.y + a.h - 20) return;
-      this.begin();                                    // a treat dropped early also starts the story
-      if (this.treats.length >= CONFIG.maxTreats) this.treats.shift();
-      this.treats.push({ x, y, taken: null, age: 0 });
+      const x = clamp(((event.clientX - box.left) / box.width) * CONFIG.width, a.x + 46, a.x + a.w - 46);
+      const y = clamp(((event.clientY - box.top) / box.height) * CONFIG.height, a.y + 46, a.y + a.h - 46);
+      this.begin();                                    // playing early also starts the story
+      const free = (count) => this.mice.filter((m) => !this.busy(m)).sort((p, q) => Math.hypot(p.x - x, p.y - y) - Math.hypot(q.x - x, q.y - y)).slice(0, count);
+      if (this.tool === 'ball') {
+        this.ball = { x, y, vx: rand(-40, 40), vy: rand(-40, 40), age: 0, spin: 0 };
+        free(2).forEach((mouse) => this.send(mouse, 'toBall'));
+      } else if (this.tool === 'wheel') {
+        this.mice.forEach((mouse) => { if (mouse.state === 'run' || mouse.state === 'toWheel') this.decide(mouse); });
+        this.wheel = { x, y, angle: 0, age: 0, rider: null };
+        free(1).forEach((mouse) => this.send(mouse, 'toWheel'));
+      } else if (this.tool === 'thing') {
+        if (this.things.length >= CONFIG.maxThings) this.things.shift();
+        const thing = { x, y, age: 0, shape: this.things.length % 3, colour: CONFIG.thingColours[Math.floor(Math.random() * CONFIG.thingColours.length)], id: Math.random() };
+        this.things.push(thing);
+        free(2).forEach((mouse) => this.send(mouse, 'toThing', thing));
+      } else {
+        if (this.treats.length >= CONFIG.maxTreats) this.treats.shift();
+        this.treats.push({ x, y, taken: null, age: 0 });
+      }
+    }
+
+    /** A sudden noise: everybody freezes, then runs to the nest and hides. */
+    clap() {
+      this.begin();
+      this.rings.push({ age: 0 });
+      this.mice.forEach((mouse) => {
+        if (mouse.state === 'enter' || mouse.state === 'hide') return;
+        this.release(mouse);
+        mouse.state = 'freeze';
+        mouse.timer = pick(CONFIG.freezeFor);
+      });
+    }
+
+    /** Lights off: livelier animals. Lights on: sleepier animals. */
+    toggleLight() {
+      this.dark = !this.dark;
+      if (this.dark) this.mice.forEach((mouse) => { if (mouse.state === 'rest' || mouse.state === 'toRest') this.decide(mouse); });
+      return this.dark;
+    }
+
+    /** Start the observation again: the checklist and the timer are cleared, the animals carry on. */
+    resetGame() {
+      this.seen = new Set();
+      this.playTime = 0;
+      this.complete = false;
+      this.report(true);
     }
 
     // -------------------------------------------------------------- behaviour ----
     newWaypoint(mouse) {
       const a = CONFIG.arena;
-      mouse.target = { x: rand(a.x + 60, a.x + a.w - 60), y: rand(a.y + 60, a.y + a.h - 60) };
+      // one stroll in three follows a wall, where mice like to walk and stand up
+      const edge = Math.random() < 0.34 ? 34 : 70;
+      mouse.target = { x: rand(a.x + edge, a.x + a.w - edge), y: rand(a.y + edge, a.y + a.h - edge) };
+      if (edge < 40) {
+        if (Math.random() < 0.5) mouse.target.x = Math.random() < 0.5 ? a.x + edge : a.x + a.w - edge;
+        else mouse.target.y = Math.random() < 0.5 ? a.y + edge : a.y + a.h - edge;
+      }
       mouse.timer = rand(2.2, 4.5);
     }
 
@@ -181,13 +275,30 @@
 
     /** Is this mouse doing something that should not be interrupted? */
     busy(mouse) {
-      return ['eat', 'drink', 'sniff', 'rest', 'enter', 'toTreat'].includes(mouse.state);
+      return ['eat', 'drink', 'sniff', 'rest', 'enter', 'toTreat', 'freeze', 'flee', 'hide', 'run', 'inspect', 'groom', 'rear'].includes(mouse.state);
+    }
+
+    /** Give back whatever the mouse was holding (a spot, the wheel, a partner). */
+    release(mouse) {
+      if (this.wheel && this.wheel.rider === mouse) this.wheel.rider = null;
+      if (mouse.partner && mouse.partner.partner === mouse && mouse.partner.state === 'sniff') { mouse.partner.partner = null; mouse.partner.timer = 0; }
+      mouse.partner = null;
+      mouse.spot = null;
+      mouse.thing = null;
+      this.treats.forEach((treat) => { if (treat.taken === mouse) treat.taken = null; });
+    }
+
+    /** Send a mouse on an errand started by the player. */
+    send(mouse, state, thing = null) {
+      this.release(mouse);
+      mouse.state = state;
+      mouse.thing = thing;
+      mouse.timer = 9;
     }
 
     /** Decide what to do next once the current errand is over. */
     decide(mouse) {
-      mouse.partner = null;
-      mouse.spot = null;
+      this.release(mouse);
       const treat = this.treats.find((t) => !t.taken);
       if (treat) {
         const nearest = this.mice.filter((m) => !this.busy(m)).sort((p, q) => Math.hypot(p.x - treat.x, p.y - treat.y) - Math.hypot(q.x - treat.x, q.y - treat.y))[0];
@@ -201,18 +312,24 @@
         const spot = this.freeSpot(CONFIG.feeder.spots, 'food');
         if (spot) { mouse.state = 'toFood'; mouse.spot = spot; mouse.target = spot; return; }
       }
-      const others = this.mice.filter((m) => m !== mouse && m.state !== 'enter' && m.state !== 'rest');
+      const unknown = this.things.find((thing) => !mouse.known.has(thing.id));
+      if (unknown && Math.random() < 0.6) { mouse.state = 'toThing'; mouse.thing = unknown; mouse.timer = 9; return; }
       const roll = Math.random();
-      if (roll < 0.4 && others.length) {
+      const lively = this.dark ? 1.5 : 1;
+      if (this.ball && roll < 0.16 * lively) { mouse.state = 'toBall'; mouse.timer = 7; return; }
+      if (this.wheel && !this.wheel.rider && roll < 0.34 * lively) { mouse.state = 'toWheel'; mouse.timer = 8; return; }
+      const others = this.mice.filter((m) => m !== mouse && !['enter', 'rest', 'hide', 'freeze', 'flee'].includes(m.state));
+      if (roll < 0.62 && others.length) {
         mouse.state = 'approach';
         mouse.partner = others[Math.floor(Math.random() * others.length)];
         mouse.timer = 5;
         return;
       }
-      if (roll < 0.57 && this.clock > 12 && this.mice.length > 2) {
+      if (roll < (this.dark ? 0.62 : 0.8) && this.clock > 12 && this.mice.length > 2) {
         const spot = this.freeSpot(CONFIG.nest.spots, 'nest');
         if (spot) { mouse.state = 'toRest'; mouse.spot = spot; mouse.target = spot; return; }
       }
+      if (roll > 0.86) { mouse.state = 'groom'; mouse.timer = pick(CONFIG.groomFor); return; }
       mouse.state = 'explore';
       this.newWaypoint(mouse);
     }
@@ -223,9 +340,10 @@
       const dy = y - mouse.y;
       const distance = Math.hypot(dx, dy);
       const delta = turn(mouse.heading, Math.atan2(dy, dx));
-      mouse.heading += clamp(delta, -CONFIG.turnRate * dt, CONFIG.turnRate * dt);
+      const rate = CONFIG.turnRate * (speed > 150 ? 2 : 1);
+      mouse.heading += clamp(delta, -rate * dt, rate * dt);
       // slow down in tight turns and when arriving
-      const pace = speed * Math.max(0.25, Math.cos(clamp(delta, -1.4, 1.4))) * clamp(distance / 30, 0.35, 1);
+      const pace = speed * (this.dark ? CONFIG.darkBoost : 1) * Math.max(0.25, Math.cos(clamp(delta, -1.4, 1.4))) * clamp(distance / 30, 0.35, 1);
       mouse.x += Math.cos(mouse.heading) * pace * dt;
       mouse.y += Math.sin(mouse.heading) * pace * dt;
       mouse.moving = pace;
@@ -238,8 +356,14 @@
       mouse.moving = 0;
     }
 
+    nearWall(mouse) {
+      const a = CONFIG.arena;
+      return mouse.x < a.x + 78 || mouse.x > a.x + a.w - 78 || mouse.y < a.y + 78 || mouse.y > a.y + a.h - 78;
+    }
+
     update(dt) {
       this.clock += dt;
+      if (!this.complete) this.playTime += dt;
       const { speed } = CONFIG;
       // arrivals through the tunnel
       while (this.waiting.length && this.waiting[0].at <= this.clock) {
@@ -252,6 +376,14 @@
         this.mice.push(mouse);
       }
       this.treats.forEach((treat) => { treat.age += dt; });
+      this.things.forEach((thing) => { thing.age += dt; });
+      this.rings.forEach((ring) => { ring.age += dt; });
+      this.rings = this.rings.filter((ring) => ring.age < 0.9);
+      this.updateBall(dt);
+      if (this.wheel) {
+        this.wheel.age += dt;
+        if (this.wheel.rider) this.wheel.angle += dt * 11;
+      }
 
       this.mice.forEach((mouse) => {
         mouse.hunger += mouse.hungerRate * dt;
@@ -263,7 +395,10 @@
             if (this.steer(mouse, mouse.target.x, mouse.target.y, speed.enter, dt) < 14) this.decide(mouse);
             break;
           case 'explore':
-            if (this.steer(mouse, mouse.target.x, mouse.target.y, speed.explore, dt) < 16 || mouse.timer <= 0) this.decide(mouse);
+            if (this.steer(mouse, mouse.target.x, mouse.target.y, speed.explore, dt) < 16 || mouse.timer <= 0) {
+              // at the end of a stroll, a mouse often stands up, above all against a wall
+              if (Math.random() < (this.nearWall(mouse) ? 0.7 : 0.14)) { mouse.state = 'rear'; mouse.timer = pick(CONFIG.rearFor); mouse.moving = 0; } else this.decide(mouse);
+            }
             break;
           case 'toFood':
           case 'toWater':
@@ -282,26 +417,30 @@
             if (mouse.timer <= 0) {
               mouse.hunger = 0;
               this.treats = this.treats.filter((treat) => treat.taken !== mouse);
-              this.decide(mouse);
+              // a wash after the meal, more often than not
+              if (Math.random() < 0.6) { this.release(mouse); mouse.state = 'groom'; mouse.timer = pick(CONFIG.groomFor); } else this.decide(mouse);
             }
             break;
           case 'drink':
-            this.face(mouse, mouse.spot.facing || 0, dt);
+            this.face(mouse, (mouse.spot && mouse.spot.facing) || 0, dt);
             if (mouse.timer <= 0) { mouse.thirst = 0; this.decide(mouse); }
             break;
           case 'rest':
+          case 'groom':
+          case 'rear':
             mouse.moving = 0;
             if (mouse.timer <= 0) this.decide(mouse);
             break;
           case 'approach': {
             const other = mouse.partner;
-            if (!other || mouse.timer <= 0 || other.state === 'rest') { this.decide(mouse); break; }
+            if (!other || mouse.timer <= 0 || ['rest', 'hide', 'freeze', 'flee'].includes(other.state)) { this.decide(mouse); break; }
             const distance = this.steer(mouse, other.x, other.y, speed.approach, dt);
             if (distance < CONFIG.contact * this.size + 6) {
               if (this.busy(other)) { this.decide(mouse); break; }
               const duration = pick(CONFIG.sniffFor);
+              this.release(other);
               Object.assign(mouse, { state: 'sniff', timer: duration, lead: true });
-              Object.assign(other, { state: 'sniff', timer: duration, partner: mouse, lead: false, spot: null });
+              Object.assign(other, { state: 'sniff', timer: duration, partner: mouse, lead: false });
             }
             break;
           }
@@ -321,32 +460,91 @@
             this.steer(mouse, other.x - Math.cos(other.heading) * gap, other.y - Math.sin(other.heading) * gap, speed.follow, dt);
             break;
           }
+          case 'toThing': {
+            // an unknown object is approached slowly, then inspected from all sides
+            const thing = mouse.thing;
+            if (!thing || !this.things.includes(thing) || mouse.timer <= 0) { this.decide(mouse); break; }
+            if (this.steer(mouse, thing.x, thing.y, speed.cautious, dt) < 50 * this.size) {
+              mouse.state = 'inspect';
+              mouse.timer = pick(CONFIG.inspectFor);
+              mouse.orbit = Math.random() < 0.5 ? 1 : -1;
+            }
+            break;
+          }
+          case 'inspect': {
+            const thing = mouse.thing;
+            if (!thing || !this.things.includes(thing)) { this.decide(mouse); break; }
+            // walk slowly around the object, nose pointing at it
+            const angle = Math.atan2(mouse.y - thing.y, mouse.x - thing.x) + mouse.orbit * dt * 0.9;
+            const radius = 46 * this.size;
+            mouse.x += (thing.x + Math.cos(angle) * radius - mouse.x) * Math.min(1, dt * 5);
+            mouse.y += (thing.y + Math.sin(angle) * radius - mouse.y) * Math.min(1, dt * 5);
+            this.face(mouse, Math.atan2(thing.y - mouse.y, thing.x - mouse.x), dt);
+            mouse.moving = 20;
+            mouse.gait += dt * 5;
+            if (mouse.timer <= 0) { mouse.known.add(thing.id); this.decide(mouse); }
+            break;
+          }
+          case 'toBall':
+          case 'play': {
+            const { ball } = this;
+            if (!ball || mouse.timer <= 0) { this.decide(mouse); break; }
+            const distance = this.steer(mouse, ball.x, ball.y, speed.chase, dt);
+            if (distance < (CONFIG.ball.radius + 24) * this.size) {
+              // a push with the nose sends the ball rolling
+              const kick = CONFIG.ball.kick * rand(0.8, 1.2);
+              const aim = mouse.heading + rand(-0.45, 0.45);
+              ball.vx = Math.cos(aim) * kick;
+              ball.vy = Math.sin(aim) * kick;
+              if (mouse.state === 'toBall') { mouse.state = 'play'; mouse.timer = pick(CONFIG.playFor); }
+            }
+            break;
+          }
+          case 'toWheel': {
+            const { wheel } = this;
+            if (!wheel || (wheel.rider && wheel.rider !== mouse) || mouse.timer <= 0) { this.decide(mouse); break; }
+            if (this.steer(mouse, wheel.x, wheel.y, speed.errand, dt) < 9) {
+              wheel.rider = mouse;
+              mouse.state = 'run';
+              mouse.timer = pick(CONFIG.runFor);
+            }
+            break;
+          }
+          case 'run': {
+            const { wheel } = this;
+            if (!wheel || wheel.rider !== mouse) { this.decide(mouse); break; }
+            mouse.x = wheel.x;
+            mouse.y = wheel.y;
+            this.face(mouse, 0, dt);
+            mouse.moving = 160;
+            mouse.gait += dt * 26;
+            if (mouse.timer <= 0) this.decide(mouse);
+            break;
+          }
+          case 'freeze':
+            mouse.moving = 0;
+            if (mouse.timer <= 0) {
+              const n = CONFIG.nest;
+              const angle = rand(0, TAU);
+              const reach = rand(0, n.r - 26);
+              mouse.state = 'flee';
+              mouse.target = { x: n.x + Math.cos(angle) * reach, y: n.y + Math.sin(angle) * reach };
+              mouse.timer = 4;
+            }
+            break;
+          case 'flee':
+            if (this.steer(mouse, mouse.target.x, mouse.target.y, speed.flee, dt) < 10 || mouse.timer <= 0) { mouse.state = 'hide'; mouse.timer = pick(CONFIG.hideFor); }
+            break;
+          case 'hide':
+            mouse.moving = 0;
+            if (mouse.timer <= 0) { mouse.state = 'explore'; this.newWaypoint(mouse); }
+            break;
           default:
             this.decide(mouse);
         }
       });
 
-      // bodies do not overlap (except two mice sniffing each other, which stand nose to nose)
-      const personal = CONFIG.personal * this.size;
-      for (let i = 0; i < this.mice.length; i += 1) {
-        for (let j = i + 1; j < this.mice.length; j += 1) {
-          const p = this.mice[i];
-          const q = this.mice[j];
-          const still = (m) => ['eat', 'drink', 'rest'].includes(m.state);
-          if (p.state === 'enter' || q.state === 'enter') continue;
-          const dx = q.x - p.x;
-          const dy = q.y - p.y;
-          const distance = Math.hypot(dx, dy) || 0.01;
-          const limit = p.partner === q || q.partner === p ? personal * 1.5 : personal;
-          if (distance < limit) {
-            const push = (limit - distance) / 2;
-            const ux = dx / distance;
-            const uy = dy / distance;
-            if (!still(p)) { p.x -= ux * push * (still(q) ? 2 : 1); p.y -= uy * push * (still(q) ? 2 : 1); }
-            if (!still(q)) { q.x += ux * push * (still(p) ? 2 : 1); q.y += uy * push * (still(p) ? 2 : 1); }
-          }
-        }
-      }
+      this.separate();
 
       // stay inside the enclosure, drag the tail, record the trail
       const a = CONFIG.arena;
@@ -376,12 +574,62 @@
         }
       });
 
-      // tell the page which behaviours are on screen (for the legend), a few times per second
       this.sinceStates += dt;
-      if (this.sinceStates > 0.25) {
-        this.sinceStates = 0;
-        const names = { toFood: 'explore', toWater: 'explore', toRest: 'explore', toTreat: 'explore', enter: 'explore', approach: 'explore' };
-        this.onStates(new Set(this.mice.map((m) => names[m.state] || m.state)));
+      if (this.sinceStates > 0.25) this.report(false);
+    }
+
+    /** Bodies do not overlap (two mice sniffing each other stand nose to nose). */
+    separate() {
+      const personal = CONFIG.personal * this.size;
+      const still = (m) => ['eat', 'drink', 'rest', 'run', 'hide', 'groom', 'rear', 'freeze'].includes(m.state);
+      for (let i = 0; i < this.mice.length; i += 1) {
+        for (let j = i + 1; j < this.mice.length; j += 1) {
+          const p = this.mice[i];
+          const q = this.mice[j];
+          if (p.state === 'enter' || q.state === 'enter' || p.state === 'hide' || q.state === 'hide' || p.state === 'flee' || q.state === 'flee') continue;
+          const dx = q.x - p.x;
+          const dy = q.y - p.y;
+          const distance = Math.hypot(dx, dy) || 0.01;
+          const limit = p.partner === q || q.partner === p ? personal * 1.5 : personal;
+          if (distance < limit) {
+            const push = (limit - distance) / 2;
+            const ux = dx / distance;
+            const uy = dy / distance;
+            if (!still(p)) { p.x -= ux * push * (still(q) ? 2 : 1); p.y -= uy * push * (still(q) ? 2 : 1); }
+            if (!still(q)) { q.x += ux * push * (still(p) ? 2 : 1); q.y += uy * push * (still(p) ? 2 : 1); }
+          }
+        }
+      }
+    }
+
+    /** The ball rolls, slows down and bounces off the walls. */
+    updateBall(dt) {
+      const { ball } = this;
+      if (!ball) return;
+      const a = CONFIG.arena;
+      const r = CONFIG.ball.radius + 6;
+      ball.age += dt;
+      ball.x += ball.vx * dt;
+      ball.y += ball.vy * dt;
+      ball.spin += Math.hypot(ball.vx, ball.vy) * dt * 0.05;
+      const slow = Math.exp(-CONFIG.ball.friction * dt);
+      ball.vx *= slow;
+      ball.vy *= slow;
+      if (ball.x < a.x + r) { ball.x = a.x + r; ball.vx = Math.abs(ball.vx) * 0.8; }
+      if (ball.x > a.x + a.w - r) { ball.x = a.x + a.w - r; ball.vx = -Math.abs(ball.vx) * 0.8; }
+      if (ball.y < a.y + r) { ball.y = a.y + r; ball.vy = Math.abs(ball.vy) * 0.8; }
+      if (ball.y > a.y + a.h - r) { ball.y = a.y + a.h - r; ball.vy = -Math.abs(ball.vy) * 0.8; }
+    }
+
+    /** Tell the page what is happening now and what has been seen so far. */
+    report(force) {
+      this.sinceStates = 0;
+      const now = new Set(this.mice.map((mouse) => BEHAVIOUR[mouse.state] || 'explore'));
+      if (this.started) now.forEach((name) => this.seen.add(name));
+      this.onStates(now, this.seen, this.playTime);
+      if (!this.complete && !force && this.seen.size >= CONFIG.ethogram.length) {
+        this.complete = true;
+        this.onComplete(this.playTime);
       }
     }
 
@@ -485,7 +733,7 @@
       c.arc(b.tip[0] - 3, b.tip[1], drinking ? 5.5 + Math.sin(this.clock * 9) * 1.6 : 3.6, 0, TAU);
       c.fill();
 
-      // treats dropped by the visitor
+      // treats dropped by the player
       this.treats.forEach((treat) => {
         const pop = Math.min(1, treat.age * 5);
         c.fillStyle = '#8a5a2b';
@@ -496,6 +744,94 @@
         c.fill();
         c.stroke();
       });
+    }
+
+    /** The things the player has put in: unknown objects and the running wheel. */
+    drawThings(c) {
+      const { ink } = CONFIG;
+      const pop = (age) => { const t = Math.min(1, age * 4); return 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2; };   // small overshoot
+      this.things.forEach((thing) => {
+        c.save();
+        c.translate(thing.x, thing.y);
+        c.scale(pop(thing.age), pop(thing.age));
+        c.fillStyle = thing.colour;
+        c.strokeStyle = ink;
+        c.lineWidth = 3.4;
+        c.lineJoin = 'round';
+        c.beginPath();
+        if (thing.shape === 0) {                         // a cube seen from above
+          c.rect(-19, -19, 38, 38);
+        } else if (thing.shape === 1) {                  // a star
+          for (let i = 0; i < 10; i += 1) {
+            const radius = i % 2 ? 11 : 24;
+            const angle = (i / 10) * TAU - Math.PI / 2;
+            c.lineTo(Math.cos(angle) * radius, Math.sin(angle) * radius);
+          }
+          c.closePath();
+        } else {                                         // a ring
+          c.arc(0, 0, 22, 0, TAU);
+        }
+        c.fill();
+        c.stroke();
+        c.fillStyle = '#f6efe2';
+        c.beginPath();
+        c.arc(0, 0, thing.shape === 2 ? 10 : 5, 0, TAU);
+        c.fill();
+        c.stroke();
+        c.restore();
+      });
+      if (this.wheel) {
+        const { wheel } = this;
+        const r = CONFIG.wheelRadius * this.size;
+        c.save();
+        c.translate(wheel.x, wheel.y);
+        c.scale(pop(wheel.age), pop(wheel.age));
+        c.fillStyle = '#ffffff';
+        c.strokeStyle = ink;
+        c.lineWidth = 4;
+        c.beginPath();
+        c.arc(0, 0, r, 0, TAU);
+        c.fill();
+        c.stroke();
+        c.strokeStyle = '#ff5436';
+        c.lineWidth = 5;
+        c.beginPath();
+        c.arc(0, 0, r - 6, 0, TAU);
+        c.stroke();
+        c.strokeStyle = 'rgba(21,16,46,0.45)';
+        c.lineWidth = 2.4;
+        c.beginPath();
+        for (let i = 0; i < 8; i += 1) {
+          const angle = wheel.angle + (i / 8) * TAU;
+          c.moveTo(Math.cos(angle) * 8, Math.sin(angle) * 8);
+          c.lineTo(Math.cos(angle) * (r - 8), Math.sin(angle) * (r - 8));
+        }
+        c.stroke();
+        c.restore();
+      }
+    }
+
+    drawBall(c) {
+      const { ball } = this;
+      if (!ball) return;
+      const r = CONFIG.ball.radius * this.size * Math.min(1, ball.age * 5);
+      c.save();
+      c.translate(ball.x, ball.y);
+      c.rotate(ball.spin);
+      c.fillStyle = '#12a58c';
+      c.strokeStyle = CONFIG.ink;
+      c.lineWidth = 3;
+      c.beginPath();
+      c.arc(0, 0, r, 0, TAU);
+      c.fill();
+      c.stroke();
+      c.strokeStyle = '#f6efe2';
+      c.lineWidth = 2.6;
+      c.beginPath();
+      c.moveTo(-r * 0.7, 0);
+      c.quadraticCurveTo(0, -r * 0.7, r * 0.7, 0);
+      c.stroke();
+      c.restore();
     }
 
     drawTrail(c, mouse) {
@@ -517,9 +853,9 @@
       const coat = CONFIG.coats[mouse.coat];
       const s = this.size;
       const { ink } = CONFIG;
+      const { state } = mouse;
 
       // tail (drawn in the plane of the floor, under the body)
-      c.strokeStyle = ink;
       c.lineCap = 'round';
       c.lineJoin = 'round';
       [[6.4 * s, ink], [3.4 * s, coat.tail]].forEach(([width, colour]) => {
@@ -538,7 +874,7 @@
       c.strokeStyle = ink;
       c.lineWidth = 2.6;
 
-      if (mouse.state === 'rest') {
+      if (state === 'rest' || state === 'hide') {
         // curled up, breathing slowly
         const breath = 1 + Math.sin(mouse.bob * 2.2) * 0.04;
         c.fillStyle = coat.body;
@@ -555,39 +891,50 @@
         return;
       }
 
+      const upright = state === 'rear';
+      const washing = state === 'groom';
+      const frozen = state === 'freeze';
       // paws: they alternate with the distance covered
       const stride = Math.sin(mouse.gait) * 4.5 * Math.min(1, mouse.moving / 40);
       c.fillStyle = coat.tail;
-      [[12 + stride, -12], [12 - stride, 12], [-12 - stride, -13], [-12 + stride, 13]].forEach(([px, py]) => {
+      const paws = upright ? [[-14, -11], [-14, 11]] : [[12 + stride, -12], [12 - stride, 12], [-12 - stride, -13], [-12 + stride, 13]];
+      paws.forEach(([px, py]) => {
         c.beginPath();
         c.ellipse(px, py, 5, 3.4, 0, 0, TAU);
         c.fill();
         c.stroke();
       });
 
-      // body: haunches, then shoulders
+      // body: haunches, then shoulders (standing up, the body is seen shorter and rounder)
       c.fillStyle = coat.body;
       c.beginPath();
-      c.ellipse(-7, 0, 21, 15, 0, 0, TAU);
+      c.ellipse(upright || washing ? -4 : -7, 0, upright ? 15 : washing ? 17 : 21, upright ? 16 : washing ? 16 : 15, 0, 0, TAU);
       c.fill();
       c.stroke();
-      c.beginPath();
-      c.ellipse(9, 0, 16, 12, 0, 0, TAU);
-      c.fill();
+      if (!upright) {
+        c.beginPath();
+        c.ellipse(washing ? 6 : 9, 0, washing ? 13 : 16, 12, 0, 0, TAU);
+        c.fill();
+      }
 
-      // head: nods while eating, stretches towards the spout while drinking, wiggles while sniffing
+      // head: nods while eating, stretches while drinking, wiggles while sniffing, scrubs while grooming
       let nod = 0;
       let sway = 0;
-      if (mouse.state === 'eat') nod = Math.sin(mouse.bob * 15) * 1.8;
-      if (mouse.state === 'drink') nod = 3 + Math.sin(mouse.bob * 11) * 0.9;
-      if (mouse.state === 'sniff') sway = Math.sin(mouse.bob * 17) * 0.16;
+      let headScale = 1;
+      if (state === 'eat') nod = Math.sin(mouse.bob * 15) * 1.8;
+      if (state === 'drink') nod = 3 + Math.sin(mouse.bob * 11) * 0.9;
+      if (state === 'sniff' || state === 'inspect') sway = Math.sin(mouse.bob * 17) * 0.16;
+      if (washing) { nod = -6 + Math.sin(mouse.bob * 20) * 1.6; sway = Math.sin(mouse.bob * 10) * 0.2; }
+      if (upright) { nod = -12; headScale = 1.22; sway = Math.sin(mouse.bob * 5) * 0.25; }
+      if (frozen) headScale = 1.08;
       c.save();
       c.translate(20 + nod, 0);
       c.rotate(sway);
+      c.scale(headScale, headScale);
       c.fillStyle = coat.ear;
       [-9.5, 9.5].forEach((side) => {
         c.beginPath();
-        c.arc(-2, side, 6.6, 0, TAU);
+        c.arc(-2, side, frozen ? 7.6 : 6.6, 0, TAU);
         c.fill();
         c.stroke();
       });
@@ -601,47 +948,76 @@
       c.fill();
       c.stroke();
       c.fillStyle = coat.eye;
-      [-4.6, 4.6].forEach((side) => { c.beginPath(); c.arc(5, side, 1.7, 0, TAU); c.fill(); });
+      [-4.6, 4.6].forEach((side) => { c.beginPath(); c.arc(5, side, frozen ? 2.3 : 1.7, 0, TAU); c.fill(); });
       c.fillStyle = coat.ear;
       c.beginPath();
       c.arc(16.5, 0, 2.6, 0, TAU);
       c.fill();
       c.stroke();
+      if (washing || upright) {                          // front paws up by the muzzle
+        const scrub = washing ? Math.sin(mouse.bob * 20) * 2.2 : 0;
+        c.fillStyle = coat.tail;
+        [-6.5, 6.5].forEach((side) => {
+          c.beginPath();
+          c.ellipse(12 + scrub * (side > 0 ? 1 : -1), side, 4.4, 3, 0, 0, TAU);
+          c.fill();
+          c.stroke();
+        });
+      }
       c.restore();
       c.restore();
     }
 
     /** Small pictogram above an animal: what it is doing, readable without text. */
     drawBadge(c, mouse) {
-      if (!['eat', 'drink', 'rest'].includes(mouse.state)) return;
+      const glyphs = { eat: 'pellet', drink: 'drop', rest: 'z', freeze: '!', groom: 'spark', run: 'dash', inspect: '?' };
+      const glyph = glyphs[mouse.state];
+      if (!glyph) return;
       const s = this.size;
       const x = mouse.x + 20 * s;
       const y = mouse.y - 30 * s + Math.sin(mouse.bob * 3) * 2;
-      c.fillStyle = '#ffffff';
+      c.fillStyle = glyph === '!' ? '#ff5436' : '#ffffff';
       c.strokeStyle = CONFIG.ink;
       c.lineWidth = 2.4;
       c.beginPath();
       c.arc(x, y, 12 * s, 0, TAU);
       c.fill();
       c.stroke();
-      if (mouse.state === 'eat') {
+      if (glyph === 'pellet') {
         c.fillStyle = '#8a5a2b';
         c.beginPath();
         c.arc(x, y, 5.4 * s, 0, TAU);
         c.fill();
-      } else if (mouse.state === 'drink') {
+      } else if (glyph === 'drop') {
         c.fillStyle = '#3d8fe6';
         c.beginPath();
         c.moveTo(x, y - 7 * s);
         c.quadraticCurveTo(x + 7 * s, y + 1 * s, x, y + 6 * s);
         c.quadraticCurveTo(x - 7 * s, y + 1 * s, x, y - 7 * s);
         c.fill();
+      } else if (glyph === 'spark') {
+        c.strokeStyle = '#12a58c';
+        c.lineWidth = 2.6;
+        c.beginPath();
+        for (let i = 0; i < 4; i += 1) {
+          const angle = (i / 4) * Math.PI + mouse.bob * 2;
+          c.moveTo(x - Math.cos(angle) * 6 * s, y - Math.sin(angle) * 6 * s);
+          c.lineTo(x + Math.cos(angle) * 6 * s, y + Math.sin(angle) * 6 * s);
+        }
+        c.stroke();
+      } else if (glyph === 'dash') {
+        c.strokeStyle = '#ff5436';
+        c.lineWidth = 2.8;
+        c.lineCap = 'round';
+        c.beginPath();
+        [-4, 0, 4].forEach((dy) => { c.moveTo(x - 6 * s, y + dy * s); c.lineTo(x + 5 * s, y + dy * s); });
+        c.stroke();
       } else {
-        c.fillStyle = CONFIG.ink;
-        c.font = `700 ${12 * s}px "JetBrains Mono", ui-monospace, monospace`;
+        c.fillStyle = glyph === '!' ? '#ffffff' : CONFIG.ink;
+        c.font = `700 ${13 * s}px "JetBrains Mono", ui-monospace, monospace`;
         c.textAlign = 'center';
         c.textBaseline = 'middle';
-        c.fillText('z', x, y);
+        c.fillText(glyph, x, y + 0.5);
       }
     }
 
@@ -666,15 +1042,52 @@
 
     draw() {
       const c = this.context;
+      const { arena: a, nest: n } = CONFIG;
       c.setTransform(this.scale, 0, 0, this.scale, 0, 0);
       c.clearRect(0, 0, CONFIG.width, CONFIG.height);
       this.drawEnclosure(c);
+      this.drawThings(c);
       this.mice.forEach((mouse) => this.drawTrail(c, mouse));
       // animals lower on the screen are drawn last, so that they pass in front
       this.mice.slice().sort((p, q) => p.y - q.y).forEach((mouse) => this.drawMouse(c, mouse));
-      this.mice.forEach((mouse) => { this.drawBadge(c, mouse); this.drawSniff(c, mouse); });
+      this.drawBall(c);
+
+      // hiding animals are inside the nest: its roof covers them
+      if (this.mice.some((mouse) => mouse.state === 'hide')) {
+        c.globalAlpha = 0.82;
+        c.fillStyle = '#c8b8ff';
+        c.beginPath();
+        c.arc(n.x, n.y, n.r - 2, 0, TAU);
+        c.fill();
+        c.globalAlpha = 1;
+        c.fillStyle = CONFIG.ink;
+        [[-14, -4], [10, 6], [-2, 18]].forEach(([dx, dy]) => {   // eyes shining in the dark of the nest
+          c.beginPath();
+          c.arc(n.x + dx - 4, n.y + dy, 2.2, 0, TAU);
+          c.arc(n.x + dx + 4, n.y + dy, 2.2, 0, TAU);
+          c.fill();
+        });
+      }
+      // lights off: a veil of night over the floor
+      if (this.dark) {
+        c.fillStyle = 'rgba(21,16,46,0.5)';
+        this.roundRect(c, a.x, a.y, a.w, a.h, a.r);
+        c.fill();
+      }
+      // a clap: rings spreading from the middle
+      this.rings.forEach((ring) => {
+        c.globalAlpha = 1 - ring.age / 0.9;
+        c.strokeStyle = '#ff5436';
+        c.lineWidth = 6;
+        c.beginPath();
+        c.arc(a.x + a.w / 2, a.y + a.h / 2, 30 + ring.age * 420, 0, TAU);
+        c.stroke();
+      });
+      c.globalAlpha = 1;
+      this.mice.forEach((mouse) => { if (mouse.state !== 'hide') { this.drawBadge(c, mouse); this.drawSniff(c, mouse); } });
     }
   }
 
+  BehaviorScene.ETHOGRAM = CONFIG.ethogram;
   window.BehaviorScene = BehaviorScene;
 }());

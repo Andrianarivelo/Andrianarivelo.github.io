@@ -23,7 +23,7 @@ Open http://localhost:8000/. Any static file server works.
 | `js/sequence.js` | Plays the pre-rendered 3D turntables on a canvas. |
 | `js/molecule-viewer.js`, `js/molecules-data.js` | The Molecules panel: six molecules to turn by hand. The texts are in `index.html` (one `<li data-molecule>` each); the 3D data file is generated from PubChem records and must not be edited by hand. |
 | `js/neuron-scene.js` | The Circuits panel: a turning neuron with blinking synapses that zooms out to a small network. Parameters at the top. |
-| `js/behavior-scene.js` | The Behavior panel: an enclosure seen from above with mice that explore, sniff, follow, eat, drink and rest. Parameters at the top. |
+| `js/behavior-scene.js` | The Behavior panel: a game in an enclosure seen from above. Tools (treat, ball, wheel, new thing, clap, lights) make the mice react; the player ticks a list of 13 behaviours. Parameters at the top. |
 | `js/portrait.js` | The portrait rebuilt out of marbles (pointer physics, photo lens, three renderings). |
 | `js/visit.js` | Animations of the "Come visit us" chapters: Paris map, neighbourhood plan, facade, garden. |
 | `css/visit.css` | Styles of those chapters, of their drawings and of the portrait. |

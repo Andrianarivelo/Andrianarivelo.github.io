@@ -16,8 +16,8 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/main.css?v=9">
-  <link rel="stylesheet" href="./css/visit.css?v=9">
+  <link rel="stylesheet" href="./css/main.css?v=10">
+  <link rel="stylesheet" href="./css/visit.css?v=10">
   <!-- flag JavaScript support before first paint (the page is fully readable without it) -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
@@ -252,16 +252,24 @@
         <article class="panel">
           <div class="panel__prop panel__prop--mouse arena" data-arena>
             <img src="./assets/img/mouse.webp" width="1200" height="900" alt="A glazed toy mouse figurine" loading="lazy">
-            <canvas class="arena__canvas" data-live-canvas role="img" aria-label="Animation of an enclosure seen from above. One white mouse explores alone, then black and white mice and one red mouse join it. They walk up to each other and sniff, follow one another, eat at a feeder, drink at a bottle and rest in a nest."></canvas>
-            <p class="arena__legend mono" aria-hidden="true">
-              <span data-state="explore">explore</span><span data-state="sniff">sniff</span><span data-state="follow">follow</span><span data-state="eat">eat</span><span data-state="drink">drink</span><span data-state="rest">rest</span>
-            </p>
+            <canvas class="arena__canvas" data-live-canvas role="img" aria-label="A small game. An enclosure seen from above: one white mouse explores alone, then black and white mice and one red mouse join it. They sniff each other, follow, eat, drink, groom, rear up and rest. The buttons below put a treat, a ball, a wheel or an unknown object in the enclosure, make a sudden noise or switch the light, and the animals react. The goal is to observe all thirteen behaviours of the list."></canvas>
+            <div class="arena__tools" role="toolbar" aria-label="Things to do in the enclosure">
+              <button type="button" class="arena__tool is-on" data-tool="treat" aria-pressed="true"><i class="t-treat"></i>treat</button>
+              <button type="button" class="arena__tool" data-tool="ball" aria-pressed="false"><i class="t-ball"></i>ball</button>
+              <button type="button" class="arena__tool" data-tool="wheel" aria-pressed="false"><i class="t-wheel"></i>wheel</button>
+              <button type="button" class="arena__tool" data-tool="thing" aria-pressed="false"><i class="t-thing"></i>new thing</button>
+              <button type="button" class="arena__tool arena__tool--now" data-action="clap">clap!</button>
+              <button type="button" class="arena__tool arena__tool--now" data-action="light">lights off</button>
+            </div>
+            <p class="arena__score mono" aria-live="polite"><strong data-ethogram-count>0</strong> / 13 behaviours seen <span data-ethogram-time></span></p>
+            <p class="arena__ethogram mono" aria-hidden="true"><span data-state="explore">explore</span><span data-state="sniff">sniff</span><span data-state="follow">follow</span><span data-state="eat">eat</span><span data-state="drink">drink</span><span data-state="groom">groom</span><span data-state="rear">rear</span><span data-state="rest">rest</span><span data-state="inspect">inspect</span><span data-state="play">play</span><span data-state="run">run</span><span data-state="freeze">freeze</span><span data-state="hide">hide</span></p>
+            <p class="arena__done" data-ethogram-done hidden><strong>Full ethogram.</strong> <span data-ethogram-result></span> <button type="button" class="arena__again" data-action="again">watch again</button></p>
           </div>
           <div class="panel__body">
             <p class="panel__num mono">scale 3</p>
             <h3 class="panel__title">Behavior</h3>
             <p>Measured, not guessed. Machine vision turns hours of video into numbers, animal by animal, because group averages hide the very individuals who matter most.</p>
-            <p class="panel__hint mono">Click the enclosure to drop a treat.</p>
+            <p class="panel__hint mono">A game: be the observer and tick all 13 behaviours. Some come by themselves. For the others, pick a tool and click in the enclosure, clap, or switch the light.</p>
             <p class="panel__link"><a href="#tools" data-cursor="see">The tools I build for this</a></p>
             <ul class="tags mono"><li>individual differences</li><li>machine vision</li><li>quantitative behavior</li></ul>
           </div>
@@ -822,14 +830,14 @@
   <script src="./js/vendor/SplitText.min.js"></script>
   <script src="./js/vendor/DrawSVGPlugin.min.js"></script>
   <script src="./js/vendor/lenis.min.js"></script>
-  <script src="./js/sequence.js?v=9"></script>
-  <script src="./js/molecules-data.js?v=9"></script>
-  <script src="./js/molecule-viewer.js?v=9"></script>
-  <script src="./js/toy-model.js?v=9"></script>
-  <script src="./js/portrait.js?v=9"></script>
-  <script src="./js/behavior-scene.js?v=9"></script>
-  <script src="./js/neuron-scene.js?v=9"></script>
-  <script src="./js/visit.js?v=9"></script>
-  <script src="./js/main.js?v=9"></script>
+  <script src="./js/sequence.js?v=10"></script>
+  <script src="./js/molecules-data.js?v=10"></script>
+  <script src="./js/molecule-viewer.js?v=10"></script>
+  <script src="./js/toy-model.js?v=10"></script>
+  <script src="./js/portrait.js?v=10"></script>
+  <script src="./js/behavior-scene.js?v=10"></script>
+  <script src="./js/neuron-scene.js?v=10"></script>
+  <script src="./js/visit.js?v=10"></script>
+  <script src="./js/main.js?v=10"></script>
 </body>
 </html>
