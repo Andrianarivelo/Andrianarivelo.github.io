@@ -170,6 +170,10 @@
   initFilters();
   const sequences = initSequences();
   const toy = initToyModel();
+  // the "to know more" explorer: beads to pick, one card at a time (js/factors.js). It works without animation too.
+  const factorsSection = $('#factors');
+  const factors = factorsSection && window.FactorExplorer ? new window.FactorExplorer(factorsSection) : null;
+  window.__factors = factors;   // used by the tests in tools/
 
   if (staticMode) {
     // plain document: show one frame of each sequence, keep the index usable, and stop here
@@ -193,6 +197,7 @@
   const { ScrollTrigger, SplitText, DrawSVGPlugin } = window;
   gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin);
   root.classList.add('motion');
+  if (factors) factors.animate = true;
 
   // ---- smooth scrolling (Lenis) kept in sync with ScrollTrigger -----------------
   let lenis = null;
@@ -339,7 +344,8 @@
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && indexOpen) { toggleIndex(false); indexButton.focus(); } });
 
   // ---- in-page links (bar, index, panels) go through the smooth scroller --------------------------
-  $$('a[href^="#"]').forEach((link) => link.addEventListener('click', (event) => {
+  // (the beads of the "to know more" explorer are links too, but they pick a card instead of travelling)
+  $$('a[href^="#"]:not([data-factor])').forEach((link) => link.addEventListener('click', (event) => {
     const target = link.getAttribute('href');
     if (target.length < 2 || !$(target)) return;
     event.preventDefault();
@@ -613,6 +619,20 @@
     ScrollTrigger.create({ trigger: '.board', start: 'top 70%', once: true, onEnter: () => toy.drop(CONFIG.toy.autoDrop) });
   }
 
+  // ---- 02 (to know more): the threads drop from the rod, then sway gently while they are on screen -------------
+  function sceneFactors() {
+    const section = $('.factors');
+    if (!section) return;
+    reveals(section);
+    const threads = $$('.family', section);
+    const once = { trigger: $('.factors__tree', section), start: 'top 80%', once: true };
+    gsap.from(threads, { y: -46, autoAlpha: 0, duration: 0.9, ease: 'bounce.out', stagger: 0.12, scrollTrigger: once });
+    gsap.from($$('.bead', section), { scale: 0.5, autoAlpha: 0, duration: 0.45, ease: 'back.out(2)', stagger: 0.035, delay: 0.3, scrollTrigger: once });
+    // a hanging mobile is never quite still (transforms only: the layout does not move)
+    const sway = threads.map((thread, index) => gsap.fromTo(thread, { rotation: -0.8 }, { rotation: 0.8, duration: 2.7 + index * 0.45, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true }));
+    ScrollTrigger.create({ trigger: section, start: 'top bottom', end: 'bottom top', onToggle: (self) => sway.forEach((tween) => (self.isActive ? tween.play() : tween.pause())) });
+  }
+
   // ---- 03 scales: horizontal journey on desktop, simple stack on mobile ------------------------------------------
   function sceneScales(isDesktop) {
     const section = $('.scales');
@@ -740,6 +760,7 @@
       top: () => sceneHero(isDesktop),
       question: () => sceneFilm(isDesktop),
       model: () => sceneModel(),
+      factors: () => sceneFactors(),
       approach: () => sceneScales(isDesktop),
       path: () => scenePath(),
       papers: () => sceneLists(),

@@ -24,6 +24,25 @@ Every entry links to its DOI. The site shows no citation count, h-index, funding
 - The risk landscape with marbles is an illustration in the spirit of Waddington's landscape metaphor. It is a picture, not a model fitted to data.
 - The interactive board is a Galton board: the bin of a marble follows a binomial law B(10, p). The "expected" share is the exact binomial tail probability. It contains no data and predicts nothing about anyone. Marbles can be placed by hand; one released below the top peg receives fewer than ten pushes, so it is ringed and excluded from the percentage, which keeps the comparison with the binomial value exact.
 
+## "To know more": the factors
+
+The tree (four families, fourteen factors) is the author's own classification. Each card rests on one reference, found on PubMed and matched by DOI on Crossref on 2026-11-30. Every figure on a card was read in the abstract of its reference. The figures concern different disorders and use different units (heritability, odds ratio, relative risk, age): they are examples and are never compared with one another. Cards whose reference is a narrative review carry no figure. In tree order:
+
+- First card: Sullivan PF, Kendler KS, Neale MC (2003). *Arch Gen Psychiatry* 60:1187-1192. https://doi.org/10.1001/archpsyc.60.12.1187
+- Second card: Marshall CR et al. (2017). *Nat Genet* 49:27-35. https://doi.org/10.1038/ng.3725
+- Third card: Cantor-Graae E, Selten JP (2005). *Am J Psychiatry* 162:12-24. https://doi.org/10.1176/appi.ajp.162.1.12
+- Fourth card: Ridley M, Rao G, Schilbach F, Patel V (2020). *Science* 370:eaay0214. https://doi.org/10.1126/science.aay0214
+- Fifth card: Newbury JB et al. (2019). *JAMA Psychiatry* 76:614-623. https://doi.org/10.1001/jamapsychiatry.2019.0056
+- Sixth card: Kendler KS, Karkowski LM, Prescott CA (1999). *Am J Psychiatry* 156:837-841. https://doi.org/10.1176/ajp.156.6.837
+- Seventh card: Varese F et al. (2012). *Schizophr Bull* 38:661-671. https://doi.org/10.1093/schbul/sbs050
+- Eighth card: Brown AS, Derkits EJ (2010). *Am J Psychiatry* 167:261-280. https://doi.org/10.1176/appi.ajp.2009.09030361
+- Ninth card: Solmi M et al. (2022). *Mol Psychiatry* 27:281-295. https://doi.org/10.1038/s41380-021-01161-7
+- Tenth card: Alexopoulos GS (2005). *Lancet* 365:1961-1970. https://doi.org/10.1016/S0140-6736(05)66665-2
+- Eleventh card: Lassale C et al. (2019). *Mol Psychiatry* 24:965-986. https://doi.org/10.1038/s41380-018-0237-8
+- Twelfth card: Baglioni C et al. (2011). *J Affect Disord* 135:10-19. https://doi.org/10.1016/j.jad.2011.01.011
+- Thirteenth card: Schuch FB et al. (2018). *Am J Psychiatry* 175:631-648. https://doi.org/10.1176/appi.ajp.2018.17111194
+- Fourteenth card: Marconi A et al. (2016). *Schizophr Bull* 42:1262-1269. https://doi.org/10.1093/schbul/sbw003
+
 ## Molecule gallery
 
 - Structures: 3D conformer records from PubChem (National Library of Medicine, https://pubchem.ncbi.nlm.nih.gov), downloaded once and stored in `js/molecules-data.js`; the page requests nothing from PubChem. Each record was checked against its molecular formula by counting atoms: dopamine CID 681 (C8H11NO2), serotonin CID 5202 (C10H12N2O), ethanol CID 702 (C2H6O), cocaine CID 446220 (C17H21NO4), MDMA CID 1615 (C11H15NO2), mephedrone CID 45266826 (C11H15NO). Mephedrone stands for the cathinone family.
