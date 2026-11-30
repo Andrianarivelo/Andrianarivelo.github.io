@@ -16,7 +16,7 @@ Open http://localhost:8000/. Any static file server works.
 
 | File | Role |
 | --- | --- |
-| `index.html` | All the content: hero, the question, toy model, three scales, path, papers, tools, about, come visit, contact. Edit text and publications here. |
+| `index.html` | All the content: hero, the question, toy model, where I look (three axes), path, papers, tools, about, come visit, contact. Edit text and publications here. |
 | `css/main.css` | Styles. Design tokens (colours, type, spacing) are at the top. |
 | `js/main.js` | Animations (GSAP, ScrollTrigger, SplitText, Lenis). Every tunable value is in the `CONFIG` object at the top. |
 | `js/toy-model.js` | The interactive liability-threshold toy (a Galton board): batch drop, and marbles that can be taken, dragged and dropped. Model parameters at the top. |

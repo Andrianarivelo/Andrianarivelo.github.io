@@ -357,7 +357,7 @@
     $('[data-portrait-wrap]').classList.add('is-live');
   }
 
-  // ---- living scenes of the "three scales" chapter: they run only while they are on screen ---------------
+  // ---- living scenes of the "where I look" chapter (three axes: molecules, circuits, behavior): they run only while they are on screen ---------------
   /**
    * Draw a scene while its element is on screen (works in the horizontal track too) and
    * start its story only once the visitor can really see it (60 % visible), so that the
