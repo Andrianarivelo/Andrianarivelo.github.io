@@ -363,7 +363,7 @@
     $('[data-portrait-wrap]').classList.add('is-live');
   }
 
-  // ---- living scenes of the "where I look" chapter (three axes: molecules, circuits, behavior): they run only while they are on screen ---------------
+  // ---- living scenes of the "where I look" chapter (molecules, circuits, behavior, computation): they run only while they are on screen ---------------
   /**
    * Draw a scene while its element is on screen (works in the horizontal track too) and
    * start its story only once the visitor can really see it (60 % visible), so that the
@@ -378,6 +378,14 @@
       if (entry.intersectionRatio >= 0.6) scene.begin();
     }, { threshold: [0, 0.12, 0.6, 1] }).observe(element);
   };
+  // the fourth panel, "Computation": the scene builds its own step buttons and options (js/compute-scene.js)
+  const computeElement = $('[data-compute]');
+  if (computeElement && window.ComputeScene) {
+    computeElement.classList.add('is-live');
+    const compute = new window.ComputeScene(computeElement);
+    runWhileVisible(computeElement, compute);
+    window.__compute = compute;   // used by the tests in tools/
+  }
   const arenaElement = $('[data-arena]');
   if (arenaElement && window.BehaviorScene) {
     arenaElement.classList.add('is-live');

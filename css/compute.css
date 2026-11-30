@@ -1,0 +1,57 @@
+/* ==========================================================================
+   compute.css - the "Computation" panel of chapter 03 (js/compute-scene.js)
+
+   Without JavaScript or with reduced motion: a still picture and the four
+   texts, one under the other. With the living scene (class "is-live", set by
+   js/main.js): step buttons, the stage, one row of options, one text at a time.
+   ========================================================================== */
+
+/* ---------- plain version --------------------------------------------------- */
+.compute { display: grid; gap: 0.55rem; justify-items: center; width: min(100%, 40rem); filter: none; }
+.compute img { width: 100%; height: auto; border-radius: 1rem; }
+.compute__tabs, .compute__canvas, .compute__opts { display: none; }
+.compute__list { display: grid; gap: 0.5rem; width: 100%; font-size: 0.9em; line-height: 1.35; }
+.compute__step strong { font-weight: 760; }
+/* a long word in the very large title face: one size down */
+.panel__title--long { font-size: clamp(2.5rem, 6.3vw, 6.6rem); }
+
+/* ---------- living version -------------------------------------------------- */
+/* buttons + stage (5:4) + options + three lines of text must fit in one window:
+   height = 0.8 x width + about 10.5rem, to keep under 92vh minus the top bar: hence 115vh - 20rem */
+.compute.is-live { width: min(100%, 40rem, max(18.5rem, 115vh - 20rem)); width: min(100%, 40rem, max(18.5rem, 115svh - 20rem)); }
+.compute.is-live img { display: none; }
+.compute.is-live .compute__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; }
+.compute__tab { padding: 0.42rem 0.85rem; border: 1.5px solid currentColor; border-radius: 99px; font-weight: 650; font-size: 0.9rem; line-height: 1; transition: background-color 0.25s, color 0.25s; }
+.compute__tab.is-on, .compute__tab:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+/* the stage is dark: on the jade page, jade marbles (resilient) would vanish */
+.compute.is-live .compute__canvas { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; border-radius: 1rem; background: var(--ink); box-shadow: 0 1.4rem 2rem rgba(21, 16, 46, 0.26); touch-action: pan-y; }
+.compute__canvas.is-over { cursor: pointer; }
+.compute.is-live .compute__opts { display: block; width: 100%; min-height: 2.3rem; }
+.compute__opts p { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.35rem; min-height: 2.3rem; text-transform: none; font-size: 0.76rem; }
+.compute__opts p[hidden] { display: none; }
+.compute__opts span { opacity: 0.8; }
+.compute__key { margin-right: 0.5rem; }
+/* number of groups: the bar at the bottom of each button is as tall as the groups are well separated (--s, 0 to 1) */
+.compute__k { position: relative; display: inline-flex; align-items: flex-start; justify-content: center; width: 2rem; height: 2.3rem; padding: 0.24rem 0 0; border: 1.5px solid currentColor; border-radius: 0.5rem; overflow: hidden; font-family: var(--f-body); font-weight: 700; font-size: 0.84rem; line-height: 1; text-align: center; vertical-align: top; transition: background-color 0.2s, color 0.2s; }
+.compute__k i { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(var(--s, 0) * 0.95rem); background: currentColor; opacity: 0.45; }
+.compute__k.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.compute__k.is-on i { background: var(--sun); opacity: 1; }
+.compute__act { padding: 0.36rem 0.75rem; border: 1.5px solid currentColor; border-radius: 99px; font-family: var(--f-body); font-weight: 650; font-size: 0.8rem; line-height: 1; transition: background-color 0.2s, color 0.2s; }
+.compute__act:hover, .compute__act.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+/* one text at a time, in a block that keeps its height so that nothing jumps between steps */
+.compute.is-live .compute__list { display: block; min-height: 4.05em; text-align: center; }
+.compute.is-live .compute__step { display: none; }
+.compute.is-live .compute__step.is-current { display: block; }
+
+/* ---------- small screens ----------------------------------------------------- */
+@media (max-width: 900px) {
+  .compute, .compute.is-live { width: min(100%, 30rem); }
+  .compute.is-live .compute__list { min-height: 5.4em; }
+}
+
+/* ---------- wide but low windows: tighter, so that the scene still fits under the top bar --- */
+@media (min-width: 901px) and (max-height: 600px) {
+  .compute.is-live { gap: 0.3rem; }
+  .compute__tab { padding: 0.3rem 0.7rem; font-size: 0.8rem; }
+  .compute.is-live .compute__list { font-size: 0.78em; min-height: 0; }
+}

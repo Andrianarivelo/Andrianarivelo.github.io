@@ -16,7 +16,7 @@ Open http://localhost:8000/. Any static file server works.
 
 | File | Role |
 | --- | --- |
-| `index.html` | All the content: hero, the question, toy model, where I look (three axes), path, papers, tools, about, come visit, contact. Edit text and publications here. |
+| `index.html` | All the content: hero, the question, toy model, where I look (three scales and computation), path, papers, tools, about, come visit, contact. Edit text and publications here. |
 | `css/main.css` | Styles. Design tokens (colours, type, spacing) are at the top. |
 | `js/main.js` | Animations (GSAP, ScrollTrigger, SplitText, Lenis). Every tunable value is in the `CONFIG` object at the top. |
 | `js/factors.js` | The "vulnerability factors" explorer: a mobile of four threads; every node (root, families, factors) has a card and a drawing. The text of the cards is in `index.html`. |
@@ -28,6 +28,7 @@ Open http://localhost:8000/. Any static file server works.
 | `js/molecule-viewer.js`, `js/molecules-data.js` | The Molecules panel: six molecules to turn by hand. The texts are in `index.html` (one `<li data-molecule>` each); the 3D data file is generated from PubChem records and must not be edited by hand. |
 | `js/neuron-scene.js` | The Circuits panel in three levels: a mouse brain (mPFC, NAc, VTA), a circuit of seven neurons of four shapes, and a close-up of one cell. Click a neuron to zoom on it and fire it; + and - step through the levels; a strip shows a simulated recording (membrane potential, calcium). Parameters at the top. |
 | `js/behavior-scene.js` | The Behavior panel: a game in an enclosure seen from above. Tools (treat, ball, wheel, new thing, clap, lights, one more animal in or out) make the mice react; the player ticks a list of 13 behaviours. Parameters at the top. |
+| `js/compute-scene.js`, `css/compute.css` | The Computation panel: one simulated cohort of sixty individuals (fixed seed, no real data) in four steps: a table of measures, correlations across scales, a map with k-means, a small neural network trained in the browser. Every parameter (cohort, algorithms, colours, timings) is in `CONFIG` at the top; the texts of the steps are in `index.html` (one `<li data-compute-step>` each). The still image `assets/img/compute.webp` is made from the scene itself. |
 | `js/portrait.js` | The portrait as a toy: a jigsaw to assemble first (drag, click or tap; it finishes itself when nobody plays), then marbles pushed by the pointer, with a photo lens and eight looks reached by clicking (marbles, three pop art palettes, two op art palettes with a bulge under the pointer, halftone, photo). Parameters and palettes at the top. |
 | `js/visit.js` | Animations of the "Come visit us" chapters: Paris map, neighbourhood plan, facade, garden. |
 | `css/factors.css` | Styles of the "vulnerability factors" explorer. |

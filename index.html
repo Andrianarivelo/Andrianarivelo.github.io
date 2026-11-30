@@ -16,10 +16,11 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/main.css?v=26">
-  <link rel="stylesheet" href="./css/visit.css?v=26">
-  <link rel="stylesheet" href="./css/guide.css?v=26">
-  <link rel="stylesheet" href="./css/factors.css?v=26">
+  <link rel="stylesheet" href="./css/main.css?v=27">
+  <link rel="stylesheet" href="./css/visit.css?v=27">
+  <link rel="stylesheet" href="./css/guide.css?v=27">
+  <link rel="stylesheet" href="./css/factors.css?v=27">
+  <link rel="stylesheet" href="./css/compute.css?v=27">
   <!-- flag JavaScript support before first paint (the page is fully readable without it) -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
@@ -425,7 +426,7 @@
       </div>
     </section>
     <!-- factors:end -->
-    <!-- ====================== 03 WHERE I LOOK: THREE AXES (horizontal scroll) ====================== -->
+    <!-- ====================== 03 WHERE I LOOK: THREE SCALES AND COMPUTATION (horizontal scroll) ====================== -->
     <section class="scales chapter" id="approach" data-bg="#12a58c" data-fg="#15102e" data-label="03 / where I look">
       <div class="scales__pin">
       <div class="scales__track">
@@ -433,7 +434,7 @@
         <article class="panel panel--intro">
           <p class="kicker mono">03 / where I look</p>
           <h2 class="display">Where I look, what I model.</h2>
-          <p class="panel__lede">Three axes of investigation: molecules, circuits, behavior. I work with animal models of addiction and schizophrenia, and at each scale I look for what separates vulnerable from resilient individuals.</p>
+          <p class="panel__lede">Three scales of investigation: molecules, circuits, behavior. And computation, to link them. I work with animal models of addiction and schizophrenia, and at each scale I look for what separates vulnerable from resilient individuals.</p>
           <p class="panel__go mono" aria-hidden="true">keep scrolling <i></i></p>
         </article>
 
@@ -550,6 +551,48 @@
             <ul class="tags mono"><li>individual differences</li><li>machine vision</li><li>quantitative behavior</li></ul>
           </div>
         </article>
+
+        <!-- compute:start  The fourth panel. Its picture is drawn by js/compute-scene.js from a SIMULATED cohort
+             (fixed seed, no real data). The still image is made from the same seed by tools/build_compute_still.mjs. -->
+        <article class="panel">
+          <div class="panel__prop compute" data-compute>
+            <img src="./assets/img/compute.webp" width="1600" height="1280" alt="Four pictures of one simulated cohort of sixty individuals. A table of nine measures per individual. A ring where lines join measures that are correlated across scales. A map where individuals fall into three groups. A small neural network that places each individual between resilient and vulnerable." loading="lazy">
+            <div class="compute__tabs" role="tablist" aria-label="Steps of the analysis"></div>
+            <canvas class="compute__canvas" data-live-canvas role="img" aria-label="An animated analysis of a simulated cohort of sixty individuals, shown as sixty marbles, in four steps. Measure: a table with one column per individual and nine measures, three for molecules, three for circuits, three for behavior. Link: the nine measures on a ring, joined by a line when two measures of different scales are correlated. Group: a map where similar individuals are neighbours, on which the k-means algorithm looks for groups step by step. Predict: a small neural network learns to place each individual between resilient and vulnerable, with one lane for the individuals it trained on and one for those it never saw. Pointing at a marble follows that individual in every step."></canvas>
+            <div class="compute__opts mono">
+              <p data-compute-opt="0">point at a marble (or tap it) to follow one individual</p>
+              <p data-compute-opt="1" hidden>point at a measure (or tap it) to read its correlations</p>
+              <p data-compute-opt="2" hidden>
+                <span>groups</span>
+                <button type="button" class="compute__k" data-compute-k="2" aria-pressed="false">2<i></i></button>
+                <button type="button" class="compute__k" data-compute-k="3" aria-pressed="true">3<i></i></button>
+                <button type="button" class="compute__k" data-compute-k="4" aria-pressed="false">4<i></i></button>
+                <button type="button" class="compute__k" data-compute-k="5" aria-pressed="false">5<i></i></button>
+                <span class="compute__key">bar: how well separated</span>
+                <button type="button" class="compute__act" data-compute-action="restart">new start</button>
+              </p>
+              <p data-compute-opt="3" hidden>
+                <button type="button" class="compute__act" data-compute-action="train">train again</button>
+                <button type="button" class="compute__act" data-compute-action="shuffle" aria-pressed="false">shuffle the outcomes</button>
+              </p>
+            </div>
+            <ol class="compute__list">
+              <li class="compute__step" data-compute-step="measure" data-label="1 measure"><strong>Measure.</strong> Sixty simulated individuals, one column each. Nine measures per individual, three at each scale: yellow is high, blue is low.</li>
+              <li class="compute__step" data-compute-step="link" data-label="2 link"><strong>Link.</strong> Which measures move together from one scale to the next? Each line is a correlation. It is a lead, not a mechanism: the proof takes an experiment.</li>
+              <li class="compute__step" data-compute-step="group" data-label="3 group"><strong>Group.</strong> Nine measures are folded into a map where neighbours resemble each other, then k-means proposes profiles. It always finds as many groups as it is asked for.</li>
+              <li class="compute__step" data-compute-step="predict" data-label="4 predict"><strong>Predict.</strong> A small neural network learns who turns out vulnerable. The upper lane ends up sorted even with shuffled outcomes: it was memorised. Only the lower lane, the individuals it never saw, can test it.</li>
+            </ol>
+          </div>
+          <div class="panel__body">
+            <p class="panel__num mono">across the scales</p>
+            <h3 class="panel__title panel__title--long">Computation</h3>
+            <p>The thread between the three. Algorithms turn video, recordings and molecular data into numbers, look for what moves together from one scale to the next, sort individuals into profiles, and test whether a profile foretells who is vulnerable.</p>
+            <p class="panel__hint mono">Play it: four steps on one simulated cohort. Nothing is drawn in advance: the correlations, the map, k-means and a small neural network all run in your browser.</p>
+            <p class="panel__link"><a href="#tools" data-cursor="see">The software behind it</a></p>
+            <ul class="tags mono"><li>machine learning</li><li>dimensionality reduction</li><li>clustering</li><li>prediction</li></ul>
+          </div>
+        </article>
+        <!-- compute:end -->
 
       </div>
       </div>
@@ -1277,19 +1320,20 @@
   <script src="./js/vendor/SplitText.min.js"></script>
   <script src="./js/vendor/DrawSVGPlugin.min.js"></script>
   <script src="./js/vendor/lenis.min.js"></script>
-  <script src="./js/sequence.js?v=26"></script>
-  <script src="./js/molecules-data.js?v=26"></script>
-  <script src="./js/molecule-viewer.js?v=26"></script>
-  <script src="./js/hero-data.js?v=26"></script>
-  <script src="./js/hero-scene.js?v=26"></script>
-  <script src="./js/toy-model.js?v=26"></script>
-  <script src="./js/factor-scenes.js?v=26"></script>
-  <script src="./js/factors.js?v=26"></script>
-  <script src="./js/portrait.js?v=26"></script>
-  <script src="./js/behavior-scene.js?v=26"></script>
-  <script src="./js/neuron-scene.js?v=26"></script>
-  <script src="./js/guide.js?v=26"></script>
-  <script src="./js/visit.js?v=26"></script>
-  <script src="./js/main.js?v=26"></script>
+  <script src="./js/sequence.js?v=27"></script>
+  <script src="./js/molecules-data.js?v=27"></script>
+  <script src="./js/molecule-viewer.js?v=27"></script>
+  <script src="./js/hero-data.js?v=27"></script>
+  <script src="./js/hero-scene.js?v=27"></script>
+  <script src="./js/toy-model.js?v=27"></script>
+  <script src="./js/factor-scenes.js?v=27"></script>
+  <script src="./js/factors.js?v=27"></script>
+  <script src="./js/portrait.js?v=27"></script>
+  <script src="./js/behavior-scene.js?v=27"></script>
+  <script src="./js/neuron-scene.js?v=27"></script>
+  <script src="./js/compute-scene.js?v=27"></script>
+  <script src="./js/guide.js?v=27"></script>
+  <script src="./js/visit.js?v=27"></script>
+  <script src="./js/main.js?v=27"></script>
 </body>
 </html>

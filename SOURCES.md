@@ -60,6 +60,17 @@ Factor cards, in tree order:
   - Mephedrone: Baumann MH, et al. (2012). *Neuropsychopharmacology* 37:1192-1203. https://doi.org/10.1038/npp.2011.304
 - Atom colours follow the usual convention (carbon dark, hydrogen light, oxygen red, nitrogen blue), drawn with the marble renders of the site.
 
+## Computation panel
+
+- The cohort is simulated in the browser from a fixed seed (`js/compute-scene.js`, `CONFIG` and `buildCohort`): sixty individuals, three profiles, two hidden traits, nine noisy measures named M1 to B3, and an outcome defined by a liability crossing a threshold (the model of Falconer cited above). It contains no real measurement and no result. The stage says "simulated data" at every step.
+- Everything shown is computed live from that cohort; nothing is drawn by hand. The implementations were compared with numpy and scikit-learn on the same cohort (correlations, principal axes, silhouettes and k-means inertia agree to rounding error), and the gradient of the network with finite differences.
+- The panel gives no accuracy figure for the prediction. Its last step makes one point of method: a model can sort the individuals it trained on even when the outcomes are shuffled, so only individuals it never saw can test it. That lane holds twenty individuals, so it is noisy: with shuffled outcomes it can look sorted by chance now and then.
+- Methods:
+  - Principal components: Pearson K (1901). *Philosophical Magazine* 2(11):559-572. https://doi.org/10.1080/14786440109462720
+  - k-means: Lloyd S (1982). *IEEE Transactions on Information Theory* 28:129-137. https://doi.org/10.1109/TIT.1982.1056489
+  - Silhouette: Rousseeuw PJ (1987). *Journal of Computational and Applied Mathematics* 20:53-65. https://doi.org/10.1016/0377-0427(87)90125-7
+  - Training by back-propagation: Rumelhart DE, Hinton GE, Williams RJ (1986). *Nature* 323:533-536. https://doi.org/10.1038/323533a0
+
 ## "Come visit us"
 
 - Address (4 avenue de l'Observatoire, 75006 Paris) and public transport (RER B Luxembourg or Port-Royal, bus 38, 82, 83): faculty page https://pharmacie.u-paris.fr/venir-a-la-faculte/ (read 2026-11-30).
