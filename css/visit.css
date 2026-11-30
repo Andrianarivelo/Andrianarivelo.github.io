@@ -193,13 +193,29 @@ html.motion .place__credit { position: absolute; left: 0; right: 0; top: 100%; m
 .portrait__look[hidden] { display: none; }
 
 /* ---------- 6b. LIVING SCENES OF THE "THREE SCALES" CHAPTER (canvas, with a still image as fallback) ---- */
-.arena__canvas, .arena__tools, .arena__score, .arena__ethogram, .arena__done, .panel__hint, .cellscene__canvas { display: none; }
-.cellscene.is-live { width: min(100%, 66vh, 66svh, 44rem); display: grid; gap: 0.3rem; justify-items: center; }
+.arena__canvas, .arena__tools, .arena__score, .arena__ethogram, .arena__done, .panel__hint, .cellscene__canvas, .cellscene__zoom, .cellscene__traces, .cellscene__modes { display: none; }
+/* scene (square) + recording strip + one line of text must fit in the window: hence the 56vh */
+.cellscene.is-live { width: min(100%, 53vh, 53svh, 44rem); display: grid; gap: 0.35rem; justify-items: center; }
+.cellscene__stage { position: relative; width: 100%; }
 .cellscene__bar { display: none; }
-.cellscene.is-live .cellscene__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem 1.1rem; text-transform: none; }
+.cellscene.is-live .cellscene__bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0.1rem 1.1rem; text-transform: none; font-size: 0.8rem; }
 .cellscene__bar b { display: inline-block; font-family: var(--f-display); font-size: 1.25rem; font-weight: 640; }
-.cellscene__zoom { padding: 0.4rem 0.85rem; border: 1.5px solid currentColor; border-radius: 99px; font-weight: 650; font-size: 0.86rem; line-height: 1; font-family: var(--f-body); }
-.cellscene__zoom:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.cellscene__bar strong { font-weight: 700; }
+.cellscene__bar i { display: inline-block; width: 0.62rem; height: 0.62rem; margin-right: 0.35rem; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--paper); vertical-align: -0.04rem; }
+/* zoom: two small round buttons in the corner of the scene, quiet until the pointer comes */
+.cellscene.is-live .cellscene__zoom { display: grid; gap: 0.3rem; position: absolute; right: 2%; bottom: 3%; }
+.cellscene__zoom button { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 1.5px solid var(--ink); border-radius: 50%; background: rgba(246, 239, 226, 0.7); color: var(--ink); font-family: var(--f-body); font-weight: 700; font-size: 1.05rem; line-height: 1; opacity: 0.66; transition: opacity 0.2s, background-color 0.2s, transform 0.15s; }
+.cellscene__zoom button:hover:not(:disabled), .cellscene__zoom button:focus-visible { opacity: 1; background: var(--paper); }
+.cellscene__zoom button:active:not(:disabled) { transform: scale(0.92); }
+.cellscene__zoom button:disabled { opacity: 0.22; cursor: default; }
+/* the recording: a choice of technique, then a dark screen under the scene */
+.cellscene.is-live .cellscene__modes { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.3rem; text-transform: none; font-size: 0.76rem; }
+.cellscene__modes span { opacity: 0.75; margin-right: 0.2rem; }
+.cellscene__modes button { padding: 0.3rem 0.7rem; border: 1.5px solid currentColor; border-radius: 99px; font-family: var(--f-body); font-weight: 650; font-size: 0.8rem; line-height: 1; transition: background-color 0.2s, color 0.2s; }
+.cellscene__modes button.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.cellscene.is-live .cellscene__traces { display: block; width: 100%; height: auto; aspect-ratio: 5 / 1; border-radius: 0.7rem; background: var(--ink); }
+@media (max-width: 900px) { .cellscene.is-live .cellscene__traces { aspect-ratio: 7 / 2; } }
+.cellscene__canvas.is-zoomable { cursor: zoom-in; }
 .cellscene__canvas.is-over { cursor: pointer; }
 .cellscene.is-live img { display: none; }
 .cellscene.is-live .cellscene__canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; cursor: grab; touch-action: pan-y;

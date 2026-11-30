@@ -438,18 +438,40 @@
   const neuronElement = $('[data-neuron]');
   if (neuronElement && window.NeuronScene) {
     neuronElement.classList.add('is-live');
-    const zoomButton = $('[data-neuron-zoom]', neuronElement);
+    // the line under the recording: level of the view, which neuron is recorded, how many spikes it has fired
+    const zoomIn = $('[data-neuron-zoom="in"]', neuronElement);
+    const zoomOut = $('[data-neuron-zoom="out"]', neuronElement);
     const firedText = $('[data-neuron-fired]', neuronElement);
+    const levelText = $('[data-neuron-level]', neuronElement);
+    const nameText = $('[data-neuron-name]', neuronElement);
+    const whereText = $('[data-neuron-where]', neuronElement);
+    const dot = $('[data-neuron-dot]', neuronElement);
+    const techniqueButtons = $$('[data-neuron-technique]', neuronElement);
+    let recorded = -1;
     const neuron = new window.NeuronScene(neuronElement, {
-      onState: ({ fired, wide }) => {
-        if (firedText.textContent !== String(fired)) {
-          firedText.textContent = String(fired);
-          gsap.fromTo(firedText, { scale: 1.9 }, { scale: 1, duration: 0.5, ease: 'back.out(3)' });
+      onState: ({ level, levelName, last, selected, name, where, colour, spikes, technique }) => {
+        techniqueButtons.forEach((button) => {
+          const on = button.dataset.neuronTechnique === technique;
+          button.classList.toggle('is-on', on);
+          button.setAttribute('aria-pressed', String(on));
+        });
+        if (firedText.textContent !== String(spikes)) {
+          firedText.textContent = String(spikes);
+          // the number jumps when the same neuron fires, not when another neuron is selected
+          if (selected === recorded) gsap.fromTo(firedText, { scale: 1.9 }, { scale: 1, duration: 0.5, ease: 'back.out(3)' });
         }
-        zoomButton.textContent = wide ? 'zoom in' : 'zoom out';
+        recorded = selected;
+        if (levelText.textContent !== levelName) levelText.textContent = levelName;
+        if (nameText.textContent !== name) nameText.textContent = name;
+        if (whereText.textContent !== `(${where})`) whereText.textContent = `(${where})`;
+        dot.style.backgroundColor = colour;
+        zoomIn.disabled = level >= last;
+        zoomOut.disabled = level <= 0;
       },
     });
-    zoomButton.addEventListener('click', () => neuron.toggleZoom());
+    zoomIn.addEventListener('click', () => neuron.zoomIn());
+    zoomOut.addEventListener('click', () => neuron.zoomOut());
+    techniqueButtons.forEach((button) => button.addEventListener('click', () => neuron.setTechnique(button.dataset.neuronTechnique)));
     runWhileVisible(neuronElement, neuron);
     window.__neuron = neuron;
   }

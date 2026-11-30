@@ -16,9 +16,9 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/main.css?v=22">
-  <link rel="stylesheet" href="./css/visit.css?v=22">
-  <link rel="stylesheet" href="./css/factors.css?v=22">
+  <link rel="stylesheet" href="./css/main.css?v=23">
+  <link rel="stylesheet" href="./css/visit.css?v=23">
+  <link rel="stylesheet" href="./css/factors.css?v=23">
   <!-- flag JavaScript support before first paint (the page is fully readable without it) -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
@@ -360,7 +360,6 @@
       </div>
     </section>
     <!-- factors:end -->
-
     <!-- ====================== 03 WHERE I LOOK: THREE AXES (horizontal scroll) ====================== -->
     <section class="scales chapter" id="approach" data-bg="#12a58c" data-fg="#15102e" data-label="03 / where I look">
       <div class="scales__pin">
@@ -430,17 +429,29 @@
         <article class="panel">
           <div class="panel__prop panel__prop--neuron cellscene" data-neuron>
             <img src="./assets/img/neuron.webp" width="1000" height="1000" alt="A cream-coloured medium spiny neuron with coral dendritic spines" loading="lazy">
-            <canvas class="cellscene__canvas" data-live-canvas role="img" aria-label="An interactive network of seven neurons. Clicking a neuron makes it fire: a wave of light runs along its dendrites and a signal travels to the neuron in the middle. Three signals in quick succession make the middle neuron fire in turn."></canvas>
+            <div class="cellscene__stage">
+              <canvas class="cellscene__canvas" data-live-canvas role="img" aria-label="An interactive picture in three levels. First a mouse brain seen from the side, with three regions: the medial prefrontal cortex, the nucleus accumbens and the ventral tegmental area. Then a circuit of seven neurons of four shapes: a spiny projection neuron in the middle, four pyramidal neurons, one dopamine neuron and one GABA interneuron, each sending an axon to the middle one. Then a close-up of one neuron. Clicking a neuron zooms on it and makes it fire."></canvas>
+              <div class="cellscene__zoom" role="group" aria-label="Zoom">
+                <button type="button" data-neuron-zoom="in" aria-label="Zoom in">+</button>
+                <button type="button" data-neuron-zoom="out" aria-label="Zoom out">−</button>
+              </div>
+            </div>
+            <div class="cellscene__modes mono" role="group" aria-label="Recording technique">
+              <span>record with</span>
+              <button type="button" class="is-on" data-neuron-technique="spikes" aria-pressed="true">electrode</button>
+              <button type="button" data-neuron-technique="calcium" aria-pressed="false">calcium imaging</button>
+            </div>
+            <canvas class="cellscene__traces" data-neuron-traces role="img" aria-label="A simulated recording of the selected neuron. With the electrode: its membrane potential, where each action potential is a sharp stroke, with one tick per spike under it. With calcium imaging: each spike adds a transient that rises fast and fades slowly."></canvas>
             <p class="cellscene__bar mono">
-              <button type="button" class="cellscene__zoom" data-neuron-zoom>zoom out</button>
-              <span aria-live="polite">spikes from the middle neuron: <b data-neuron-fired>0</b></span>
+              <span aria-live="polite"><span data-neuron-level>brain</span> · <i data-neuron-dot></i><strong data-neuron-name>spiny projection neuron</strong> <span data-neuron-where>(NAc)</span></span>
+              <span>spikes <b data-neuron-fired>0</b></span>
             </p>
           </div>
           <div class="panel__body">
             <p class="panel__num mono">scale 2</p>
             <h3 class="panel__title">Circuits</h3>
             <p>Neurons at work, in the living brain. I record and perturb their activity while animals move and learn, with electrophysiology, optogenetics and fiber photometry.</p>
-            <p class="panel__hint mono">Play it: click a neuron and it fires. Three inputs in quick succession and the one in the middle fires back. Drag to turn.</p>
+            <p class="panel__hint mono">Play it: click a region, then a neuron. It fires, and the strip records it (simulated) with an electrode or with calcium imaging. Drag to turn.</p>
             <p class="panel__link"><a href="https://doi.org/10.1038/s41467-026-74823-1" target="_blank" rel="noopener" data-cursor="read">Nature Communications, 2026</a></p>
             <ul class="tags mono"><li>in vivo electrophysiology</li><li>optogenetics</li><li>photometry</li><li>reward circuits</li></ul>
           </div>
@@ -1041,17 +1052,17 @@
   <script src="./js/vendor/SplitText.min.js"></script>
   <script src="./js/vendor/DrawSVGPlugin.min.js"></script>
   <script src="./js/vendor/lenis.min.js"></script>
-  <script src="./js/sequence.js?v=22"></script>
-  <script src="./js/molecules-data.js?v=22"></script>
-  <script src="./js/molecule-viewer.js?v=22"></script>
-  <script src="./js/hero-data.js?v=22"></script>
-  <script src="./js/hero-scene.js?v=22"></script>
-  <script src="./js/toy-model.js?v=22"></script>
-  <script src="./js/factors.js?v=22"></script>
-  <script src="./js/portrait.js?v=22"></script>
-  <script src="./js/behavior-scene.js?v=22"></script>
-  <script src="./js/neuron-scene.js?v=22"></script>
-  <script src="./js/visit.js?v=22"></script>
-  <script src="./js/main.js?v=22"></script>
+  <script src="./js/sequence.js?v=23"></script>
+  <script src="./js/molecules-data.js?v=23"></script>
+  <script src="./js/molecule-viewer.js?v=23"></script>
+  <script src="./js/hero-data.js?v=23"></script>
+  <script src="./js/hero-scene.js?v=23"></script>
+  <script src="./js/toy-model.js?v=23"></script>
+  <script src="./js/factors.js?v=23"></script>
+  <script src="./js/portrait.js?v=23"></script>
+  <script src="./js/behavior-scene.js?v=23"></script>
+  <script src="./js/neuron-scene.js?v=23"></script>
+  <script src="./js/visit.js?v=23"></script>
+  <script src="./js/main.js?v=23"></script>
 </body>
 </html>
