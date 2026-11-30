@@ -68,7 +68,7 @@
       // interactions
       element.setAttribute('role', 'button');
       element.setAttribute('tabindex', '0');
-      element.setAttribute('aria-label', 'Portrait made of marbles. Activate to change its rendering.');
+      element.setAttribute('aria-label', `${this.image.alt || 'Portrait'}, drawn with marbles. Activate to change its rendering.`);
       element.addEventListener('pointermove', (event) => {
         const box = this.canvas.getBoundingClientRect();
         this.pointer.x = ((event.clientX - box.left) / box.width) * this.size;

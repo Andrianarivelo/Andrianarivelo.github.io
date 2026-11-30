@@ -30,6 +30,8 @@
 .place__steps { display: grid; gap: 1.1rem; max-width: 30rem; font-size: 1.15em; line-height: 1.4; font-weight: 500; }
 .place__maps { display: grid; gap: 2rem; }
 .place__map { position: relative; }
+.place__credit { text-transform: none; opacity: 0.8; font-size: 0.74rem; line-height: 1.4; }
+.place__credit a { text-underline-offset: 3px; }
 
 html.motion .place__stage { height: 100vh; height: 100svh; padding: calc(var(--bar-h) + 2vh) var(--pad) 4vh; overflow: clip; }
 html.motion .place__steps { position: relative; min-height: 9.5em; }
@@ -37,12 +39,12 @@ html.motion .place__step { position: absolute; inset: 0 0 auto 0; }
 html.motion .place__maps { position: relative; display: block; aspect-ratio: 1000 / 620; max-height: 78vh; margin-left: auto; width: 100%; }
 html.motion .place__map { position: absolute; inset: 0; }
 html.motion .place__map--hood { visibility: hidden; }
+html.motion .place__credit { position: absolute; left: 0; right: 0; top: 100%; margin-top: 0.5rem; text-align: right; }
 
 /* ---------- 3. MAPS ------------------------------------------------------------------ */
 .map { display: block; width: 100%; height: auto; }
 .map--city { overflow: visible; }
 .map text { font-family: var(--f-mono); font-size: 13px; fill: var(--paper); }
-.map__credit { font-size: 9.5px !important; text-anchor: end; opacity: 0.5; }
 
 .map--city .arr { fill: rgba(246, 239, 226, 0.06); stroke: var(--paper); stroke-width: 1.1; stroke-linejoin: round; stroke-opacity: 0.7; }
 .map--city .arr.is-home { fill: var(--sun); stroke: var(--sun); stroke-opacity: 1; }
@@ -114,6 +116,7 @@ html.motion .place__map--hood { visibility: hidden; }
 .facade .opening { fill: #3b3160; }
 .facade .pane { fill: var(--night-glass); cursor: pointer; transition: fill 0.5s ease; }
 .facade .pane.is-lit { fill: var(--sun); }
+.facade__lines, .facade__tops, .facade__court, .fence, .tree { pointer-events: none; }
 .facade__lines * { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
 .dormer__body { fill: var(--mint); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
 .dormer__glass { fill: var(--night-glass); }
@@ -192,7 +195,6 @@ html.motion .place__map--hood { visibility: hidden; }
   .station text { font-size: 25px; }
   .park-name { font-size: 32px !important; }
   .lens__tag text { font-size: 30px; }
-  .map__credit { font-size: 15px !important; }
   .hood__lens .callout { display: none; }
   .faculty__drawing { padding: 0; margin-inline: -18%; }
   .card-visit { box-shadow: 0.5rem 0.6rem 0 var(--ink); }

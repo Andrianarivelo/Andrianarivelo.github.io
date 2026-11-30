@@ -189,8 +189,15 @@
     gsap.ticker.lagSmoothing(0);
     window.__lenis = lenis;   // used by the screenshot harness in tools/
   }
+  // top bar: hidden while reading downwards (see the scroll scenes), shown again on demand
+  let barHidden = false;
+  const showBar = () => {
+    barHidden = false;
+    gsap.to('.bar', { yPercent: 0, duration: 0.45, ease: 'power3.out', overwrite: 'auto' });
+  };
   const scrollToTarget = (target) => {
-    if (lenis) lenis.scrollTo(target, { duration: 1.4 });
+    // a jump from the index is a long scroll downwards: bring the bar back on arrival
+    if (lenis) lenis.scrollTo(target, { duration: 1.4, onComplete: () => gsap.delayedCall(0.15, showBar) });
     else document.querySelector(target).scrollIntoView();
   };
 
@@ -635,7 +642,6 @@
     });
     ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom top', onToggle: (self) => { heroVisible = self.isActive; } });
     // the top bar slides away while reading downwards and returns when scrolling up
-    let barHidden = false;
     ScrollTrigger.create({
       start: 0, end: 'max',
       onUpdate: (self) => {

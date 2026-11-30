@@ -168,7 +168,6 @@
     };
     svg.addEventListener('click', onPane);
     cleanups.push(() => svg.removeEventListener('click', onPane));
-    panes.forEach((pane) => { pane.dataset.cursor = 'light'; });
 
     // the clock of the facade shows the real time in Paris
     const clock = $('.clock', svg);
