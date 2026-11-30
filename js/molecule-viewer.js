@@ -81,6 +81,7 @@
       this.items = Array.from(wrapper.querySelectorAll('[data-molecule]'));
       this.tabs = wrapper.querySelector('.molecules__tabs');
       this.count = wrapper.querySelector('[data-molecule-count]');
+      this.targetName = wrapper.querySelector('[data-target-name]');
       this.data = {};
       (window.MOLECULES || []).forEach((molecule) => { this.data[molecule.id] = molecule; });
       this.active = false;
@@ -214,6 +215,7 @@
       this.lit = null;
       this.items.forEach((item, index) => {
         const current = item.dataset.molecule === id;
+        if (current && this.targetName) this.targetName.textContent = item.querySelector('.molecule__tag').textContent;
         item.classList.toggle('is-current', current);
         this.buttons[index].classList.toggle('is-on', current);
         this.buttons[index].setAttribute('aria-selected', String(current));

@@ -255,7 +255,7 @@ html.motion .place__credit { position: absolute; left: 0; right: 0; top: 100%; m
 
 /* ---------- 6c. MOLECULE GALLERY ---------------------------------------------------------------------- */
 .molecules { display: grid; gap: 0.6rem; justify-items: center; width: min(100%, 36rem); filter: none; }
-.molecules__canvas, .molecules__tabs, .molecules__count { display: none; }
+.molecules__figure, .molecules__tabs { display: none; }
 .molecules__list { display: grid; gap: 1.15rem; width: min(100%, 32rem); }
 .molecule {
   display: grid;
@@ -274,6 +274,11 @@ html.motion .place__credit { position: absolute; left: 0; right: 0; top: 100%; m
 .molecule__src { text-transform: none; text-underline-offset: 0.16em; }
 /* live gallery: one molecule at a time, turned by hand */
 .molecules.is-live .seq { display: none; }
+.molecules.is-live .molecules__figure { display: grid; justify-items: center; gap: 0.3rem; width: min(100%, 32rem); margin: 0; }
+.molecules__keyline { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.2rem 1rem; width: 100%; }
+.molecules__key { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.87rem; font-weight: 650; }
+.molecules__key svg { flex: none; }
+.molecules.is-live .molecule__tag { display: none; }
 .molecules.is-live .molecules__canvas { display: block; width: min(100%, 47vh, 47svh, 28rem); height: auto; aspect-ratio: 1; cursor: grab; touch-action: pan-y; }
 .molecules.is-live .molecules__canvas.is-over { cursor: pointer; }
 .molecules.is-live .molecules__canvas.is-grabbing { cursor: grabbing; }

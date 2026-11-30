@@ -17,7 +17,7 @@
   <link rel="preload" href="./assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/main.css?v=river-crossing-1">
-  <link rel="stylesheet" href="./css/visit.css?v=protein-encounters-1">
+  <link rel="stylesheet" href="./css/visit.css?v=protein-legend-1">
   <link rel="stylesheet" href="./css/guide.css?v=30">
   <link rel="stylesheet" href="./css/factors.css?v=autumn-gust-1">
   <link rel="stylesheet" href="./css/factor-botany.css?v=field-studies-1">
@@ -593,8 +593,19 @@
         <article class="panel">
           <div class="panel__prop molecules" data-molecules>
             <canvas class="seq" data-seq="dopamine" data-frames="1" width="600" height="600" role="img" aria-label="Ball-and-stick model of the dopamine molecule"></canvas>
-            <canvas class="molecules__canvas" data-live-canvas role="img" aria-label="Interactive ball-and-stick model of the selected molecule. Drag to rotate, or select an atom to highlight its element. When left alone, the molecule settles into its target protein."></canvas>
-            <p class="molecules__count mono" data-molecule-count aria-live="polite"></p>
+            <figure class="molecules__figure">
+              <canvas class="molecules__canvas" data-live-canvas role="img" aria-describedby="molecule-target" aria-label="Interactive ball-and-stick model of the selected molecule. Drag to rotate, or select an atom to highlight its element. When left alone, the molecule settles into its target protein."></canvas>
+              <figcaption class="molecules__keyline">
+                <span class="molecules__key" id="molecule-target">
+                  <svg width="26" height="19" viewBox="0 0 26 19" fill="none" aria-hidden="true">
+                    <path d="M3 16C11 15 20 9 21 5C22 1 11 4 9 8C7 13 19 13 23 10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M3 15.5C9 15 18.5 9.5 20.5 5.5M9 8.5C8 12 17 12.5 22.5 10" stroke="#d2dfbd" stroke-width="2.2" stroke-linecap="round"/>
+                  </svg>
+                  <span data-target-name></span>
+                </span>
+                <span class="molecules__count mono" data-molecule-count aria-live="polite"></span>
+              </figcaption>
+            </figure>
             <div class="molecules__tabs" role="tablist" aria-label="Choose a molecule"></div>
             <ul class="molecules__list">
               <li class="molecule" data-molecule="dopamine" data-label="Dopamine">
@@ -1457,7 +1468,7 @@
   <script src="./js/vendor/lenis.min.js"></script>
   <script src="./js/sequence.js?v=30"></script>
   <script src="./js/molecules-data.js?v=30"></script>
-  <script src="./js/molecule-viewer.js?v=protein-encounters-1"></script>
+  <script src="./js/molecule-viewer.js?v=protein-legend-1"></script>
   <script src="./js/hero-data.js?v=30"></script>
   <script src="./js/hero-scene.js?v=30"></script>
   <script src="./js/river-swimming.js?v=river-bathers-1"></script>
