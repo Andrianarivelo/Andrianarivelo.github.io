@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="88" viewBox="0 0 200 88">
+  <title>Glass recording micropipette and electrode holder</title>
+  <g stroke="#19182f" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A flexible lead meets the ridged insulator at the heel of the holder. -->
+    <path d="M2 44c3.4-.2 6.1 2.2 9.7 2.2l7.8-.2" fill="none" stroke-width="8"/>
+    <path d="M2 42.8c4.2 0 6 2.4 11.5 2.3" fill="none" stroke="#adae9c" stroke-width="1.25"/>
+    <path d="m14 36.3 14.5-2.8 7.3 1.1-.1 18.5-7.7.7-14-2.8c-2.5-1.6-2.9-12.5 0-14.7Z" fill="#435065" stroke-width="1.5"/>
+    <g fill="none">
+      <path d="M15.9 36.8q-2.7 6.1 0 13.8m4-15q-2.7 8.1.1 16m4.2-16.8q-2.8 8.5.2 17.7" stroke-width="1.5"/>
+      <path d="m15.6 38.8-.5 3.2m4.7-4.9-.7 4.7m5.1-5.3-.9 4.9" stroke="#f4e3bf" stroke-width="1"/>
+    </g>
+    <!-- The ceramic holder has broad machined flutes and a warm locking collar. -->
+    <path d="M29.1 28.5c2.6-2.5 41.2-2.1 47.6.1 4.7 1.7 8.4 7.4 8.3 15.6-.1 8.1-3.1 13.6-8.5 15.5-7.6 2.6-43.9 2.2-47.4-.6-6.1-5-6.3-25.5 0-30.6Z" fill="#e5d6b1" stroke-width="2.1"/>
+    <path d="M27.7 49.8c10.9 2.3 36.6 2.5 53.1.1l-4.5 9.6c-13 2.2-38.4 2.1-46.3.1Z" fill="#a99b89" stroke="none"/>
+    <g fill="none" stroke-width="1.25">
+      <path d="M30.1 29.5c-4.8 5-4.4 24.9.4 28.4m6.8-29.1c-4.8 6.1-4.6 25.2.7 31.1m3.3-31.4c-4.6 6.6-4.2 25.8.8 31.7m5-31.9c-4.1 6.3-4.1 25.6.8 31.8m4.9-31.8c-4.4 6.7-4 26 .6 31.7m5-31.3c-3.9 6.7-3.8 24.8.6 30.9m5.2-30.5c-4.1 7.4-3.6 23.9.5 30.2"/>
+      <path d="M34.8 31.6q-1.5 3.3-1.7 6.8m7.4-6.7-1.4 5.2m6.5-5.5-1.1 4.7m6.7-4.4-1.2 5m6.5-5.2-1.1 4.5m6.6-4.2-1 4.5" stroke="#fff1d2" stroke-width="1.8"/>
+    </g>
+    <path d="M67.2 29.5c3.3-1.8 9.2-1.5 10.8.5 5.6 6.4 5.7 21.3.1 28.1-2.2 2-8.1 2.5-10.8.6 3.9-7.4 4.2-22-.1-29.2Z" fill="#d56746" stroke-width="1.35"/>
+    <path d="M72.5 31.3c3.1 6.1 3.9 16.4 1.9 23.8" fill="none" stroke="#ffca81" stroke-width="1.3"/>
+    <path d="M79.1 32.8 94 36.2c4.2 2.1 4.2 12.9 0 15.5l-14.9 3.6c3.9-5.7 3.6-17.1 0-22.5Z" fill="#536073" stroke-width="1.55"/>
+    <path d="m82.5 35.9 10.1 2m-9.3 1.7 8.1.7" fill="none" stroke="#e1d6b8" stroke-width="1.05"/>
+    <ellipse cx="93.8" cy="44" rx="3.3" ry="7.5" fill="#29283d" stroke-width="1.3"/>
+    <!-- The broad glass shank is pulled to a filament at the recording end. -->
+    <path d="M94.3 38.7c17.7.2 27.1-.1 40.1.7 11.7.7 21 2.1 32.4 3l31.2 1.6-31.5.9c-11.2.7-21.7 2-32.4 2.9-13 .9-25.6 1.1-39.8 1.3-2.2-1.8-2.2-8.8 0-10.4Z" fill="#d3ede4" fill-opacity=".72" stroke-width="1.05"/>
+    <path d="M95 47.4c18.3-.5 30.1-.5 41-1.5l23.2-1.3-25.2 3.1-39 1.2Z" fill="#7eabb3" stroke="none"/>
+    <path d="M96.1 40.2c20.4.3 34.8-.2 48.8 1.3" fill="none" stroke="#fff4d7" stroke-width="1.1"/>
+    <path d="M90.8 43.8c14.2.2 26 .3 35.9-.1l10.5-.1" fill="none" stroke="#626773" stroke-width="1.05"/>
+    <path d="M94.9 43.1c12 .1 24.2.3 36.1.1" fill="none" stroke="#fff0cc" stroke-width=".58"/>
+    <path d="m170.7 43.5 27.3.5" fill="none" stroke-width=".62"/>
+  </g>
+</svg>

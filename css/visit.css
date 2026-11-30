@@ -200,6 +200,7 @@ html.motion .place__credit { position: absolute; left: 0; right: 0; top: 100%; m
 .cellscene__bar { display: none; }
 .cellscene.is-live .cellscene__bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0.1rem 1.1rem; text-transform: none; font-size: 0.8rem; }
 .cellscene__bar b { display: inline-block; font-family: var(--f-display); font-size: 1.25rem; font-weight: 640; }
+.cellscene .mono { font-family: var(--f-body); letter-spacing: normal; }
 .cellscene__bar strong { font-weight: 700; }
 .cellscene__bar i { display: inline-block; width: 0.62rem; height: 0.62rem; margin-right: 0.35rem; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--paper); vertical-align: -0.04rem; }
 /* zoom: two small round buttons in the corner of the scene, quiet until the pointer comes */
@@ -213,7 +214,7 @@ html.motion .place__credit { position: absolute; left: 0; right: 0; top: 100%; m
 .cellscene__modes span { opacity: 0.75; margin-right: 0.2rem; }
 .cellscene__modes button { padding: 0.3rem 0.7rem; border: 1.5px solid currentColor; border-radius: 99px; font-family: var(--f-body); font-weight: 650; font-size: 0.8rem; line-height: 1; transition: background-color 0.2s, color 0.2s; }
 .cellscene__modes button.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.cellscene.is-live .cellscene__traces { display: block; width: 100%; height: auto; aspect-ratio: 5 / 1; border-radius: 0.7rem; background: var(--ink); }
+.cellscene.is-live .cellscene__traces { display: block; width: 100%; height: auto; aspect-ratio: 5 / 1; background: transparent; }
 @media (max-width: 900px) { .cellscene.is-live .cellscene__traces { aspect-ratio: 7 / 2; } }
 .cellscene__canvas.is-zoomable { cursor: zoom-in; }
 .cellscene__canvas.is-over { cursor: pointer; }

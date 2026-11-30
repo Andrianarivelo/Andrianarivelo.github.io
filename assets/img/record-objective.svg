@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="88" viewBox="0 0 200 88">
+  <title>Microscope objective focused on a sample</title>
+  <defs>
+    <linearGradient id="glass" x1="0" x2="1" y1="0" y2="0">
+      <stop stop-color="#335b79"/><stop offset=".48" stop-color="#91d0ce"/><stop offset=".81" stop-color="#d8e6d0"/><stop offset="1" stop-color="#628ca9"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" x2="1" y1="0" y2="0">
+      <stop stop-color="#d6f1d8" stop-opacity=".13"/><stop offset=".8" stop-color="#f8e9b1" stop-opacity=".31"/><stop offset="1" stop-color="#fbe8a8" stop-opacity=".48"/>
+    </linearGradient>
+    <pattern id="knurl" width="6" height="7" patternUnits="userSpaceOnUse">
+      <path d="m-2 2 6 7m-2-9 6 7m-2-9 4 5m-12 4 6-7m-4 12 8-10m-3 11 5-6" fill="none" stroke="#3b3948" stroke-width=".78"/>
+    </pattern>
+  </defs>
+  <g stroke="#1b192f" stroke-linecap="round" stroke-linejoin="round">
+    <!-- The converging cone is behind the glass lip; its edge fades into the sample. -->
+    <path d="M155 30.6 198 44l-43 13.4Z" fill="url(#beam)" stroke="none"/>
+    <path d="m155.8 31 42.2 13-42.2 12.7" fill="none" stroke="#f2e4be" stroke-opacity=".77" stroke-width=".9"/>
+    <path d="m158 38.3 39.9 5.7-40 5.5" fill="none" stroke="#c6e8d5" stroke-width=".72" stroke-opacity=".65"/>
+    <!-- Exposed screw thread and rear shoulder. -->
+    <path d="M4.6 26.9 28.3 24c6.3-.9 9.9 6.7 9.8 19.8.1 13.4-3.6 20.7-10.1 20.1l-23.4-3c-3.9-4.6-3.9-29.6 0-34Z" fill="#acaaa0" stroke-width="1.8"/>
+    <path d="M3.3 50.7c6 4.8 16.3 4.3 25.6 5.6l-.6 7.2L4.6 60Z" fill="#707381" stroke="none"/>
+    <g fill="none" stroke-width="1.5">
+      <path d="M5.2 27.9c5.2 7.5 4.7 26.3.8 32.2m3.8-33c5.2 7.5 5 26.5.6 33.6m4.3-34.4c5.4 8.4 5 27.3.6 35.4m4.4-36.1c5.3 8.1 5.2 27.9.6 36.6m4.2-37.1c5.6 8.7 5.7 28.8.7 38.1"/>
+      <path d="m6.3 28.9 1.6 4.4m3.4-5.1 1.9 5.5m3.1-5.6 1.6 4.3m3.3-5.1 1.8 5" stroke="#f6e8c9" stroke-width="1.1"/>
+    </g>
+    <!-- The mounting flange overhangs a chunky etched focusing grip. -->
+    <path d="M27.6 18.2 38.4 17c7.1 4.8 7.4 49 .4 53.8l-11.1-1.2c-6.6-8.6-6.6-42.1-.1-51.4Z" fill="#454654" stroke-width="2"/>
+    <path d="M32.1 19.7c-5.6 9.7-5.3 37.8-.1 47.9" fill="none" stroke="#ece0bf" stroke-width="1.5"/>
+    <path d="M37.4 16.1c4.1-2.5 28.9-2.1 34.9-1.5l10.5 3.2c5.1 11.5 5 40.3-.4 52.3l-10.2 3.2-34.4-1.6c-7.8-10.1-7.8-45.5-.4-55.6Z" fill="#c6bdab" stroke-width="2.2"/>
+    <path d="M39.4 19.7c6.3-1.8 23.3-2.3 31.7-1.4-4.8 12.9-4.6 38 .2 51.5l-31.5-1.4c-6.4-11.9-6.6-37.9-.4-48.7Z" fill="url(#knurl)" stroke-width="1.05"/>
+    <path d="M35.8 49.8q16.7 2 32.8.7l2.4 19.4-31.5-1.5q-2.7-6.1-3.7-18.6Z" fill="#3c4355" opacity=".22" stroke="none"/>
+    <path d="M39.8 22.8q10.9-2.2 23.1-1.8" fill="none" stroke="#fff0d0" stroke-width="1.7"/>
+    <!-- The barrel, optical identification band and tapered nose have distinct materials. -->
+    <path d="m75.3 15.1 31.8 5q9.6 1.8 13.7 6.2c8.3 10.9 7.4 27.1-.4 35.5-3.2 3.3-8.4 5.1-13.6 6.3l-30.9 4.4c-8.3-10.2-8.7-46.8-.6-57.4Z" fill="#dbd6bc" stroke-width="1.9"/>
+    <path d="M71.7 51.9c13.5 3.4 30.9 1.9 49.1-1.8l-2.1 12c-10.4 6.6-27.4 7.4-42.8 10.4q-3.9-7.3-4.2-20.6Z" fill="#899397" stroke="none"/>
+    <path d="m81.4 16.5 8.4 1.4c-5.2 13.5-5.1 39.8.7 52.3l-8.8 1c-7.1-12.8-7.3-42.9-.3-54.7Z" fill="#d65e42" stroke-width="1.25"/>
+    <path d="M83.4 21.2q-2.3 6.4-2.8 14.1" fill="none" stroke="#ffd088" stroke-width="1.5"/>
+    <path d="M93.4 21.5 104 23.6m-12 1.1 7.4 1.1m-8.9 30.4 14.1-1.6m-13.5 4.5 10.1-1.1" fill="none" stroke="#565965" stroke-width="1"/>
+    <path d="m108.1 21.3 13 3.6 17.4 6.4 11.5 1.9c6.8 4.7 7 17.3.1 21.4l-11.7 1.9-17 6.9-13.2 3.5c-7.5-8.7-7.6-36.2-.1-45.6Z" fill="#666e77" stroke-width="1.8"/>
+    <path d="M110.4 25.1c4.3 0 10.4 1.7 18.1 4.9l-2.4 5.6-19.5-1.5c.6-4.6 2.1-7.5 3.8-9Z" fill="#d8d9c6" stroke="none"/>
+    <path d="M109.3 62.6c6.8-1 16.3-5.7 23-8.3m-17.8 4.8 13.5-4.1M120 26.4c-4.8 8.3-4.9 26.4-.2 34.8m4.5-33.2c-4 8-4 24.8.3 31.8" fill="none" stroke-width="1.1"/>
+    <path d="m138.4 30.5 11.1-.4c6.1.7 9.2 5.6 9.1 14.1s-3.1 13.1-9 13.9l-11.2-.7c-5.1-5.6-5.5-20.6 0-26.9Z" fill="#383949" stroke-width="1.7"/>
+    <path d="M139.9 32.8c-4.1 5.7-4 16.2.2 22.6m2.8-23.2c-4.5 5.9-4.3 17.8.1 23.6" fill="none" stroke="#c2bea9" stroke-width="1"/>
+    <ellipse cx="151.5" cy="44" rx="7.5" ry="13.8" fill="#9caaab" stroke-width="1.6"/>
+    <ellipse cx="153" cy="44" rx="5.6" ry="11.1" fill="url(#glass)" stroke-width="1.5"/>
+    <path d="M153.7 35q2.2 2.1 2.5 6.7m-5.8 6.2q.4 2.7 1.2 4.1" fill="none" stroke="#f8edcb" stroke-width="1.4"/>
+  </g>
+</svg>

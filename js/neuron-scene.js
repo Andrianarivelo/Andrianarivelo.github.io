@@ -164,15 +164,23 @@
       caption: 'mouse brain, side view',
     },
 
+    instruments: {
+      spikes: './assets/img/record-pipette.svg',
+      calcium: './assets/img/record-objective.svg',
+    },
+
     // ---- the recording strip -------------------------------------------------------------
     trace: {
       window: 9,                       // seconds shown
-      surface: '#15102e',
-      text: 'rgba(246,239,226,0.74)',
-      grid: 'rgba(246,239,226,0.28)',
-      potential: '#f6efe2',            // colour of the membrane potential
-      calcium: '#a8e6bd',              // colour of the calcium signal
-      lineWidth: 1.8,                  // CSS pixels
+      text: '#19152e',
+      grid: 'rgba(25,21,46,0.46)',
+      potential: '#19152e',
+      calcium: '#173744',
+      wash: 'rgba(247,223,160,0.53)', // pale ink inside the fluorescence envelope
+      hatch: 'rgba(23,55,68,0.55)',
+      spike: '#802e32',                // vermilion raster impressions
+      pen: '#ffcb52',
+      lineWidth: 2,                    // CSS pixels
       spikeHeight: 1,                  // the peak of an action potential (row units: 0 = rest, 1 = peak)
       thresholdLevel: 0.42,            // where the threshold of the middle neuron sits in the same units
       afterDip: 0.12,                  // dip after a spike
@@ -243,6 +251,9 @@
     constructor(canvas) {
       this.canvas = canvas;
       this.context = canvas.getContext('2d');
+      const style = getComputedStyle(canvas);
+      this.bodyFont = style.getPropertyValue('--f-body').trim() || 'sans-serif';
+      this.displayFont = style.getPropertyValue('--f-display').trim() || 'serif';
       this.resize();
       if (window.ResizeObserver) new ResizeObserver(() => this.resize()).observe(canvas);
     }
@@ -296,38 +307,70 @@
       this.last = scene;
       const T = CONFIG.trace;
       const c = this.context;
-      const { width, height } = this.canvas;
-      const r = this.ratio;
       const cell = scene.cells[scene.selected];
-      const now = scene.time;
-      const left = 10 * r;
-      const right = width - 14 * r;
-      const x = (t) => right - ((now - t) / T.window) * (right - left);
-      const timeAt = (px) => now - ((right - px) / (right - left)) * T.window;
-      const fontSize = clamp(height * 0.125, 9 * r, 12 * r);
       const electrode = scene.technique === 'spikes';
-      const colour = electrode ? T.potential : T.calcium;
-      // one trace uses the whole strip: its resting level and the level of its highest point
-      const rest = height * (electrode ? 0.7 : 0.86);
-      const top = height * (electrode ? 0.2 : 0.3);
+      const now = scene.time;
+      const width = this.canvas.width / this.ratio;
+      const height = this.canvas.height / this.ratio;
+      const small = width < 285;
+      const margin = 4;
+      const left = small ? 51 : 65;
+      const right = width - 7;
+      if (right <= left || height < 36) return;
+
+      // Draw in CSS pixels. The same nine-second window occupies both techniques.
+      const top = Math.min(34, height * 0.34);
+      const rest = height * (electrode ? 0.72 : 0.88);
       const y = (v) => rest - v * (rest - top);
-      const value = (t) => (electrode ? this.potential(scene, cell, t) : this.calcium(cell, t));
+      const x = (t) => right - (now - t) / T.window * (right - left);
+      const value = (t) => electrode ? this.potential(scene, cell, t) : this.calcium(cell, t);
+      const sampleCount = Math.ceil((right - left) / 1.5);
+      const trace = new Path2D();
+      let penY = rest;
+      for (let i = 0; i <= sampleCount; i += 1) {
+        const fraction = i / sampleCount;
+        const px = left + fraction * (right - left);
+        penY = y(value(now - (1 - fraction) * T.window));
+        if (i === 0) trace.moveTo(px, penY);
+        else trace.lineTo(px, penY);
+      }
 
+      c.save();
+      c.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
       c.clearRect(0, 0, width, height);
-      c.lineJoin = 'round';
       c.lineCap = 'round';
+      c.lineJoin = 'round';
 
-      // --- quiet references: the resting level, and the threshold of the middle neuron
+      // The selected cell's own ink colour links the trace title to its portrait.
+      c.beginPath();
+      c.ellipse(margin + 5, 11, 4.5, 4, -0.3, 0, 2 * Math.PI);
+      c.fillStyle = CONFIG.palette[cell.colour];
+      c.fill();
+      c.strokeStyle = T.text;
+      c.lineWidth = 1.2;
+      c.stroke();
+      c.fillStyle = T.text;
+      c.textBaseline = 'middle';
+      c.textAlign = 'right';
+      c.font = `550 ${small ? 12 : 14}px ${this.bodyFont}`;
+      const stamp = small ? 'Simulated' : `Simulated · ${T.window} s`;
+      const titleWidth = right - c.measureText(stamp).width - 26;
+      c.fillText(stamp, right, 11);
+      c.textAlign = 'left';
+      c.font = `italic 550 ${small ? 16 : 19}px ${this.displayFont}`;
+      c.fillText(electrode ? 'Membrane potential' : 'Calcium fluorescence', margin + 16, 11, titleWidth);
+
+      // References occupy their own left margin, separate from the data itself.
       c.strokeStyle = T.grid;
-      c.lineWidth = r;
-      c.globalAlpha = 0.45;
+      c.lineWidth = 0.8;
       c.beginPath();
       c.moveTo(left, rest);
       c.lineTo(right, rest);
       c.stroke();
-      c.globalAlpha = 1;
+      c.font = `550 ${small ? 11 : 13}px ${this.bodyFont}`;
       if (electrode && cell.index === 0) {
-        c.setLineDash([2 * r, 5 * r]);
+        c.fillText('Threshold', margin, y(T.thresholdLevel), left - margin - 4);
+        c.setLineDash([2, 5]);
         c.beginPath();
         c.moveTo(left, y(T.thresholdLevel));
         c.lineTo(right, y(T.thresholdLevel));
@@ -335,81 +378,63 @@
         c.setLineDash([]);
       }
 
-      // --- the trace
-      const step = 1.5 * r;
-      const line = new Path2D();
-      let lastY = rest;
-      for (let px = left; px <= right; px += step) {
-        lastY = y(value(timeAt(px)));
-        if (px === left) line.moveTo(px, lastY); else line.lineTo(px, lastY);
-      }
       if (!electrode) {
-        // calcium: a soft fill under the curve makes the transients easy to see
-        const area = new Path2D(line);
+        // Carve parallel slivers only where the sampled fluorescence has area.
+        const area = new Path2D(trace);
         area.lineTo(right, rest);
         area.lineTo(left, rest);
         area.closePath();
-        c.globalAlpha = 0.22;
-        c.fillStyle = colour;
+        c.fillStyle = T.wash;
         c.fill(area);
-        c.globalAlpha = 1;
-      }
-      c.strokeStyle = colour;
-      c.lineWidth = T.lineWidth * r;
-      c.stroke(line);
-      if (electrode) {
-        // action potentials: a sharp stroke up from the trace, and one tick per spike under it (a raster)
+        c.save();
+        c.clip(area);
+        c.strokeStyle = T.hatch;
+        c.lineWidth = 0.9;
         c.beginPath();
-        cell.spikes.forEach((spike) => {
-          if (spike < now - T.window) return;
-          const from = cell.index === 0 ? T.thresholdLevel : 0;
-          c.moveTo(x(spike) - 1.2 * r, y(from));
-          c.lineTo(x(spike), y(T.spikeHeight));
-          c.lineTo(x(spike) + 1.2 * r, y(-T.afterDip));
-        });
-        c.stroke();
-        c.lineWidth = 2.4 * r;
-        c.beginPath();
-        cell.spikes.forEach((spike) => {
-          if (spike < now - T.window) return;
-          c.moveTo(x(spike), height * 0.83);
-          c.lineTo(x(spike), height * 0.93);
-        });
-        c.stroke();
-      }
-      // the pen of the trace
-      c.fillStyle = colour;
-      c.beginPath();
-      c.arc(right, lastY, 2.8 * r, 0, Math.PI * 2);
-      c.fill();
-
-      // --- labels (text keeps the text colour; the small line beside it carries the identity)
-      c.font = `500 ${fontSize}px "JetBrains Mono", ui-monospace, monospace`;
-      c.textBaseline = 'top';
-      c.textAlign = 'left';
-      c.strokeStyle = colour;
-      c.lineWidth = T.lineWidth * r;
-      c.beginPath();
-      c.moveTo(left + 2 * r, height * 0.07 + fontSize * 0.52);
-      c.lineTo(left + 14 * r, height * 0.07 + fontSize * 0.52);
-      c.stroke();
-      c.fillStyle = T.text;
-      c.fillText(electrode ? 'membrane potential' : 'calcium signal (fluorescence)', left + 19 * r, height * 0.07);
-      c.textAlign = 'right';
-      c.globalAlpha = 0.8;
-      c.fillText('simulated', right, height * 0.07);
-      c.globalAlpha = 0.6;
-      if (electrode && width > 380 * r) {
-        c.textAlign = 'left';
-        c.textBaseline = 'middle';
-        c.fillText('spikes', left + 2 * r, height * 0.88);
-        if (cell.index === 0) {
-          c.textAlign = 'right';
-          c.textBaseline = 'bottom';
-          c.fillText('threshold', right - 12 * r, y(T.thresholdLevel) - 2 * r);
+        for (let px = left - height; px <= right; px += 7) {
+          c.moveTo(px, height);
+          c.lineTo(px + height * 0.48, top);
         }
+        c.stroke();
+        c.restore();
+        c.fillStyle = T.text;
+        c.fillText('Baseline', margin, rest);
       }
-      c.globalAlpha = 1;
+      c.strokeStyle = electrode ? T.potential : T.calcium;
+      c.lineWidth = T.lineWidth;
+      c.stroke(trace);
+
+      if (electrode) {
+        // Each ink peak and its coloured raster mark share an actual spike timestamp.
+        const peaks = new Path2D();
+        const raster = new Path2D();
+        const origin = cell.index === 0 ? T.thresholdLevel : 0;
+        const rasterY = height * 0.9;
+        for (const spike of cell.spikes) {
+          if (spike < now - T.window || spike > now) continue;
+          const px = x(spike);
+          peaks.moveTo(px - 1.2, y(origin));
+          peaks.lineTo(px, y(T.spikeHeight));
+          peaks.lineTo(px + 1.2, y(-T.afterDip));
+          raster.moveTo(px, rasterY - 3.5);
+          raster.lineTo(px, rasterY + 3.5);
+        }
+        c.stroke(peaks);
+        c.strokeStyle = T.spike;
+        c.lineWidth = 2.8;
+        c.stroke(raster);
+        c.fillText('Spikes', margin, rasterY);
+      }
+
+      // A two-colour pen rides the signal at the actual rightmost sample.
+      c.beginPath();
+      c.arc(right, penY, 2.7, 0, 2 * Math.PI);
+      c.fillStyle = T.pen;
+      c.fill();
+      c.strokeStyle = T.text;
+      c.lineWidth = 1.1;
+      c.stroke();
+      c.restore();
     }
   }
 
@@ -462,6 +487,15 @@
         const image = new Image();
         image.onload = () => { this.sprites[name] = image; if (!this.active) this.draw(); };
         image.src = `./assets/img/marble-${name}.webp`;
+      });
+      this.instruments = {};
+      Object.entries(CONFIG.instruments).forEach(([mode, url]) => {
+        const image = new Image();
+        image.onload = () => {
+          this.instruments[mode] = image;
+          if (!this.active) this.draw();
+        };
+        image.src = url;
       });
       // the picture of the brain; if it cannot be loaded the flat drawing is used instead
       this.brainImage = null;
@@ -778,7 +812,7 @@
     /** Choose the recording technique shown on the strip: 'spikes' or 'calcium'. */
     setTechnique(name) {
       this.technique = name === 'calcium' ? 'calcium' : 'spikes';
-      if (this.strip && !this.active) this.strip.draw(this);
+      if (!this.active) this.draw();
       this.report();
     }
 
@@ -1063,7 +1097,46 @@
       else this.screen = [];
       if (brainAlpha > 0.01) this.drawBrain(c, brainAlpha, dive);
       else this.regionScreen = {};
+      this.drawInstrument(c, reveal);
       if (this.strip) this.strip.draw(this);
+    }
+
+    /** The tool sits below the brain overview, then registers with the chosen
+     * soma as the camera moves into the circuit. Its glass tip and optical focus
+     * share the same registration point in the two original engravings. */
+    drawInstrument(c, reveal) {
+      const instrument = this.instruments[this.technique];
+      if (!instrument) return;
+      const optical = this.technique === 'calcium';
+      const cell = this.screen[this.selected];
+      if (reveal >= 0.995 && !cell) return;
+      const { size } = this;
+      const zoom = cell ? reveal : 0;
+      const x = mix(size * 0.51, cell ? cell.x : 0, zoom);
+      const y = mix(size * 0.79, cell ? cell.y : 0, zoom);
+      // Approach from the roomier side as the selected cell rotates near an edge.
+      const room = smooth((x / size - 0.19) / 0.23);
+      const aim = optical ? mix(2.28, 0.93, room) : mix(-2.66, -0.5, room);
+      const angle = mix(optical ? 0.43 : -0.16, aim, zoom);
+      const length = size * mix(0.26, optical ? 0.36 : 0.43, zoom);
+      const scale = length / 200;
+      const contact = (!optical && cell) ? cell.r * 0.84 * zoom : 0;
+      c.save();
+      c.globalAlpha = cell ? mix(1, cell.alpha, zoom) : 1;
+      c.translate(x, y);
+      c.rotate(angle);
+      c.translate(-contact, 0);
+      if (optical && zoom > 0.05 && this.strip) {
+        // The oval field brightens with the same indicator transient as the strip.
+        const fluorescence = this.strip.calcium(this.cells[this.selected], this.time);
+        const radius = Math.max(8 * this.ratio, cell.r * 1.38);
+        c.beginPath();
+        c.ellipse(0, 0, radius * 0.66, radius, 0, 0, Math.PI * 2);
+        c.fillStyle = 'rgba(255,244,154,' + (0.10 + 0.27 * clamp(fluorescence, 0, 1)) * zoom + ')';
+        c.fill();
+      }
+      c.drawImage(instrument, -198 * scale, -44 * scale, length, 88 * scale);
+      c.restore();
     }
 
     /** The flat drawing of the brain. It grows around the chosen region during the dive. */
