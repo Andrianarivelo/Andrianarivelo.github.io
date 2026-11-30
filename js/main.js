@@ -486,6 +486,12 @@
     });
   }
 
+  // ---- 00 hero: the marbles of the island can be taken and dropped (js/hero-scene.js) --------------------
+  // Created here, before the scroll scenes, because it adds the picture of the empty island that they move.
+  // Without it (script or data missing) the three decorative marbles keep their old animation.
+  const heroScene = (window.HeroScene && window.HERO_ISLAND) ? new window.HeroScene($('.hero'), window.HERO_ISLAND) : null;
+  window.__hero = heroScene;   // used by the tests in tools/
+
   // ---- 00 hero: parallax on scroll and on pointer, living brain ---------------------------------------
   const brainState = { idle: 0, cursor: 0, scroll: 0 };
   function sceneHero(isDesktop) {
@@ -494,11 +500,11 @@
     gsap.to('.hero__brain canvas', { yPercent: 35, rotation: 12, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.hero__title', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to(brainState, { scroll: CONFIG.hero.brainScroll, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.hero__marble', { yPercent: (index) => [-16, 14, -22][index], duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: 0.4 });
+    if (!heroScene) gsap.to('.hero__marble', { yPercent: (index) => [-16, 14, -22][index], duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: 0.4 });
 
     if (!isDesktop || !finePointer) return undefined;
     // pointer parallax: each prop moves according to its data-depth
-    const movers = $$('.hero [data-depth]').map((element) => ({
+    const movers = $$(heroScene ? '.hero [data-depth]:not(.hero__marble)' : '.hero [data-depth]').map((element) => ({
       depth: Number(element.dataset.depth),
       x: gsap.quickTo(element, 'x', { duration: 0.9, ease: 'power3' }),
       y: gsap.quickTo(element, 'y', { duration: 0.9, ease: 'power3' }),
@@ -809,7 +815,7 @@
       .from('.hero__eyebrow', { y: 20, autoAlpha: 0, duration: 0.7 }, 0.7)
       .from('.hero__brain', { scale: 0, rotation: -50, duration: 1.3, ease: 'back.out(1.5)' }, 0.75)
       .from('.hero__land', { yPercent: 45, autoAlpha: 0, duration: 1.3 }, 0.85)
-      .from('.hero__marble', { y: () => -window.innerHeight, duration: 1.3, ease: 'bounce.out', stagger: 0.12 }, 1.0)
+      .add(heroScene ? () => heroScene.begin() : gsap.from('.hero__marble', { y: () => -window.innerHeight, duration: 1.3, ease: 'bounce.out', stagger: 0.12 }), 1.0)
       .from('.hero__copy > *', { y: 34, autoAlpha: 0, duration: 0.9, stagger: 0.12 }, 1.15)
       .from('.hero__hint', { autoAlpha: 0, duration: 0.6 }, 1.8)
       .from('.bar > *', { y: -30, autoAlpha: 0, duration: 0.7, stagger: 0.08 }, 0.9);

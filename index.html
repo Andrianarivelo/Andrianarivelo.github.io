@@ -16,9 +16,9 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/main.css?v=21">
-  <link rel="stylesheet" href="./css/visit.css?v=21">
-  <link rel="stylesheet" href="./css/factors.css?v=21">
+  <link rel="stylesheet" href="./css/main.css?v=22">
+  <link rel="stylesheet" href="./css/visit.css?v=22">
+  <link rel="stylesheet" href="./css/factors.css?v=22">
   <!-- flag JavaScript support before first paint (the page is fully readable without it) -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
@@ -89,7 +89,8 @@
         <canvas class="seq" data-seq="brain" data-frames="48" width="720" height="720" role="img" aria-label="A lilac clay brain, turning slowly"></canvas>
       </div>
       <figure class="hero__land" data-depth="0.02">
-        <img src="./assets/img/landscape.webp" width="1500" height="1100" alt="A sculpted purple landscape that forks into two valleys. Most marbles have rolled into the wide valley, a few into the narrow one." fetchpriority="high">
+        <!-- still picture; with animation on, js/hero-scene.js lays the empty island and live marbles over it -->
+        <img class="hero__land-still" src="./assets/img/island.webp" width="1022" height="834" alt="A sculpted purple landscape that forks into two valleys. Most marbles have rolled into the wide valley, a few into the narrow one." fetchpriority="high">
       </figure>
       <img class="hero__marble hero__marble--1" data-depth="0.09" src="./assets/img/marble-coral.webp" alt="" width="210" height="210">
       <img class="hero__marble hero__marble--2" data-depth="0.06" src="./assets/img/marble-sun.webp" alt="" width="210" height="210">
@@ -1040,15 +1041,17 @@
   <script src="./js/vendor/SplitText.min.js"></script>
   <script src="./js/vendor/DrawSVGPlugin.min.js"></script>
   <script src="./js/vendor/lenis.min.js"></script>
-  <script src="./js/sequence.js?v=21"></script>
-  <script src="./js/molecules-data.js?v=21"></script>
-  <script src="./js/molecule-viewer.js?v=21"></script>
-  <script src="./js/toy-model.js?v=21"></script>
-  <script src="./js/factors.js?v=21"></script>
-  <script src="./js/portrait.js?v=21"></script>
-  <script src="./js/behavior-scene.js?v=21"></script>
-  <script src="./js/neuron-scene.js?v=21"></script>
-  <script src="./js/visit.js?v=21"></script>
-  <script src="./js/main.js?v=21"></script>
+  <script src="./js/sequence.js?v=22"></script>
+  <script src="./js/molecules-data.js?v=22"></script>
+  <script src="./js/molecule-viewer.js?v=22"></script>
+  <script src="./js/hero-data.js?v=22"></script>
+  <script src="./js/hero-scene.js?v=22"></script>
+  <script src="./js/toy-model.js?v=22"></script>
+  <script src="./js/factors.js?v=22"></script>
+  <script src="./js/portrait.js?v=22"></script>
+  <script src="./js/behavior-scene.js?v=22"></script>
+  <script src="./js/neuron-scene.js?v=22"></script>
+  <script src="./js/visit.js?v=22"></script>
+  <script src="./js/main.js?v=22"></script>
 </body>
 </html>

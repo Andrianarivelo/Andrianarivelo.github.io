@@ -240,29 +240,44 @@ html:not(.motion) .bar__index[aria-expanded="true"] { background: var(--coral); 
 /* ---------- 5a. HERO -------------------------------------------------------------------- */
 .hero {
   min-height: 100vh; min-height: 100svh; overflow: clip;
-  padding: calc(var(--bar-h) + 1.5vh) var(--pad) 5vh;
+  padding: calc(var(--bar-h) + 1.5vh) var(--pad) 4vh;
   display: flex; flex-direction: column;
 }
 .hero__eyebrow { position: relative; z-index: 3; }
 .hero__title {
   position: relative; z-index: 3; margin: 0.06em 0 0 -0.035em;
-  font-family: var(--f-display); font-size: min(17.2vw, 29vh, 17.5rem); line-height: 0.86; letter-spacing: -0.045em;
+  font-family: var(--f-display); font-size: min(17.2vw, 26.5vh, 17.5rem); line-height: 0.86; letter-spacing: -0.045em;
   font-variation-settings: "SOFT" 100, "WONK" 1;
 }
 .hero__word { display: block; font-weight: 720; white-space: nowrap; }
 .hero__word--b { font-weight: 360; font-style: italic; padding-bottom: 0.14em; margin-top: -0.02em; }
 .hero__copy { position: relative; z-index: 3; margin-top: auto; max-width: min(34rem, 40vw); }
-.hero__lede { font-size: clamp(1.25rem, 1.9vw, 2.1rem); line-height: 1.22; font-weight: 520; letter-spacing: -0.015em; }
+.hero__lede { font-size: clamp(1.1rem, min(1.9vw, 4vh), 2.1rem); line-height: 1.22; font-weight: 520; letter-spacing: -0.015em; }
 .hero__lede em { font-family: var(--f-display); font-weight: 600; font-variation-settings: "SOFT" 100, "WONK" 1; }
-.hero__lines { margin-top: 1.4rem; display: grid; gap: 0.25rem; }
+.hero__lines { margin-top: min(1.4rem, 2.4vh); display: grid; gap: 0.25rem; }
 .hero__lines li::before { content: "> "; color: var(--coral); font-weight: 700; }
 
 .hero__brain { position: absolute; z-index: 1; top: 5vh; right: 4vw; width: min(27vw, 44vh); }
-.hero__land { position: absolute; z-index: 2; right: -2vw; bottom: -12vh; width: min(52vw, 86vh); }
+/* the island stays whole inside the first page: its size follows the room left under the name
+   (--land-w), and 3vh / 2.5vw are kept free for the pointer parallax */
+.hero { --land-w: min(43vw, 50vh, calc(63vh - 8.2rem)); }   /* last term: the top bar does not shrink on short windows */
+.hero__land { position: absolute; z-index: 2; right: 2.5vw; bottom: 3vh; width: var(--land-w); }
+.hero__land img { width: 100%; }
+/* live layer (js/hero-scene.js): empty island over the still picture, marbles on a canvas over the page */
+.hero__land-bare { position: absolute; inset: 0; opacity: 0; }
+.hero.is-live .hero__land-bare { opacity: 1; }
+.hero.is-live .hero__land-still { opacity: 0; }
+.hero.is-live .hero__marble { visibility: hidden; }      /* they keep their place: the canvas draws them */
+.hero__play { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.hero.is-over-marble { cursor: grab; }
+.hero.is-holding { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.hero__tip { position: absolute; z-index: 3; white-space: nowrap; pointer-events: none;
+  font-size: 0.72rem; opacity: 0; transition: opacity 0.7s var(--ease); }
+.hero__tip.is-on { opacity: 0.72; }
 .hero__marble { position: absolute; z-index: 2; width: clamp(2rem, 4.2vw, 4.4rem); }
 .hero__marble--1 { left: 45vw; bottom: 26vh; }
 .hero__marble--2 { left: 44vw; bottom: 9vh; width: clamp(1.4rem, 2.6vw, 2.8rem); }
-.hero__marble--3 { right: 6vw; top: 52vh; width: clamp(1.6rem, 3vw, 3.2rem); }
+.hero__marble--3 { right: calc(var(--land-w) + 5vw); bottom: 31vh; width: clamp(1.6rem, 3vw, 3.2rem); }
 .hero__hint { position: absolute; z-index: 3; left: 50%; bottom: 2.2vh; display: flex; align-items: center; gap: 0.6rem; }
 .hero__hint i { width: 1px; height: 2.4rem; background: currentColor; transform-origin: top; animation: hint 1.8s var(--ease) infinite; }
 @keyframes hint { 0% { transform: scaleY(0); } 55% { transform: scaleY(1); } 100% { transform: scaleY(1) translateY(100%); opacity: 0; } }
@@ -448,12 +463,12 @@ html.motion .film__source { position: absolute; left: var(--pad); bottom: 5vh; v
   :root { --bar-h: 4rem; }
   .bar__chapter { display: none; }
   .bar__brand span { display: none; }
-  .hero { padding-bottom: 0; }
+  .hero { padding-bottom: 1.5rem; }
   .hero__title { font-size: min(15.6vw, 17.5rem); }
   .film__stage { grid-template-columns: 1fr; grid-template-areas: "lines" "crowd" "twins" "notes"; }
   .hero__copy { margin-top: 1.6rem; max-width: none; }
   .hero__brain { top: 3.4rem; right: 2vw; width: 44vw; opacity: 0.95; }
-  .hero__land { position: relative; right: auto; bottom: auto; width: 118%; margin: 1rem -9% -6vh; }
+  .hero__land { position: relative; right: auto; bottom: auto; width: min(100%, 30rem); margin: auto; padding-top: 1.2rem; }
   .hero__marble--1 { left: auto; right: 10vw; bottom: auto; top: 46vh; }
   .hero__marble--2, .hero__marble--3 { display: none; }
   .hero__hint { display: none; }

@@ -21,6 +21,7 @@ Open http://localhost:8000/. Any static file server works.
 | `js/main.js` | Animations (GSAP, ScrollTrigger, SplitText, Lenis). Every tunable value is in the `CONFIG` object at the top. |
 | `js/factors.js` | The "to know more" explorer: four threads of beads (families of factors), one card per bead. The text of the cards is in `index.html`. |
 | `js/toy-model.js` | The interactive liability-threshold toy (a Galton board): batch drop, and marbles that can be taken, dragged and dropped. Model parameters at the top. |
+| `js/hero-scene.js`, `js/hero-data.js` | The island of the first page: its marbles roll, can be taken with the mouse and dropped (tap on a phone), and take the colour of the valley where they settle. Parameters at the top. The data file (camera of the picture, places of the marbles) is generated from the Blender scene and must not be edited by hand. |
 | `js/sequence.js` | Plays the pre-rendered 3D turntables on a canvas. |
 | `js/molecule-viewer.js`, `js/molecules-data.js` | The Molecules panel: six molecules to turn by hand. The texts are in `index.html` (one `<li data-molecule>` each); the 3D data file is generated from PubChem records and must not be edited by hand. |
 | `js/neuron-scene.js` | The Circuits panel: a turning neuron with blinking synapses that zooms out to a small network you can play (click a neuron to fire it, three inputs make the middle one fire). Parameters at the top. |
