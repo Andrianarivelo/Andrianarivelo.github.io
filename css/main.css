@@ -283,27 +283,34 @@ html:not(.motion) .bar__index[aria-expanded="true"] { background: var(--coral); 
 @keyframes hint { 0% { transform: scaleY(0); } 55% { transform: scaleY(1); } 100% { transform: scaleY(1) translateY(100%); opacity: 0; } }
 
 /* ---------- 5b. FILM (the question) -------------------------------------------------------- */
-.film__stage { position: relative; padding: 14vh var(--pad); display: grid; gap: 2.2rem clamp(2rem, 6vw, 6rem);
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); grid-template-areas: "lines crowd" "lines twins" "notes notes"; align-items: start; }
-.film__lines { grid-area: lines; }
-.film__crowd { grid-area: crowd; }
-.film__twins { grid-area: twins; }
-.film__source { grid-column: 1 / -1; }
-.no-js .film__crowd, .no-js .film__twins { display: none; }
-.film__lines { display: grid; gap: 1.1rem; max-width: 22ch; font-family: var(--f-display); font-size: clamp(1.9rem, 4.6vw, 5rem); line-height: 1.02; letter-spacing: -0.03em; font-variation-settings: "SOFT" 100, "WONK" 1; font-weight: 500; }
+/* Without motion each study is a complete spread, including its source. */
+.film__stage { position: relative; padding: 12vh var(--pad); display: grid; gap: 12vh; }
+.film__panel { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 5vw; align-items: center; }
+.film__lines { display: grid; gap: 1rem; font: 500 clamp(1.9rem, 4.3vw, 5rem)/1.03 var(--f-display);
+  letter-spacing: -0.035em; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.film__line { text-wrap: pretty; }
 .film__line em { font-weight: 640; }
-.film__line--big { font-size: 1.25em; }
-.film__source { max-width: 46ch; opacity: 0.75; text-transform: none; }
-.film__crowd { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5%; width: min(100%, 30rem); aspect-ratio: 1; }
-.film__crowd i, .twin i {
-  position: relative; display: block; aspect-ratio: 1; border-radius: 50%;
-  background: url("../assets/img/marble-paper.webp") center / cover;
-}
-.film__crowd i b, .twin i b { position: absolute; inset: 0; border-radius: 50%; background: url("../assets/img/marble-coral.webp") center / cover; opacity: 0; }
-.film__crowd i.is-ill b, .twin i.is-ill b { opacity: 1; }
-.film__twins { display: grid; gap: 1rem; width: min(100%, 9rem); }
-.twin { display: grid; grid-template-columns: 1fr 1fr; gap: 12%; }
-.twin i { background-image: url("../assets/img/marble-jade.webp"); }
+.film__source { max-width: 46ch; font-size: .82rem; line-height: 1.45; text-transform: none; }
+.film__crowd, .film__twins, .film__balance { width: min(100%, 34rem); justify-self: center; }
+.film__crowd { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .45%;
+  aspect-ratio: 1; padding: 4.5%; position: relative; isolation: isolate; color: #2b2332; }
+.film__crowd::before { content: ""; z-index: -1; position: absolute; inset: 0; transform: rotate(-1.3deg);
+  background-color: #eddfc7;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%2377634f' opacity='.18' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E");
+  background-size: 9rem; box-shadow: .24rem .24rem 0 #796558; }
+.sitter { width: 100%; height: auto; overflow: visible; }
+.sitter[data-ill] { color: #ae352c; }
+.ink-circle { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
+.film__twins { display: grid; gap: .75rem; }
+.twin { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; position: relative; align-items: end;
+  border-bottom: 1px solid rgba(246,239,226,.22); }
+.twin::before { content: ""; position: absolute; left: 49%; top: 54%; width: 2%; height: 1px; background: #afa194; }
+.impression { width: 100%; color: #9bd9c3; }
+.impression[data-affected] { color: #ff8168; }
+.proof-mark { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.film__balance { overflow: visible; }
+.mobile-wire, .mobile-cut { fill: none; stroke: #ead9bd; stroke-width: 1.9; stroke-linecap: round; }
+.mobile-cut { stroke: #27203a; stroke-width: 1.4; }
 
 /* ---------- 5c. MODEL (interactive toy) ---------------------------------------------------- */
 .model { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(2rem, 5vw, 6rem); align-items: start; padding: 16vh var(--pad) 14vh; }
@@ -442,13 +449,14 @@ html:not(.motion) .bar__index[aria-expanded="true"] { background: var(--coral); 
 
 /* ---------- 6. MOTION LAYOUTS (html.motion) ---------------------------------------------------------------------- */
 html.motion .film__stage { height: 100vh; height: 100svh; padding: 0; display: block; overflow: clip; }
-html.motion .film__lines { position: absolute; left: var(--pad); right: var(--pad); top: 50%; max-width: none; display: block; }
-html.motion .film__line { position: absolute; left: 0; top: 0; width: min(46vw, 42rem); visibility: hidden; }
-html.motion .film__line--big { left: 50%; width: min(100%, 62rem); text-align: center; text-wrap: balance; }
-html.motion .film__crowd { position: absolute; right: var(--pad); top: 50%; width: min(42vw, 72vh); gap: 4.5%; transform: translateY(-50%); }
-html.motion .film__twins { position: absolute; right: calc(var(--pad) + 9vw); top: 50%; width: min(19vw, 33vh); gap: 2.6rem; transform: translateY(-50%); visibility: hidden; }
-html.motion .film__source { position: absolute; left: var(--pad); bottom: 5vh; visibility: hidden; }
-
+html.motion .film__panel { display: contents; }
+html.motion .film__lines { position: absolute; left: var(--pad); top: 49%; width: 44%; display: block; }
+html.motion .film__line { position: absolute; inset: 0 auto auto 0; width: 100%; visibility: hidden; }
+html.motion .film__crowd, html.motion .film__twins, html.motion .film__balance {
+  position: absolute; right: 6vw; top: 51%; width: min(40vw, 71svh); transform: translateY(-50%); }
+html.motion .film__crowd { padding: min(1.55vw, 2.8svh); }
+html.motion .film__twins, html.motion .film__balance { visibility: hidden; }
+html.motion .film__source { position: absolute; left: var(--pad); bottom: 5svh; width: 42%; visibility: hidden; }
 @media (min-width: 900px) {
   html.motion .scales__pin { height: 100vh; height: 100svh; overflow: clip; }
   html.motion .scales__track { display: flex; width: max-content; height: 100%; will-change: transform; }
@@ -465,7 +473,7 @@ html.motion .film__source { position: absolute; left: var(--pad); bottom: 5vh; v
   .bar__brand span { display: none; }
   .hero { padding-bottom: 1.5rem; }
   .hero__title { font-size: min(15.6vw, 17.5rem); }
-  .film__stage { grid-template-columns: 1fr; grid-template-areas: "lines" "crowd" "twins" "notes"; }
+  .film__panel { grid-template-columns: 1fr; }
   .hero__copy { margin-top: 1.6rem; max-width: none; }
   .hero__brain { top: 3.4rem; right: 2vw; width: 44vw; opacity: 0.95; }
   .hero__land { position: relative; right: auto; bottom: auto; width: min(100%, 30rem); margin: auto; padding-top: 1.2rem; }
@@ -484,12 +492,12 @@ html.motion .film__source { position: absolute; left: var(--pad); bottom: 5vh; v
   .paper a { grid-template-columns: 3.4rem minmax(0, 1fr) 1.4rem; gap: 0.7rem; padding: 1.2rem 0.3rem; }
   .teach div { grid-template-columns: 1fr; gap: 0.1rem; }
 
-  html.motion .film__lines { top: 15vh; }
-  html.motion .film__line { width: 100%; }
-  html.motion .film__line--big { left: 0; width: 100%; text-align: left; }
-  html.motion .film__crowd { right: auto; left: 50%; top: auto; bottom: 13vh; width: min(72vw, 40vh); transform: translateX(-50%); }
-  html.motion .film__twins { right: auto; left: 50%; top: auto; bottom: 12vh; width: min(40vw, 24vh); gap: 1.6rem; transform: translateX(-50%); }
-  html.motion .film__source { bottom: 2.5vh; right: var(--pad); }
+  html.motion .film__lines { top: max(4.5rem, 12svh); width: calc(100% - var(--pad) * 2); }
+  html.motion .film__crowd, html.motion .film__twins, html.motion .film__balance {
+    left: 50%; right: auto; top: 56%; width: min(78vw, 44svh); transform: translate(-50%, -50%); }
+  html.motion .film__crowd { padding: min(3vw, 1.8svh); }
+  html.motion .film__source { bottom: max(1rem, 4svh); width: calc(100% - var(--pad) * 2); }
+
 }
 @media (max-width: 520px) {
   .cards { grid-template-columns: 1fr; }

@@ -4,7 +4,7 @@
  * READING GUIDE
  *   1. CONFIG              every tunable value (timings, lengths, counts)
  *   2. helpers
- *   3. static widgets      crowd of marbles, toy model, publication filters
+ *   3. static widgets      toy model, publication filters
  *                          (they work with or without animations)
  *   4. motion widgets      smooth scroll, cursor, index overlay, magnetic buttons
  *   5. scroll scenes       built inside ONE gsap.matchMedia() so that everything
@@ -32,11 +32,9 @@
       brainScroll: 30,         // frames of rotation while the hero scrolls away
     },
     film: {
-      scrollLength: 7.5,       // pinned scroll distance, in viewport heights
+      scrollLength: 5.4,       // pinned scroll distance, in viewport heights
       scrub: 0.6,
-      crowd: 100,
-      // the 15 marbles (about 15 %) that turn coral, scattered by hand
-      ill: [3, 11, 18, 24, 27, 35, 46, 52, 58, 63, 69, 74, 85, 90, 96],
+      paperInk: '#2b2332', redInk: '#ae352c', twinInk: '#9bd9c3', coralInk: '#ff8168',
     },
     toy: { autoDrop: 70, batch: 100 },
     marquee: { duration: 26 },                          // seconds for one loop
@@ -62,27 +60,6 @@
   // --------------------------------------------------------------------------
   // 3. STATIC WIDGETS (always on)
   // --------------------------------------------------------------------------
-  /** Build the crowd of 100 marbles and the coral layer of every film marble. */
-  function buildCrowd(staticMode) {
-    const crowd = $('[data-crowd]');
-    if (!crowd) return;
-    const fragment = document.createDocumentFragment();
-    for (let index = 0; index < CONFIG.film.crowd; index += 1) {
-      const marble = document.createElement('i');
-      marble.appendChild(document.createElement('b'));
-      if (CONFIG.film.ill.includes(index)) {
-        marble.dataset.ill = '';
-        if (staticMode) marble.classList.add('is-ill');
-      }
-      fragment.appendChild(marble);
-    }
-    crowd.appendChild(fragment);
-    $$('.twin i').forEach((marble) => {
-      marble.appendChild(document.createElement('b'));
-      if (staticMode && marble.hasAttribute('data-follows')) marble.classList.add('is-ill');
-    });
-  }
-
   /** Scroll an element to the middle of the window (replaced by a smooth version when motion is on). */
   let revealBoard = (element) => element.scrollIntoView({ block: 'center' });
 
@@ -166,7 +143,6 @@
 
   // ---- static start: these never depend on animation libraries ----------------
   const staticMode = reducedMotion || !gsap || !window.ScrollTrigger;
-  buildCrowd(staticMode);
   initFilters();
   const sequences = initSequences();
   const toy = initToyModel();
@@ -558,92 +534,74 @@
     sequences.brain.setFrame(brainState.idle + brainState.cursor + brainState.scroll);
   });
 
-  // ---- 01 film: one pinned stage, lines and marbles driven by the scroll ------------------------------
+  // The ink is already on the page in static mode. With motion, scrolling
+  // reconstructs the print in three passes: ink, annotation, and twin proofs.
   function sceneFilm(isDesktop) {
     const film = $('.film');
-    const line = (name) => $(`[data-line="${name}"]`, film);
-    const source = (name) => $(`[data-source="${name}"]`, film);
-    const crowd = $$('[data-crowd] i', film);
-    const ill = crowd.filter((marble) => marble.hasAttribute('data-ill'));
-    const well = crowd.filter((marble) => !marble.hasAttribute('data-ill'));
+    const ink = CONFIG.film;
+    const plate = $('[data-crowd]', film);
+    const prints = $$('.sitter', plate);
+    const selected = $$('.sitter[data-ill]', plate);
     const twins = $('[data-twins]', film);
-    const twinMarbles = $$('.twin i', film);
-    const twinFirst = $$('.twin i:first-child b', film);
-    const twinFollows = $$('.twin i[data-follows] b', film);
+    const balance = $('.film__balance', film);
+    const marks = $$('.ink-circle, .proof-mark', film);
 
-    // centring is done with GSAP (not CSS) so that it never fights the animations
+    gsap.set(prints, { opacity: 0, y: 8, color: ink.paperInk });
+    gsap.set('.impression', { color: ink.twinInk });
+    gsap.set(marks, { strokeDasharray: 1, strokeDashoffset: 1 });
     gsap.set($$('.film__line', film), { yPercent: isDesktop ? -50 : 0 });
-    if (isDesktop) gsap.set($$('.film__line--big', film), { xPercent: -50 });
-    gsap.set($$('.film__crowd i b, .twin i b', film), { opacity: 0 });
-    gsap.set(crowd, { scale: 0 });
-    gsap.set(twinMarbles, { scale: 0 });
-
-    const timeline = gsap.timeline({
-      defaults: { ease: 'power3.out' },
+    const tl = gsap.timeline({
+      defaults: { ease: 'power2.inOut' },
       scrollTrigger: {
-        trigger: $('.film__stage', film), start: 'top top', end: `+=${CONFIG.film.scrollLength * 100}%`,
-        pin: true, scrub: CONFIG.film.scrub, anticipatePin: 1,
+        trigger: $('.film__stage', film), start: 'top top', end: '+=' + ink.scrollLength * 100 + '%',
+        pin: true, scrub: ink.scrub, anticipatePin: 1,
         onToggle: (self) => { pinnedScene = self.isActive; },
       },
     });
 
-    // each line is split into words that rise on entry and sink on exit
-    const words = {};
-    $$('.film__line', film).forEach((element) => {
-      words[element.dataset.line] = SplitText.create(element, { type: 'words', aria: 'auto' }).words;
-    });
-    const enter = (name, at) => timeline
-      .set(line(name), { autoAlpha: 1 }, at)
-      .fromTo(words[name], { yPercent: 80, autoAlpha: 0, rotation: 6 }, { yPercent: 0, autoAlpha: 1, rotation: 0, duration: 0.7, stagger: 0.05 }, at);
-    const leave = (name, at) => timeline
-      .to(words[name], { yPercent: -60, autoAlpha: 0, duration: 0.45, stagger: 0.025, ease: 'power2.in' }, at)
-      .set(line(name), { autoAlpha: 0 }, at + 0.8);
-    const note = (name, from, to) => timeline
-      .fromTo(source(name), { autoAlpha: 0, y: 14 }, { autoAlpha: 0.75, y: 0, duration: 0.5 }, from)
-      .to(source(name), { autoAlpha: 0, duration: 0.3 }, to);
+    // Keep headings still long enough to read. Sources share the exact
+    // visibility interval of their statistic and disappear from tab order on exit.
+    function caption(name, start, end) {
+      const line = $('[data-line="' + name + '"]', film);
+      const note = $('[data-source="' + name + '"]', film);
+      const elements = note ? [line, note] : [line];
+      tl.fromTo(elements, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: .42 }, start);
+      if (end !== null) tl.to(elements, { autoAlpha: 0, y: -7, duration: .32 }, end);
+    }
 
-    // -- "Take one hundred people."
-    enter('people', 0);
-    timeline.to(crowd, { scale: 1, duration: 0.9, ease: 'back.out(2.2)', stagger: { amount: 0.9, from: 'random' } }, 0.05);
-    leave('people', 1.9);
-    // -- "Offer them the same drug."  (a wave runs through the crowd)
-    enter('drug', 2.4);
-    timeline.to(crowd, { keyframes: { y: [0, -16, 0] }, duration: 0.7, ease: 'sine.inOut', stagger: { amount: 0.8, grid: [10, 10], from: 'start', axis: 'x' } }, 2.5);
-    leave('drug', 4.1);
-    // -- "Most will walk away."
-    enter('most', 4.6);
-    timeline.to(well, { autoAlpha: 0.2, scale: 0.72, duration: 0.8, stagger: { amount: 0.6, from: 'random' } }, 4.7);
-    leave('most', 6.2);
-    // -- "About fifteen will not."
-    enter('few', 6.7);
-    timeline.to(ill.map((marble) => marble.firstChild), { opacity: 1, duration: 0.4, stagger: 0.05 }, 6.8);
-    timeline.to(ill, { scale: 1.28, duration: 0.5, ease: 'back.out(3)', stagger: 0.05 }, 6.8);
-    note('few', 7.2, 8.6);
-    leave('few', 8.6);
-    // -- "Same molecule. Same dose. Different brains."
-    enter('same', 9.1);
-    timeline.to(well, { autoAlpha: 1, scale: 1, duration: 0.7, stagger: { amount: 0.4, from: 'random' } }, 9.1);
-    leave('same', 10.8);
-    timeline.to(crowd, { scale: 0, duration: 0.5, ease: 'back.in(2)', stagger: { amount: 0.5, from: 'random' } }, 10.8);
-    // -- "Now take identical twins."
-    enter('twins', 11.6);
-    timeline.set(twins, { autoAlpha: 1 }, 11.6);
-    timeline.to(twinMarbles, { scale: 1, duration: 0.7, ease: 'back.out(2.4)', stagger: 0.07 }, 11.7);
-    leave('twins', 13.2);
-    // -- "... the other follows only one time in three."
-    enter('third', 13.7);
-    timeline.to(twinFirst, { opacity: 1, duration: 0.4, stagger: 0.12 }, 13.8);
-    timeline.to(twinFollows, { opacity: 1, duration: 0.5 }, 14.5);
-    timeline.fromTo($$('.twin i[data-follows]', film), { scale: 1 }, { scale: 1.2, duration: 0.3, yoyo: true, repeat: 1, ease: 'power2.inOut' }, 14.5);
-    note('third', 14.2, 15.8);
-    leave('third', 15.8);
-    timeline.to(twinMarbles, { scale: 0, duration: 0.5, ease: 'back.in(2)', stagger: 0.05 }, 15.8);
-    // -- "Risk is written in pencil, not in ink."
-    enter('pencil', 16.6);
-    leave('pencil', 18.4);
-    // -- "So what tips the balance?"
-    enter('tips', 19.0);
-    timeline.to({}, { duration: 1.2 }, 19.8);   // hold the last line before releasing the pin
+    caption('people', 0, 1.9);
+    tl.to(prints, { opacity: 1, y: 0, duration: .38,
+      stagger: { amount: .88, grid: [10, 10], from: 'start' } }, 0);
+    caption('drug', 2.18, 3.78);
+    caption('few', 4.08, 6.8);
+    tl.to(prints.filter((face) => !face.hasAttribute('data-ill')), { opacity: .43, duration: .75 }, 4.1)
+      .to(selected, { color: ink.redInk, duration: .45, stagger: .026 }, 4.16)
+      .to($$('.ink-circle', plate), { strokeDashoffset: 0, duration: .56, stagger: .034 }, 4.24)
+      .to(plate, { autoAlpha: 0, rotation: -3, y: -20, duration: .56 }, 6.72);
+
+    // One matrix prints twice. The second impression moves into register,
+    // leaving the drawing identical on the two sides of each pair.
+    caption('twins', 7.1, 9.05);
+    tl.set(twins, { autoAlpha: 1 }, 7.1)
+      .fromTo($$('.impression:first-child', twins), { opacity: 0, xPercent: 14 },
+        { opacity: 1, xPercent: 0, duration: .63, stagger: .13 }, 7.1)
+      .fromTo($$('.impression:last-child', twins), { opacity: 0, xPercent: -82 },
+        { opacity: 1, xPercent: 0, duration: .9, stagger: .13 }, 7.25);
+    caption('third', 9.36, 12.35);
+    tl.to($$('.impression:first-child', twins), { color: ink.coralInk, duration: .48, stagger: .09 }, 9.4)
+      .to($$('.impression:first-child .proof-mark', twins), { strokeDashoffset: 0, duration: .43, stagger: .09 }, 9.48)
+      .to($('.impression:last-child[data-affected]', twins), { color: ink.coralInk, duration: .6 }, 10.1)
+      .to($('.impression:last-child .proof-mark', twins), { strokeDashoffset: 0, duration: .42 }, 10.2)
+      .to(twins, { autoAlpha: 0, duration: .48 }, 12.28);
+
+    // The asymmetric weights settle around the two suspension points.
+    caption('tips', 12.66, null);
+    tl.fromTo(balance, { autoAlpha: 0 }, { autoAlpha: 1, duration: .54 }, 12.66)
+      .fromTo($('.mobile-arm', balance), { rotation: -15, svgOrigin: '201 95' },
+        { rotation: 4, duration: 1.5, ease: 'sine.inOut' }, 12.66)
+      .fromTo($('.mobile-lower', balance), { rotation: 22, svgOrigin: '310 176' },
+        { rotation: -6, duration: 1.65, ease: 'sine.inOut' }, 12.66)
+      .to({}, { duration: .6 });
   }
 
   // ---- 02 model: the toy starts by itself the first time it is seen ------------------------------------------

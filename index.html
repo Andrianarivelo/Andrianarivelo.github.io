@@ -16,7 +16,7 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/main.css?v=30">
+  <link rel="stylesheet" href="./css/main.css?v=film-prints-1">
   <link rel="stylesheet" href="./css/visit.css?v=30">
   <link rel="stylesheet" href="./css/guide.css?v=30">
   <link rel="stylesheet" href="./css/factors.css?v=30">
@@ -107,30 +107,149 @@
       <div class="film__stage">
         <h2 class="visually-hidden">The question</h2>
 
-        <!-- 100 marbles = 100 people. Built by js/main.js; static fallback below. -->
-        <div class="film__crowd" data-crowd aria-hidden="true"></div>
-
-        <!-- three pairs of identical twins -->
-        <div class="film__twins" data-twins aria-hidden="true">
-          <div class="twin"><i class="is-ill"></i><i></i></div>
-          <div class="twin"><i class="is-ill"></i><i data-follows></i></div>
-          <div class="twin"><i class="is-ill"></i><i></i></div>
+        <div class="film__panel">
+          <div class="film__lines">
+            <p class="film__line" data-line="people">Take one hundred people.</p>
+            <p class="film__line" data-line="drug">Each has used a controlled drug.</p>
+            <p class="film__line" data-line="few">About <em class="u-coral">fifteen</em> had experienced dependence.</p>
+          </div>
+          <figure class="film__crowd" data-crowd aria-label="One hundred imagined portraits. Fifteen are circled.">
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-8"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-1"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-2"/></svg>
+            <svg class="sitter" data-ill viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-9"/><path class="ink-circle" pathLength="1" d="M56 19C45 -3 8 0 4 28S20 64 40 60 65 34 57 16"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-8"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-10"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-3"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-1"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-9"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-3"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-6"/></svg>
+            <svg class="sitter" data-ill viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-7"/><path class="ink-circle" pathLength="1" d="M56 19C45 -3 8 0 4 28S20 64 40 60 65 34 57 16"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-6"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-7"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-1"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-5"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-6"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-5"/></svg>
+            <svg class="sitter" data-ill viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-9"/><path class="ink-circle" pathLength="1" d="M56 19C45 -3 8 0 4 28S20 64 40 60 65 34 57 16"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-6"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-6"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-11"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-2"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-6"/></svg>
+            <svg class="sitter" data-ill viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-5"/><path class="ink-circle" pathLength="1" d="M56 19C45 -3 8 0 4 28S20 64 40 60 65 34 57 16"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-2"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-4"/></svg>
+            <svg class="sitter" data-ill viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-3"/><path class="ink-circle" pathLength="1" d="M56 19C45 -3 8 0 4 28S20 64 40 60 65 34 57 16"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-0"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-4"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-2"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-5"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-0"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-5"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-3"/></svg>
+            <svg class="sitter" data-ill viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-7"/><path class="ink-circle" pathLength="1" d="M56 19C45 -3 8 0 4 28S20 64 40 60 65 34 57 16"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-10"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-6"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-2"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-9"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-9"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-11"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-11"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-0"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-10"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-0"/></svg>
+            <svg class="sitter" data-ill viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-3"/><path class="ink-circle" pathLength="1" d="M56 19C45 -3 8 0 4 28S20 64 40 60 65 34 57 16"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-6"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-7"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-10"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-7"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-9"/></svg>
+            <svg class="sitter" data-ill viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-1"/><path class="ink-circle" pathLength="1" d="M56 19C45 -3 8 0 4 28S20 64 40 60 65 34 57 16"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-4"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-4"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-0"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-1"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-7"/></svg>
+            <svg class="sitter" data-ill viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-0"/><path class="ink-circle" pathLength="1" d="M56 19C45 -3 8 0 4 28S20 64 40 60 65 34 57 16"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-0"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-2"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-9"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-7"/></svg>
+            <svg class="sitter" data-ill viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-4"/><path class="ink-circle" pathLength="1" d="M56 19C45 -3 8 0 4 28S20 64 40 60 65 34 57 16"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-8"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-7"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-10"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-5"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-1"/></svg>
+            <svg class="sitter" data-ill viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-3"/><path class="ink-circle" pathLength="1" d="M56 19C45 -3 8 0 4 28S20 64 40 60 65 34 57 16"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-11"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-0"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-11"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-1"/></svg>
+            <svg class="sitter" data-ill viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-3"/><path class="ink-circle" pathLength="1" d="M56 19C45 -3 8 0 4 28S20 64 40 60 65 34 57 16"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-11"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-8"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-8"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-11"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-3"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-10"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-10"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-4"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-9"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-2"/></svg>
+            <svg class="sitter" data-ill viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-11"/><path class="ink-circle" pathLength="1" d="M56 19C45 -3 8 0 4 28S20 64 40 60 65 34 57 16"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-4"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-8"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-7"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-0"/></svg>
+            <svg class="sitter" data-ill viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-8"/><path class="ink-circle" pathLength="1" d="M56 19C45 -3 8 0 4 28S20 64 40 60 65 34 57 16"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-8"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-5"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-4"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-11"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-10"/></svg>
+            <svg class="sitter" data-ill viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-3"/><path class="ink-circle" pathLength="1" d="M56 19C45 -3 8 0 4 28S20 64 40 60 65 34 57 16"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-2"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-1"/></svg>
+            <svg class="sitter" viewBox="-4 -4 72 72"><use href="./assets/img/cohort-portraits.svg#face-5"/></svg>
+          </figure>
+          <p class="film__source mono" data-source="few">Lifetime dependence among people who had used a controlled drug in the US National Comorbidity Survey. <a href="https://doi.org/10.1037/1064-1297.2.3.244" target="_blank" rel="noopener">Anthony, Warner &amp; Kessler, 1994</a></p>
         </div>
 
-        <div class="film__lines">
-          <p class="film__line" data-line="people">Take one hundred people.</p>
-          <p class="film__line" data-line="drug">Offer them the same drug.</p>
-          <p class="film__line" data-line="most">Most will walk away.</p>
-          <p class="film__line" data-line="few">About <em class="u-coral">fifteen</em> will not.</p>
-          <p class="film__line" data-line="same">Same molecule.<br><em>Different brains.</em></p>
-          <p class="film__line" data-line="twins">Now take identical twins. One genome, copied twice.</p>
-          <p class="film__line" data-line="third">When one develops schizophrenia, the other follows only <em class="u-coral">one time in three</em>.</p>
-          <p class="film__line film__line--big" data-line="pencil">Risk is written in pencil, <em>not in ink.</em></p>
-          <p class="film__line film__line--big" data-line="tips">So what tips the balance?</p>
+        <div class="film__panel">
+          <div class="film__lines">
+            <p class="film__line" data-line="twins">Now picture <em>identical twins.</em></p>
+            <p class="film__line" data-line="third">When one twin had schizophrenia, about <em class="u-coral">one in three</em> co-twins did too.</p>
+          </div>
+          <figure class="film__twins" data-twins aria-label="Three illustrated twin pairs. In one pair both portraits carry the coral mark.">
+            <div class="twin"><svg class="impression" data-affected viewBox="0 0 210 135"><use href="./assets/img/twin-studies.svg#study-0"/><path class="proof-mark" pathLength="1" d="M170 112l5 8 18 -21"/></svg><svg class="impression" viewBox="0 0 210 135"><use href="./assets/img/twin-studies.svg#study-0"/></svg></div>
+            <div class="twin"><svg class="impression" data-affected viewBox="0 0 210 135"><use href="./assets/img/twin-studies.svg#study-1"/><path class="proof-mark" pathLength="1" d="M170 112l5 8 18 -21"/></svg><svg class="impression" data-affected viewBox="0 0 210 135"><use href="./assets/img/twin-studies.svg#study-1"/><path class="proof-mark" pathLength="1" d="M170 112l5 8 18 -21"/></svg></div>
+            <div class="twin"><svg class="impression" data-affected viewBox="0 0 210 135"><use href="./assets/img/twin-studies.svg#study-2"/><path class="proof-mark" pathLength="1" d="M170 112l5 8 18 -21"/></svg><svg class="impression" viewBox="0 0 210 135"><use href="./assets/img/twin-studies.svg#study-2"/></svg></div>
+          </figure>
+          <p class="film__source mono" data-source="third">Schizophrenia concordance among identical twins in the Danish Twin Register. <a href="https://doi.org/10.1016/j.biopsych.2017.08.017" target="_blank" rel="noopener">Hilker et al., 2018</a></p>
         </div>
 
-        <p class="film__source mono" data-source="few">About 15 % of people who had ever used a controlled drug had become dependent, US National Comorbidity Survey. <a href="https://doi.org/10.1037/1064-1297.2.3.244" target="_blank" rel="noopener">Anthony, Warner &amp; Kessler, 1994</a></p>
-        <p class="film__source mono" data-source="third">Probandwise concordance of 33 % in identical twins, nationwide Danish twin register. <a href="https://doi.org/10.1016/j.biopsych.2017.08.017" target="_blank" rel="noopener">Hilker et al., 2018</a></p>
+        <div class="film__panel">
+          <div class="film__lines"><p class="film__line" data-line="tips">So what tips the <em>balance?</em></p></div>
+          <!-- A suspended mobile. The suspension stays fixed while the arm pivots below it. -->
+          <svg class="film__balance" viewBox="0 0 410 370" aria-hidden="true">
+            <path class="mobile-wire" d="M202 -2 Q205 46 201 95"/>
+            <g class="mobile-arm">
+              <path class="mobile-wire" d="M48 154 Q128 100 201 95 Q274 90 365 71 M57 149 Q58 182 54 212 M312 81 Q314 142 310 176"/>
+              <path fill="#f37156" d="M9 233 Q19 200 56 194 Q94 191 124 220 Q91 262 45 259 Q18 255 9 233Z"/>
+              <path class="mobile-cut" d="M16 236 Q62 222 106 205 M42 229l-7 -14m26 8 16 15"/>
+              <g class="mobile-lower">
+                <path class="mobile-wire" d="M218 210 Q264 176 310 176 T393 180 M239 197l-3 40 M374 177l2 20"/>
+                <path fill="#96d5bb" d="M207 307 Q191 277 236 226 Q268 264 252 299 Q231 333 207 307Z"/>
+                <path class="mobile-cut" d="M213 309 Q238 282 236 238"/>
+                <path fill="#f3e5cd" d="M357 200 Q375 185 393 199 L385 226 Q367 230 351 215Z"/>
+              </g>
+              <circle fill="#efb058" cx="201" cy="95" r="5"/>
+            </g>
+          </svg>
+        </div>
       </div>
     </section>
 
@@ -1311,6 +1430,6 @@
   <script src="./js/compute-scene.js?v=30"></script>
   <script src="./js/guide.js?v=30"></script>
   <script src="./js/visit.js?v=30"></script>
-  <script src="./js/main.js?v=30"></script>
+  <script src="./js/main.js?v=film-prints-1"></script>
 </body>
 </html>
