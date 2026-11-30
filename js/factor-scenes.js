@@ -30,10 +30,10 @@
   // --------------------------------------------------------------------------
   const W = 320;                      // drawing units (the SVG viewBox is 0 0 320 200)
   const H = 200;
-  const C = {                         // the colours of the site
-    ink: '#15102e', paper: '#f6efe2', white: '#fffdf6', coral: '#ff5436', jade: '#12a58c', pine: '#0d7a68',
-    sun: '#ffc531', lilac: '#c8b8ff', blush: '#ffc9d6', cobalt: '#4a5cf0', plum: '#3a1e6e', sky: '#a8dcff',
-    soil: '#8a5a2b', haze: '#8d86a0',
+  const C = {                         // matte inks for the autumn explorer
+    ink: '#392125', paper: '#fff0cf', white: '#fff5dc', coral: '#ff8b61', jade: '#becb83', pine: '#819856',
+    sun: '#ffca69', lilac: '#e6b397', blush: '#ffd0ac', cobalt: '#92aa99', plum: '#aa6c59', sky: '#c5d3b5',
+    soil: '#b5794e', haze: '#c69986',
   };
   const NS = 'http://www.w3.org/2000/svg';
   const TAU = Math.PI * 2;
@@ -75,12 +75,13 @@
         const tile = this.node('pattern', { id, width: 23, height: 19, patternUnits: 'userSpaceOnUse' }, this.definitions);
         this.node('rect', { width: 23, height: 19, fill }, tile);
         this.node('path', { d: 'M3 5l2.4-.8m10 8 1.4-.5M8 16l.8-.2', stroke: C.ink, 'stroke-width': 0.65, opacity: 0.25 }, tile);
+        this.node('path', { d: 'M2 12l1-.4M11 3l2.2-.5m6 12 1-.2', stroke: C.white, 'stroke-width': 0.8, opacity: 0.4 }, tile);
         this.patterns.set(fill, 'url(#' + id + ')');
       }
       return this.patterns.get(fill);
     }
 
-    /** Unfilled construction lines use pale ink so they read on the blue chapter. */
+    /** Unfilled construction lines use pale ink so they read on the umber chapter. */
     ink(tag, attributes = {}, parent) {
       const printed = attributes.fill && attributes.fill.startsWith('#');
       const style = Object.assign({ fill: 'none', stroke: printed ? C.ink : C.paper,
@@ -185,7 +186,7 @@
         right: [[1, 53, -12], [-29, 68, 19], [32, 58, 28], [16, 68, -22]] };
       const slots = { left: [], right: [] };
       for (let i = 0; i < 4; i += 1) {
-        slots.left.push({ group: leaf(arms.left, i % 2 ? C.sun : '#95e3ae'), size: i < count.left ? 1 : 0 });
+        slots.left.push({ group: leaf(arms.left, i % 2 ? C.sun : '#d3dd9f'), size: i < count.left ? 1 : 0 });
         const hanging = k.g(arms.right);
         const [x, y] = places.right[i];
         k.ink('path', { d: 'M' + (i === 0 ? 2 : i === 1 ? -30 : i === 2 ? 32 : 16) + ' ' + (i === 1 ? 57 : i === 2 ? 47 : 40) + 'L' + x + ' ' + y, 'stroke-width': 1.1 }, hanging);
@@ -530,7 +531,7 @@
         for (let row = 0; row < Math.floor(height / 22); row += 1) k.node('rect', { x: x + width / 2 - 4, y: 172 - height + 10 + row * 22, width: 8, height: 8, fill: fill === C.paper ? C.ink : C.sun, opacity: 0.85 });
       });
       k.ink('line', { x1: 10, y1: 172, x2: 310, y2: 172 });
-      const veil = k.node('path', { d: 'M16 90Q62 44 131 52q66-23 160 15l-7 40q-65-21-146-2-73-9-122 17z', fill: '#9990ad' });
+      const veil = k.node('path', { d: 'M16 90Q62 44 131 52q66-23 160 15l-7 40q-65-21-146-2-73-9-122 17z', fill: '#a77f77' });
       const blobs = [[70, 66, 42, 14], [152, 50, 48, 15], [234, 76, 44, 13], [118, 104, 38, 12], [252, 114, 34, 11]].map(([cx, cy, rx, ry], i) => ({ cx, sign: i % 2 ? 1 : -1, element: k.ink('ellipse', { cx, cy, rx, ry, 'stroke-width': 2, fill: C.haze }) }));
       const puffs = [0, 1, 2].map(() => k.ink('circle', { 'stroke-width': 2, fill: C.paper }));
       k.render = () => {

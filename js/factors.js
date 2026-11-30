@@ -19,7 +19,7 @@
   const CONFIG = {
     stagger: 0.045,         // seconds between the lines of a card as they come in
     rise: 5,              // pixels the lines of a card travel when they come in
-    pluck: 1.7,            // degrees: how far a thread swings when one of its beads is picked
+    flightTime: 1.16,     // seconds from the petiole breaking to the specimen landing
     inView: 0.6,           // when the panel is under the mobile: if less than this share of the drawing is on screen
                            // after a pick, the page scrolls to it
     topRoom: 90,           // pixels kept above the drawing after that scroll (the top bar)
@@ -122,7 +122,8 @@
     select(slug, from) {
       const card = this.cards.find((candidate) => candidate.dataset.card === slug);
       if (!card) return;
-      const changed = slug !== this.current;
+      if (this.current === slug && (!from || from === this.pickedStem)) return;
+      this.clearTransfer();
       this.current = slug;
       this.lastPicked = from || this.beads.find((bead) => bead.dataset.factor === slug);
       this.beads.forEach((bead) => {
@@ -130,28 +131,113 @@
         bead.classList.toggle('is-current', on);
         if (on) bead.setAttribute('aria-current', 'true'); else bead.removeAttribute('aria-current');
       });
-      this.cards.forEach((candidate) => candidate.classList.toggle('is-current', candidate === card));
-      if (this.counter) this.counter.textContent = `${this.order.indexOf(slug) + 1} / ${this.order.length}`;
-      if (changed) this.draw(slug);
 
-      const gsap = this.moving && window.gsap;
-      if (!gsap) return;
-      // every thread that carries this node swings a little, like a mobile that has been touched
-      // (a factor swings its own thread, the head of a family the thread under it, the root all four)
-      const threads = new Set();
-      this.beads.filter((bead) => bead.dataset.factor === slug).forEach((bead) => {
-        const family = bead.closest('.family');
-        if (bead.closest('.family__leaves')) threads.add(bead.closest('.family__leaves'));
-        else if (family) threads.add(family.querySelector('.family__leaves'));
-        else this.section.querySelectorAll('.family__leaves').forEach((thread) => threads.add(thread));
-      });
-      threads.forEach((thread) => {
-        const side = from && from.closest('.family__leaves') && from.closest('.family__leaves') !== thread ? -1 : 1;
-        gsap.fromTo(thread, { rotation: CONFIG.pluck * side }, { rotation: 0, duration: .8, ease: 'back.out(1.3)', overwrite: true });
-      });
-      if (!changed) return;
-      // Bring the title, finding and citation into view in reading order.
-      gsap.fromTo(Array.from(card.children), { y: CONFIG.rise, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out', stagger: CONFIG.stagger, overwrite: true });
+      // The tree is selected immediately. On a pick, the new drawing opens
+      // mid-flight and the very same silhouette lands beside its caption.
+      const show = () => {
+        this.cards.forEach((candidate) => candidate.classList.toggle('is-current', candidate === card));
+        if (this.counter) this.counter.textContent = (this.order.indexOf(slug) + 1) + ' / ' + this.order.length;
+        this.draw(slug);
+        if (this.moving) {
+          window.gsap.fromTo(card.children, { y: CONFIG.rise, opacity: 0 }, {
+            y: 0, opacity: 1, duration: .32, stagger: CONFIG.stagger, overwrite: true,
+          });
+        }
+      };
+      const leaf = from && from.querySelector('.botanical-leaf');
+      if (!leaf) { show(); return; }
+      this.releaseLeaf(from, leaf, card, show);
+    }
+
+    /** Cancel the previous passage before another leaf, arrow or card takes over. */
+    clearTransfer() {
+      if (this.transfer) this.transfer.kill();
+      if (this.flightLayer) this.flightLayer.remove();
+      if (this.specimen) this.specimen.remove();
+      if (this.pickedStem) this.pickedStem.classList.remove('is-plucked');
+      this.transfer = this.flightLayer = this.specimen = this.pickedStem = null;
+    }
+
+    /** Carry a cut leaf through document space, so the flight stays attached to
+     * its two endpoints even as the mobile layout scrolls from tree to drawing. */
+    releaseLeaf(stem, leaf, card, show) {
+      const print = leaf.cloneNode(true);
+      print.style.color = getComputedStyle(leaf).color;
+      const slot = document.createElement('span');
+      slot.className = 'factor-specimen';
+      slot.setAttribute('aria-hidden', 'true');
+      card.querySelector('.factor__name').prepend(slot);
+      this.specimen = slot;
+      this.pickedStem = stem;
+      stem.classList.add('is-plucked');
+
+      // Direct placement is also the reduced-motion version of this interaction.
+      const land = () => {
+        print.removeAttribute('x');
+        print.removeAttribute('y');
+        print.removeAttribute('width');
+        print.removeAttribute('height');
+        slot.appendChild(print);
+        if (this.flightLayer) this.flightLayer.remove();
+        this.flightLayer = this.transfer = null;
+      };
+      if (!this.moving || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        show();
+        land();
+        return;
+      }
+
+      const layer = document.createElementNS(leaf.namespaceURI, 'svg');
+      layer.setAttribute('class', 'factor-flight');
+      layer.setAttribute('aria-hidden', 'true');
+      this.section.appendChild(layer);
+      this.flightLayer = layer;
+      const section = layer.getBoundingClientRect();
+      const bounds = leaf.getBoundingClientRect();
+      const landing = slot.getBoundingClientRect();
+      const x = bounds.left + bounds.width / 2 - section.left;
+      const y = bounds.top + bounds.height / 2 - section.top;
+      const endX = landing.left + landing.width / 2 - section.left;
+      const endY = landing.top + landing.height / 2 - section.top;
+      const distanceX = endX - x;
+      const drift = Math.min(115, Math.max(38, section.width * .1));
+      const crest = Math.max(20, Math.min(y, endY) - Math.min(135, section.width * .14));
+      const bendX = x + distanceX * .48 + (Math.abs(distanceX) < 70 ? drift * .55 : 0);
+
+      // A thin, disappearing ink trace follows the lifted leaf over the fold.
+      const path = document.createElementNS(leaf.namespaceURI, 'path');
+      path.setAttribute('d', 'M' + x + ' ' + y + ' C' + (x + drift * .45) + ' ' + (y - drift * .55)
+        + ' ' + (bendX - drift * .5) + ' ' + crest + ' ' + bendX + ' ' + crest
+        + ' S' + (endX + drift) + ' ' + (endY - drift * .45) + ' ' + endX + ' ' + endY);
+      path.setAttribute('class', 'factor-flight__trace');
+      layer.appendChild(path);
+      const length = path.getTotalLength();
+      const carrier = document.createElementNS(leaf.namespaceURI, 'g');
+      layer.appendChild(carrier);
+      carrier.appendChild(print);
+      print.setAttribute('width', bounds.width);
+      print.setAttribute('height', bounds.height);
+      print.setAttribute('x', -bounds.width / 2);
+      print.setAttribute('y', -bounds.height / 2);
+      const state = { progress: 0 };
+      const paint = () => {
+        const t = state.progress;
+        const point = path.getPointAtLength(length * t);
+        const lift = Math.sin(Math.PI * t);
+        const flutter = Math.sin(2 * Math.PI * t);
+        const scale = 1 + lift * 1.35 + t * (landing.width / bounds.width - 1);
+        const turn = -48 * flutter + 12 * lift;
+        const fold = 1 - .67 * Math.pow(flutter, 2);
+        carrier.setAttribute('transform', 'translate(' + point.x + ' ' + point.y + ') rotate(' + turn
+          + ') scale(' + (scale * fold) + ' ' + scale + ')');
+        const tail = Math.min(length * t, 80 * lift);
+        path.setAttribute('stroke-dasharray', tail + ' ' + (length + 1));
+        path.setAttribute('stroke-dashoffset', tail - length * t);
+      };
+      paint();
+      this.transfer = window.gsap.timeline({ onComplete: land });
+      this.transfer.to(state, { progress: 1, duration: CONFIG.flightTime, ease: 'power1.inOut', onUpdate: paint })
+        .call(show, [], CONFIG.flightTime * .54);
     }
 
     // ------------------------------------------------------------ the drawing ----

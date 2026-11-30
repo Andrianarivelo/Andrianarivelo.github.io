@@ -17,11 +17,43 @@
 
 /* ---------- 1. tokens and section layout ----------------------------------------------- */
 #factors {
-  --deep: #2433a6;                     /* background of this chapter (paper text on it: contrast 9.7) */
-  --string: 1.3rem;                    /* distance from the left of a thread to its string */
-  --tint-genetics: #ffd766; --tint-environment: #9be8d0; --tint-development: #ffa794; --tint-lifestyle: #d6c9ff;   /* family colours for large type on the blue */
-  --sec-bg: var(--deep); --sec-fg: var(--paper);
+  --deep: #632f2b;
+  --string: 1.3rem;
+  --tint-genetics: #ffd078;
+  --tint-environment: #d3dd9f;
+  --tint-development: #ffad86;
+  --tint-lifestyle: #eab795;
+  --paper: #fff0cf;
+  --sec-bg: var(--deep);
+  --sec-fg: var(--paper);
+  isolation: isolate;
 }
+/* A dry paper impression spans the chapter; the stage itself stays clear. */
+#factors::before,
+#factors::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+#factors::before {
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 157 139'%3E%3Cpath d='M4 23l2-1m27 6 3-1m33 9 2 0m38-18 2-1m17 43 2-.4M9 85l4-1m43 4 2-.5m33 21 3-1m45 17 2-.6M39 120l3-.2M71 5l1-1' fill='none' stroke='%23ffe0af' stroke-width='1.1' opacity='.18'/%3E%3Cpath d='M11 46l3-1m30 7 3-.1m47 9 4-1m43-50 2-1M69 95l4-1m57 13 3-.5' stroke='%23351c21' opacity='.37'/%3E%3C/svg%3E");
+  background-size: 137px 122px;
+}
+#factors::after {
+  inset: auto 0 0;
+  height: clamp(2.5rem, 5vw, 4.7rem);
+  background: url(../assets/img/autumn-press.svg) center bottom / cover no-repeat;
+}
+#factors .factors__stage { background: transparent; }
+#factors .factors__wood > .wood { fill: #ebcaa2; }
+#factors .family .botanical-leaf { filter: drop-shadow(1.3px 1.6px 0 #442324); }
+#factors .family__name { text-shadow: 1px 1px #4e2826; }
+#factors .factors__head .kicker { color: var(--tint-genetics); }
+#factors .factor__name { color: #ffdb9c; }
+#factors .factors__nav button:focus-visible { outline: 2px solid var(--tint-genetics); outline-offset: 3px; }
+
 .factors {
   display: grid;
   grid-template-columns: minmax(0, 1.53fr) minmax(0, 1fr);
@@ -120,22 +152,22 @@
 .factors__stage[hidden] { display: none; }
 .factors__stage > svg { display: block; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; }
 .factors__stage:focus-visible { outline: 2px solid var(--tint-genetics); outline-offset: 4px; }
-.factors__hint { padding: .5rem 0 1rem; text-align: center; text-transform: none; font-size: .82rem; line-height: 1.4; color: #e3dcff; }
+.factors__hint { padding: .5rem 0 1rem; text-align: center; text-transform: none; font-size: .82rem; line-height: 1.4; color: #f6dcb9; }
 html.motion .factors__stage > svg.is-in { animation: ink-arrives .45s var(--ease) both; }
 @keyframes ink-arrives { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
 .factor { display: grid; align-content: start; gap: .6rem; padding: 1rem 0 0;
-  border-top: 1px solid #ffffff50; color: var(--paper); }
+  border-top: 1px solid #ffe8b864; color: var(--paper); }
 .factor__name { font: 530 clamp(1.65rem, 2.55vw, 2.85rem)/1.02 var(--f-display); letter-spacing: -.035em; text-wrap: balance; }
 .factor__text { max-width: 52ch; font: 430 clamp(1rem, 1.15vw, 1.2rem)/1.43 var(--f-body); }
-.factor__ref { font-size: .81rem; text-transform: none; color: #e0daf9; line-height: 1.4; }
+.factor__ref { font-size: .81rem; text-transform: none; color: #f6dcb9; line-height: 1.4; }
 .factor__ref a { text-decoration-thickness: 1px; text-underline-offset: .21em; }
 .factors__nav { display: none; }
 /* All captions share a grid cell so the controls stay still between selections. */
 .is-live .factor { grid-area: 1 / 1; visibility: hidden; }
 .is-live .factor.is-current { visibility: visible; }
 .is-live .factors__nav { display: flex; align-items: center; justify-content: flex-end; gap: .75rem; }
-.factors__nav button { width: 2.75rem; height: 2.75rem; border: 1px solid #ffffff75; border-radius: 50%;
+.factors__nav button { width: 2.75rem; height: 2.75rem; border: 1px solid #ffe8b899; border-radius: 50%;
   font-size: 1.2rem; transition: background-color .18s, color .18s; }
 .factors__nav button:hover { background: var(--paper); color: var(--deep); }
 .factors__nav [data-factors-count] { font-variant-numeric: tabular-nums; min-width: 4.3em; text-align: center; }

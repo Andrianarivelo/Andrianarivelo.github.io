@@ -60,7 +60,45 @@
 #factors .terminal-shoot { opacity: .7; pointer-events: none; }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* The blade bends on a separate inner group, so keyboard focus, selection
+     and detached-leaf animations retain control of the outer SVG. */
+  #factors .family--genetics { --wind-flex: 13deg; }
+  #factors .family--environment { --wind-flex: 21deg; }
+  #factors .family--development { --wind-flex: 15deg; }
+  #factors .family--lifestyle { --wind-flex: 18deg; }
+  #factors .leaf-spring { transform-origin: 10px 40px; }
+  #factors .terminal-shoot { --wind-flex: 8deg; }
+  html.motion #factors .family :is(.leaf-spring, .terminal-shoot) {
+    transform-box: view-box;
+    animation: botanical-gust 8.6s cubic-bezier(.36,.03,.35,1) var(--wind-delay, 0s) infinite;
+    animation-play-state: paused;
+  }
+  html.motion #factors .has-breeze .family :is(.leaf-spring, .terminal-shoot) { animation-play-state: running; }
+  html.motion #factors .has-breeze .family .is-plucked .leaf-spring { animation-play-state: paused; }
   html.motion #factors .bead:is(:hover, :focus-visible, .is-current) .botanical-leaf {
     transform: rotate(-5deg) scale(1.07);
   }
 }
+
+/* A sustained push, a smaller second breath, then a damped recoil. */
+@keyframes botanical-gust {
+  0%, 62%, 100% { transform: rotate(0) skewX(0); }
+  10% { transform: rotate(calc(var(--wind-flex) * .28)) skewX(-1deg); }
+  20% { transform: rotate(var(--wind-flex)) skewX(-4deg); }
+  27% { transform: rotate(calc(var(--wind-flex) * .63)) skewX(-2deg); }
+  34% { transform: rotate(calc(var(--wind-flex) * .86)) skewX(-3deg); }
+  44% { transform: rotate(calc(var(--wind-flex) * -.23)) skewX(1deg); }
+  51% { transform: rotate(calc(var(--wind-flex) * .13)) skewX(-.6deg); }
+  56% { transform: rotate(calc(var(--wind-flex) * -.05)) skewX(.2deg); }
+}
+
+/* The stroke and loose paper occupy chapter coordinates, clear of the links. */
+#factors .bead.is-plucked > .botanical-leaf { opacity: 0; }
+#factors .factor-flight {
+  position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%;
+  overflow: visible; pointer-events: none;
+}
+.factor-flight__trace { fill: none; stroke: #f5bb83; stroke-width: 1; opacity: .63; stroke-linecap: round; }
+.factor-flight .botanical-leaf { overflow: visible; filter: drop-shadow(1.5px 2px 0 rgb(53 23 25 / .42)); }
+.factor-specimen { display: inline-block; vertical-align: -.1em; margin-right: .18em; width: .98em; aspect-ratio: 48 / 44; }
+.factor-specimen svg { display: block; width: 100%; height: 100%; overflow: visible; }

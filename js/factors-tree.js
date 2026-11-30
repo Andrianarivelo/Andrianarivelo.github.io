@@ -80,7 +80,7 @@
     drawing.setAttribute('focusable', 'false');
     const { blade, veins } = SPECIMENS[kind];
     const tilt = [0, -9, 7, -4, 4][index % 5];
-    drawing.innerHTML = `<g transform="rotate(${tilt} 10 40)"><path class="blade" d="${blade}"/><path class="veins" d="${veins}"/></g>`;
+    drawing.innerHTML = `<g class="leaf-spring"><g transform="rotate(${tilt} 10 40)"><path class="blade" d="${blade}"/><path class="veins" d="${veins}"/></g></g>`;
     link.prepend(drawing);
   }
 
@@ -96,7 +96,7 @@
       const angle = [-54, 35, -13][k] + (index - 1) * 7;
       return `<path fill="currentColor" transform="translate(${lx} ${ly}) rotate(${angle}) scale(${size}) translate(-10 -40)" d="${species.blade}"/>`;
     });
-    return `<g class="terminal-shoot"><path fill="currentColor" d="${taper(sample(curve), 0.85, 0.25)}"/>${leaves.join('')}</g>`;
+    return `<g class="terminal-shoot" style="transform-origin:${x}px ${y}px"><path fill="currentColor" d="${taper(sample(curve), 0.85, 0.25)}"/>${leaves.join('')}</g>`;
   }
 
   class FactorsTree {
@@ -126,6 +126,14 @@
       this.pending = 0;
       const again = () => { cancelAnimationFrame(this.pending); this.pending = requestAnimationFrame(this.draw); };
       if (window.ResizeObserver) new ResizeObserver(again).observe(tree);
+      // The breeze keeps its phase when the reader leaves and returns.
+      if (window.IntersectionObserver) {
+        new IntersectionObserver(([entry]) => {
+          tree.classList.toggle('has-breeze', entry.isIntersecting);
+        }).observe(tree);
+      } else {
+        tree.classList.add('has-breeze');
+      }
       window.addEventListener('load', again);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
       this.draw();
@@ -176,6 +184,14 @@
       const fruits = this.families.map((family) => {
         const list = family.querySelector('.family__leaves');
         return [...list.querySelectorAll('.bead')].map((bead) => ({ bead, at: this.petiole(bead, list), inTree: this.petiole(bead, tree) })).reverse();
+      });
+      // A gust enters at the upper left and travels across the actual layout.
+      // The crosswind delay also works when four columns collapse to two.
+      const delayAt = ({x, y}) => (1.55 * x / width + 0.55 * y / tree.clientHeight).toFixed(2) + 's';
+      this.families.forEach((family, i) => {
+        family.style.setProperty('--wind-delay', delayAt(heads[i]));
+        fruits[i].forEach(({bead, inTree}) => bead.style.setProperty('--wind-delay', delayAt(inTree)));
+        this.stems[i].style.setProperty('--wind-delay', delayAt(fruits[i][fruits[i].length - 1].inTree));
       });
 
       // --- roots, trunk and boughs
