@@ -166,7 +166,7 @@
 
     instruments: {
       spikes: './assets/img/record-pipette.svg?v=glass-tip-1',
-      calcium: './assets/img/record-objective.svg',
+      calcium: './assets/img/record-objective.svg?v=quiet-optics-1',
     },
 
     // ---- the recording strip -------------------------------------------------------------
@@ -1118,7 +1118,7 @@
       const room = smooth((x / size - 0.19) / 0.23);
       const aim = optical ? mix(2.28, 0.93, room) : mix(-2.66, -0.5, room);
       const angle = mix(optical ? 0.43 : -0.16, aim, zoom);
-      const length = size * mix(0.26, optical ? 0.36 : 0.43, zoom);
+      const length = size * (optical ? mix(0.21, 0.28, zoom) : mix(0.26, 0.43, zoom));
       const scale = length / 200;
       const contact = (!optical && cell) ? cell.r * 0.84 * zoom : 0;
       c.save();
@@ -1135,6 +1135,8 @@
         c.fillStyle = 'rgba(255,244,154,' + (0.10 + 0.27 * clamp(fluorescence, 0, 1)) * zoom + ')';
         c.fill();
       }
+      // Keep the objective translucent over neurites while the cell retains its own fluorescence.
+      if (optical) c.globalAlpha *= 0.44;
       c.drawImage(instrument, -198 * scale, -44 * scale, length, 88 * scale);
       c.restore();
     }
