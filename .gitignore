@@ -1,0 +1,7 @@
+PROJECT_MEMORY.md
+node_modules/
+.vscode/
+*.blend
+*.blend1
+Thumbs.db
+.DS_Store

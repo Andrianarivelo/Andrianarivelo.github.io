@@ -20,7 +20,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Scope: this license applies to website source code and original abstract SVG
-illustrations. Supplied photographs, scientific figures, application logos,
-scientific publications and third-party software are excluded and retain their
-respective rights and licenses.
+Scope: this license applies to the website source code written for this site
+(index.html, css/, js/main.js, js/toy-model.js, js/sequence.js). It does not
+cover: the libraries in js/vendor (GSAP, under the GSAP standard license, and
+Lenis, under the MIT license of its authors), the fonts in assets/fonts (SIL
+Open Font License 1.1), the 3D illustrations, photographs, application logos,
+scientific publications and linked software, which retain their respective
+rights and licenses.

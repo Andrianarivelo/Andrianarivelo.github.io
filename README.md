@@ -1,31 +1,44 @@
-# Andry Andrianarivelo | Neuroscience
+# Andry Andrianarivelo | Neuroscience of vulnerability
 
 Personal academic website: https://andrianarivelo.github.io/
 
-Static HTML, CSS and JavaScript. No build step or dependencies. GitHub Pages serves the `main` branch at `/ (root)` with Jekyll disabled by `.nojekyll`.
-
-## Update the website
-
-- `index.html`: research, biography, teaching, software cards and contact.
-- `content.js`: publication references and DOI links.
-- `site.js`: application dialogs, figure enlargement, publication filters, citation copying and navigation.
-- `styles.css` provides the base styles. `atlas.css` styles the current homepage, plates, landmarks and transitions.
-- `methods.js` and `methods.css` implement the schematic reach replay, synthetic photometry alignment demo and user-controlled atlas tour.
-- `atlas.js` defines the illustrated scales, landmarks, related papers and searchable site index.
-- `assets/`: photographs, supplied application logos, scientific figure, public CV and the three field atlas WebP illustrations.
+A scroll-driven, animated single page. Static HTML, CSS and JavaScript, no build step. GitHub Pages serves the `main` branch at `/ (root)` with Jekyll disabled by `.nojekyll`.
 
 ## Preview locally
 
 ```bash
-python3 -m http.server 8000
+python -m http.server 8000
 ```
 
-Open http://localhost:8000/.
+Open http://localhost:8000/. Any static file server works.
 
-## Interactive features
+## Where things are
 
-Illustrated scale selector with keyboard arrows, zoomable plates and selectable landmarks, a searchable index (press `/`), expandable research methods, full-size experimental figure, four application detail sheets, publication filters by type/year/text, citation copying, reading progress and back-to-top navigation. Keyboard interaction, dialog Escape support and reduced-motion preferences are respected.
+| File | Role |
+| --- | --- |
+| `index.html` | All the content: hero, the question, toy model, three scales, path, papers, tools, about, contact. Edit text and publications here. |
+| `css/main.css` | Styles. Design tokens (colours, type, spacing) are at the top. |
+| `js/main.js` | Animations (GSAP, ScrollTrigger, SplitText, Lenis). Every tunable value is in the `CONFIG` object at the top. |
+| `js/toy-model.js` | The interactive liability-threshold toy (a Galton board). Model parameters at the top. |
+| `js/sequence.js` | Plays the pre-rendered 3D turntables on a canvas. |
+| `js/vendor/` | GSAP 3.15.1 and Lenis 1.3.29, vendored (no CDN). |
+| `assets/fonts/` | Fraunces, Hanken Grotesk, JetBrains Mono (variable, self-hosted). |
+| `assets/img/`, `assets/seq/` | Illustrations rendered in Blender, portrait, logos, turntable frames. |
 
-MAMIR is a private beta. NEMIR uses the author-supplied logo; its repository and technical description will be added when available. Public software links do not imply that every project is open source.
+## Update the content
 
-Source code and original abstract SVG illustrations: MIT. Supplied photographs, scientific figure, logos, scientific publications and linked software retain their respective rights. See LICENSE and SOURCES.md.
+- **Add a publication**: copy one `<li class="paper">` block in `index.html`, set `data-kind` to `original` or `review`, keep the publisher title and DOI exact.
+- **Add a tool**: copy one `<li class="card">` (with logo) or one line of the `<ul class="shelf">` list.
+- **Change a colour**: edit the tokens at the top of `css/main.css` and the matching `data-bg` / `data-fg` attributes of the chapter in `index.html`.
+- **Change the pacing of an animation**: edit `CONFIG` in `js/main.js`.
+
+## Accessibility and robustness
+
+- The page is a plain readable document without JavaScript.
+- With `prefers-reduced-motion`, nothing is pinned or animated on scroll and the text is shown as a static document.
+- Keyboard: skip link, visible focus, `Escape` closes the index.
+- No cookies, no analytics, no third-party request.
+
+## Licence
+
+Website code: MIT. GSAP is used under the GSAP standard licence, Lenis under MIT, fonts under the SIL Open Font Licence. Portrait, application logos, publications and linked software keep their own rights. See `LICENSE` and `SOURCES.md`.

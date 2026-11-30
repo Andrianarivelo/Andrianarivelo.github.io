@@ -1,176 +1,475 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090a0c">
-  <meta name="description" content="Andry Andrianarivelo, neuroscientist and Associate Professor at Université Paris Cité. Neural circuits, learning, motivation and open-source neuroscience.">
-  <meta property="og:title" content="Andry Andrianarivelo | Neuroscience">
-  <meta property="og:description" content="From molecules to circuits. From circuits to behavior. Research, publications and open-source tools.">
-  <meta property="og:type" content="website">
-  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andry Andrianarivelo | Neuroscience of vulnerability</title>
+  <meta name="description" content="Andry Andrianarivelo, neuroscientist and Maître de conférences at Université Paris Cité. Why does the same experience leave one brain vulnerable and another resilient? Addiction, schizophrenia, dopamine, circuits and behavior.">
   <link rel="canonical" href="https://andrianarivelo.github.io/">
+  <meta name="theme-color" content="#ffc531">
+  <meta property="og:type" content="website">
   <meta property="og:url" content="https://andrianarivelo.github.io/">
-  <meta property="og:image" content="https://andrianarivelo.github.io/assets/andry-portrait.png">
-  <title>Andry Andrianarivelo | Neuroscience</title>
+  <meta property="og:title" content="Andry Andrianarivelo | Neuroscience of vulnerability">
+  <meta property="og:description" content="Why does the same experience leave one brain vulnerable and another resilient?">
+  <meta property="og:image" content="https://andrianarivelo.github.io/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=portrait-20261103">
-  <link rel="stylesheet" href="./atlas.css?v=1">
-  <script src="./content.js" defer></script>
-  <script src="./site.js?v=atlas1" defer></script>
-  <script src="./atlas.js?v=bench1" defer></script>
-  <link rel="stylesheet" href="./methods.css?v=1">
-  <script src="./methods.js?v=1" defer></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andry Andrianarivelo","jobTitle":"Maître de conférences in neuroscience","affiliation":{"@type":"CollegeOrUniversity","name":"Université Paris Cité"},"sameAs":["https://orcid.org/0000-0002-6369-4201","https://github.com/Andrianarivelo"],"knowsAbout":["Neuroscience","Cerebellum","Learning","Dopamine","Addiction"]}</script>
+  <link rel="preload" href="./assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/main.css?v=2">
+  <!-- flag JavaScript support before first paint (the page is fully readable without it) -->
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="reading-progress" aria-hidden="true"></div>
-  <header class="site-header">
-    <div class="nav-wrap">
-      <a class="brand" href="#home" aria-label="Andry Andrianarivelo, home"><img src="./assets/favicon.svg" width="28" height="28" alt=""><span>Andry Andrianarivelo<span class="brand-caption">NEUROSCIENCE</span></span></a>
-      <button class="index-launch" type="button" aria-haspopup="dialog" aria-label="Open site index"><span class="search-symbol" aria-hidden="true"></span><span>Index</span><kbd>/</kbd></button>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button>
-      <nav id="navigation" aria-label="Main navigation">
-        <a href="#research">Research</a><a href="#playground">Demos</a><a href="#publications">Publications</a><a href="#software">Software</a><a href="#about">About</a><a class="nav-contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
-      </nav>
+
+  <!-- ====================== LOADER (decorative) ====================== -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__marbles"><i></i><i></i><i></i></div>
+    <p class="loader__count mono"><span data-loader-count>0</span> %</p>
+  </div>
+
+  <!-- ====================== CUSTOM CURSOR (decorative) ====================== -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__label mono"></span></div>
+
+  <!-- ====================== TOP BAR ====================== -->
+  <header class="bar">
+    <a class="bar__brand" href="#top" aria-label="Andry Andrianarivelo, back to top">
+      <img src="./assets/img/marble-coral.webp" alt="" width="40" height="40">
+      <span>A. Andrianarivelo</span>
+    </a>
+    <p class="bar__chapter mono" aria-hidden="true"><span data-chapter-label>00 / hello</span></p>
+    <div class="bar__actions">
+      <a class="bar__link" href="./assets/Andry_Andrianarivelo_CV.pdf" target="_blank" rel="noopener" data-cursor="open">CV</a>
+      <button class="bar__index" type="button" aria-expanded="false" aria-controls="index" data-magnetic>
+        <span>index</span><i aria-hidden="true"></i>
+      </button>
     </div>
   </header>
+
+  <!-- ====================== INDEX OVERLAY ====================== -->
+  <nav class="index" id="index" aria-label="Site index" hidden>
+    <ol class="index__list">
+      <li><a href="#question"><span class="mono">01</span>The question</a></li>
+      <li><a href="#model"><span class="mono">02</span>A toy model</a></li>
+      <li><a href="#approach"><span class="mono">03</span>Three scales</a></li>
+      <li><a href="#path"><span class="mono">04</span>The path</a></li>
+      <li><a href="#papers"><span class="mono">05</span>Papers</a></li>
+      <li><a href="#tools"><span class="mono">06</span>Tools</a></li>
+      <li><a href="#about"><span class="mono">07</span>About</a></li>
+      <li><a href="#contact"><span class="mono">08</span>Contact</a></li>
+    </ol>
+    <p class="index__foot mono">Paris, France · <a href="mailto:andry.andrianarivelo@u-paris.fr">andry.andrianarivelo@u-paris.fr</a></p>
+  </nav>
+
   <main id="main">
-    <section class="hero container" id="home" aria-labelledby="hero-title">
-      <div class="cover-layout">
-        <div class="cover-copy">
-          <figure class="cover-identity">
-            <img src="./assets/andry-portrait.png" width="800" height="800" fetchpriority="high" alt="Andry Andrianarivelo in the laboratory">
-            <figcaption><strong>Andry Andrianarivelo</strong><span>Maître de conférences in neuroscience</span><span>Université Paris Cité · Faculty of Pharmacy</span></figcaption>
-          </figure>
-          <h1 id="hero-title">From molecules<br><em>to behavior.</em></h1>
-          <p class="cover-intro">I study how neural circuits shape learning and motivation, from the receptors that carry a signal to the movements an animal learns.</p>
-          <div class="hero-actions"><a class="button primary" href="#research">Explore my research <span aria-hidden="true">↓</span></a><a class="text-link bench-hero-link" href="#playground">Try a demo <span aria-hidden="true">→</span></a><a class="text-link" href="./assets/Andry_Andrianarivelo_CV.pdf" download>Download CV <span aria-hidden="true">↧</span></a></div>
+
+    <!-- ====================== 00 HERO ====================== -->
+    <section class="hero chapter" id="top" data-bg="#ffc531" data-fg="#15102e" data-label="00 / hello">
+      <p class="hero__eyebrow mono">Neuroscientist · Maître de conférences · Université Paris Cité</p>
+      <h1 class="hero__title" aria-label="Andry Andrianarivelo">
+        <span class="hero__word" data-split>Andry</span>
+        <span class="hero__word hero__word--b" data-split>Andrianarivelo</span>
+      </h1>
+      <div class="hero__copy">
+        <p class="hero__lede">I study why the same experience leaves one brain <em class="u-coral">vulnerable</em> and another <em class="u-jade">resilient</em>.</p>
+        <ul class="hero__lines mono">
+          <li>addiction and schizophrenia, in animal models</li>
+          <li>from molecules, to circuits, to behavior</li>
+          <li>this page moves. scroll, drag, drop marbles.</li>
+        </ul>
+      </div>
+
+      <!-- 3D props rendered in Blender -->
+      <div class="hero__brain" data-depth="0.045">
+        <canvas class="seq" data-seq="brain" data-frames="48" width="720" height="720" role="img" aria-label="A lilac clay brain, turning slowly"></canvas>
+      </div>
+      <figure class="hero__land" data-depth="0.02">
+        <img src="./assets/img/landscape.webp" width="1500" height="1100" alt="A sculpted purple landscape that forks into two valleys. Most marbles have rolled into the wide valley, a few into the narrow one." fetchpriority="high">
+      </figure>
+      <img class="hero__marble hero__marble--1" data-depth="0.09" src="./assets/img/marble-coral.webp" alt="" width="210" height="210">
+      <img class="hero__marble hero__marble--2" data-depth="0.06" src="./assets/img/marble-jade.webp" alt="" width="210" height="210">
+      <img class="hero__marble hero__marble--3" data-depth="0.12" src="./assets/img/marble-paper.webp" alt="" width="210" height="210">
+
+      <p class="hero__hint mono" aria-hidden="true"><i></i>scroll</p>
+    </section>
+
+    <!-- ====================== 01 THE QUESTION (scroll film) ====================== -->
+    <section class="film chapter" id="question" data-bg="#15102e" data-fg="#f6efe2" data-label="01 / the question">
+      <div class="film__stage">
+        <h2 class="visually-hidden">The question</h2>
+
+        <!-- 100 marbles = 100 people. Built by js/main.js; static fallback below. -->
+        <div class="film__crowd" data-crowd aria-hidden="true"></div>
+
+        <!-- three pairs of identical twins -->
+        <div class="film__twins" data-twins aria-hidden="true">
+          <div class="twin"><i class="is-ill"></i><i></i></div>
+          <div class="twin"><i class="is-ill"></i><i data-follows></i></div>
+          <div class="twin"><i class="is-ill"></i><i></i></div>
         </div>
-        <article class="atlas" id="atlas" aria-labelledby="atlas-name" data-palette="circuits">
-          <header class="atlas-head"><h2 id="atlas-name"><i class="atlas-mark" aria-hidden="true"></i> Field atlas</h2><button type="button" id="atlas-tour" hidden>Play tour</button><span id="plate-number">PLATE 02 / 03</span></header>
-          <button id="inspect-plate" type="button" class="atlas-plate" aria-label="Inspect the Purkinje cell illustration" aria-haspopup="dialog">
-            <img id="plate-art" width="1280" height="960" src="./assets/atlas-circuit.webp" fetchpriority="high" alt="A pale, fan-shaped Purkinje cell arbor on a dark background">
-            <span class="inspect-tag"><span aria-hidden="true">⛶</span> Inspect plate</span>
-          </button>
-          <div class="plate-copy" aria-live="polite"><h3 id="plate-name">The Purkinje cell</h3><p id="plate-caption">How does cerebellar activity relate to a learned movement?</p></div>
-          <div class="atlas-tabs" role="group" aria-label="Choose an illustrated research scale">
-            <button type="button" data-plate="molecules" aria-pressed="false"><small>01</small> Molecules</button>
-            <button type="button" data-plate="circuits" aria-pressed="true"><small>02</small> Circuits</button>
-            <button type="button" data-plate="behavior" aria-pressed="false"><small>03</small> Behavior</button>
-          </div>
-        </article>
-      </div>
-      <div class="field-strip"><span>RESEARCH THEMES</span><a href="#learning">Cerebellar learning</a><i aria-hidden="true">/</i><a href="#reward">Reward &amp; motivation</a><i aria-hidden="true">/</i><a href="#signaling">Receptor signaling</a></div>
-    </section>
-    <section class="container bench-section" id="playground" aria-labelledby="bench-heading">
-      <div class="section-heading bench-heading">
-        <div><p class="eyebrow"><span class="status-dot"></span> INTERACTIVE METHODS</p><h2 id="bench-heading">Methods playground.</h2></div>
-        <p class="section-intro">Trace a paw through a reach, then see what changes when you line up neural signals to the same event.</p>
-      </div>
-      <noscript><p>Enable JavaScript to explore the two simulations. <a href="#research">Read about the research below.</a></p></noscript>
-      <div id="methods-bench" hidden>
-        <div class="bench-tabs" role="tablist" aria-label="Choose a method">
-          <button id="tab-reach" type="button" role="tab" aria-selected="true" aria-controls="reach-replay"><small>01</small> Reach replay</button>
-          <button id="tab-signal" type="button" role="tab" aria-selected="false" aria-controls="signal-alignment" tabindex="-1"><small>02</small> Signal alignment</button>
+
+        <div class="film__lines">
+          <p class="film__line" data-line="people">Take one hundred people.</p>
+          <p class="film__line" data-line="drug">Offer them the same drug.</p>
+          <p class="film__line" data-line="most">Most will walk away.</p>
+          <p class="film__line" data-line="few">About <em class="u-coral">one in six</em> will not.</p>
+          <p class="film__line" data-line="same">Same molecule.<br>Same dose.<br><em>Different brains.</em></p>
+          <p class="film__line" data-line="twins">Now take identical twins. One genome, copied twice.</p>
+          <p class="film__line" data-line="third">When one develops schizophrenia, the other follows only <em class="u-coral">one time in three</em>.</p>
+          <p class="film__line film__line--big" data-line="pencil">Risk is written in pencil, <em>not in ink.</em></p>
+          <p class="film__line film__line--big" data-line="tips">So what tips the balance?</p>
         </div>
-        <article id="reach-replay" class="bench-panel" role="tabpanel" aria-labelledby="tab-reach">
-          <div class="bench-guide">
-            <p class="bench-kicker">01 / MOVEMENT TRACKING</p><h3>Follow the forepaw.</h3>
-            <p>Play a schematic reach between two rungs. Drag the playhead to inspect one moment or jump straight to a landmark.</p>
-            <div class="bench-jumps" role="group" aria-label="Jump to a reach landmark"><button type="button" data-frame="0">Lift-off</button><button type="button" data-frame="50">Peak height</button><button type="button" data-frame="100">Contact</button></div>
-            <a class="bench-study" href="https://doi.org/10.1038/s41467-026-74823-1" target="_blank" rel="noopener noreferrer">Read the LocoReach study ↗</a>
-          </div>
-          <div class="bench-instrument">
-            <div class="bench-display-head"><strong>Paw trajectory</strong><span>Schematic motion</span></div>
-            <svg class="bench-chart" viewBox="0 0 600 240" role="img" aria-labelledby="reach-plot-title">
-              <title id="reach-plot-title">Side view of a simulated forepaw moving along a curved path between two rungs</title>
-              <defs><pattern id="reach-grid" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#3b5149"/></pattern></defs>
-              <rect width="600" height="240" fill="url(#reach-grid)"/>
-              <g class="bench-axis"><path d="M44 183H556"/><path d="M45 40v143" stroke-dasharray="2 6"/></g>
-              <g class="reach-rungs"><rect x="64" y="183" width="74" height="12" rx="5"/><rect x="462" y="183" width="74" height="12" rx="5"/></g>
-              <g class="chart-label"><text x="101" y="218" text-anchor="middle">Rung A</text><text x="499" y="218" text-anchor="middle">Rung B</text></g>
-              <path id="reach-route" d="M101 180 Q300 -70 499 180" fill="none" stroke="#637e70" stroke-width="2.2" stroke-dasharray="4 7"/>
-              <path id="reach-trail" d="M101 180 Q300 -70 499 180" fill="none" stroke="#a6dfc2" stroke-width="3.5" pathLength="100" stroke-dasharray="0 100"/>
-              <g id="reach-point" transform="translate(101 180)"><circle r="14" fill="#bcebd7" opacity=".16"/><circle r="6" fill="#d4ffe8" stroke="#385d4a" stroke-width="2"/></g>
-            </svg>
-            <div class="bench-controls">
-              <button type="button" id="reach-play" class="bench-play">Play reach</button>
-              <label class="bench-scrub"><span class="sr-only">Reach progress</span><input type="range" id="reach-progress" min="0" max="100" step="1" value="0"></label>
-              <span id="reach-readout" class="bench-readout">0% · Lift-off</span>
-            </div>
-          </div>
-        </article>
-        <article id="signal-alignment" class="bench-panel" role="tabpanel" aria-labelledby="tab-signal" hidden>
-          <div class="bench-guide">
-            <p class="bench-kicker">02 / FIBER PHOTOMETRY</p><h3>Give six trials a common clock.</h3>
-            <p>Each synthetic trial contains a fluorescence transient after a reach. Switch the time reference and compare the individual traces with their mean.</p>
-            <div class="bench-switch" role="group" aria-label="Signal time reference"><button type="button" data-reference="start" aria-pressed="true">Trial start</button><button type="button" data-reference="reach" aria-pressed="false">Reach onset</button></div>
-            <button type="button" id="mean-toggle" aria-pressed="true"><i aria-hidden="true"></i> Show mean trace</button>
-            <a class="bench-study" href="https://github.com/BelloneLab/pyBer" target="_blank" rel="noopener noreferrer">Explore pyBer ↗</a>
-          </div>
-          <div class="bench-instrument">
-            <div class="bench-display-head"><strong>Fluorescence <small>(a.u.)</small></strong><span>Synthetic data</span></div>
-            <svg class="bench-chart signal-chart" viewBox="0 0 600 240" role="img" aria-labelledby="signal-plot-title">
-              <title id="signal-plot-title">Six simulated fluorescence traces plotted relative to trial start</title>
-              <defs><clipPath id="signal-clip"><rect x="48" y="25" width="518" height="139"/></clipPath></defs>
-              <g class="bench-axis"><path d="M48 42H566 M48 96H566 M48 150H566 M48 175H566"/></g>
-              <g class="chart-label"><text x="38" y="47" text-anchor="end">1.0</text><text x="38" y="101" text-anchor="end">0.5</text><text x="38" y="155" text-anchor="end">0</text></g>
-              <g id="signal-traces" clip-path="url(#signal-clip)"></g>
-              <g id="signal-events"></g><g id="signal-axis" class="chart-label"></g>
-            </svg>
-            <p id="signal-note" class="signal-note" aria-live="polite">The six reaches occur at different times after trial start. The ticks mark each reach.</p>
-          </div>
-        </article>
+
+        <p class="film__source mono" data-source="few">Lifetime dependence among people who had ever used cocaine, US National Comorbidity Survey. <a href="https://doi.org/10.1037/1064-1297.2.3.244" target="_blank" rel="noopener">Anthony, Warner &amp; Kessler, 1994</a></p>
+        <p class="film__source mono" data-source="third">Probandwise concordance of 33 % in identical twins, nationwide Danish twin register. <a href="https://doi.org/10.1016/j.biopsych.2017.08.017" target="_blank" rel="noopener">Hilker et al., 2018</a></p>
       </div>
     </section>
-    <section class="section container" id="research" aria-labelledby="research-title">
-      <div class="section-heading"><div><p class="eyebrow">01 / RESEARCH</p><h2 id="research-title">Three research questions.</h2></div><p class="section-intro">How does the brain turn experience into adaptive behavior? My work brings together molecular neuroscience, circuit physiology and quantitative behavior.</p></div>
-      <div class="research-grid">
-        <article class="research-item" id="learning"><div class="research-code">01 / MOVEMENT</div><h3>Learning &amp; the cerebellum</h3><p>Understanding how cerebellar neurons track movement and contribute to learning in complex environments.</p><div class="tags"><span>Motor learning</span><span>Neural activity</span></div></article>
-        <article class="research-item" id="reward"><div class="research-code">02 / MOTIVATION</div><h3>Reward &amp; motivation</h3><p>Exploring the links between cerebellar circuits, dopamine and motivated behavior, including the negative symptoms of schizophrenia.</p><div class="tags"><span>Reward circuits</span><span>Psychiatry</span></div></article>
-        <article class="research-item" id="signaling"><div class="research-code">03 / PLASTICITY</div><h3>Signaling &amp; addiction</h3><p>Investigating how dopamine and glutamate receptor interactions shape long-term adaptations to cocaine.</p><div class="tags"><span>Receptor signaling</span><span>Plasticity</span></div></article>
+
+    <!-- ====================== 02 A TOY MODEL ====================== -->
+    <section class="model chapter" id="model" data-bg="#f6efe2" data-fg="#15102e" data-label="02 / a toy model">
+      <div class="model__text">
+        <p class="kicker mono">02 / a toy model</p>
+        <h2 class="display" data-reveal>Risk is a sum of small pushes.</h2>
+        <p data-reveal>Picture a marble falling through a field of pegs. Each peg is one small influence: a gene variant, a life event, plain luck. No single peg decides. They add up.</p>
+        <p data-reveal>Where the marble lands is its <strong>liability</strong>. Past a threshold, illness appears. Shift the pushes a little and the whole crowd drifts: most marbles still land safely, but the tail beyond the threshold grows.</p>
+        <p class="model__ref mono" data-reveal>The liability-threshold model: <a href="https://doi.org/10.1111/j.1469-1809.1965.tb00500.x" target="_blank" rel="noopener">Falconer, 1965</a>, applied to schizophrenia by <a href="https://doi.org/10.1073/pnas.58.1.199" target="_blank" rel="noopener">Gottesman &amp; Shields, 1967</a>.</p>
       </div>
-      <article class="featured-paper"><div class="featured-copy"><div class="eyebrow"><span class="paper-dot"></span> FEATURED PUBLICATION <span class="year-pill">2026</span></div><p class="journal">Nature Communications</p><h3>Where movement<br>meets learning.</h3><p>Using LocoReach to investigate cerebellar activity during a complex locomotor task.</p><a class="text-link" href="https://doi.org/10.1038/s41467-026-74823-1" target="_blank" rel="noopener noreferrer">Read the study <span aria-hidden="true">↗</span></a></div><button type="button" class="publication-figure" id="figure-open" aria-label="Enlarge the LocoReach experimental illustration"><img src="./assets/locoreach-publication.png" alt="LocoReach runged treadmill with two-photon imaging and patch-clamp recording, supplied by Andry Andrianarivelo" width="1543" height="1051" loading="lazy"><span class="zoom-label">VIEW FIGURE <span aria-hidden="true">↗</span></span></button></article>
+
+      <div class="model__lab" data-reveal>
+        <div class="board">
+          <canvas class="board__canvas" data-board width="640" height="600" role="img" aria-label="Interactive toy model: marbles fall through rows of pegs and pile up into a bell-shaped distribution. Marbles landing beyond the threshold are coloured coral."></canvas>
+        </div>
+        <form class="controls" data-controls onsubmit="return false">
+          <label class="slider">
+            <span class="slider__name">Inherited load</span>
+            <input type="range" min="0" max="100" value="20" step="1" data-control="genes" aria-describedby="hint-genes">
+            <span class="slider__ends mono" id="hint-genes"><i>light</i><i>heavy</i></span>
+          </label>
+          <label class="slider">
+            <span class="slider__name">Life events</span>
+            <input type="range" min="0" max="100" value="35" step="1" data-control="life" aria-describedby="hint-life">
+            <span class="slider__ends mono" id="hint-life"><i>protective</i><i>adverse</i></span>
+          </label>
+          <div class="controls__row">
+            <button class="btn btn--solid" type="button" data-action="drop" data-magnetic data-cursor="drop">Drop 100 marbles</button>
+            <button class="btn" type="button" data-action="reset">Clear</button>
+          </div>
+          <p class="readout" aria-live="polite">
+            <span class="readout__big" data-readout="share">0 %</span>
+            <span class="readout__small mono">crossed the threshold · <span data-readout="count">0</span> marbles · model expects <span data-readout="expected">0 %</span></span>
+          </p>
+          <p class="controls__note mono">A conceptual toy. It contains no data and predicts nothing about anyone.</p>
+        </form>
+      </div>
     </section>
-    <section class="section container" id="publications" aria-labelledby="publications-title">
-      <div class="section-heading compact"><div><p class="eyebrow">02 / PUBLICATIONS</p><h2 id="publications-title">Selected publications.</h2></div><a class="text-link" href="https://orcid.org/0000-0002-6369-4201" target="_blank" rel="noopener noreferrer">My ORCID profile <span aria-hidden="true">↗</span></a></div>
-      <div class="publication-toolbar"><div class="filters" role="group" aria-label="Filter publications"><button class="filter active" type="button" data-filter="all" aria-pressed="true">All publications</button><button class="filter" type="button" data-filter="original" aria-pressed="false">Original research</button><button class="filter" type="button" data-filter="review" aria-pressed="false">Reviews &amp; chapters</button></div><label class="search-box"><span aria-hidden="true">⌕</span><input id="publication-search" type="search" placeholder="Search publications" aria-label="Search publications"></label></div>
-      <div class="publication-options"><p id="publication-count" class="result-count" role="status" aria-live="polite"></p><label class="year-filter">Year <select id="publication-year" aria-label="Filter publications by year"><option value="all">All years</option></select></label></div><div id="publication-list" class="publication-list"></div><noscript><p>JavaScript is disabled. View the publication list in the <a href="./assets/Andry_Andrianarivelo_CV.pdf">downloadable CV</a> or on <a href="https://orcid.org/0000-0002-6369-4201">ORCID</a>.</p></noscript>
-      <button id="more-publications" class="button secondary" type="button" hidden>Show all publications <span aria-hidden="true">↓</span></button>
+
+    <!-- ====================== 03 THREE SCALES (horizontal scroll) ====================== -->
+    <section class="scales chapter" id="approach" data-bg="#12a58c" data-fg="#15102e" data-label="03 / three scales">
+      <div class="scales__pin">
+      <div class="scales__track">
+
+        <article class="panel panel--intro">
+          <p class="kicker mono">03 / three scales</p>
+          <h2 class="display">Where does vulnerability live?</h2>
+          <p class="panel__lede">Not in one place. I work with animal models of addiction and schizophrenia, and I look for what separates vulnerable from resilient individuals at three scales.</p>
+          <p class="panel__go mono" aria-hidden="true">keep scrolling <i></i></p>
+        </article>
+
+        <article class="panel">
+          <div class="panel__prop">
+            <canvas class="seq" data-seq="dopamine" data-frames="48" width="720" height="720" role="img" aria-label="Ball-and-stick model of the dopamine molecule, rotating"></canvas>
+          </div>
+          <div class="panel__body">
+            <p class="panel__num mono">scale 1</p>
+            <h3 class="panel__title">Molecules</h3>
+            <p>Receptors that talk to each other. I showed that dopamine and glutamate receptors physically pair up in the striatum, and that pulling them apart blocks the rewarding effects of cocaine while sparing natural reward.</p>
+            <p class="panel__link"><a href="https://doi.org/10.1126/sciadv.abg5970" target="_blank" rel="noopener" data-cursor="read">Science Advances, 2021</a></p>
+            <ul class="tags mono"><li>dopamine</li><li>glutamate</li><li>receptor heteromers</li><li>signaling</li></ul>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__prop panel__prop--neuron">
+            <img src="./assets/img/neuron.webp" width="1000" height="1000" alt="A cream-coloured medium spiny neuron with coral dendritic spines" loading="lazy">
+          </div>
+          <div class="panel__body">
+            <p class="panel__num mono">scale 2</p>
+            <h3 class="panel__title">Circuits</h3>
+            <p>Neurons at work, in the living brain. I record their activity while animals move, learn and seek reward, using two-photon imaging, fiber photometry and Neuropixels probes.</p>
+            <p class="panel__link"><a href="https://doi.org/10.1038/s41467-026-74823-1" target="_blank" rel="noopener" data-cursor="read">Nature Communications, 2026</a></p>
+            <ul class="tags mono"><li>in vivo imaging</li><li>photometry</li><li>electrophysiology</li><li>reward circuits</li></ul>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__prop panel__prop--mouse">
+            <img src="./assets/img/mouse.webp" width="1200" height="900" alt="A glazed toy mouse figurine" loading="lazy">
+          </div>
+          <div class="panel__body">
+            <p class="panel__num mono">scale 3</p>
+            <h3 class="panel__title">Behavior</h3>
+            <p>Measured, not guessed. Machine vision turns hours of video into numbers, animal by animal, because group averages hide the very individuals who matter most.</p>
+            <p class="panel__link"><a href="#tools" data-cursor="see">The tools I build for this</a></p>
+            <ul class="tags mono"><li>individual differences</li><li>machine vision</li><li>quantitative behavior</li></ul>
+          </div>
+        </article>
+
+      </div>
+      </div>
     </section>
-    <section class="section software-section" id="software" aria-labelledby="software-title"><div class="container">
-      <div class="section-heading"><div><p class="eyebrow">03 / RESEARCH SOFTWARE</p><h2 id="software-title">Research software.</h2></div><p class="section-intro">Practical tools for neural signals, animal behavior and research. Select an application to explore its workflow and availability.</p></div><div class="software-grid">
-<article class="software-card"><button type="button" class="tool-open" data-tool="neuropyguin" aria-label="Explore NeuroPyGuiN"><div class="software-art logo-art"><img class="app-logo" src="./assets/neuropyguin-logo.png" alt="NeuroPyGuiN application logo" loading="lazy"></div><div class="software-title"><h3>NeuroPyGuiN</h3><span aria-hidden="true">↗</span></div><p>Neuropixels, from recording to anatomy.</p><div class="tags"><span>Electrophysiology</span><span>Public repository</span></div><span class="tool-cta">Explore tool <span aria-hidden="true">→</span></span></button></article>
-<article class="software-card"><button type="button" class="tool-open" data-tool="pyber" aria-label="Explore pyBer"><div class="software-art logo-art"><img class="app-logo" src="./assets/pyber-logo.png" alt="pyBer application logo" loading="lazy"></div><div class="software-title"><h3>pyBer</h3><span aria-hidden="true">↗</span></div><p>Fiber photometry, from raw signals to interpretable results.</p><div class="tags"><span>Photometry</span><span>Public repository</span></div><span class="tool-cta">Explore tool <span aria-hidden="true">→</span></span></button></article>
-<article class="software-card"><button type="button" class="tool-open" data-tool="mamir" aria-label="Explore MAMIR"><div class="software-art logo-art"><img class="app-logo" src="./assets/mamir-logo.png" alt="MAMIR application logo" loading="lazy"></div><div class="software-title"><h3>MAMIR</h3><span aria-hidden="true">↗</span></div><p>Multi-animal masking, identification and review.</p><div class="tags"><span>Behavior</span><span>Private beta</span></div><span class="tool-cta">Explore tool <span aria-hidden="true">→</span></span></button></article>
-<article class="software-card"><button type="button" class="tool-open" data-tool="nemir" aria-label="Explore NEMIR"><div class="software-art logo-art"><img class="app-logo" src="./assets/nemir-logo.png" alt="NEMIR application logo" loading="lazy"></div><div class="software-title"><h3>NEMIR</h3><span aria-hidden="true">↗</span></div><p>A research software project. Get in touch to learn more.</p><div class="tags"><span>Research software</span><span>Project information</span></div><span class="tool-cta">Explore tool <span aria-hidden="true">→</span></span></button></article>
-      </div><a class="text-link github-link" href="https://github.com/Andrianarivelo" target="_blank" rel="noopener noreferrer">Explore more on GitHub <span aria-hidden="true">↗</span></a>
-    </div></section>
-    <section class="section container" id="about" aria-labelledby="about-title"><div class="about-grid"><div><figure class="profile-photo"><img src="./assets/andry-portrait.png" alt="Andry Andrianarivelo in the laboratory" width="800" height="800" loading="lazy"><figcaption>Andry Andrianarivelo<br><span>Neuroscientist · Université Paris Cité</span></figcaption></figure><p class="eyebrow">04 / ABOUT &amp; TEACHING</p><h2 id="about-title">Research &amp; teaching.</h2><p class="about-copy">I am a Maître de conférences at Université Paris Cité, Faculty of Pharmacy. My research connects cellular and molecular neuroscience with systems neuroscience and quantitative approaches to behavior.</p><p class="about-copy">I teach cell biology and enjoy helping students develop the critical thinking, experimental reasoning and communication skills that make science possible.</p><a class="text-link" href="./assets/Andry_Andrianarivelo_CV.pdf" download>View my curriculum vitae <span aria-hidden="true">↗</span></a></div><div class="journey"><p class="eyebrow">THE PATH SO FAR</p><ol><li><span class="journey-date">2026 / PRESENT</span><h3>Université Paris Cité</h3><p>Maître de conférences · Faculty of Pharmacy</p></li><li><span class="journey-date">2023 / 2026</span><h3>University of Geneva</h3><p>Postdoctoral research · Camilla Bellone</p></li><li><span class="journey-date">2020 / 2023</span><h3>Université Paris Cité</h3><p>Postdoctoral research · Michael Graupner</p></li><li><span class="journey-date">2016 / 2020</span><h3>Sorbonne Université</h3><p>PhD in Neuroscience · Peter Vanhoutte</p></li></ol><div class="awards"><span>SELECTED RECOGNITION</span><p>2021 · Addictology Research Award<br>2019 · NeuroFrance Thesis Prize</p></div></div></div></section>
-    <section class="contact-section container" id="contact" aria-labelledby="contact-title"><p class="eyebrow"><span class="status-dot"></span> LET’S CONNECT</p><h2 id="contact-title">Good science starts<br>with a conversation.</h2><p>Research questions, collaborations, tools or teaching.<br>I’d be happy to hear from you.</p><a class="button primary" href="mailto:andry.andrianarivelo@u-paris.fr">Get in touch <span aria-hidden="true">↗</span></a><a class="email-link" href="mailto:andry.andrianarivelo@u-paris.fr">andry.andrianarivelo@u-paris.fr</a></section>
+
+    <!-- ====================== 04 THE PATH ====================== -->
+    <section class="path chapter" id="path" data-bg="#3a1e6e" data-fg="#f6efe2" data-label="04 / the path">
+      <header class="path__head">
+        <p class="kicker mono">04 / the path</p>
+        <h2 class="display" data-reveal>From receptors to whole animals.</h2>
+        <p class="path__lede" data-reveal>Each stop added a scale. Together they are the toolbox I now bring to psychiatric vulnerability.</p>
+      </header>
+
+      <div class="path__body">
+        <svg class="path__line" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true">
+          <path data-path-line d="M20 0 C 38 120, 2 240, 20 360 S 38 600, 20 720 S 4 900, 20 1000" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <ol class="path__stops">
+          <li class="stop" data-stop>
+            <p class="stop__when mono">2026 → now</p>
+            <h3 class="stop__where">Université Paris Cité</h3>
+            <p class="stop__role">Maître de conférences, Faculty of Pharmacy</p>
+            <p class="stop__what">Vulnerability to addiction and schizophrenia in animal models. Cell biology teaching.</p>
+          </li>
+          <li class="stop" data-stop>
+            <p class="stop__when mono">2023 → 2026</p>
+            <h3 class="stop__where">University of Geneva</h3>
+            <p class="stop__role">Postdoctoral researcher, with Camilla Bellone</p>
+            <p class="stop__what">Cerebellar pathways, reward circuits and negative symptoms in a genetic-risk model of schizophrenia.</p>
+          </li>
+          <li class="stop" data-stop>
+            <p class="stop__when mono">2020 → 2023</p>
+            <h3 class="stop__where">Université Paris Cité</h3>
+            <p class="stop__role">Postdoctoral researcher, SPPIN, with Michael Graupner</p>
+            <p class="stop__what">Cerebellar activity and locomotor learning.</p>
+          </li>
+          <li class="stop" data-stop>
+            <p class="stop__when mono">2016 → 2020</p>
+            <h3 class="stop__where">Sorbonne Université</h3>
+            <p class="stop__role">PhD in Neuroscience, Institut de Biologie Paris-Seine, with Peter Vanhoutte</p>
+            <p class="stop__what">Dopamine and glutamate receptor heteromers, and the long-term adaptations to cocaine.</p>
+          </li>
+          <li class="stop" data-stop>
+            <p class="stop__when mono">2014 → 2016</p>
+            <h3 class="stop__where">Sorbonne Université</h3>
+            <p class="stop__role">Master in Cellular and Molecular Neuroscience</p>
+          </li>
+        </ol>
+      </div>
+
+      <ul class="awards">
+        <li data-reveal><span class="mono">2021</span><strong>Addictology Research Award</strong><em>Académie de Pharmacie</em></li>
+        <li data-reveal><span class="mono">2019</span><strong>NeuroFrance Thesis Prize</strong><em>Société des Neurosciences</em></li>
+      </ul>
+    </section>
+
+    <!-- ====================== 05 PAPERS ====================== -->
+    <section class="papers chapter" id="papers" data-bg="#f6efe2" data-fg="#15102e" data-label="05 / papers">
+      <header class="papers__head">
+        <p class="kicker mono">05 / papers</p>
+        <h2 class="display" data-reveal>Published work.</h2>
+        <div class="filters" role="group" aria-label="Filter publications">
+          <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All <sup data-count="all"></sup></button>
+          <button type="button" class="chip" data-filter="original" aria-pressed="false">Original research <sup data-count="original"></sup></button>
+          <button type="button" class="chip" data-filter="review" aria-pressed="false">Reviews and chapters <sup data-count="review"></sup></button>
+        </div>
+      </header>
+
+      <ol class="papers__list">
+        <li class="paper" data-kind="original">
+          <a href="https://doi.org/10.1038/s41467-026-74823-1" target="_blank" rel="noopener" data-cursor="read">
+            <span class="paper__year mono">2026</span>
+            <span class="paper__main"><span class="paper__title">Cerebellar activity is triggered by reach endpoint during learning of a complex locomotor task</span>
+            <span class="paper__meta"><b>Andrianarivelo A</b>, Stein H, Gabillet J, et al. <i>Nature Communications</i> 17:8861</span></span>
+            <span class="paper__go" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="paper" data-kind="original">
+          <a href="https://doi.org/10.1016/j.biopsych.2025.01.013" target="_blank" rel="noopener" data-cursor="read">
+            <span class="paper__year mono">2025</span>
+            <span class="paper__main"><span class="paper__title">Nuclear calcium signaling in D1 receptor-expressing neurons of the nucleus accumbens regulates molecular, cellular, and behavioral adaptations to cocaine</span>
+            <span class="paper__meta">Saint-Jour E, Allichon MC, <b>Andrianarivelo A</b>, et al. <i>Biological Psychiatry</i> 98(1):34-45</span></span>
+            <span class="paper__go" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="paper" data-kind="original">
+          <a href="https://doi.org/10.1038/s41380-021-01328-2" target="_blank" rel="noopener" data-cursor="read">
+            <span class="paper__year mono">2022</span>
+            <span class="paper__main"><span class="paper__title">Cell-type- and region-specific modulation of cocaine seeking by microRNA-1 in striatal projection neurons</span>
+            <span class="paper__meta">Forget B, Garcia EM, Godino A, et al. <i>Molecular Psychiatry</i> 27(2):918-928</span></span>
+            <span class="paper__go" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="paper" data-kind="review">
+          <a href="https://doi.org/10.1051/medsci/2022087" target="_blank" rel="noopener" data-cursor="read" lang="fr">
+            <span class="paper__year mono">2022</span>
+            <span class="paper__main"><span class="paper__title">Interaction entre les récepteurs de la dopamine et ceux du glutamate, une cible thérapeutique contre les addictions ?</span>
+            <span class="paper__meta"><b>Andrianarivelo A</b>, Trifilieff P, Barik J, Vanhoutte P. <i>Médecine/Sciences</i> 38(8-9):623-626</span></span>
+            <span class="paper__go" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="paper" data-kind="original">
+          <a href="https://doi.org/10.1126/sciadv.abg5970" target="_blank" rel="noopener" data-cursor="read">
+            <span class="paper__year mono">2021</span>
+            <span class="paper__main"><span class="paper__title">Disrupting D1-NMDA or D2-NMDA receptor heteromerization prevents cocaine’s rewarding effects but preserves natural reward processing</span>
+            <span class="paper__meta"><b>Andrianarivelo A</b>, Saint-Jour E, Pousinha P, et al. <i>Science Advances</i> 7(43):eabg5970</span></span>
+            <span class="paper__go" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="paper" data-kind="original">
+          <a href="https://doi.org/10.15252/embr.202051882" target="_blank" rel="noopener" data-cursor="read">
+            <span class="paper__year mono">2021</span>
+            <span class="paper__main"><span class="paper__title">Npas4 regulates medium spiny neuron physiology and gates cocaine-induced hyperlocomotion</span>
+            <span class="paper__meta">Lissek T, <b>Andrianarivelo A</b>, Saint-Jour E, et al. <i>EMBO Reports</i> 22(12):e51882</span></span>
+            <span class="paper__go" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="paper" data-kind="review">
+          <a href="https://doi.org/10.3389/fnsyn.2021.799274" target="_blank" rel="noopener" data-cursor="read">
+            <span class="paper__year mono">2021</span>
+            <span class="paper__main"><span class="paper__title">Cell-type-specific adaptations in striatal medium-sized spiny neurons and their roles in behavioral responses to drugs of abuse</span>
+            <span class="paper__meta">Allichon MC, Ortiz V, Pousinha P, <b>Andrianarivelo A</b>, et al. <i>Frontiers in Synaptic Neuroscience</i> 13:799274</span></span>
+            <span class="paper__go" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="paper" data-kind="review">
+          <a href="https://doi.org/10.1016/j.neuropharm.2018.12.003" target="_blank" rel="noopener" data-cursor="read">
+            <span class="paper__year mono">2019</span>
+            <span class="paper__main"><span class="paper__title">Modulation and functions of dopamine receptor heteromers in drugs of abuse-induced adaptations</span>
+            <span class="paper__meta"><b>Andrianarivelo A</b>, Saint-Jour E, Walle R, Trifilieff P, Vanhoutte P. <i>Neuropharmacology</i> 152:42-50</span></span>
+            <span class="paper__go" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="paper" data-kind="review">
+          <a href="https://doi.org/10.1007/978-1-4939-8576-0_20" target="_blank" rel="noopener" data-cursor="read">
+            <span class="paper__year mono">2018</span>
+            <span class="paper__main"><span class="paper__title">Unraveling the functions of endogenous receptor oligomers in the brain using interfering peptides: the example of D1R/NMDAR heteromers</span>
+            <span class="paper__meta"><b>Andrianarivelo A</b>, Saint-Jour E, Trifilieff P, Vanhoutte P. <i>Receptor-Receptor Interactions in the Central Nervous System</i>, pp. 317-328</span></span>
+            <span class="paper__go" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="paper" data-kind="original">
+          <a href="https://doi.org/10.1530/JOE-17-0025" target="_blank" rel="noopener" data-cursor="read">
+            <span class="paper__year mono">2017</span>
+            <span class="paper__main"><span class="paper__title">Phospho-ERK and sex steroids in the mPOA: involvement in male mouse sexual behaviour</span>
+            <span class="paper__meta">Jean A, Trouillet AC, <b>Andrianarivelo A</b>, Mhaouty-Kodja S, Hardin-Pouzet H. <i>Journal of Endocrinology</i> 233(3):257-267</span></span>
+            <span class="paper__go" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ol>
+      <p class="papers__more mono">Full record on <a href="https://orcid.org/0000-0002-6369-4201" target="_blank" rel="noopener">ORCID 0000-0002-6369-4201</a></p>
+    </section>
+
+    <!-- ====================== 06 TOOLS ====================== -->
+    <section class="tools chapter" id="tools" data-bg="#ffc9d6" data-fg="#15102e" data-label="06 / tools">
+      <header class="tools__head">
+        <p class="kicker mono">06 / tools</p>
+        <h2 class="display" data-reveal>I build the instruments I need.</h2>
+        <p class="tools__lede" data-reveal>Software for neural signals and animal behavior, written for the bench and shared when ready.</p>
+      </header>
+
+      <ul class="cards">
+        <li class="card" data-tilt>
+          <a href="https://github.com/BelloneLab/pyBer" target="_blank" rel="noopener" data-cursor="open">
+            <img class="card__logo" src="./assets/img/pyber-logo.webp" alt="" width="240" height="240" loading="lazy">
+            <h3>pyBer</h3>
+            <p>Fiber photometry, from raw signals to interpretable results.</p>
+            <span class="card__tag mono">photometry · public</span>
+          </a>
+        </li>
+        <li class="card" data-tilt>
+          <a href="https://github.com/BelloneLab/NeuroPyGuiN" target="_blank" rel="noopener" data-cursor="open">
+            <img class="card__logo" src="./assets/img/neuropyguin-logo.webp" alt="" width="240" height="240" loading="lazy">
+            <h3>NeuroPyGuiN</h3>
+            <p>Neuropixels, from recording to anatomy.</p>
+            <span class="card__tag mono">electrophysiology · public</span>
+          </a>
+        </li>
+        <li class="card" data-tilt>
+          <a href="mailto:andry.andrianarivelo@u-paris.fr?subject=MAMIR" data-cursor="ask">
+            <img class="card__logo" src="./assets/img/mamir-logo.webp" alt="" width="240" height="240" loading="lazy">
+            <h3>MAMIR</h3>
+            <p>Multi-animal masking, identification and review.</p>
+            <span class="card__tag mono">behavior · private beta</span>
+          </a>
+        </li>
+        <li class="card" data-tilt>
+          <a href="mailto:andry.andrianarivelo@u-paris.fr?subject=NEMIR" data-cursor="ask">
+            <img class="card__logo" src="./assets/img/nemir-logo.webp" alt="" width="240" height="240" loading="lazy">
+            <h3>NEMIR</h3>
+            <p>A research software project. Get in touch to learn more.</p>
+            <span class="card__tag mono">in development</span>
+          </a>
+        </li>
+      </ul>
+
+      <ul class="shelf">
+        <li><a href="https://github.com/Andrianarivelo/MiMic" target="_blank" rel="noopener" data-cursor="open"><strong>MiMic</strong><span>Analysis of ultrasonic vocalisations in mice</span></a></li>
+        <li><a href="https://github.com/Andrianarivelo/NEMBA" target="_blank" rel="noopener" data-cursor="open"><strong>NEMBA</strong><span>Neural data embedding backbones and visualization tools</span></a></li>
+        <li><a href="https://github.com/Andrianarivelo/HMM-collection-python" target="_blank" rel="noopener" data-cursor="open"><strong>HMM collection</strong><span>Sticky Poisson hidden Markov models for spike-count state discovery</span></a></li>
+        <li><a href="https://github.com/Andrianarivelo/DLC_post_processing" target="_blank" rel="noopener" data-cursor="open"><strong>DLC post-processing</strong><span>Segmentation, labeling and clean-up of pose-tracking data</span></a></li>
+        <li><a href="https://github.com/Andrianarivelo/NeuroMathQuest" target="_blank" rel="noopener" data-cursor="open"><strong>NeuroMathQuest</strong><span>Offline neuroscience and math learning app for students</span></a></li>
+      </ul>
+      <p class="tools__more mono"><a href="https://github.com/Andrianarivelo" target="_blank" rel="noopener">More on GitHub</a></p>
+    </section>
+
+    <!-- ====================== 07 ABOUT ====================== -->
+    <section class="about chapter" id="about" data-bg="#c8b8ff" data-fg="#15102e" data-label="07 / about">
+      <figure class="about__portrait" data-reveal>
+        <img src="./assets/img/portrait.webp" width="800" height="800" alt="Portrait of Andry Andrianarivelo in a laboratory" loading="lazy">
+      </figure>
+      <div class="about__text">
+        <p class="kicker mono">07 / about</p>
+        <h2 class="display" data-reveal>Researcher. Teacher. Tool-maker.</h2>
+        <p data-reveal>I am a Maître de conférences at Université Paris Cité, Faculty of Pharmacy. My research connects cellular and molecular neuroscience with systems neuroscience and quantitative approaches to behavior.</p>
+        <p data-reveal>I teach cell biology, and I enjoy helping students build the critical thinking, experimental reasoning and communication skills that make science possible.</p>
+        <dl class="teach">
+          <div data-reveal><dt class="mono">since 2026</dt><dd>Université Paris Cité: cell biology, including PASS</dd></div>
+          <div data-reveal><dt class="mono">2024 → 2025</dt><dd>University of Geneva: scientific oral communication, LabLife (MSc Neuroscience)</dd></div>
+          <div data-reveal><dt class="mono">2016 → 2019</dt><dd>Sorbonne Université: cellular organization, neural and hormonal signaling</dd></div>
+          <div data-reveal><dt class="mono">ongoing</dt><dd>Research mentoring of undergraduate and master students</dd></div>
+        </dl>
+        <p data-reveal><a class="btn btn--solid" href="./assets/Andry_Andrianarivelo_CV.pdf" target="_blank" rel="noopener" data-magnetic data-cursor="open">Download my CV</a></p>
+      </div>
+    </section>
+
+    <!-- ====================== 08 CONTACT ====================== -->
+    <section class="contact chapter" id="contact" data-bg="#ff5436" data-fg="#15102e" data-label="08 / contact">
+      <div class="marquee" aria-hidden="true" data-marquee>
+        <div class="marquee__row"><span>Let’s talk</span><i></i><span>Parlons-en</span><i></i><span>Let’s talk</span><i></i><span>Parlons-en</span><i></i></div>
+      </div>
+      <div class="contact__body">
+        <h2 class="visually-hidden">Contact</h2>
+        <p class="contact__lede" data-reveal>Research questions, collaborations, tools or teaching. Good science starts with a conversation.</p>
+        <p data-reveal><a class="contact__mail" href="mailto:andry.andrianarivelo@u-paris.fr" data-cursor="write">andry.andrianarivelo@u-paris.fr</a></p>
+        <ul class="contact__links mono" data-reveal>
+          <li><a href="https://orcid.org/0000-0002-6369-4201" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://github.com/Andrianarivelo" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="./assets/Andry_Andrianarivelo_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+        </ul>
+      </div>
+      <footer class="foot mono">
+        <p>© 2026 Andry Andrianarivelo · Paris, France</p>
+        <p>No cookies, no trackers. 3D illustrations rendered for this site. <a href="https://github.com/Andrianarivelo/Andrianarivelo.github.io/blob/main/SOURCES.md" target="_blank" rel="noopener">Sources and credits</a></p>
+      </footer>
+    </section>
   </main>
-  <footer class="container"><div><span class="footer-name">Andry Andrianarivelo</span><span>Neuroscience · Paris, France</span></div><div class="footer-links"><a href="https://orcid.org/0000-0002-6369-4201" target="_blank" rel="noopener noreferrer">ORCID ↗</a><a href="https://github.com/Andrianarivelo" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button type="button" id="site-info">Site information</button></div><p>© <span id="year">2026</span> Andry Andrianarivelo</p></footer>
-  <dialog id="info-dialog"><button type="button" class="dialog-close" aria-label="Close site information">✕</button><p class="eyebrow">SITE INFORMATION</p><h2>About this website</h2><p>Personal academic website of Andry Andrianarivelo, Maître de conférences, Université Paris Cité, Faculty of Pharmacy.</p><p>Contact: <a href="mailto:andry.andrianarivelo@u-paris.fr">andry.andrianarivelo@u-paris.fr</a>.</p><p>This site does not set analytics or advertising cookies. External links lead to services with their own privacy policies. The hosting provider may retain technical access logs.</p><p>The three field atlas plates are AI-generated conceptual illustrations. The LocoReach figure, portrait and application logos were supplied by the website author. Publication metadata is based on the author’s 2026 CV and linked publisher records. Last content review: November 2026.</p><p>Website code is released under the MIT License. The supplied photographs, scientific figure, application logos, articles and software retain their respective rights and licenses. Prepared for publication on GitHub Pages. The private review copy is hosted with ChatGPT Sites.</p></dialog>
-  <dialog class="plate-dialog" id="plate-dialog" aria-labelledby="detail-name">
-    <button type="button" class="dialog-close" aria-label="Close illustrated plate">✕</button>
-    <p class="eyebrow" id="detail-kicker">FIELD ATLAS</p><h2 id="detail-name"></h2>
-    <div class="plate-viewport" id="plate-viewport" tabindex="0" aria-label="Illustration viewport"><div class="plate-surface"><img id="detail-art" alt=""><div id="plate-pins" role="group" aria-label="Select a landmark on the illustration"></div></div></div>
-    <div class="detail-tools"><span>AI-generated conceptual illustration</span><button type="button" id="plate-zoom" aria-pressed="false">Zoom in</button></div>
-    <p class="landmark-note" id="landmark-note" aria-live="polite"></p>
-    <p id="detail-note"></p><a id="plate-study" class="text-link" target="_blank" rel="noopener noreferrer">Read the related study ↗</a>
-  </dialog>
-  <dialog id="index-dialog" class="index-dialog" aria-labelledby="index-title">
-    <button type="button" class="dialog-close" aria-label="Close site index">✕</button>
-    <p class="eyebrow">SITE INDEX</p><h2 id="index-title">Find your way.</h2>
-    <label class="index-input"><span class="search-symbol" aria-hidden="true"></span><input id="index-query" type="search" placeholder="Search papers, software or sections" aria-label="Search the site index" autocomplete="off"></label>
-    <p class="index-status" id="index-status" role="status"></p>
-    <ul id="index-results"></ul>
-  </dialog>
-  <dialog id="figure-dialog" class="figure-dialog" aria-labelledby="figure-title"><button type="button" class="dialog-close" aria-label="Close figure">✕</button><p class="eyebrow">FEATURED PUBLICATION / LOCOREACH</p><h2 id="figure-title">A closer look at the experiment.</h2><img src="./assets/locoreach-publication.png" alt="Full LocoReach illustration: runged treadmill, imaging and patch-clamp recording" width="1543" height="1051"><p>Experimental illustration supplied by Andry Andrianarivelo. <a href="https://doi.org/10.1038/s41467-026-74823-1" target="_blank" rel="noopener noreferrer">Read the Nature Communications article ↗</a></p></dialog>
-  <dialog id="tool-dialog" class="tool-dialog" aria-labelledby="tool-title"><button type="button" class="dialog-close" aria-label="Close application details">✕</button><div id="tool-detail"></div></dialog>
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <button type="button" class="back-to-top" aria-label="Back to top" hidden>↑</button>
+
+  <!-- ====================== SCRIPTS (all local, no CDN) ====================== -->
+  <script src="./js/vendor/gsap.min.js"></script>
+  <script src="./js/vendor/ScrollTrigger.min.js"></script>
+  <script src="./js/vendor/SplitText.min.js"></script>
+  <script src="./js/vendor/DrawSVGPlugin.min.js"></script>
+  <script src="./js/vendor/lenis.min.js"></script>
+  <script src="./js/sequence.js?v=2"></script>
+  <script src="./js/toy-model.js?v=2"></script>
+  <script src="./js/main.js?v=2"></script>
 </body>
 </html>
