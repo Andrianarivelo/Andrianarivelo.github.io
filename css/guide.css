@@ -86,10 +86,83 @@
 .guide.is-live .guide__cards { gap: 0; }
 .guide.is-live .guide__cards > * { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
 .guide.is-live .guide__cards > .is-on { visibility: visible; opacity: 1; }
-/* three lines of text between two scenes */
-.guide__aside { display: grid; gap: 0.6rem; max-width: 46rem; padding-left: 1.4rem; border-left: 3px solid var(--coral); }
-.guide__aside p { font-size: clamp(1.05rem, 1.35vw, 1.3rem); }
-.guide__aside .guide__ref { font-size: var(--fs-small); }
+/* Dopamine transporter print and its native condition selector. */
+.dat-panel { display: grid; gap: 1rem; scroll-margin-top: var(--bar-h); }
+.dat-intro { max-width: 62ch; font-size: clamp(1.05rem, 1.35vw, 1.3rem); }
+.dat-instrument { position: relative; border: 0; padding: 0; margin: .4rem 0 0; min-width: 0; }
+.dat-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; gap: clamp(1.4rem, 4vw, 5rem); }
+.dat-art { display: block; width: 100%; height: auto; border: 1px solid #e8cfa3; }
+.dat-key { display: flex; justify-content: space-between; align-items: center; gap: .75rem; min-height: 44px; font-size: .9rem; }
+.dat-key i { font-style: normal; color: #ffd158; }
+.dat-key label { display: inline-flex; gap: .45rem; align-items: center; cursor: pointer; min-height: 44px; }
+.dat-pause { accent-color: #e8cfa3; }
+.dat-choice { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.dat-reading { display: grid; gap: 1.25rem; }
+.dat-controls { display: flex; flex-wrap: wrap; gap: .45rem; }
+.dat-controls label { display: grid; align-items: center; cursor: pointer; border: 1px solid #a798ae; border-radius: 2rem; padding: .36rem .85rem; min-height: 44px; font-weight: 600; }
+.dat-controls label:hover { border-color: #fff1d2; }
+.dat-captions { display: grid; }
+.dat-caption { grid-area: 1/1; visibility: hidden; }
+.dat-caption strong { font: 560 clamp(1.3rem, 2vw, 1.85rem)/1.14 var(--f-display); }
+.dat-caption p { margin-top: .55rem; max-width: 38ch; }
+.dat-state { display: none; }
+#dat-normal:checked ~ .dat-layout label[for="dat-normal"],
+#dat-cocaine:checked ~ .dat-layout label[for="dat-cocaine"],
+#dat-amphetamine:checked ~ .dat-layout label[for="dat-amphetamine"],
+#dat-mdpv:checked ~ .dat-layout label[for="dat-mdpv"],
+#dat-mephedrone:checked ~ .dat-layout label[for="dat-mephedrone"] { color: #231b33; background: #f1d493; border-color: #f1d493; }
+#dat-normal:focus-visible ~ .dat-layout label[for="dat-normal"],
+#dat-cocaine:focus-visible ~ .dat-layout label[for="dat-cocaine"],
+#dat-amphetamine:focus-visible ~ .dat-layout label[for="dat-amphetamine"],
+#dat-mdpv:focus-visible ~ .dat-layout label[for="dat-mdpv"],
+#dat-mephedrone:focus-visible ~ .dat-layout label[for="dat-mephedrone"] { outline: 3px solid var(--sun); outline-offset: 3px; }
+#dat-normal:checked ~ .dat-layout .dat-caption-normal,
+#dat-cocaine:checked ~ .dat-layout .dat-caption-cocaine,
+#dat-amphetamine:checked ~ .dat-layout .dat-caption-amphetamine,
+#dat-mdpv:checked ~ .dat-layout .dat-caption-mdpv,
+#dat-mephedrone:checked ~ .dat-layout .dat-caption-mephedrone { visibility: visible; }
+#dat-normal:checked ~ .dat-layout .dat-uptake,
+#dat-cocaine:checked ~ .dat-layout .dat-obstruct,
+#dat-mdpv:checked ~ .dat-layout .dat-obstruct,
+#dat-amphetamine:checked ~ .dat-layout .dat-efflux,
+#dat-mephedrone:checked ~ .dat-layout .dat-efflux { display: inline; }
+@media (prefers-reduced-motion: no-preference) {
+  .dat-traveller, .dat-outgoing { animation: dat-inward 4.2s ease-in-out infinite; animation-delay: var(--delay); }
+  .dat-outgoing { animation-name: dat-outward; }
+  .dat-eddy { animation: dat-drift 2.8s ease-in-out infinite alternate; animation-delay: var(--delay); }
+  .dat-cargo { animation: dat-carry 4.2s ease-in-out infinite; }
+  .dat-plug { animation: dat-lodge 4.2s ease-in-out infinite; }
+  .dat-shell-top { transform-origin: 354px 100px; animation: dat-hinge 4.2s ease-in-out infinite; }
+  #dat-cocaine:checked ~ .dat-layout .dat-shell-top,
+  #dat-mdpv:checked ~ .dat-layout .dat-shell-top { animation: none; }
+  .dat-print:has(.dat-pause:checked) .dat-art * { animation-play-state: paused; }
+}
+@keyframes dat-inward {
+  0% { opacity: 0; transform: translate(-36px, -6px); }
+  13% { opacity: 1; }
+  47% { transform: translate(120px, 2px); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(300px, 3px); }
+}
+@keyframes dat-outward {
+  0% { opacity: 0; transform: translate(50px, 3px); }
+  13% { opacity: 1; }
+  55% { transform: translate(-107px, -7px); }
+  86% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-244px, 3px); }
+}
+@keyframes dat-drift { to { transform: translate(12px, -8px) rotate(18deg); } }
+@keyframes dat-carry {
+  0% { opacity: 0; transform: translate(-65px, 0); }
+  9%, 46% { opacity: 1; }
+  61%, 100% { opacity: 0; transform: translate(150px, -4px); }
+}
+@keyframes dat-lodge { 0%, 100% { transform: translate(-3px, 0) rotate(-5deg); } 50% { transform: translate(3px, -1px); } }
+@keyframes dat-hinge { 50% { transform: rotate(-2.2deg); } }
+@media (prefers-reduced-motion: reduce) { .dat-key label { display: none; } }
+@media (max-width: 900px) { .dat-layout { grid-template-columns: minmax(0,1fr); gap: .7rem; } .dat-reading { gap: .85rem; } }
+
+@media (max-width: 520px) { .dat-art text { font-size: 21px; } }
 
 /* ---------- 6. the three families and the numbers --------------------------------------------- */
 .guide__third { display: grid; gap: clamp(2rem, 5vh, 3.4rem); }

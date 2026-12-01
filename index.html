@@ -18,7 +18,7 @@
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/main.css?v=field-index-1">
   <link rel="stylesheet" href="./css/visit.css?v=glass-tip-1">
-  <link rel="stylesheet" href="./css/guide.css?v=cycle-prints-1">
+  <link rel="stylesheet" href="./css/guide.css?v=tide-gate-1">
   <link rel="stylesheet" href="./css/factors.css?v=autumn-gust-1">
   <link rel="stylesheet" href="./css/factor-botany.css?v=field-studies-1">
   <link rel="stylesheet" href="./css/compute.css?v=studio-crt-1">
@@ -873,11 +873,116 @@
         </div>
       </div>
 
-      <!-- ---------- the stimulants: words only, the molecules are in chapter 03 ---------- -->
-      <div class="guide__aside" data-reveal>
-        <p><strong>Cocaine, amphetamines, synthetic cathinones.</strong> Three chemistries that meet at the protein which recycles dopamine: some block it, some make it run backwards.</p>
-        <p class="guide__ref mono">Shown in cells and in rodents. <a href="https://doi.org/10.1126/science.2820058" target="_blank" rel="noopener">Ritz et al., 1987</a> · <a href="https://doi.org/10.1016/j.pneurobio.2005.04.003" target="_blank" rel="noopener">Sulzer et al., 2005</a> · <a href="https://doi.org/10.1007/164_2018_178" target="_blank" rel="noopener">Baumann et al., 2018</a> · the molecules turn by hand in <a href="#approach">chapter 03</a>.</p>
-      </div>
+      <section id="dopamine-transporter" class="dat-panel" aria-labelledby="dat-heading">
+        <h3 class="guide__name" id="dat-heading">The dopamine tide gate</h3>
+        <p class="dat-intro">Cocaine, amphetamines, and synthetic cathinones can all change how dopamine moves. Pick a substance and follow the gold flecks through the gate.</p>
+        <fieldset class="dat-instrument">
+          <legend class="visually-hidden">Choose a condition for the dopamine transporter</legend>
+          <input class="dat-choice" id="dat-normal" type="radio" name="dat-condition" value="normal" checked>
+<input class="dat-choice" id="dat-cocaine" type="radio" name="dat-condition" value="cocaine">
+<input class="dat-choice" id="dat-amphetamine" type="radio" name="dat-condition" value="amphetamine">
+<input class="dat-choice" id="dat-mdpv" type="radio" name="dat-condition" value="mdpv">
+<input class="dat-choice" id="dat-mephedrone" type="radio" name="dat-condition" value="mephedrone">
+          <div class="dat-layout">
+            <div class="dat-print">
+              <svg class="dat-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="dat-art-title dat-art-desc" stroke-linecap="round" stroke-linejoin="round">
+ <title id="dat-art-title">A tide gate for dopamine</title>
+ <desc id="dat-art-desc">A shell-shaped gate spans the membrane. Gold flecks represent dopamine. The selected condition determines whether they move in, stay outside, or move out.</desc>
+ <defs>
+   <pattern id="dat-stipple" width="17" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r="1" fill="#26353e"/><circle cx="9" cy="13" r=".65" fill="#26353e"/></pattern>
+   <pattern id="dat-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0v7" stroke="#432e42" opacity=".37" stroke-width="2"/></pattern>
+   <pattern id="dat-grain" width="40" height="37" patternUnits="userSpaceOnUse"><path d="M4 6l1-.8m18 18 2-1.6m-14-4 1-.7m23-12 1.5-.8" stroke="#fff1cd" stroke-width=".8" opacity=".55"/></pattern>
+   <g id="dat-lipid" fill="none" stroke="#233f4b"><path d="M3 -2q5 -5 9 -1l6 -2m-15 6q6 4 11 0l5 2" stroke-width="1.7"/><circle r="4.3" fill="#f3cb8c" stroke-width="1.7"/></g>
+   <g id="dat-ripple" fill="none" stroke="#496a6b" stroke-width="1.7"><path d="M-19 2q6 -1 10 -7q2 6 8 6q5 1 11 -3m-17 10q5 2 14 -1"/></g>
+   <g id="dat-dopamine"><path d="M-10 0Q-3 -1 -2 -5L0 -12Q1 -2 9 -1L12 0Q3 2 1 12Q-1 3 -10 0Z" fill="#ffd158" stroke="#412f37" stroke-width="1.8"/><path d="M-3 -1 0 -5 -1 0Z" fill="#fff4c9"/></g>
+   <g id="dat-blocker"><path d="M-23 -4 -9 -20 11 -18 23 -4 10 18 -10 20Z" fill="#e97562" stroke="#38273d" stroke-width="2.6"/><path d="M-23 -4 -2 -7 11 -18 5 -1 23 -4 10 18 -2 6 -10 20 -2 -7Z" fill="#ffb38b" stroke="#683e4b" stroke-width="1.3"/></g>
+   <g id="dat-substrate"><path d="M-12 -4 -4 -10 7 -8 13 0 6 9 -4 8 -12 3Z" fill="#c7a6dd" stroke="#3b2b48" stroke-width="2.6"/><path d="M-6 -4 1 -6 6 -3" fill="none" stroke="#fff1d2" stroke-width="1.6"/></g>
+   <path id="dat-upper" d="M270 166C254 158 246 135 248 115Q251 87 275 72L272 62Q293 39 320 46L332 38Q357 33 379 48L393 47Q421 62 423 82Q446 99 431 119Q430 139 405 146Q386 149 375 164L356 169Q350 155 340 152Q309 159 293 169Z"/>
+   <path id="dat-lower" d="M267 204Q281 192 301 197Q324 211 341 202Q357 192 370 200C391 212 402 224 408 248Q410 262 396 270Q382 290 359 283Q338 298 317 283Q295 288 282 270Q260 267 262 246Q244 226 267 204Z"/>
+   <clipPath id="dat-upper-clip"><use href="#dat-upper"/></clipPath><clipPath id="dat-lower-clip"><use href="#dat-lower"/></clipPath>
+ </defs>
+ <rect width="640" height="360" fill="#b9d1c0"/>
+ <path d="M342 -5C306 75 372 122 343 192S318 285 350 365H645V-5Z" fill="#524665"/>
+ <path d="M396 -2Q371 60 395 105T388 222T403 363H641V0Z" fill="#655670"/>
+ <path d="M0 246Q76 206 148 228T283 224L287 360H0Z" fill="#9fbfae"/>
+ <path d="M0 289Q87 241 166 266T283 258V360H0Z" fill="url(#dat-stipple)" opacity=".37"/>
+ <g opacity=".66"><use href="#dat-ripple" transform="translate(55 80) scale(0.9)"/><use href="#dat-ripple" transform="translate(170 105) scale(0.65)"/><use href="#dat-ripple" transform="translate(102 140) scale(1.1)"/><use href="#dat-ripple" transform="translate(211 63) scale(0.7)"/><use href="#dat-ripple" transform="translate(49 245) scale(1.2)"/><use href="#dat-ripple" transform="translate(151 299) scale(0.85)"/><use href="#dat-ripple" transform="translate(213 263) scale(0.6)"/><use href="#dat-ripple" transform="translate(72 326) scale(0.65)"/></g>
+ <g fill="none" stroke="#b09aab" stroke-width="1.2" opacity=".55">
+ <path d="M440 -10q-37 51 -4 89t14 68"/><path d="M450 -10q-37 51 -4 89t14 68"/><path d="M460 -10q-37 51 -4 89t14 68"/><path d="M470 -10q-37 51 -4 89t14 68"/><path d="M480 -10q-37 51 -4 89t14 68"/><path d="M490 -10q-37 51 -4 89t14 68"/><path d="M500 -10q-37 51 -4 89t14 68"/><path d="M510 -10q-37 51 -4 89t14 68"/>
+ <path d="M442 364q-22 -49 22 -75t69 -72"/><path d="M454 364q-22 -49 22 -75t69 -72"/><path d="M466 364q-22 -49 22 -75t69 -72"/><path d="M478 364q-22 -49 22 -75t69 -72"/><path d="M490 364q-22 -49 22 -75t69 -72"/><path d="M502 364q-22 -49 22 -75t69 -72"/><path d="M514 364q-22 -49 22 -75t69 -72"/>
+ </g>
+ <g opacity=".84" fill="none" stroke="#cfb49f" stroke-width="2"><path d="M549 104q8 -25 28 -21t22 22q3 17 -16 25t-30 -6q-8 -8 -4 -20Z"/><path d="M555 102q7 -16 21 -14m-25 24 2 4"/><ellipse cx="588" cy="248" rx="14" ry="12"/><path d="M580 248q1 -6 7 -7"/></g>
+ <path d="M323 -5q-18 52 3 109h46q-24 -53 -7 -109ZM311 271q-11 38 14 95h42q-24 -56 -10 -95Z" fill="#d3a678" stroke="#30414b" stroke-width="2"/>
+ <g transform="translate(320 -7)"><use href="#dat-lipid"/><use href="#dat-lipid" transform="translate(41 0) rotate(180)"/></g>
+<g transform="translate(322 7)"><use href="#dat-lipid"/><use href="#dat-lipid" transform="translate(41 0) rotate(180)"/></g>
+<g transform="translate(325 21)"><use href="#dat-lipid"/><use href="#dat-lipid" transform="translate(41 0) rotate(180)"/></g>
+<g transform="translate(328 35)"><use href="#dat-lipid"/><use href="#dat-lipid" transform="translate(41 0) rotate(180)"/></g>
+<g transform="translate(330 49)"><use href="#dat-lipid"/><use href="#dat-lipid" transform="translate(41 0) rotate(180)"/></g>
+<g transform="translate(331 63)"><use href="#dat-lipid"/><use href="#dat-lipid" transform="translate(41 0) rotate(180)"/></g>
+<g transform="translate(331 77)"><use href="#dat-lipid"/><use href="#dat-lipid" transform="translate(41 0) rotate(180)"/></g>
+<g transform="translate(330 91)"><use href="#dat-lipid"/><use href="#dat-lipid" transform="translate(41 0) rotate(180)"/></g>
+<g transform="translate(317 278)"><use href="#dat-lipid"/><use href="#dat-lipid" transform="translate(41 0) rotate(180)"/></g>
+<g transform="translate(319 292)"><use href="#dat-lipid"/><use href="#dat-lipid" transform="translate(41 0) rotate(180)"/></g>
+<g transform="translate(322 306)"><use href="#dat-lipid"/><use href="#dat-lipid" transform="translate(41 0) rotate(180)"/></g>
+<g transform="translate(325 320)"><use href="#dat-lipid"/><use href="#dat-lipid" transform="translate(41 0) rotate(180)"/></g>
+<g transform="translate(328 334)"><use href="#dat-lipid"/><use href="#dat-lipid" transform="translate(41 0) rotate(180)"/></g>
+<g transform="translate(330 348)"><use href="#dat-lipid"/><use href="#dat-lipid" transform="translate(41 0) rotate(180)"/></g>
+<g transform="translate(331 362)"><use href="#dat-lipid"/><use href="#dat-lipid" transform="translate(41 0) rotate(180)"/></g>
+
+ <g class="dat-shell-top">
+  <use href="#dat-upper" fill="#f0c283" stroke="#3a2f3d" stroke-width="3.8"/>
+  <g clip-path="url(#dat-upper-clip)"><path d="M244 142Q274 152 310 124Q367 84 445 84L446 164 287 176Z" fill="#dc946f"/><path d="M247 152Q324 138 354 112T442 98V173H238Z" fill="url(#dat-hatch)"/>
+  <g fill="none" stroke="#885d50" stroke-width="1.5"><path d="M305 153 Q238.1 121.8 190.7 94.0"/><path d="M305 153 Q241.7 115.8 198.2 83.6"/><path d="M305 153 Q245.9 110.2 206.9 74.0"/><path d="M305 153 Q250.6 105.1 216.7 65.3"/><path d="M305 153 Q255.8 100.6 227.4 57.5"/><path d="M305 153 Q261.3 96.7 239.0 50.8"/><path d="M305 153 Q267.2 93.5 251.3 45.2"/><path d="M305 153 Q273.4 90.9 264.2 40.8"/><path d="M305 153 Q279.8 89.1 277.6 37.6"/><path d="M305 153 Q286.4 87.9 291.2 35.6"/><path d="M305 153 Q293.0 87.6 305.0 35.0"/><path d="M305 153 Q299.6 87.9 318.8 35.6"/><path d="M305 153 Q306.2 89.1 332.4 37.6"/><path d="M305 153 Q312.6 90.9 345.8 40.8"/><path d="M305 153 Q318.8 93.5 358.7 45.2"/><path d="M305 153 Q324.7 96.7 371.0 50.8"/><path d="M305 153 Q330.2 100.6 382.6 57.5"/><path d="M305 153 Q335.4 105.1 393.3 65.3"/><path d="M305 153 Q340.1 110.2 403.1 74.0"/><path d="M305 153 Q344.3 115.8 411.8 83.6"/><path d="M305 153 Q347.9 121.8 419.3 94.0"/><path d="M305 153 Q350.9 128.2 425.6 105.0"/><path d="M305 153 Q353.3 134.9 430.5 116.5"/></g>
+  <path d="M266 109q14 -21 20 -28m20 -9 14 -11m19 4 18 -10m5 17 20 -10" fill="none" stroke="#ffedbf" stroke-width="3"/></g>
+  <path d="M263 146q14 18 30 14q40 -22 52 -17q16 4 22 17" fill="none" stroke="#46685b" stroke-width="7"/>
+  <path d="M269 146q14 14 25 9" fill="none" stroke="#9fbba0" stroke-width="2"/>
+ </g>
+ <g class="dat-shell-bottom">
+  <use href="#dat-lower" fill="#6ba79c" stroke="#352e41" stroke-width="3.8"/>
+  <g clip-path="url(#dat-lower-clip)"><path d="M244 245q74 35 171 -26v81H251Z" fill="#3c7776"/><path d="M240 259q96 48 177 -21v58H249Z" fill="url(#dat-hatch)"/>
+  <g fill="none" stroke="#345b60" stroke-width="1.4"><path d="M318 202 Q352.5 216.3 414.8 221.5"/><path d="M318 202 Q350.9 222.7 411.6 232.6"/><path d="M318 202 Q348.7 228.9 407.0 243.2"/><path d="M318 202 Q345.9 234.7 401.0 253.2"/><path d="M318 202 Q342.4 240.0 393.8 262.4"/><path d="M318 202 Q338.4 244.9 385.5 270.7"/><path d="M318 202 Q333.9 249.1 376.2 278.0"/><path d="M318 202 Q329.0 252.7 366.0 284.2"/><path d="M318 202 Q323.8 255.6 355.1 289.2"/><path d="M318 202 Q318.3 257.7 343.6 292.8"/><path d="M318 202 Q312.6 259.0 331.8 295.1"/><path d="M318 202 Q306.8 259.5 319.7 296.0"/><path d="M318 202 Q301.0 259.2 307.7 295.5"/><path d="M318 202 Q295.3 258.1 295.7 293.6"/><path d="M318 202 Q289.7 256.2 284.1 290.3"/><path d="M318 202 Q284.4 253.6 273.1 285.8"/><path d="M318 202 Q279.4 250.2 262.6 279.9"/><path d="M318 202 Q274.8 246.1 253.1 272.9"/><path d="M318 202 Q270.7 241.5 244.4 264.9"/><path d="M318 202 Q267.1 236.3 236.9 255.9"/><path d="M318 202 Q264.0 230.6 230.6 246.1"/><path d="M318 202 Q261.6 224.5 225.6 235.7"/></g></g>
+  <path d="M267 207q18 -13 38 -3t36 5q16 -12 29 -6" fill="none" stroke="#a9cea9" stroke-width="5"/>
+ </g>
+ <g fill="none" stroke="#f8e9be" stroke-width="1.4" opacity=".67"><path d="M32 43h164M441 43h167"/></g>
+ <g font-family="monospace" font-size="17" font-weight="700" letter-spacing=".8"><text x="32" y="33" fill="#263e41">OUTSIDE</text><text x="608" y="33" text-anchor="end" fill="#fff1da">INSIDE THE NEURON</text></g>
+ <g stroke="#394a49" fill="none"><path d="M174 326h62l55 -60" stroke-width="1.8"/><circle cx="291" cy="266" r="3" fill="#d6b581"/></g>
+ <text x="40" y="331" font-family="monospace" font-size="16" font-weight="700" fill="#293d40">TRANSPORTER</text>
+ <g class="dat-uptake dat-state">
+  <path d="M227 183h204m-10 -7 10 7 -10 7" fill="none" stroke="#334343" stroke-width="3"/>
+  <g transform="translate(118 173)"><g class="dat-traveller" style="--delay: -0s"><use href="#dat-dopamine"/></g></g><g transform="translate(166 186)"><g class="dat-traveller" style="--delay: -1.4s"><use href="#dat-dopamine"/></g></g><g transform="translate(216 180)"><g class="dat-traveller" style="--delay: -2.8s"><use href="#dat-dopamine"/></g></g>
+ </g>
+ <g class="dat-obstruct dat-state">
+  <path d="M188 184h53m-2 -10v20" fill="none" stroke="#3a3b42" stroke-width="3"/>
+  <g transform="translate(279 183)"><g class="dat-plug"><use href="#dat-blocker"/></g></g>
+  <g transform="translate(100 169)"><g class="dat-eddy" style="--delay: -0.2s"><use href="#dat-dopamine"/></g></g><g transform="translate(163 140)"><g class="dat-eddy" style="--delay: -1.4s"><use href="#dat-dopamine"/></g></g><g transform="translate(205 208)"><g class="dat-eddy" style="--delay: -2.3s"><use href="#dat-dopamine"/></g></g><g transform="translate(87 213)"><g class="dat-eddy" style="--delay: -3.8s"><use href="#dat-dopamine"/></g></g><g transform="translate(184 241)"><g class="dat-eddy" style="--delay: -1.9s"><use href="#dat-dopamine"/></g></g><g transform="translate(229 156)"><g class="dat-eddy" style="--delay: -3.2s"><use href="#dat-dopamine"/></g></g><g transform="translate(126 193)"><g class="dat-eddy" style="--delay: -0.8s"><use href="#dat-dopamine"/></g></g>
+ </g>
+ <g class="dat-efflux dat-state">
+  <path d="M436 184H230m12 -7 -12 7 12 7" fill="none" stroke="#364344" stroke-width="3"/>
+  <g transform="translate(436 190)"><g class="dat-outgoing" style="--delay: -0s"><use href="#dat-dopamine"/></g></g><g transform="translate(391 185)"><g class="dat-outgoing" style="--delay: -1.4s"><use href="#dat-dopamine"/></g></g><g transform="translate(345 191)"><g class="dat-outgoing" style="--delay: -2.8s"><use href="#dat-dopamine"/></g></g>
+  <g transform="translate(279 172)"><g class="dat-cargo"><use href="#dat-substrate"/></g></g>
+ </g>
+ <rect width="640" height="360" fill="url(#dat-grain)" pointer-events="none"/>
+</svg>
+              <div class="dat-key"><span><i aria-hidden="true">✦</i> Dopamine</span><label><input type="checkbox" class="dat-pause"> Pause motion</label></div>
+            </div>
+            <div class="dat-reading">
+              <div class="dat-controls">
+                <label for="dat-normal">Normal uptake</label>
+<label for="dat-cocaine">Cocaine</label>
+<label for="dat-amphetamine">Amphetamine</label>
+<label for="dat-mdpv">MDPV</label>
+<label for="dat-mephedrone">Mephedrone</label>
+              </div>
+              <div class="dat-captions" aria-live="polite" aria-atomic="true"><div class="dat-caption dat-caption-normal"><strong>Dopamine returns to the neuron</strong><p>Follow the gold flecks. After dopamine is released, the dopamine transporter (DAT) carries some of it back into the nerve ending.</p></div>
+<div class="dat-caption dat-caption-cocaine"><strong>Reuptake is blocked</strong><p>The coral wedge represents cocaine bound to DAT. Released dopamine lingers outside because less of it is carried back in.</p></div>
+<div class="dat-caption dat-caption-amphetamine"><strong>Dopamine can move outward</strong><p>Amphetamine is carried into the neuron by DAT. It can promote reverse transport, sending dopamine from inside the nerve ending back out.</p></div>
+<div class="dat-caption dat-caption-mdpv"><strong>A cathinone that blocks uptake</strong><p>MDPV is a synthetic cathinone. Like cocaine, it can block DAT and slow the clearance of dopamine outside the neuron.</p></div>
+<div class="dat-caption dat-caption-mephedrone"><strong>A cathinone that promotes release</strong><p>Mephedrone is also a synthetic cathinone. DAT can carry it inward, and dopamine can then move outward through the transporter.</p></div></div>
+            </div>
+          </div>
+        </fieldset>
+        <p class="guide__ref mono">Shown in cells and in rodents. <a href="https://doi.org/10.1126/science.2820058" target="_blank" rel="noopener">Ritz et al., 1987</a> · <a href="https://doi.org/10.1016/j.pneurobio.2005.04.003" target="_blank" rel="noopener">Sulzer et al., 2005</a> · <a href="https://doi.org/10.1007/164_2018_178" target="_blank" rel="noopener">Baumann et al., 2018</a> · <a href="#approach">Rotate the molecules in chapter 03</a>.</p>
+      </section>
 
       <!-- ---------- two: the cycle ---------- -->
       <div class="guide__scene guide__scene--flip" id="addiction-cycle">
