@@ -34,6 +34,8 @@
     narrowBelow: 700,               // under this window width the phone shape of the plinth is used
     near: '700px',                  // a scene loads its pictures when it is this close to the window
     timeFrom: 1.95,                 // the time axis starts this far (scene units) to the right of the mouse
+    propScale: { wide: 1, narrow: 0.8 },   // size of the bell, the spout and the cloud on each picture
+    padding: { wide: [1, 1.4], narrow: [0.45, 0.9] },   // seconds shown before the bell and after the event (serotonin)
     timeTo: 0.42,                   // and stops this far before the right edge of the plinth
     face: {                         // heights on the front face of the plinth, as fractions from its top
       stamp: 0.115,                 // base line of the stamped verdicts
@@ -101,6 +103,7 @@
       this.svg = svg;
       this.span = span;
       this.type = CONFIG.type[shape];
+      this.shape = shape;
       this.neuronColour = neuron;
       svg.setAttribute('viewBox', `0 0 ${P.size[0]} ${P.size[1]}`);
       svg.replaceChildren();
@@ -123,7 +126,7 @@
       const textX = P.soma[0] + 0.66 * A.ppu;
       titles.top.forEach((line, index) => label(line, { x: textX, y: this.fy(0.27) + index * this.type.label * 1.25, class: 'sig-band', 'font-size': this.type.label }, svg));
       titles.bottom.forEach((line, index) => label(line, { x: textX, y: this.fy(0.75) + index * this.type.label * 1.25, class: 'sig-band', 'font-size': this.type.label }, svg));
-      label('simulated', { x: textX, y: this.fy(0.925), class: 'sig-band', 'font-size': this.type.label }, svg);      // bottom left: the traces end on the right
+      label('simulated', { x: textX, y: this.fy(0.105), class: 'sig-band', 'font-size': this.type.label * 0.9 }, svg);   // top left corner of the print: free on both pictures
       picture(P.neuron[neuron], svg);
       this.pulses = el('g', {}, svg);
       this.stamps = el('g', {}, svg);
@@ -160,7 +163,9 @@
     prop(names, t, { ghost = false } = {}) {
       const x = this.x(t);
       el('path', { d: `M${x.toFixed(1)} ${this.fy(0.035)}V${this.fy(0.965)}`, class: 'sig-mark' }, this.guides);
-      const group = el('g', { transform: `translate(${(x - this.A.anchors.origin[0]).toFixed(1)} 0)`, opacity: ghost ? 0.5 : 1 }, this.toys);
+      const k = CONFIG.propScale[this.shape];                // smaller toys on the phone picture, scaled around their foot
+      const [ox, oy] = [this.A.anchors.origin[0], this.A.anchors.origin[1] + this.dy];
+      const group = el('g', { transform: `translate(${(x - ox).toFixed(1)} 0) translate(${ox} ${oy}) scale(${k}) translate(${-ox} ${-oy})`, opacity: ghost ? 0.5 : 1 }, this.toys);
       const parts = {};
       names.forEach((name) => { parts[name] = picture(this.A.toys[name], group, 0, this.dy); });
       return { group, parts };
@@ -171,8 +176,9 @@
 
     /** Words stamped on the face at a moment (a verdict). */
     stamp(words, t, colour) {
-      const x = Math.min(this.face.right - 18, Math.max(this.x0 + 6, this.x(t)));
-      const anchor = x > this.face.left + (this.face.right - this.face.left) * 0.74 ? 'end' : 'start';
+      // on the phone picture the words would run off the plinth: they are aligned on its right edge
+      const x = this.shape === 'narrow' ? this.face.right - 22 : Math.min(this.face.right - 18, Math.max(this.x0 + 6, this.x(t)));
+      const anchor = this.shape === 'narrow' || x > this.face.left + (this.face.right - this.face.left) * 0.74 ? 'end' : 'start';
       const y = this.fy(CONFIG.face.stamp);
       return label(words, { x: x + (anchor === 'end' ? -8 : 8), y, class: 'sig-stamp', fill: colour, 'font-size': this.type.stamp, 'text-anchor': anchor, transform: `rotate(-2.5 ${x} ${y})` }, this.stamps);
     }
@@ -264,6 +270,7 @@
       this.buttons.forEach((button) => button.addEventListener('click', () => {
         this.wake();
         this.touched = true;
+        this.wait?.kill();                                  // the next step of the automatic story must not override this press
         this.press(button.dataset.run);
       }));
       let timer = 0;
@@ -517,7 +524,8 @@
       this.current = name;
       const runs = V.scenes[name].map((run) => ({ ...run, p: { ...V.presets[run.preset], ...(run.rewardDuration ? { rewardDuration: run.rewardDuration } : {}) } }));
       const longest = Math.max(...runs.map((run) => run.p.trialDuration));
-      const span = [-(longest + 1), Math.max(...runs.map((run) => run.p.rewardDuration)) + 1.4];
+      const padding = CONFIG.padding[isNarrow() ? 'narrow' : 'wide'];
+      const span = [-(longest + padding[0]), Math.max(...runs.map((run) => run.p.rewardDuration)) + padding[1]];
       const unpleasant = runs[0].p.multiplier < 0;
       const F = new Stage(this.svg, {
         id: 'value', span, neuron: 'rose', hills: true,
@@ -557,14 +565,14 @@
         const index = Math.max(0, Math.min(traces[main].value.length - 1, Math.round((t - span[0]) / V.step)));
         const level = (traces[main].value[index] - lowest) / Math.max(1e-9, highest - lowest);
         const height = CONFIG.sun.low + level * (CONFIG.sun.high - CONFIG.sun.low);
-        const x = Math.min(F.x(t), F.x1 - 0.45 * F.A.ppu);                    // the sun stays over the hills
+        const x = Math.min(F.x(t), F.P.origin[0] + (F.P.halfWidth - 1.55) * F.A.ppu);   // the sun stays over the hills
         sun.setAttribute('transform', `translate(${(x - F.A.anchors.origin[0]).toFixed(1)} ${(-height * F.A.up).toFixed(1)})`);
         F.mood(level, atOnce);
       };
 
       runs.forEach((run, index) => { if (run.ghost) draw(traces[index], F.ghost); });
       draw(traces[main], F.live);
-      const words = { ramp: ['closer, better', -2.4], bell: ['a burst, then a plateau', -2.9], surprise: ['bigger when unannounced', -2.6], unpleasant: ['it fires as the bad moment passes', -2.9] }[name];
+      const words = { ramp: ['closer, better', -2.4], bell: ['a burst, then a plateau', -2.9], surprise: ['bigger when unannounced', -2.6], unpleasant: [isNarrow() ? 'it fires as it passes' : 'it fires as the bad moment passes', -2.9] }[name];
       if (atOnce || !gsap) {
         F.reveal(span[1]);
         place(name === 'unpleasant' ? span[1] : 0);        // the finished picture keeps the telling moment
