@@ -5,7 +5,8 @@
  *   1. MAP      a clay mouse brain (rendered with Blender). On top of it a canvas draws the
  *               dopamine pathways from a schematic midbrain marker and the marbles that travel
  *               along them. Picking a region (on the picture or by its name) shows one line about it.
- *   2. CYCLE    Four animated prints on a loop. Pick a stage label to hold its description.
+ *   2. CYCLE    Four animated prints and, under them, a drawn loop with four stations. A marble
+ *               travels round it and paints the arcs it has covered. Pick a station to stay there.
  *   3. FAMILIES Three animated prints illustrate examples of schizophrenia symptoms.
  *   4. NUMBERS  a field of 1,000 dots with a few lit, and an age that counts up.
  *
@@ -48,9 +49,9 @@
       paper: '#f6efe2',
     },
     cycle: {
-      stops: [0, 0.146, 0.292, 0.438],       // stops on the outward leg of the return loop
-      travel: 1.15,                   // seconds for one third of the loop
+      lap: 4.4,                       // seconds the marble would take for one whole turn of the loop
       dwell: 6.5,                     // reading time before the next stage
+      samples: 400,                   // points tried along the loop to find where a station sits
     },
     countUp: 1.1,                     // seconds the age takes to count up
   };
@@ -298,14 +299,20 @@
   // 3. THE CYCLE
   // --------------------------------------------------------------------------
   class CycleRing {
-    /** Register each printed portrait with its point on the curved guide. */
+    /**
+     * The loop of the addiction cycle: a ring drawn in SVG, four stations on it, a marble that travels
+     * clockwise and paints the arc it has just covered in the colour of the stage it reaches.
+     * `progress` is the place of the marble along the ring: 0 at the first station, 1 after a whole turn.
+     */
     constructor(stage, { onStation, still }) {
       this.print = $('.guide__print', stage);
       this.buttons = $$('[data-station]', stage);
       this.path = $('[data-cycle-path]', stage);
       this.marker = $('[data-cycle-marker]', stage);
-      this.trail = $('[data-cycle-trail]', stage);
+      this.arcs = $$('[data-cycle-arc]', stage);
       this.length = this.path.getTotalLength();
+      // each station says where it sits in the drawing (data-at="x y"); find that place along the ring
+      this.stops = this.buttons.map((button) => this.fractionNear(button.dataset.at.split(' ').map(Number)));
       this.onStation = onStation;
       this.still = still;
       this.progress = 0;
@@ -321,9 +328,22 @@
         });
       });
       this.select(0, false);
+      this.put();
     }
 
-    /** Light the label and reveal the text as soon as the reader chooses a stage. */
+    /** Fraction of the ring (0..1) that is closest to a point of the drawing. */
+    fractionNear([x, y]) {
+      let best = 0;
+      let gap = Infinity;
+      for (let step = 0; step < CONFIG.cycle.samples; step += 1) {
+        const point = this.path.getPointAtLength((step / CONFIG.cycle.samples) * this.length);
+        const distance = Math.hypot(point.x - x, point.y - y);
+        if (distance < gap) { gap = distance; best = step / CONFIG.cycle.samples; }
+      }
+      return best;
+    }
+
+    /** Light the station and reveal its text as soon as the reader chooses a stage. */
     select(index, animate) {
       this.station = index;
       this.print.dataset.cycleActive = String(index + 1);
@@ -335,20 +355,27 @@
       this.onStation(index, animate);
     }
 
-    /** Move the ink dot along the same curve as the arrows in the print. */
+    /** Place the marble and paint the arcs covered so far. */
     put() {
-      const position = this.progress % 1;
-      const point = this.path.getPointAtLength(position * this.length);
-      this.trail.setAttribute('stroke-dashoffset', 0.029 - position);
-      this.marker.setAttribute('cx', point.x);
-      this.marker.setAttribute('cy', point.y);
+      const point = this.path.getPointAtLength((this.progress % 1) * this.length);
+      this.marker.setAttribute('transform', `translate(${point.x.toFixed(2)} ${point.y.toFixed(2)})`);
+      // after a whole turn the ring stays closed (progress = 1); beyond it, a new turn starts empty
+      const reached = this.progress > 1 ? this.progress % 1 : this.progress;
+      this.arcs.forEach((arc, index) => {
+        const from = this.stops[index];
+        const to = index + 1 < this.stops.length ? this.stops[index + 1] : 1;
+        const painted = Math.max(0, Math.min(to - from, reached - from));
+        arc.setAttribute('stroke-dasharray', `${painted.toFixed(4)} 2`);
+        arc.setAttribute('stroke-dashoffset', (-from).toFixed(4));
+        arc.style.visibility = painted > 0.0005 ? 'visible' : 'hidden';
+      });
     }
 
-    /** Pick up from the current point, including when a second choice interrupts a move. */
+    /** Travel clockwise to a station, from wherever the marble is (a second choice may interrupt a move). */
     go(index) {
       this.call?.kill();
       this.move?.kill();
-      let goal = CONFIG.cycle.stops[index];
+      let goal = this.stops[index];
       if (this.still) {
         this.progress = goal;
         this.put();
@@ -356,11 +383,11 @@
         return;
       }
       this.progress %= 1;
-      if (goal < this.progress - 0.0001) goal += 1;
+      if (goal < this.progress + 0.0001) goal += 1;
       this.select(index, true);
       this.move = gsap.to(this, {
-        progress: goal, duration: CONFIG.cycle.travel * Math.abs(goal - this.progress) * 3,
-        ease: 'sine.inOut', onUpdate: () => this.put(), onComplete: () => this.schedule(),
+        progress: goal, duration: Math.max(0.5, CONFIG.cycle.lap * (goal - this.progress)),
+        ease: 'power2.inOut', onUpdate: () => this.put(), onComplete: () => this.schedule(),
       });
     }
 
