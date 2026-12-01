@@ -59,6 +59,13 @@ Open http://localhost:8000/. Any static file server works.
 
 Website code: MIT. GSAP is used under the GSAP standard licence, Lenis under MIT, fonts under the SIL Open Font Licence. Portrait, application logos, publications and linked software keep their own rights. See `LICENSE` and `SOURCES.md`.
 
-### Field guide: signals
+### Field guide: signals and dioramas
 
-`js/guide-signals.js` and `css/guide-signals.css` hold three drawn scenes of the field guide: what dopamine says (reward prediction error), what serotonin says (a value signal read by an adapting neuron) and what a drug may do to them. Everything is simulated in the browser; the parameters sit in `CONFIG` at the top of the script. The four pictures `assets/img/signal-*.webp` are the same scenes, finished, for readers without scripts. The molecule tiles of the synapse cabinet are generated from PubChem records and must not be edited by hand (the block between `gen:glyphs:start` and `gen:glyphs:end` in `index.html`). See `SOURCES.md` for the references and for what is and is not simulated.
+The field guide shows three computed scenes: what dopamine says (reward prediction error), what serotonin says (a value signal read by an adapting neuron) and what a drug may do to them.
+
+- `js/guide-signals.js` holds the models only (parameters in `CONFIG` at the top); nothing in it draws.
+- `js/guide-dioramas.js` and `css/guide-signals.css` assemble and animate the pictures, which are Blender renders: glazed toys on cream plinths, the molecules of the synapse cabinet, the jars, the cart on its ramp, the clay ring of the cycle. The page prints the simulated recording on the front face of the plinth.
+- `js/guide-art-data.js` is generated together with `assets/img/art/` and `assets/seq/mol-*`, `assets/seq/jars` from the renders; never edit it by hand.
+- `assets/img/signal-*.webp` are the same scenes, finished, for readers without scripts.
+
+See `SOURCES.md` for the references and for what is and is not simulated.

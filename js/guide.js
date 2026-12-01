@@ -7,7 +7,8 @@
  *               along them. Picking a region (on the picture or by its name) shows one line about it.
  *   2. CYCLE    Four animated prints and, under them, a drawn loop with four stations. A marble
  *               travels round it and paints the arcs it has covered. Pick a station to stay there.
- *   (The scenes on what dopamine and serotonin signal, and on drugs, are in js/guide-signals.js.)
+ *   (The scenes on what dopamine and serotonin signal, and on drugs, and the renders of the tray and
+ *   of the loop, are in js/guide-dioramas.js.)
  *   3. FAMILIES Three animated prints illustrate examples of schizophrenia symptoms.
  *   4. NUMBERS  a field of 1,000 dots with a few lit, and an age that counts up.
  *
@@ -312,6 +313,8 @@
       this.marker = $('[data-cycle-marker]', stage);
       this.arcs = $$('[data-cycle-arc]', stage);
       this.length = this.path.getTotalLength();
+      // the route is a circle drawn in a group squashed like the ring is by the camera: where it is on the picture
+      this.flat = { cx: Number(this.path.dataset.cx || 0), cy: Number(this.path.dataset.cy || 0), squash: Number(this.path.dataset.squash || 1) };
       // each station says where it sits in the drawing (data-at="x y"); find that place along the ring
       this.stops = this.buttons.map((button) => this.fractionNear(button.dataset.at.split(' ').map(Number)));
       this.onStation = onStation;
@@ -332,12 +335,15 @@
       this.put();
     }
 
+    /** A point of the route, in the coordinates of the picture. */
+    onPicture(point) { return { x: this.flat.cx + point.x, y: this.flat.cy + point.y * this.flat.squash }; }
+
     /** Fraction of the ring (0..1) that is closest to a point of the drawing. */
     fractionNear([x, y]) {
       let best = 0;
       let gap = Infinity;
       for (let step = 0; step < CONFIG.cycle.samples; step += 1) {
-        const point = this.path.getPointAtLength((step / CONFIG.cycle.samples) * this.length);
+        const point = this.onPicture(this.path.getPointAtLength((step / CONFIG.cycle.samples) * this.length));
         const distance = Math.hypot(point.x - x, point.y - y);
         if (distance < gap) { gap = distance; best = step / CONFIG.cycle.samples; }
       }
@@ -358,7 +364,7 @@
 
     /** Place the marble and paint the arcs covered so far. */
     put() {
-      const point = this.path.getPointAtLength((this.progress % 1) * this.length);
+      const point = this.onPicture(this.path.getPointAtLength((this.progress % 1) * this.length));
       this.marker.setAttribute('transform', `translate(${point.x.toFixed(2)} ${point.y.toFixed(2)})`);
       // after a whole turn the ring stays closed (progress = 1); beyond it, a new turn starts empty
       const reached = this.progress > 1 ? this.progress % 1 : this.progress;
@@ -419,6 +425,8 @@
     if (parts) return parts;
     parts = {};
     section.classList.add('is-live');
+    // the Blender dioramas: the tray of molecules and the loop are put in place first, the loop is driven below
+    window.GuideDioramas?.prepare(section, still);
     const mapStage = $('[data-guide-map]', section);
     if (mapStage) {
       const places = new CardStack($$('[data-place]', section), 'place', $$('[data-guide-places] [data-pick]', section));
@@ -448,8 +456,8 @@
       if (!still) new IntersectionObserver((entries) => ring.setActive(entries[entries.length - 1].intersectionRatio > 0.4), { threshold: [0, 0.4, 0.8] }).observe(ringStage);
       Object.assign(parts, { ring, stages });
     }
-    // the three drawn scenes (dopamine, serotonin, drug) live in js/guide-signals.js
-    if (window.GuideSignals) parts.signals = window.GuideSignals.create(section, still);
+    // the three scenes (dopamine, serotonin, drug) are dioramas built by js/guide-dioramas.js
+    if (window.GuideDioramas) parts.signals = window.GuideDioramas.create(section, still);
     window.__guide = parts;     // used by the tests in tools/
     return parts;
   }

@@ -1,0 +1,892 @@
+/**
+ * guide-dioramas.js - the Blender dioramas of the "field guide" chapter, assembled and animated with GSAP.
+ *
+ * WHAT YOU SEE (every object is a Blender render; see blender/scripts/guide_*.py)
+ *   TRAY       six glazed molecules that rock when picked (frames played on a canvas by js/sequence.js)
+ *   DOPAMINE   a cream plinth: a mouse, a bell and a spout stand on it; a gold neuron lies on its front face
+ *              and its axon runs along the plinth. The simulated recording is PRINTED on that face.
+ *   SEROTONIN  the same plinth with hills: a sun rises behind them as the outlook improves.
+ *   DRUG       two jars filled round after round (one picture per round), and a cart held on a ramp.
+ *   LOOP       a clay ring with four stations; a marble rolls round it and the track takes the colour
+ *              of each stage reached.
+ *
+ * WHAT IS COMPUTED AND WHAT IS PAINTED
+ *   Every number (errors, expectation, firing rates, jar levels) comes from js/guide-signals.js.
+ *   Every place of an object comes from js/guide-art-data.js, generated with the renders by
+ *   tools/build_guide_art.mjs. All layers of a diorama were taken by one orthographic camera, so moving a
+ *   layer sideways by k pixels is exactly moving the object along the plinth.
+ *
+ * HOW IT IS STARTED
+ *   js/guide.js calls GuideDioramas.prepare(section, still) first (tray and loop, which its own code then
+ *   drives), then GuideDioramas.create(section, still). A scene loads its pictures only when it comes near
+ *   the window, plays by itself while it is on screen and stops as soon as the reader presses a button.
+ *   With reduced motion (still = true) nothing moves: every picture is shown finished.
+ *
+ * Requires GSAP, window.GuideSignals, window.GuideArt and window.ImageSequence.
+ */
+(function () {
+  'use strict';
+
+  // --------------------------------------------------------------------------
+  // PARAMETERS (safe to change)
+  // --------------------------------------------------------------------------
+  const CONFIG = {
+    narrowBelow: 700,               // under this window width the phone shape of the plinth is used
+    near: '700px',                  // a scene loads its pictures when it is this close to the window
+    timeFrom: 1.62,                 // the time axis starts this far (scene units) to the right of the mouse
+    timeTo: 0.42,                   // and stops this far before the right edge of the plinth
+    face: {                         // heights on the front face of the plinth, as fractions from its top
+      stamp: 0.115,                 // base line of the stamped verdicts
+      bandTop: 0.17, bandBase: 0.44,   // the band of what is expected (or of the outlook)
+      rowsTop: 0.635, rowsBase: 0.945, // the band under the axon: earlier trials, or the firing rate
+    },
+    type: {                         // sizes of the words, in picture pixels, for both shapes
+      wide: { label: 17.5, stamp: 27, sign: 46 },
+      narrow: { label: 23, stamp: 33, sign: 58 },
+    },
+    sun: { low: -0.32, high: 2.0 }, // height of the sun over the plinth (scene units) for the worst and best outlook
+    ink: '#15102e', paper: '#f6efe2', gold: '#ffc531', rose: '#ff8fa3', sky: '#7cc8ff', coral: '#ff5436', lilac: '#8f7fd6',
+    print: { gold: '#b87400', rose: '#d23f6b', lilac: '#6a55c9' },     // the same colours as ink on cream
+    tray: { rock: 3.4, hover: 0.9 },   // seconds of one rocking movement of the picked molecule, and of a hovered one
+    marble: './assets/img/marble-coral.webp',
+  };
+
+  const gsap = window.gsap;
+  const ART = window.GuideArt;
+  const SIGNALS = window.GuideSignals;
+  const $ = (selector, scope) => (scope || document).querySelector(selector);
+  const $$ = (selector, scope) => Array.from((scope || document).querySelectorAll(selector));
+  const NS = 'http://www.w3.org/2000/svg';
+
+  /** Create an SVG element with attributes, append it to a parent, return it. */
+  function el(name, attributes, parent) {
+    const node = document.createElementNS(NS, name);
+    Object.entries(attributes || {}).forEach(([key, value]) => node.setAttribute(key, value));
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+  /** A <text> element. */
+  function label(string, attributes, parent) {
+    const node = el('text', attributes, parent);
+    node.textContent = string;
+    return node;
+  }
+  /** A layer of a diorama: a trimmed render put back at its place in the frame (plus an optional shift). */
+  function picture(sprite, parent, dx = 0, dy = 0) {
+    return el('image', { href: sprite.src, x: sprite.x + dx, y: sprite.y + dy, width: sprite.w, height: sprite.h }, parent);
+  }
+  /** "M x y L x y ..." through a list of [x, y] points. */
+  const through = (points) => points.map(([x, y], index) => `${index ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
+  const isNarrow = () => window.innerWidth < CONFIG.narrowBelow;
+
+  // --------------------------------------------------------------------------
+  // 1. THE PLINTH OF THE TWO SIGNAL SCENES
+  // --------------------------------------------------------------------------
+  /**
+   * One diorama: the plinth, the neuron on its front face, the toys on its top, and the print on the face.
+   * Everything that belongs to the trial being played goes in `live`, uncovered from left to right by a clip
+   * rectangle that follows the playhead.
+   */
+  class Stage {
+    /**
+     * @param {SVGSVGElement} svg
+     * @param {{id: string, span: number[], neuron: 'gold'|'rose', hills: boolean, titles: {top: string[], bottom: string[]}}} options
+     */
+    constructor(svg, { id, span, neuron, hills, titles }) {
+      const A = ART.stage;
+      const shape = isNarrow() ? 'narrow' : 'wide';
+      const P = A.shapes[shape];
+      this.A = A;
+      this.P = P;
+      this.svg = svg;
+      this.span = span;
+      this.type = CONFIG.type[shape];
+      this.neuronColour = neuron;
+      svg.setAttribute('viewBox', `0 0 ${P.size[0]} ${P.size[1]}`);
+      svg.replaceChildren();
+      this.dy = P.origin[1] - A.anchors.origin[1];                          // the toys were photographed with the wide camera
+      this.x0 = P.origin[0] + (P.mouseX + CONFIG.timeFrom) * A.ppu;         // left and right ends of the time axis
+      this.x1 = P.origin[0] + (P.halfWidth - CONFIG.timeTo) * A.ppu;
+      this.face = { left: P.face[0], top: P.face[1], right: P.face[2], bottom: P.face[3], height: P.face[3] - P.face[1] };
+      this.wireY = P.soma[1];
+      const defs = el('defs', {}, svg);
+      this.cover = el('rect', { x: 0, y: 0, width: 0, height: P.size[1] }, el('clipPath', { id: `${id}-reveal` }, defs));
+      this.back = el('g', {}, svg);                                         // what rises behind the plinth (the sun)
+      picture(P.base, svg);
+      if (hills) picture(P.hills, svg);
+      // ---- the print on the front face ----
+      this.guides = el('g', {}, svg);                                       // dotted lines under the bell and the drop
+      this.ghost = el('g', { class: 'sig-ghost' }, svg);                    // an earlier run, kept pale
+      this.past = el('g', {}, svg);                                         // earlier trials
+      this.live = el('g', { 'clip-path': `url(#${id}-reveal)` }, svg);
+      this.head = el('path', { d: `M0 ${this.fy(0.04)}V${this.fy(0.96)}`, class: 'sig-head' }, svg);
+      const textX = P.soma[0] + 0.66 * A.ppu;
+      titles.top.forEach((line, index) => label(line, { x: textX, y: this.fy(0.27) + index * this.type.label * 1.25, class: 'sig-band', 'font-size': this.type.label }, svg));
+      titles.bottom.forEach((line, index) => label(line, { x: textX, y: this.fy(0.75) + index * this.type.label * 1.25, class: 'sig-band', 'font-size': this.type.label }, svg));
+      label('simulated', { x: this.face.right - 14, y: this.fy(0.955), class: 'sig-band sig-band--end', 'font-size': this.type.label }, svg);
+      picture(P.neuron[neuron], svg);
+      this.pulses = el('g', {}, svg);
+      this.stamps = el('g', {}, svg);
+      // ---- the toys on the top ----
+      this.toys = el('g', {}, svg);
+      const shift = (P.origin[0] - A.anchors.origin[0]) + (P.mouseX - A.anchors.mouse_x) * A.ppu;   // from the wide picture to this one
+      this.foot = [A.anchors.mouse_foot[0] + shift, A.anchors.mouse_foot[1] + this.dy];
+      this.mouse = el('g', {}, svg);
+      this.poses = {};
+      ['neutral', 'perk', 'sad'].forEach((pose) => {
+        this.poses[pose] = picture(A.toys[`mouse_${pose}`], this.mouse, shift, this.dy);
+        this.poses[pose].setAttribute('opacity', pose === 'neutral' ? 1 : 0);
+      });
+      this.pose = 'neutral';
+      this.mark = label('', { x: this.foot[0] + 0.5 * A.ppu, y: A.toys.mouse_perk.y + this.dy - 10, class: 'sig-mark-word', 'font-size': this.type.sign }, svg);
+    }
+
+    /** Horizontal place of a moment (seconds). */
+    x(t) { return this.x0 + ((t - this.span[0]) / (this.span[1] - this.span[0])) * (this.x1 - this.x0); }
+
+    /** Height on the front face, as a fraction from its top (0) to its bottom (1). */
+    fy(fraction) { return this.face.top + fraction * this.face.height; }
+
+    /** Height of a value in the upper band of the face (0 = its base line, `top` = its ceiling). */
+    bandY(value, top = 1) { const F = CONFIG.face; return this.fy(F.bandBase - (value / top) * (F.bandBase - F.bandTop)); }
+
+    /** Height of a value in the lower band of the face. */
+    rowsY(value, top = 1) { const F = CONFIG.face; return this.fy(F.rowsBase - (value / top) * (F.rowsBase - F.rowsTop)); }
+
+    /**
+     * Stand toys on the plinth at a moment of the time axis, with a dotted line down the face under them.
+     * @returns {{group: SVGGElement, parts: Object<string, SVGImageElement>}} parts by toy name
+     */
+    prop(names, t, { ghost = false } = {}) {
+      const x = this.x(t);
+      el('path', { d: `M${x.toFixed(1)} ${this.fy(0.035)}V${this.fy(0.965)}`, class: 'sig-mark' }, this.guides);
+      const group = el('g', { transform: `translate(${(x - this.A.anchors.origin[0]).toFixed(1)} 0)`, opacity: ghost ? 0.5 : 1 }, this.toys);
+      const parts = {};
+      names.forEach((name) => { parts[name] = picture(this.A.toys[name], group, 0, this.dy); });
+      return { group, parts };
+    }
+
+    /** A point of the toys (hook of the bell, tip of the spout, bowl...) in the coordinates of a prop group. */
+    anchor(name) { return [this.A.anchors[name][0], this.A.anchors[name][1] + this.dy]; }
+
+    /** Words stamped on the face at a moment (a verdict). */
+    stamp(words, t, colour) {
+      const x = Math.min(this.face.right - 18, Math.max(this.x0 + 6, this.x(t)));
+      const anchor = x > this.face.left + (this.face.right - this.face.left) * 0.74 ? 'end' : 'start';
+      const y = this.fy(CONFIG.face.stamp);
+      return label(words, { x: x + (anchor === 'end' ? -8 : 8), y, class: 'sig-stamp', fill: colour, 'font-size': this.type.stamp, 'text-anchor': anchor, transform: `rotate(-2.5 ${x} ${y})` }, this.stamps);
+    }
+
+    /** Uncover the live print up to a moment and move the playhead there. */
+    reveal(t) {
+      const x = this.x(t);
+      this.cover.setAttribute('width', Math.max(0, x).toFixed(1));
+      this.head.setAttribute('transform', `translate(${x.toFixed(1)} 0)`);
+    }
+
+    /** A volley travels along the axon and the cell body flashes. */
+    pulse(colour, count = 6) {
+      if (!gsap) return;
+      const [sx, sy] = this.P.soma;
+      const glow = el('circle', { cx: sx, cy: sy, r: 0.3 * this.A.ppu, fill: colour, opacity: 0.55 }, this.pulses);
+      gsap.fromTo(glow, { scale: 0.5, svgOrigin: `${sx} ${sy}` }, { scale: 1.9, opacity: 0, duration: 0.7, ease: 'power2.out', onComplete: () => glow.remove() });
+      for (let index = 0; index < count; index += 1) {
+        const dot = el('circle', { cx: sx, cy: sy, r: 0.05 * this.A.ppu, fill: '#fff8dc', opacity: 0 }, this.pulses);
+        gsap.to(dot, { attr: { cx: this.P.wireEnd[0] }, opacity: 0.95, duration: 0.55, delay: index * 0.045, ease: 'power1.in', onComplete: () => dot.remove() });
+      }
+    }
+
+    // ---- the mouse: the reader's stand-in, it shows what the model has just computed ----
+    /** Change the pose on a squash, so that the cut between two renders is hidden by the movement. */
+    setPose(pose, atOnce) {
+      if (pose === this.pose) return;
+      const swap = () => { Object.entries(this.poses).forEach(([key, image]) => image.setAttribute('opacity', key === pose ? 1 : 0)); };
+      this.pose = pose;
+      if (atOnce || !gsap) { swap(); return; }
+      const origin = `${this.foot[0]} ${this.foot[1]}`;
+      gsap.timeline().to(this.mouse, { scaleY: 0.88, scaleX: 1.05, svgOrigin: origin, duration: 0.08, ease: 'power2.in' })
+        .add(swap).to(this.mouse, { scaleY: 1, scaleX: 1, svgOrigin: origin, duration: 0.5, ease: 'elastic.out(1.1, 0.4)' });
+    }
+
+    /** A sign above the head ("!" or "?"), or none. */
+    sign(word, colour, atOnce) {
+      this.mark.textContent = word;
+      this.mark.setAttribute('fill', colour || CONFIG.paper);
+      if (gsap && word && !atOnce) gsap.fromTo(this.mark, { scale: 0.2, autoAlpha: 0, transformOrigin: '50% 100%' }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: 'back.out(3)' });
+    }
+
+    /** One reaction: 'perk', 'joy' (a bounce), 'sip' (a nod), 'sad', 'flinch'. `atOnce` sets the end pose only. */
+    react(kind, atOnce) {
+      if (kind === 'perk') { this.setPose('perk', atOnce); this.sign('!', CONFIG.gold, atOnce); }
+      if (kind === 'sad') { this.setPose('sad', atOnce); this.sign('?', CONFIG.sky, atOnce); }
+      if (atOnce || !gsap) return;
+      const origin = `${this.foot[0]} ${this.foot[1]}`;
+      if (kind === 'joy') gsap.fromTo(this.mouse, { scaleY: 1, scaleX: 1 }, { scaleY: 1.13, scaleX: 0.95, svgOrigin: origin, duration: 0.16, ease: 'power2.out', yoyo: true, repeat: 3 });
+      if (kind === 'sip') gsap.fromTo(this.mouse, { rotation: 0 }, { rotation: 3.5, svgOrigin: origin, duration: 0.14, yoyo: true, repeat: 3 });
+      if (kind === 'flinch') gsap.fromTo(this.mouse, { x: 0 }, { x: -9, duration: 0.07, yoyo: true, repeat: 5 });
+    }
+
+    /** Pose from a mood between 0 (low) and 1 (high), with a margin so that it does not flicker. */
+    mood(level, atOnce) {
+      if (level > 0.68) this.setPose('perk', atOnce);
+      else if (level < 0.3) this.setPose('sad', atOnce);
+      else if (level > 0.38 && level < 0.6) this.setPose('neutral', atOnce);
+    }
+
+    /** Neutral mouse, no sign, every movement in progress stopped. */
+    resetMouse() {
+      if (gsap) { gsap.killTweensOf([this.mouse, this.mark]); gsap.set(this.mouse, { x: 0, scaleX: 1, scaleY: 1, rotation: 0 }); gsap.set(this.mark, { scale: 1, autoAlpha: 1 }); }
+      this.sign('');
+      this.setPose('neutral', true);
+    }
+
+    /** Empty the stage of everything that belongs to a trial. */
+    clear() {
+      [this.guides, this.ghost, this.past, this.live, this.toys, this.stamps, this.pulses, this.back].forEach((group) => group.replaceChildren());
+      this.resetMouse();
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 2. WHAT EVERY SCENE SHARES
+  // --------------------------------------------------------------------------
+  class Scene {
+    constructor(root, still) {
+      this.root = root;
+      this.still = still;
+      this.svg = $('[data-signal-svg]', root);
+      this.says = $$('[data-say]', root);
+      this.buttons = $$('[data-run]', root);
+      this.active = false;
+      this.touched = false;
+      this.awake = false;
+      this.timeline = null;
+      this.buttons.forEach((button) => button.addEventListener('click', () => {
+        this.wake();
+        this.touched = true;
+        this.press(button.dataset.run);
+      }));
+      let timer = 0;
+      let narrow = isNarrow();
+      window.addEventListener('resize', () => {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => { if (isNarrow() !== narrow) { narrow = isNarrow(); if (this.awake) this.redraw(); } }, 250);
+      });
+    }
+
+    /** Load the pictures and draw the scene (once), when it comes near the window. */
+    wake() {
+      if (this.awake) return;
+      this.awake = true;
+      this.build();
+    }
+
+    /** Show the caption with this key and mark the button that led to it. */
+    say(key, pressed) {
+      this.says.forEach((node) => node.classList.toggle('is-on', node.dataset.say === key));
+      if (pressed !== undefined) this.buttons.forEach((button) => { if (button.hasAttribute('aria-pressed')) button.setAttribute('aria-pressed', String(button.dataset.run === pressed)); });
+    }
+
+    /** Called when the scene enters or leaves the window. */
+    setActive(active) {
+      if (active === this.active) return;
+      this.active = active;
+      if (active) this.wake();
+      if (this.still) return;
+      if (this.timeline) { if (active) this.timeline.resume(); else this.timeline.pause(); }
+      if (active && !this.touched && !this.timeline) this.next();
+      if (!active) this.wait?.kill();
+    }
+
+    /** Call `then` after `seconds`, unless the scene leaves the window. */
+    later(seconds, then) {
+      this.wait?.kill();
+      if (!gsap || this.still) return;
+      this.wait = gsap.delayedCall(seconds, () => { if (this.active) then(); });
+    }
+
+    build() {}
+    press() {}
+    next() {}
+    redraw() {}
+  }
+
+  // --------------------------------------------------------------------------
+  // 3. WHAT DOPAMINE SAYS: reward prediction error
+  // --------------------------------------------------------------------------
+  class RpeScene extends Scene {
+    constructor(root, still) {
+      super(root, still);
+      const A = ART.stage.shapes[isNarrow() ? 'narrow' : 'wide'];
+      this.svg.setAttribute('viewBox', `0 0 ${A.size[0]} ${A.size[1]}`);       // the stage has its shape before its pictures
+      this.random = SIGNALS.models.randomFrom(SIGNALS.CONFIG.rpe.seed);
+      this.learner = SIGNALS.models.createLearner();
+      this.rows = [];              // the trials on the stage: { kind, spikes }
+      this.kind = null;
+      this.storyAt = 0;
+    }
+
+    build() {
+      this.redraw();
+      if (this.still) this.press('pair-learned');
+    }
+
+    redraw() {
+      this.timeline?.kill();
+      this.timeline = null;
+      this.frame = new Stage(this.svg, {
+        id: 'rpe', span: SIGNALS.CONFIG.rpe.window, neuron: 'gold', hills: false,
+        titles: isNarrow() ? { top: ['what is', 'expected'], bottom: ['trial', 'after trial'] } : { top: ['what is expected'], bottom: ['the neuron,', 'trial after trial'] },
+      });
+      this.drawRows();
+    }
+
+    /** Height of a row of spikes in the lower band. */
+    rowY(index) {
+      const F = this.frame;
+      return F.fy(CONFIG.face.rowsTop) + index * ((CONFIG.face.rowsBase - CONFIG.face.rowsTop) * F.face.height / SIGNALS.CONFIG.rpe.rows);
+    }
+
+    /** One tick per spike, one row per trial; the newest row is the darkest. */
+    drawRows() {
+      const F = this.frame;
+      F.past.replaceChildren();
+      this.rows.forEach((row, index) => {
+        const y = this.rowY(index);
+        el('path', { d: row.spikes.map((t) => `M${F.x(t).toFixed(1)} ${y.toFixed(1)}v${(F.type.label * 0.55).toFixed(1)}`).join(''), class: 'sig-tick', stroke: CONFIG.ink, opacity: (0.3 + 0.7 * ((index + 1) / this.rows.length)).toFixed(2) }, F.past);
+      });
+    }
+
+    press(run) {
+      const M = SIGNALS.models;
+      if (run === 'forget') {
+        this.learner = M.createLearner();
+        this.rows = [];
+        this.kind = null;
+        this.timeline?.kill();
+        this.timeline = null;
+        this.frame.clear();
+        this.frame.reveal(SIGNALS.CONFIG.rpe.window[0]);
+        this.say('forgot', 'forget');
+        return;
+      }
+      if (run === 'pair-learned') {                       // the finished picture: train silently, then show trained trials
+        for (let i = 0; i < 12; i += 1) M.learnTrial(this.learner, { bell: true, drop: true });
+        this.kind = 'pair';
+        for (let i = 0; i < 5; i += 1) {
+          const { errors } = M.learnTrial(this.learner, { bell: true, drop: true });
+          this.rows.push({ kind: 'pair', spikes: M.dopamineSpikes(errors, this.random) });
+        }
+        this.play('pair', true);
+        return;
+      }
+      this.play(run, this.still);
+    }
+
+    /** The story played while nobody touches the scene. */
+    next() {
+      const story = SIGNALS.CONFIG.rpe.story;
+      if (this.storyAt >= story.length) {                 // start again with a neuron that knows nothing
+        this.storyAt = 0;
+        this.learner = SIGNALS.models.createLearner();
+      }
+      const kind = story[this.storyAt];
+      this.storyAt += 1;
+      this.play(kind, false, kind === 'pair' && this.learner.trials > 1 && this.learner.trials < 9);
+    }
+
+    /**
+     * Play one trial.
+     * @param {'surprise'|'pair'|'omit'} kind   drop alone, bell then drop, bell and no drop
+     * @param {boolean} atOnce                  show the finished trial without movement
+     * @param {boolean} fast                    shorter sweep (training trials of the story)
+     */
+    play(kind, atOnce = false, fast = false) {
+      const R = SIGNALS.CONFIG.rpe;
+      const M = SIGNALS.models;
+      const F = this.frame;
+      this.timeline?.kill();                              // an interrupted trial is dropped: its row is already kept
+      this.timeline = null;
+      if (kind !== this.kind) this.rows = [];
+      this.kind = kind;
+      const trial = { bell: kind !== 'surprise', drop: kind !== 'omit' };
+      const knew = trial.bell ? this.learner.weights[this.learner.weights.length - 1] : 0;   // expectation just before the drop
+      const result = M.learnTrial(this.learner, trial);
+      const spikes = M.dopamineSpikes(result.errors, this.random);
+
+      // ---- the toys of this trial ----
+      F.clear();
+      if (this.rows.length >= R.rows) this.rows.shift();
+      this.drawRows();
+      const bell = trial.bell ? F.prop(['stand', 'bell'], 0) : null;
+      const spout = F.prop(['spout'], R.rewardAt);
+      const drop = picture(F.A.toys.drop, spout.group, 0, F.dy);
+      const fall = { from: F.anchor('tip')[1] - F.anchor('drop_centre')[1] + 18, to: F.anchor('bowl')[1] - F.anchor('drop_centre')[1] - 6 };
+      drop.setAttribute('opacity', 0);
+
+      // ---- the print: what was expected, the spikes on the axon, and the row this trial leaves ----
+      const area = result.expects.map(({ t, v }) => [F.x(t), F.bandY(Math.max(0, Math.min(1.05, v)), 1.1)]);
+      el('path', { d: `${through(area)}V${F.bandY(0).toFixed(1)}H${F.x(R.window[0]).toFixed(1)}Z`, class: 'sig-area', fill: 'url(#rpe-hatch)' }, F.live);
+      el('path', { d: through(area), class: 'sig-line', stroke: CONFIG.print.gold }, F.live);
+      el('path', { d: spikes.map((t) => `M${F.x(t).toFixed(1)} ${(F.wireY - F.type.label * 0.6).toFixed(1)}v${(F.type.label * 1.2).toFixed(1)}`).join(''), class: 'sig-tick sig-tick--wire', stroke: CONFIG.print.gold }, F.live);
+      el('path', { d: spikes.map((t) => `M${F.x(t).toFixed(1)} ${this.rowY(this.rows.length).toFixed(1)}v${(F.type.label * 0.55).toFixed(1)}`).join(''), class: 'sig-tick sig-tick--new', stroke: CONFIG.ink }, F.live);
+      this.rows.push({ kind, spikes });
+
+      // ---- the words ----
+      let key;
+      if (kind === 'surprise') key = 'surprise';
+      else if (kind === 'omit') key = knew > 0.5 ? 'omission' : 'nothing';
+      else key = knew < 0.3 ? 'early' : knew < 0.8 ? 'moving' : 'learned';
+      this.say(key, kind);
+      const verdicts = [];
+      if (result.atBell > 0.45) verdicts.push(['good news!', 0, CONFIG.print.gold]);
+      if (result.atDrop > 0.45) verdicts.push(['better than expected', R.rewardAt, CONFIG.print.gold]);
+      else if (result.atDrop < -0.45) verdicts.push(['worse than expected', R.rewardAt, CONFIG.print.lilac]);
+      else if (trial.drop && trial.bell) verdicts.push(['as expected', R.rewardAt, '#8a8296']);
+      const faces = [];                                   // what the mouse shows
+      if (trial.bell && result.atBell > 0.45) faces.push(['perk', 0]);
+      if (trial.drop) faces.push(['sip', R.rewardAt]);
+      if (result.atDrop > 0.45) faces.push(['joy', R.rewardAt]);
+      if (result.atDrop < -0.45) faces.push(['sad', R.rewardAt]);
+
+      const finish = () => {
+        verdicts.forEach(([words, t, colour]) => F.stamp(words, t, colour));
+        faces.forEach(([face]) => F.react(face, true));
+        if (trial.drop) { drop.setAttribute('opacity', 1); drop.setAttribute('transform', `translate(0 ${fall.to})`); }
+        F.reveal(R.window[1]);
+      };
+      if (atOnce || !gsap) { finish(); return; }
+
+      // ---- the sweep ----
+      const duration = fast ? R.sweepFast : R.sweep;
+      const at = (t) => duration * (t - R.window[0]) / (R.window[1] - R.window[0]);
+      const clock = { t: R.window[0] };
+      const timeline = gsap.timeline({ paused: !this.active, onComplete: () => {
+        this.timeline = null;
+        if (!this.touched) this.later(kind === 'omit' ? 4.5 : R.rest, () => this.next());
+      } });
+      timeline.to(clock, { t: R.window[1], duration, ease: 'none', onUpdate: () => F.reveal(clock.t) }, 0);
+      if (bell) timeline.fromTo(bell.parts.bell, { rotation: -26, svgOrigin: F.anchor('hook').join(' ') }, { rotation: 0, duration: 1.1, ease: 'elastic.out(1.3, 0.22)' }, at(0));
+      if (trial.drop) {
+        timeline.fromTo(drop, { y: fall.from, opacity: 0, scale: 0.4, svgOrigin: F.anchor('tip').join(' ') }, { opacity: 1, scale: 1, duration: 0.22, ease: 'back.out(2)' }, Math.max(0, at(R.rewardAt) - 0.5))
+          .to(drop, { y: fall.to, duration: 0.26, ease: 'power2.in' }, Math.max(0, at(R.rewardAt) - 0.26))
+          .fromTo(spout.parts.spout, { y: 0 }, { y: 3, duration: 0.07, yoyo: true, repeat: 1 }, at(R.rewardAt));
+      } else {                                            // the drop that does not come: a pale shape that fades at the tip
+        timeline.fromTo(drop, { y: fall.from, opacity: 0 }, { opacity: 0.4, duration: 0.25 }, Math.max(0, at(R.rewardAt) - 0.3))
+          .to(drop, { x: 3, duration: 0.06, yoyo: true, repeat: 5 }, at(R.rewardAt))
+          .to(drop, { opacity: 0, duration: 0.5 }, at(R.rewardAt) + 0.35);
+      }
+      verdicts.forEach(([words, t, colour]) => {
+        timeline.add(() => {
+          const node = F.stamp(words, t, colour);
+          gsap.from(node, { scale: 1.7, autoAlpha: 0, transformOrigin: '50% 50%', duration: 0.28, ease: 'power3.in' });
+          if (colour === CONFIG.print.gold) F.pulse(CONFIG.gold);
+        }, at(t) + 0.12);
+      });
+      faces.forEach(([face, t]) => timeline.add(() => F.react(face), at(t) + 0.05));
+      this.timeline = timeline;
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 4. WHAT SEROTONIN SAYS: the outlook, read by a neuron that adapts
+  // --------------------------------------------------------------------------
+  class ValueScene extends Scene {
+    constructor(root, still) {
+      super(root, still);
+      const A = ART.stage.shapes[isNarrow() ? 'narrow' : 'wide'];
+      this.svg.setAttribute('viewBox', `0 0 ${A.size[0]} ${A.size[1]}`);
+      this.storyAt = 0;
+      this.current = SIGNALS.CONFIG.value.order[0];
+    }
+
+    build() { this.show(this.current, true); }
+    redraw() { this.show(this.current, true); }
+    press(run) { this.show(run, this.still); }
+    next() {
+      const order = SIGNALS.CONFIG.value.order;
+      this.show(order[this.storyAt % order.length], false);
+      this.storyAt += 1;
+    }
+
+    /** Play the one or two runs of a button; an earlier run stays on the print as a pale ghost. */
+    show(name, atOnce) {
+      const V = SIGNALS.CONFIG.value;
+      this.timeline?.kill();
+      this.timeline = null;
+      this.current = name;
+      const runs = V.scenes[name].map((run) => ({ ...run, p: { ...V.presets[run.preset], ...(run.rewardDuration ? { rewardDuration: run.rewardDuration } : {}) } }));
+      const longest = Math.max(...runs.map((run) => run.p.trialDuration));
+      const span = [-(longest + 1), Math.max(...runs.map((run) => run.p.rewardDuration)) + 1.4];
+      const unpleasant = runs[0].p.multiplier < 0;
+      const F = new Stage(this.svg, {
+        id: 'value', span, neuron: 'rose', hills: true,
+        titles: isNarrow() ? { top: ['the', 'outlook'], bottom: ['firing', 'rate'] } : { top: ['the outlook'], bottom: ['firing rate'] },
+      });
+      this.frame = F;
+      const traces = runs.map((run) => SIGNALS.models.serotoninTrial(run.p, span[0], span[1]));
+      const top = Math.max(1.2, ...traces.flatMap((trace) => trace.rate)) * 1.08;      // one scale for value and rate, as on the author's page
+      const random = SIGNALS.models.randomFrom(V.seed);
+      const tint = unpleasant ? CONFIG.print.lilac : CONFIG.print.rose;
+      this.say(name, name);
+
+      /** Print one run in a group. */
+      const draw = (trace, into) => {
+        const points = (series, y) => trace.time.filter((_, i) => i % 4 === 0).map((t, k) => [F.x(t), y(Math.max(0, series[k * 4]))]);
+        const hill = points(trace.value, (v) => F.bandY(v, 1.25));
+        el('path', { d: `${through(hill)}V${F.bandY(0).toFixed(1)}H${F.x(span[0]).toFixed(1)}Z`, class: 'sig-area', fill: `url(#value-hatch${unpleasant ? '-low' : ''})` }, into);
+        el('path', { d: through(hill), class: 'sig-line', stroke: tint }, into);
+        el('path', { d: through(points(trace.rate, (r) => F.rowsY(r, top))), class: 'sig-line sig-line--bold', stroke: CONFIG.print.rose }, into);
+        const spikes = [];
+        trace.time.forEach((t, i) => { if (random() < trace.rate[i] * V.spikesPerUnit * V.step) spikes.push(t); });
+        el('path', { d: spikes.map((t) => `M${F.x(t).toFixed(1)} ${(F.wireY - F.type.label * 0.6).toFixed(1)}v${(F.type.label * 1.2).toFixed(1)}`).join(''), class: 'sig-tick sig-tick--wire', stroke: CONFIG.print.rose }, into);
+      };
+
+      // the toys: the bell of an announced run, then the spout and its drop, or the cloud
+      const bells = runs.filter((run) => run.p.trialDuration > 0).map((run) => ({ run, prop: F.prop(['stand', 'bell'], -run.p.trialDuration, { ghost: Boolean(run.ghost) }) }));
+      const event = F.prop(unpleasant ? ['cloud'] : ['spout'], 0);
+      const drop = unpleasant ? null : picture(F.A.toys.drop, event.group, 0, F.dy);
+      const fall = { from: F.anchor('tip')[1] - F.anchor('drop_centre')[1] + 18, to: F.anchor('bowl')[1] - F.anchor('drop_centre')[1] - 6 };
+      if (drop) drop.setAttribute('opacity', 0);
+      const sun = picture(F.A.toys.sun, F.back, 0, F.dy);
+      const main = runs.findIndex((run) => !run.ghost);
+      const highest = Math.max(...traces.flatMap((trace) => trace.value));
+      const lowest = Math.min(...traces.flatMap((trace) => trace.value));
+      const place = (t) => {                                 // the sun stands as high as the outlook is good
+        const index = Math.max(0, Math.min(traces[main].value.length - 1, Math.round((t - span[0]) / V.step)));
+        const level = (traces[main].value[index] - lowest) / Math.max(1e-9, highest - lowest);
+        const height = CONFIG.sun.low + level * (CONFIG.sun.high - CONFIG.sun.low);
+        const x = Math.min(F.x(t), F.x1 - 0.45 * F.A.ppu);                    // the sun stays over the hills
+        sun.setAttribute('transform', `translate(${(x - F.A.anchors.origin[0]).toFixed(1)} ${(-height * F.A.up).toFixed(1)})`);
+        F.mood(level, atOnce);
+      };
+
+      runs.forEach((run, index) => { if (run.ghost) draw(traces[index], F.ghost); });
+      draw(traces[main], F.live);
+      const words = { ramp: ['closer, better', -2.4], bell: ['a burst, then a plateau', -2.9], surprise: ['bigger when unannounced', -2.6], unpleasant: ['it fires as the bad moment passes', -2.9] }[name];
+      if (atOnce || !gsap) {
+        F.reveal(span[1]);
+        place(name === 'unpleasant' ? span[1] : 0);        // the finished picture keeps the telling moment
+        if (drop) { drop.setAttribute('opacity', 1); drop.setAttribute('transform', `translate(0 ${fall.to})`); }
+        F.stamp(words[0], words[1], tint);
+        return;
+      }
+
+      // ---- the sweep: a ghost run is already printed, the main run is uncovered from left to right ----
+      const clock = { t: span[0] };
+      const at = (t) => V.sweep * (t - span[0]) / (span[1] - span[0]);
+      const timeline = gsap.timeline({ paused: !this.active, onComplete: () => {
+        this.timeline = null;
+        if (!this.touched) this.later(V.dwell, () => this.next());
+      } });
+      place(span[0]);
+      timeline.to(clock, { t: span[1], duration: V.sweep, ease: 'none', onUpdate: () => { F.reveal(clock.t); place(clock.t); } }, 0);
+      bells.forEach(({ run, prop }) => {
+        if (!run.ghost) timeline.fromTo(prop.parts.bell, { rotation: -26, svgOrigin: F.anchor('hook').join(' ') }, { rotation: 0, duration: 1.1, ease: 'elastic.out(1.3, 0.22)' }, at(-run.p.trialDuration));
+      });
+      if (drop) {
+        timeline.fromTo(drop, { y: fall.from, opacity: 0, scale: 0.4, svgOrigin: F.anchor('tip').join(' ') }, { opacity: 1, scale: 1, duration: 0.22, ease: 'back.out(2)' }, Math.max(0, at(0) - 0.5))
+          .to(drop, { y: fall.to, duration: 0.26, ease: 'power2.in' }, Math.max(0, at(0) - 0.26));
+        timeline.add(() => F.react('sip'), at(0) + 0.05);
+      } else {
+        timeline.fromTo(event.parts.cloud, { y: -70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'back.out(1.6)' }, Math.max(0, at(0) - 0.35))
+          .to(event.parts.cloud, { x: 5, duration: 0.06, yoyo: true, repeat: 7 }, at(0));
+        timeline.add(() => F.react('flinch'), at(0) + 0.05);
+      }
+      timeline.add(() => {
+        const node = F.stamp(words[0], words[1], tint);
+        gsap.from(node, { scale: 1.7, autoAlpha: 0, transformOrigin: '50% 50%', duration: 0.28, ease: 'power3.in' });
+        F.pulse(CONFIG.rose);
+      }, at(name === 'unpleasant' ? 0.9 : name === 'bell' ? -2.6 : 0) + 0.15);
+      this.timeline = timeline;
+    }
+  }
+
+  /** The hatching patterns of the prints live in one hidden <svg>, shared by the stages. */
+  function addPatterns() {
+    if ($('#guide-print-patterns')) return;
+    const svg = el('svg', { id: 'guide-print-patterns', width: 0, height: 0, 'aria-hidden': 'true', style: 'position:absolute' }, document.body);
+    const defs = el('defs', {}, svg);
+    [['rpe-hatch', CONFIG.print.gold], ['value-hatch', CONFIG.print.rose], ['value-hatch-low', CONFIG.print.lilac]].forEach(([id, colour]) => {
+      const pattern = el('pattern', { id, width: 9, height: 9, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(38)' }, defs);
+      el('rect', { width: 9, height: 9, fill: colour, opacity: 0.16 }, pattern);
+      el('path', { d: 'M1 0V9M5.5 0V9', stroke: colour, 'stroke-width': 1.4, opacity: 0.75 }, pattern);
+      el('path', { d: 'M3.2 0V9', stroke: colour, 'stroke-width': 0.6, opacity: 0.5 }, pattern);
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // 5. WHEN A DRUG CUTS IN: two jars, and a brake
+  // --------------------------------------------------------------------------
+  class HijackScene extends Scene {
+    constructor(root, still) {
+      super(root, still);
+      this.brakeSvg = $('[data-brake-svg]', root);
+      this.rounds = SIGNALS.models.hijackRounds();
+      this.round = 0;              // rounds played so far; the picture shown is frame number `round`
+      this.braked = true;
+      this.at = 0.36;              // place of the cart along the ramp (fraction): 0.36 held, 0.93 released
+      this.svg.setAttribute('viewBox', `0 0 ${ART.jars.size[0]} ${ART.jars.size[1]}`);
+      this.brakeSvg.setAttribute('viewBox', `0 0 ${ART.brake.size[0]} ${ART.brake.size[1]}`);
+    }
+
+    build() {
+      this.drawJars();
+      this.drawBrake();
+      if (this.still) this.round = this.rounds.natural.length;
+      this.fill();
+      this.setBrake(true, true);
+    }
+
+    /** The jars: one render per round, stacked; only the current one is visible. */
+    drawJars() {
+      const J = ART.jars;
+      const svg = this.svg;
+      svg.replaceChildren();
+      this.frames = [];
+      for (let index = 0; index < J.frames; index += 1) {
+        this.frames.push(el('image', { href: `./assets/seq/${J.seq}/${String(index).padStart(3, '0')}.webp`, width: J.size[0], height: J.size[1], opacity: index === 0 ? 1 : 0 }, svg));
+      }
+      const size = isNarrow() ? 30 : 23;
+      label('a drop of juice', { x: J.jars[0][0], y: J.rim[0][1] - 74, class: 'sig-jar-name', 'font-size': size * 1.25 }, svg);
+      label('a drug', { x: J.jars[1][0], y: J.rim[1][1] - 74, class: 'sig-jar-name', 'font-size': size * 1.25 }, svg);
+      const middle = (J.jars[0][0] + J.jars[1][0]) / 2;
+      label('what it', { x: middle, y: J.worth[0][1] - 4, class: 'sig-note', 'font-size': size * 0.72 }, svg);
+      label('is worth', { x: middle, y: J.worth[0][1] + size * 0.72, class: 'sig-note', 'font-size': size * 0.72 }, svg);
+      el('path', { d: `M${middle - 62} ${J.worth[0][1] + 4}h-34M${middle + 62} ${J.worth[0][1] + 4}h34`, class: 'sig-note-line' }, svg);
+      label('the surprise, round after round', { x: middle, y: J.stars[0][1] + 62, class: 'sig-band sig-band--mid', 'font-size': size * 0.72 }, svg);
+      label('simulated', { x: J.face[2] - 14, y: J.face[3] - 14, class: 'sig-band sig-band--end', 'font-size': size * 0.66 }, svg);
+      this.count = label('', { x: J.face[0] + 14, y: J.face[1] + size * 1.05, class: 'sig-band', 'font-size': size * 0.66 }, svg);
+    }
+
+    /** Show the jars as they are after `this.round` rounds. */
+    fill(animate = false) {
+      const shown = this.round;
+      this.frames.forEach((frame, index) => {
+        // always through the style, which is what a fade leaves behind: an attribute would be ignored after it
+        if (animate && gsap) gsap.to(frame, { opacity: index === shown ? 1 : 0, duration: index === shown ? 0.2 : 0.35, overwrite: true });
+        else { if (gsap) gsap.killTweensOf(frame); frame.style.opacity = index === shown ? 1 : 0; }
+      });
+      this.count.textContent = shown ? `round ${shown} of ${this.rounds.natural.length}` : '';
+      this.say(shown < 4 ? 'start' : 'apart');
+    }
+
+    /** The ramp, the rope, the flower that ties it, and the cart. */
+    drawBrake() {
+      const B = ART.brake;
+      const svg = this.brakeSvg;
+      svg.replaceChildren();
+      picture(B.base, svg);
+      this.rope = el('path', { d: '', class: 'sig-rope' }, svg);
+      this.cart = picture(B.cart, svg);
+      this.flower = picture(B.flower, svg);
+      const size = isNarrow() ? 30 : 23;
+      label('compulsive use', { x: B.flagTop[0] + 8, y: B.flagTop[1] - 16, class: 'sig-note sig-note--start', 'font-size': size * 0.8 }, svg);
+      label('the star pushes: dopamine', { x: B.face[0] + 16, y: B.face[1] + (B.face[3] - B.face[1]) * 0.42, class: 'sig-band', 'font-size': size * 0.72 }, svg);
+      label('the flower holds: serotonin', { x: B.face[0] + 16, y: B.face[1] + (B.face[3] - B.face[1]) * 0.42 + size, class: 'sig-band', 'font-size': size * 0.72 }, svg);
+      label('in mice', { x: B.face[2] - 14, y: B.face[3] - 14, class: 'sig-band sig-band--end', 'font-size': size * 0.66 }, svg);
+      this.placeCart();
+    }
+
+    /** Put the cart at `this.at` along the ramp and stretch (or drop) the rope. */
+    placeCart() {
+      const B = ART.brake;
+      const u = (this.at - 0.2) / 0.73;                    // 0 at the top of its travel, 1 at the bottom
+      const dx = (B.cartTo[0] - B.cartFrom[0]) * u;
+      const dy = (B.cartTo[1] - B.cartFrom[1]) * u;
+      this.cart.setAttribute('transform', `translate(${dx.toFixed(1)} ${dy.toFixed(1)})`);
+      const [px, py] = B.postTop;
+      if (this.braked) {
+        const hx = B.hitch[0] + dx;
+        const hy = B.hitch[1] + dy;
+        this.rope.setAttribute('d', `M${px} ${py}L${hx.toFixed(1)} ${hy.toFixed(1)}`);
+        this.flower.setAttribute('transform', `translate(${((hx - px) * 0.42).toFixed(1)} ${((hy - py) * 0.42).toFixed(1)})`);
+      } else {
+        this.rope.setAttribute('d', `M${px} ${py}q16 30 6 62`);
+        this.flower.setAttribute('transform', 'translate(6 62) rotate(24)');
+      }
+    }
+
+    /** Hold or release the cart. */
+    setBrake(braked, atOnce) {
+      this.braked = braked;
+      this.roll?.kill();
+      const goal = braked ? 0.36 : 0.93;
+      $$('[data-brake-say]', this.root).forEach((node) => node.classList.toggle('is-on', (node.dataset.brakeSay === 'on') === braked));
+      const button = $('[data-run="brake"]', this.root);
+      if (button) { button.setAttribute('aria-pressed', String(!braked)); button.textContent = braked ? 'take the serotonin rise away' : 'give the serotonin rise back'; }
+      if (atOnce || !gsap) { this.at = goal; this.placeCart(); return; }
+      this.roll = gsap.to(this, { at: goal, duration: braked ? 1.0 : 1.7, ease: braked ? 'back.out(1.2)' : 'power2.in', onUpdate: () => this.placeCart() });
+    }
+
+    press(run) {
+      if (run === 'brake') {                              // the brake is a separate picture: the jars go on filling
+        this.touched = false;
+        this.setBrake(!this.braked, this.still);
+        if (this.active) this.later(SIGNALS.CONFIG.hijack.every, () => this.next());
+        return;
+      }
+      this.round = 0;                                     // "again": empty both jars and replay the rounds
+      this.fill();
+      if (this.still) { this.round = this.rounds.natural.length; this.fill(); return; }
+      this.touched = false;
+      this.later(0.4, () => this.next());
+    }
+
+    next() {
+      if (this.round >= this.rounds.natural.length) return;
+      this.round += 1;
+      this.fill(true);
+      this.later(SIGNALS.CONFIG.hijack.every, () => this.next());
+    }
+
+    setActive(active) {
+      if (active === this.active) return;
+      this.active = active;
+      if (active) this.wake();
+      if (this.still) return;
+      if (active) this.next(); else this.wait?.kill();
+    }
+
+    redraw() { this.drawJars(); this.drawBrake(); this.fill(); this.setBrake(this.braked, true); }
+  }
+
+  // --------------------------------------------------------------------------
+  // 6. THE TRAY OF MOLECULES
+  // --------------------------------------------------------------------------
+  /**
+   * Each tile of the synapse cabinet holds a canvas on which nine renders of the molecule are played:
+   * the picked molecule rocks slowly, a hovered one turns once. Frame 4 faces the reader.
+   */
+  function buildTray(section, still) {
+    const tiles = $$('.cab-mol', section).map((tile) => {
+      const canvas = $('canvas', tile);
+      const sequence = new window.ImageSequence(canvas);
+      const middle = Math.floor(sequence.count / 2);
+      const state = { frame: middle };
+      const show = () => sequence.setFrame(Math.max(0, Math.min(sequence.count - 1, Math.round(state.frame))));
+      sequence.wanted = middle;
+      sequence.loadFrame(middle).then((ok) => { if (ok) tile.classList.add('is-drawn'); });
+      return { tile, sequence, state, show, middle, input: document.getElementById(tile.closest('label').getAttribute('for')) };
+    });
+    if (still || !gsap) return tiles;
+    let inView = false;
+    /** The picked molecule rocks for as long as the tray is on screen; the others rest facing the reader. */
+    const update = () => {
+      tiles.forEach((item) => {
+        item.rock?.kill();
+        item.rock = null;
+        if (item.input.checked && inView) {
+          item.sequence.loadRest();
+          item.rock = gsap.timeline({ repeat: -1 })
+            .to(item.state, { frame: item.sequence.count - 1, duration: CONFIG.tray.rock / 4, ease: 'sine.out', onUpdate: item.show })
+            .to(item.state, { frame: 0, duration: CONFIG.tray.rock / 2, ease: 'sine.inOut', onUpdate: item.show })
+            .to(item.state, { frame: item.middle, duration: CONFIG.tray.rock / 4, ease: 'sine.in', onUpdate: item.show });
+        } else {
+          gsap.to(item.state, { frame: item.middle, duration: 0.4, ease: 'power2.out', onUpdate: item.show, overwrite: true });
+        }
+      });
+    };
+    tiles.forEach((item) => {
+      item.input.addEventListener('change', () => {
+        update();
+        gsap.fromTo(item.tile, { scale: 0.86 }, { scale: 1, duration: 0.7, ease: 'elastic.out(1.1, 0.45)' });
+      });
+      item.tile.closest('label').addEventListener('pointerenter', () => {
+        if (item.input.checked) return;
+        item.sequence.loadRest();
+        gsap.timeline({ overwrite: true }).to(item.state, { frame: item.sequence.count - 1, duration: CONFIG.tray.hover / 2, ease: 'sine.out', onUpdate: item.show })
+          .to(item.state, { frame: item.middle, duration: CONFIG.tray.hover / 2, ease: 'sine.inOut', onUpdate: item.show });
+      });
+    });
+    const tray = $('.cab-tray', section);
+    if (tray && 'IntersectionObserver' in window) new IntersectionObserver((entries) => { inView = entries[entries.length - 1].isIntersecting; update(); }, { threshold: 0.2 }).observe(tray);
+    return tiles;
+  }
+
+  // --------------------------------------------------------------------------
+  // 7. THE LOOP OF THE CYCLE (the marble and the arcs are driven by CycleRing in js/guide.js)
+  // --------------------------------------------------------------------------
+  /**
+   * Put the render of the ring in the <svg class="guide__orbit">, the route of the marble on its track, and a
+   * toy in each station link. The route is a circle drawn in a group that is squashed like the ring is by the
+   * camera, so that a stroke on it covers the track exactly, wide at the sides and thin at the front and back.
+   */
+  function buildLoop(section) {
+    const svg = $('.guide__orbit', section);
+    const stops = $('.guide__stops', section);
+    if (!svg || !stops || !ART) return;
+    const L = ART.loop;
+    svg.setAttribute('viewBox', `0 0 ${L.size[0]} ${L.size[1]}`);
+    svg.replaceChildren();
+    picture(L.ring, svg);
+    const flat = el('g', { transform: `translate(${L.centre[0]} ${L.centre[1]}) scale(1 ${L.squash})`, class: 'orbit__flat' }, svg);
+    const r = L.radiusX;
+    const start = [r * Math.cos(Math.PI * 0.75), -r * Math.sin(Math.PI * 0.75)];      // station 1, back left
+    el('path', { id: 'guide-cycle-route', 'data-cycle-path': '', pathLength: 1, 'data-cx': L.centre[0], 'data-cy': L.centre[1], 'data-squash': L.squash,
+      d: `M${start[0].toFixed(2)} ${start[1].toFixed(2)}A${r} ${r} 0 1 1 ${(-start[0]).toFixed(2)} ${(-start[1]).toFixed(2)}A${r} ${r} 0 1 1 ${start[0].toFixed(2)} ${start[1].toFixed(2)}Z` }, flat);
+    L.stations.forEach((station, index) => {
+      el('use', { class: 'orbit__arc', 'data-cycle-arc': '', href: '#guide-cycle-route', 'stroke-dasharray': '0 2', 'stroke-width': L.track * 0.62, style: `--c:${L.stations[(index + 1) % L.stations.length].colour}` }, flat);
+    });
+    el('image', { 'data-cycle-marker': '', href: CONFIG.marble, x: -21, y: -30, width: 42, height: 42 }, svg);
+    $$('[data-station]', stops).forEach((link, index) => {
+      const station = L.stations[index];
+      link.dataset.at = station.pad.join(' ');
+      link.style.cssText = `left:${(station.x / L.size[0] * 100).toFixed(2)}%;top:${(station.y / L.size[1] * 100).toFixed(2)}%;width:${(station.w / L.size[0] * 100).toFixed(2)}%;height:${(station.h / L.size[1] * 100).toFixed(2)}%;--c:${station.colour}`;
+      if (!$('img', link)) {
+        const image = document.createElement('img');
+        image.src = station.src;
+        image.alt = '';
+        image.loading = 'lazy';
+        image.width = station.w;
+        image.height = station.h;
+        link.prepend(image);
+      }
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // 8. START
+  // --------------------------------------------------------------------------
+  let scenes = null;
+  let prepared = null;
+
+  /** The tray and the loop: built first, because js/guide.js then drives the loop. */
+  function prepare(section, still = false) {
+    if (prepared || !ART) return prepared;
+    buildLoop(section);
+    prepared = { tray: window.ImageSequence ? buildTray(section, still) : [] };
+    return prepared;
+  }
+
+  /**
+   * Create the three scenes (once).
+   * @param {HTMLElement} section  the chapter (#guide)
+   * @param {boolean} still        true with reduced motion: finished pictures, no movement
+   */
+  function create(section, still = false) {
+    if (scenes) return scenes;
+    scenes = {};
+    if (!ART || !SIGNALS) return scenes;
+    addPatterns();
+    const kinds = { rpe: RpeScene, value: ValueScene, hijack: HijackScene };
+    $$('[data-signal]', section).forEach((root) => {
+      const Kind = kinds[root.dataset.signal];
+      if (!Kind || !$('[data-signal-svg]', root)) return;
+      root.classList.add('is-live');
+      const scene = new Kind(root, still);
+      scenes[root.dataset.signal] = scene;
+      const stage = $('.signal__stage', root) || root;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries, observer) => { if (entries.some((entry) => entry.isIntersecting)) { scene.wake(); observer.disconnect(); } }, { rootMargin: CONFIG.near }).observe(stage);
+        new IntersectionObserver((entries) => scene.setActive(entries[entries.length - 1].intersectionRatio > 0.35), { threshold: [0, 0.35, 0.7] }).observe(stage);
+      } else {
+        scene.wake();
+      }
+    });
+    window.__signals = scenes;      // used by the tests in tools/
+    return scenes;
+  }
+
+  window.GuideDioramas = { prepare, create, CONFIG };
+}());
