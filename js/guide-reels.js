@@ -398,8 +398,16 @@
 
     // ---- a finger that swipes sideways goes to the next or the previous screen (a tap stays a tap) ----
     const touch = { x: 0, y: 0, on: false };
+    /** True if the finger is on something that itself moves sideways (a picture that scrolls, a slider). */
+    const sideways = (target) => {
+      for (let node = target; node && node !== pin; node = node.parentElement) {
+        if (node.matches && node.matches('input, select, textarea')) return true;
+        if (node.scrollWidth > node.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(node).overflowX)) return true;
+      }
+      return false;
+    };
     const onTouchStart = (event) => {
-      touch.on = event.touches.length === 1;
+      touch.on = event.touches.length === 1 && !sideways(event.target);
       if (touch.on) { touch.x = event.touches[0].clientX; touch.y = event.touches[0].clientY; }
     };
     const onTouchEnd = (event) => {
