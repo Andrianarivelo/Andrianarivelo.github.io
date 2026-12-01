@@ -263,6 +263,59 @@
     petal: 'M0 -1.4C-11 -10 -10 3 -3 3C-7 12 4 11 3 3C12 5 10 -7 3 -4Q3 -9 0 -8Q-4 -9 0 -1.4Z',
   };
 
+
+  /**
+   * A small drawn mouse, seen from the side, looking right. It is the reader's stand-in: it shows on its
+   * face what the model has just computed. Nothing is decided here; the scenes tell it what to do.
+   */
+  class Mouse {
+    constructor(parent, x, y) {
+      this.group = el('g', { transform: `translate(${x} ${y}) scale(1.2)`, class: 'sig-mouse' }, parent);
+      this.body = el('g', {}, this.group);
+      this.ears = el('g', {}, this.body);
+      el('circle', { cx: -9, cy: -13, r: 9, fill: '#ffc9d6', class: 'sig-fur' }, this.ears);
+      el('circle', { cx: 4, cy: -15, r: 9.5, fill: '#ffc9d6', class: 'sig-fur' }, this.ears);
+      el('path', { d: 'M-19 3Q-19 -13 0 -12Q13 -10 24 4Q13 15 0 15Q-19 15 -19 3Z', fill: C.paper, class: 'sig-fur' }, this.body);
+      this.tongue = el('path', { d: 'M19 9q5 6 8 0', fill: C.rose, class: 'sig-fur', opacity: 0 }, this.body);
+      el('circle', { cx: 24, cy: 4, r: 2.7, fill: C.coral }, this.body);
+      this.eye = el('ellipse', { cx: 8, cy: -1, rx: 2.5, ry: 2.5, fill: C.night }, this.body);
+      el('path', { d: 'M17 7l11 5M18 5l12 0', fill: 'none', class: 'sig-ink sig-ink--thin' }, this.body);
+      this.mark = label('', { x: 4, y: -30, class: 'sig-mark-word' }, this.group);
+      this.level = 0.5;
+    }
+
+    /** Ears and chin follow a mood between 0 (low) and 1 (high). */
+    mood(level, seconds = 0.3) {
+      this.level = Math.max(0, Math.min(1, level));
+      const pose = { rotation: 26 - 44 * this.level, svgOrigin: '-2 -4' };
+      if (gsap && seconds) gsap.to(this.ears, { ...pose, duration: seconds, ease: 'power2.out', overwrite: 'auto' });
+      else if (gsap) gsap.set(this.ears, pose);
+      else this.ears.setAttribute('transform', `rotate(${pose.rotation} -2 -4)`);
+    }
+
+    /** A sign above the head ("!" or "?"), or none. */
+    sign(word, colour) {
+      this.mark.textContent = word;
+      this.mark.setAttribute('fill', colour || C.paper);
+      if (gsap && word) gsap.fromTo(this.mark, { scale: 0.2, autoAlpha: 0, svgOrigin: '4 -30' }, { scale: 1, autoAlpha: 1, duration: 0.35, ease: 'back.out(3)' });
+    }
+
+    /**
+     * One reaction. 'perk' ears up at good news, 'joy' a jump, 'sip' the tongue comes out, 'sad' droop,
+     * 'flinch' pulls back. With `atOnce` the end pose is set without movement (finished pictures).
+     */
+    react(kind, atOnce) {
+      if (kind === 'perk') { this.mood(1, atOnce ? 0 : 0.25); this.sign('!', C.gold); }
+      if (kind === 'sad') { this.mood(0, atOnce ? 0 : 0.5); this.sign('?', C.sky); }
+      if (kind === 'sip') this.tongue.setAttribute('opacity', 1);
+      if (atOnce || !gsap) return;
+      if (kind === 'joy') gsap.fromTo(this.body, { y: 0 }, { y: -11, duration: 0.2, ease: 'power2.out', yoyo: true, repeat: 3 });
+      if (kind === 'sip') gsap.fromTo(this.tongue, { scaleY: 0.3, svgOrigin: '23 9' }, { scaleY: 1, duration: 0.14, yoyo: true, repeat: 5 });
+      if (kind === 'flinch') gsap.fromTo(this.body, { x: 0 }, { x: -7, duration: 0.09, yoyo: true, repeat: 5 });
+      if (kind === 'sad') gsap.to(this.body, { y: 3, duration: 0.5, ease: 'power2.out' });
+    }
+  }
+
   /**
    * The frame shared by the dopamine and the serotonin stage: three bands on a time axis.
    *   band "world"   what happens (bell, drop)        band "middle"  what is expected
@@ -285,6 +338,17 @@
       const defs = el('defs', {}, svg);
       const clip = el('clipPath', { id: `${id}-reveal` }, defs);
       this.cover = el('rect', { x: 0, y: 0, width: 0, height: this.H }, clip);
+      // hand hatching for the areas: slanted strokes of uneven weight, one pattern per colour
+      this.hatch = (colour) => {
+        const key = `${id}-hatch-${colour.slice(1)}`;
+        if (!defs.querySelector(`#${key}`)) {
+          const pattern = el('pattern', { id: key, width: 9, height: 9, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(38)' }, defs);
+          el('rect', { width: 9, height: 9, fill: colour, opacity: 0.2 }, pattern);
+          el('path', { d: 'M1 0V9M5.5 0V9', stroke: colour, 'stroke-width': 1.5, opacity: 0.85 }, pattern);
+          el('path', { d: 'M3.2 0V9', stroke: colour, 'stroke-width': 0.6, opacity: 0.6 }, pattern);
+        }
+        return `url(#${key})`;
+      };
       // band titles and their ground lines
       Object.entries(this.bands).forEach(([key, [top, bottom]]) => {
         label(titles[key], { x: this.left, y: top - 12, class: 'sig-band' }, svg);
@@ -304,6 +368,7 @@
       el('path', { d: 'M-7 -7L-17 -19M-17 -19l-7 -2M-17 -19l1 -9M-9 5L-20 13M-20 13l-4 8M-20 13l-8 -2M-2 -10L2 -25M2 -25l-5 -7M2 -25l6 -6M10 1H30', fill: 'none', class: 'sig-ink' }, this.cell);
       this.soma = el('path', { d: 'M-10 -6Q0 -14 9 -5Q14 1 8 8Q0 13 -8 8Q-14 1 -10 -6Z', fill: neuronColour, class: 'sig-soma' }, this.cell);
       this.cellX = this.left + 62;                        // traces start to the right of the cell
+      this.mouse = new Mouse(svg, this.left + 24, this.bands.world[1] - 24);
     }
 
     /** Horizontal place of a moment (seconds). */
@@ -495,7 +560,7 @@
       const row = this.rows.length;
       const y = F.bands.neuron[0] + 42 + Math.min(row, R.rows - 1) * 12.5;
       if (row >= R.rows) { this.rows.shift(); this.drawRows(); }
-      el('path', { d: through(result.expects.map(({ t, v }) => [F.x(t), F.y('middle', Math.max(0, Math.min(1.05, v)), 1.1)])) + `V${F.bands.middle[1]}H${F.x(R.window[0]).toFixed(1)}Z`, class: 'sig-area', fill: C.gold }, F.live);
+      el('path', { d: through(result.expects.map(({ t, v }) => [F.x(t), F.y('middle', Math.max(0, Math.min(1.05, v)), 1.1)])) + `V${F.bands.middle[1]}H${F.x(R.window[0]).toFixed(1)}Z`, class: 'sig-area', fill: F.hatch(C.gold) }, F.live);
       el('path', { d: spikes.map((t) => `M${F.x(t).toFixed(1)} ${y}v8`).join(''), class: 'sig-tick sig-tick--new', stroke: C.gold }, F.live);
       this.rows.push({ kind, spikes });
 
@@ -511,7 +576,21 @@
       else if (result.atDrop < -0.45) verdicts.push(['worse than expected', R.rewardAt, C.sky]);
       else if (trial.drop && trial.bell) verdicts.push(['as expected', R.rewardAt, C.dim]);
 
-      const finish = () => { verdicts.forEach(([words, t, colour]) => F.stamp(words, t, colour)); F.reveal(R.window[1]); };
+      // what the mouse shows: ears up at a bell it has learnt, a jump at a surprise, a droop when the drop is missing
+      const faces = [];
+      if (trial.bell && result.atBell > 0.45) faces.push(['perk', 0]);
+      if (trial.drop) faces.push(['sip', R.rewardAt]);
+      if (result.atDrop > 0.45) faces.push(['joy', R.rewardAt]);
+      if (result.atDrop < -0.45) faces.push(['sad', R.rewardAt]);
+      F.mouse.sign('');
+      F.mouse.tongue.setAttribute('opacity', 0);
+      F.mouse.mood(0.5, 0);
+      if (gsap) gsap.set(F.mouse.body, { x: 0, y: 0 });
+      const finish = () => {
+        verdicts.forEach(([words, t, colour]) => F.stamp(words, t, colour));
+        faces.forEach(([face]) => F.mouse.react(face, true));
+        F.reveal(R.window[1]);
+      };
       if (atOnce || !gsap) { finish(); return; }
 
       // ---- the sweep ----
@@ -533,6 +612,7 @@
           gsap.fromTo(F.soma, { scale: 1.5, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.5, ease: 'power2.out' });
         }, at(t) + 0.12);
       });
+      faces.forEach(([face, t]) => timeline.add(() => F.mouse.react(face), at(t) + 0.05));
       this.timeline = timeline;
     }
   }
@@ -580,7 +660,7 @@
       const draw = (run, trace, into) => {
         const points = (series, band, ceiling) => trace.time.filter((_, i) => i % 4 === 0).map((t, k) => [F.x(t), F.y(band, Math.max(0, series[k * 4]), ceiling)]);
         const hill = points(trace.value, 'middle', 1.25);
-        el('path', { d: through(hill) + `V${F.bands.middle[1]}H${F.x(span[0]).toFixed(1)}Z`, class: 'sig-area', fill: unpleasant ? C.lilac : C.rose }, into);
+        el('path', { d: through(hill) + `V${F.bands.middle[1]}H${F.x(span[0]).toFixed(1)}Z`, class: 'sig-area', fill: F.hatch(unpleasant ? C.lilac : C.rose) }, into);
         el('path', { d: through(hill), class: 'sig-line', stroke: C.paper }, into);
         el('path', { d: through(points(trace.rate, 'neuron', top)), class: 'sig-line sig-line--bold', stroke: C.rose }, into);
         const spikes = [];
@@ -592,11 +672,18 @@
       // icons of the world band: the bell of an announced run, then the drop (or the puff of air)
       const bells = runs.filter((run) => run.p.trialDuration > 0).map((run) => F.icon('bell', -run.p.trialDuration, { fill: C.gold, className: run.ghost ? 'sig-icon--ghost' : '' }));
       const treat = F.icon(unpleasant ? 'puff' : 'drop', 0, unpleasant ? {} : { fill: C.sky });
-      const sun = el('circle', { r: 8.5, class: 'sig-sun', fill: unpleasant ? C.lilac : C.gold }, F.icons);
+      const sun = el('g', {}, F.icons);
+      el('path', { d: 'M0 -17V-12.5M12 -12L8.8 -8.8M17 0H12.5M-12 -12L-8.8 -8.8M-17 0H-12.5', fill: 'none', class: 'sig-ink sig-ink--thin', stroke: unpleasant ? C.lilac : C.gold }, sun);
+      el('circle', { r: 8.5, class: 'sig-sun', fill: unpleasant ? C.lilac : C.gold }, sun);
+      const highest = Math.max(...traces.flatMap((trace) => trace.value));
+      const lowest = Math.min(...traces.flatMap((trace) => trace.value));
       const place = (hill, t) => {                           // put the sun on the hill at a moment
         const x = F.x(t);
         const index = Math.max(0, Math.min(hill.length - 1, Math.round((x - hill[0][0]) / ((hill[hill.length - 1][0] - hill[0][0]) / (hill.length - 1)))));
-        sun.setAttribute('transform', `translate(${x.toFixed(1)} ${(hill[index][1] - 11).toFixed(1)})`);
+        sun.setAttribute('transform', `translate(${x.toFixed(1)} ${(hill[index][1] - 13).toFixed(1)})`);
+        // the ears of the mouse follow the outlook of the run being played
+        const now = traces[main].value[Math.max(0, Math.min(traces[main].value.length - 1, Math.round((t - span[0]) / V.step)))];
+        F.mouse.mood((now - lowest) / Math.max(1e-9, highest - lowest), 0);
       };
 
       const hills = [];
@@ -624,6 +711,7 @@
         if (!announced.ghost) timeline.fromTo(bell, { rotation: -24, svgOrigin: '0 -12' }, { rotation: 0, duration: 0.9, ease: 'elastic.out(1.2, 0.25)' }, at(-announced.p.trialDuration));
       });
       timeline.fromTo(treat, { y: -30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.3, ease: 'power2.in' }, Math.max(0, at(0) - 0.3));
+      timeline.add(() => F.mouse.react(unpleasant ? 'flinch' : 'sip'), at(0) + 0.05);
       timeline.add(() => {
         const node = F.stamp(words[0], words[1], unpleasant ? C.lilac : C.rose);
         gsap.from(node, { scale: 0.4, autoAlpha: 0, transformOrigin: '50% 50%', duration: 0.4, ease: 'back.out(2.6)' });
