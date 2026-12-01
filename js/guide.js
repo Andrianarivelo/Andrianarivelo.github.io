@@ -471,6 +471,8 @@
   function build(isDesktop, api) {
     const section = $('#guide');
     if (!section || !gsap || !window.ScrollTrigger) return undefined;
+    // themes whose parts scroll sideways (js/guide-reels.js): their pins are made first, in page order
+    const undoReels = window.GuideReels ? window.GuideReels.build(isDesktop, api) : null;
     const { map } = create(section);
     const context = gsap.context(() => {
       if (api && api.reveals) api.reveals(section);
@@ -515,7 +517,7 @@
         });
       });
     }, section);
-    return () => context.revert();
+    return () => { context.revert(); if (undoReels) undoReels(); };
   }
 
   /** Expose the same regions and cycle choices without autoplay or scroll effects. */

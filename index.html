@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="./css/guide.css?v=dioramas-5">
   <link rel="stylesheet" href="./css/guide-signals.css?v=dioramas-5">
   <link rel="stylesheet" href="./css/guide-acts.css?v=acts-5">
+  <link rel="stylesheet" href="./css/guide-reels.css?v=reels-1"><!--reel-->
   <link rel="stylesheet" href="./css/factors.css?v=autumn-gust-1">
   <link rel="stylesheet" href="./css/factor-botany.css?v=field-studies-1">
   <link rel="stylesheet" href="./css/compute.css?v=studio-crt-1">
@@ -829,6 +830,11 @@
         <p class="guide__lede" data-reveal>Drugs, dopamine, serotonin, addiction and schizophrenia, in pictures.</p>
       </div>
 
+      <div class="reel" data-reel="brain" id="reel-brain" aria-label="In a mouse brain"><!--reel-->
+      <div class="reel__pin"><!--reel-->
+      <div class="reel__track"><!--reel-->
+      <section class="reel__panel reel__panel--meet" data-panel="mouse" data-leave="zoom-in" aria-labelledby="meet-heading"><div class="reel__fit"><div class="meet"><figure class="meet__figure"><img class="meet__mouse" src="./assets/img/mouse.webp" width="1200" height="800" loading="lazy" alt="A glossy white toy mouse with pink ears, seen from the side, looking to the right."><img class="meet__brain" data-reveal-on-zoom src="./assets/img/mouse-brain.webp" width="1400" height="896" loading="lazy" alt="" aria-hidden="true"><span class="meet__focus" data-focus></span></figure><div class="meet__words"><p class="meet__kicker mono">the guide</p><h3 class="guide__name" id="meet-heading">Follow the white mouse.</h3><p class="meet__text">Let us look at what happens in a mouse brain: first inside two of its synapses, then along one of its circuits, then at the mouse itself, waiting for a drop of juice.</p><p class="meet__how mono">keep scrolling: the story moves sideways</p></div></div></div></section><!--reel-->
+      <div class="reel__panel" data-panel="synapses" data-leave="zoom-out"><div class="reel__fit"><!--reel-->
       <!-- ---------- one: what the drugs do at the synapse ---------- -->
       <section id="dopamine-transporter" class="cabinet" aria-labelledby="cab-heading">
         <p class="guide__num mono">one</p>
@@ -898,6 +904,8 @@
         <p class="guide__ref mono">Experimental studies and reviews · <a href="https://doi.org/10.1126/science.2820058" target="_blank" rel="noopener">Ritz et al., 1987</a> · <a href="https://doi.org/10.1016/j.pneurobio.2005.04.003" target="_blank" rel="noopener">Sulzer et al., 2005</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/1347426/" target="_blank" rel="noopener">Rudnick &amp; Wall, 1992</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3692398/" target="_blank" rel="noopener">Eshleman et al., 2013</a> · <a href="https://doi.org/10.1007/164_2018_178" target="_blank" rel="noopener">Baumann et al., 2018</a> · <a href="#approach">Rotate the molecules in chapter 03</a>.</p>
       </section>
 
+      </div></div><!--reel-->
+      <div class="reel__panel" data-panel="circuit" data-leave="zoom-out"><div class="reel__fit"><!--reel-->
       <!-- ---------- two: where dopamine goes ---------- -->
       <div class="guide__scene">
         <div class="guide__picture guide__map" data-guide-map>
@@ -949,6 +957,8 @@
            made by tools/build_signal_stills.mjs for readers without scripts. The scenes are Blender dioramas
            assembled by js/guide-dioramas.js. -->
       <!-- ---------- three: what dopamine says ---------- -->
+      </div></div><!--reel-->
+      <div class="reel__panel" data-panel="dopamine" data-leave="jump"><div class="reel__fit"><!--reel-->
       <section class="signal" id="dopamine-signal" data-signal="rpe" aria-labelledby="rpe-heading">
         <div class="signal__words">
           <p class="guide__num mono">three</p>
@@ -978,6 +988,8 @@
       </section>
 
       <!-- ---------- four: what serotonin says ---------- -->
+      </div></div><!--reel-->
+      <div class="reel__panel" data-panel="serotonin"><div class="reel__fit"><!--reel-->
       <section class="signal signal--flip" id="serotonin-signal" data-signal="value" aria-labelledby="value-heading">
         <div class="signal__words">
           <p class="guide__num mono">four</p>
@@ -1004,6 +1016,12 @@
       </section>
 
       <!-- ---------- five: when a drug cuts in ---------- -->
+      </div></div><!--reel-->
+      </div><!--reel-->
+      <img class="reel__mouse" src="./assets/img/art/stage-mouse-perk.webp" alt="" aria-hidden="true"><!--reel-->
+      <p class="reel__dots"><button type="button" class="reel__dot" aria-label="Part 1 of 5"></button><button type="button" class="reel__dot" aria-label="Part 2 of 5"></button><button type="button" class="reel__dot" aria-label="Part 3 of 5"></button><button type="button" class="reel__dot" aria-label="Part 4 of 5"></button><button type="button" class="reel__dot" aria-label="Part 5 of 5"></button></p><!--reel-->
+      </div><!--reel-->
+      </div><!--reel-->
       <section class="hijack" id="hijack" data-signal="hijack" aria-labelledby="hijack-heading">
         <div class="signal__words">
           <p class="guide__num mono">five</p>
@@ -1830,6 +1848,7 @@
   <script src="./js/guide-dioramas.js?v=dioramas-5"></script>
   <script src="./js/guide.js?v=dioramas-5"></script>
   <script src="./js/guide-acts.js?v=acts-5"></script>
+  <script src="./js/guide-reels.js?v=reels-1"></script><!--reel-->
   <script src="./js/visit.js?v=30"></script>
   <script src="./js/main.js?v=field-index-1"></script>
 </body>

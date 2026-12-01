@@ -1,0 +1,67 @@
+/* ==========================================================================
+   guide-reels.css - the field guide as a journey (see js/guide-reels.js)
+
+     1. without the script: the wrappers vanish, the chapter reads top to bottom
+     2. the opening panel: meet the white mouse
+     3. with the script (class "has-reels" on #guide): a theme is pinned and its
+        panels sit side by side on a track that the scroll moves
+     4. small screens
+   ========================================================================== */
+
+/* ---------- 1. without the script ------------------------------------------------------- */
+/* "display: contents" removes the boxes of the wrappers: the parts they hold are laid out by
+   the grid of the chapter exactly as before. */
+.reel, .reel__pin, .reel__track, .reel__panel, .reel__fit { display: contents; }
+.reel__mouse, .reel__dots, .meet__how { display: none; }
+
+/* ---------- 2. the opening panel -------------------------------------------------------- */
+.meet { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 5rem); align-items: center; }
+.meet__figure { position: relative; margin: -9% -14% -9% -18%; }      /* the picture has wide empty margins: the mouse fills its column */
+.meet__mouse { display: block; width: 100%; height: auto; }
+/* the brain shows through the head when we dive in (the mouse looks to the right: the picture of
+   the brain, whose front is on the left, is mirrored) */
+.meet__brain { position: absolute; left: 60%; top: 35%; width: 21%; height: auto; transform: scaleX(-1) rotate(-6deg); opacity: 0; visibility: hidden; }
+.meet__focus { position: absolute; left: 72%; top: 45%; width: 1px; height: 1px; }      /* where the dive aims: the head */
+.meet__words { display: grid; gap: 1.05rem; align-content: center; }
+.meet__kicker { opacity: 0.6; }
+.meet__text { max-width: 30em; font-size: clamp(1.05rem, 1.35vw, 1.4rem); line-height: 1.4; text-wrap: pretty; }
+
+/* ---------- 3. with the script ---------------------------------------------------------- */
+.guide.has-reels .reel { display: block; margin-inline: calc(var(--pad) * -1); min-width: 0; }
+.guide.has-reels .reel__pin { display: block; position: relative; height: 100vh; overflow: hidden; }
+.guide.has-reels .reel__track { display: flex; height: 100%; width: max-content; will-change: transform; }
+.guide.has-reels .reel__panel {
+  display: grid; place-items: center; flex: 0 0 var(--reel-w, 100vw); width: var(--reel-w, 100vw); height: 100%;
+  box-sizing: border-box; padding: calc(var(--bar-h) + 1.1rem) var(--pad) 2.6rem; min-width: 0;
+}
+/* --fit-w and --fit-s are set by the script: the widest width at which the part fits the window */
+.guide.has-reels .reel__fit { display: block; width: min(100%, var(--fit-w, 100%)); transform: scale(var(--fit-s, 1)); transform-origin: center; min-width: 0; }
+.guide.has-reels .meet__how { display: block; opacity: 0.6; text-transform: none; }
+
+/* the synapse cabinet is taller than a window when its parts are piled up: in a reel its words
+   stand on the left and the instrument (tray of molecules, two synapses, legend) on the right */
+.guide.has-reels .cabinet {
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.5fr); column-gap: clamp(1.5rem, 3vw, 4rem); row-gap: 0.9rem;
+  grid-template-areas: ". instrument" "num instrument" "name instrument" "intro instrument" "ref instrument" ". instrument";
+  grid-template-rows: 1fr auto auto auto auto 1fr;
+}
+.guide.has-reels .cabinet > .guide__num { grid-area: num; }
+.guide.has-reels .cabinet > .guide__name { grid-area: name; }
+.guide.has-reels .cabinet > .cab-intro { grid-area: intro; }
+.guide.has-reels .cabinet > .cab-instrument { grid-area: instrument; min-width: 0; }
+.guide.has-reels .cabinet > .guide__ref { grid-area: ref; }
+
+/* the mouse in mid-air between two plinths; meanwhile the mice drawn on the plinths are hidden */
+.guide.has-reels .reel__mouse { display: block; position: absolute; left: 0; top: 0; height: auto; visibility: hidden; pointer-events: none; z-index: 3; }
+.reel__panel.is-flying .reel-plinth-mouse { visibility: hidden !important; }
+
+/* where we are in the theme */
+.guide.has-reels .reel__dots { display: flex; position: absolute; left: 50%; bottom: 0.95rem; transform: translateX(-50%); gap: 0.6rem; z-index: 4; margin: 0; }
+.reel__dot { width: 0.6rem; height: 0.6rem; padding: 0; border-radius: 50%; border: 1px solid var(--paper); background: transparent; opacity: 0.55; cursor: pointer; transition: background-color 0.25s, opacity 0.25s, width 0.25s; }
+.reel__dot.is-on { background: var(--paper); opacity: 1; width: 1.5rem; border-radius: 999px; }
+.reel__dot:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
+
+/* ---------- 4. small screens ------------------------------------------------------------ */
+@media (max-width: 900px) {
+  .meet { grid-template-columns: minmax(0, 1fr); }
+}
