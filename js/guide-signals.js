@@ -31,11 +31,15 @@
       gamma: 0.99,                  // discount per step
       lambda: 0.97,                 // how far back one error teaches (eligibility trace)
       alpha: 0.32,                  // learning rate
-      baseline: 5,                  // spikes per second without news
-      burst: 72,                    // spikes per second added by an error of +1
+      baseline: 6,                  // spikes per second without news
+      burst: 40,                    // spikes per second added by an error of +1
       burstLasts: 0.22,             // seconds
       pauseLasts: 0.42,             // seconds of silence for an error of -1
-      rows: 7,                      // trials kept on the stage
+      neurons: 12,                  // simulated neurons that see each trial: one row of the raster each
+      bin: 0.1,                     // width of a bar of the histogram, seconds
+      pauseBelow: 0.35,             // a bin under this fraction of the resting rate counts as silent
+      pauseBins: 3,                 // silent bins in a row that make a pause (fewer may be chance)
+      psthTop: 27,                  // spikes per second at the top of the histogram band (taller bars are cut)
       sweep: 2.5,                   // seconds one trial takes on the stage
       sweepFast: 1.25,              // the same during the training of the story
       story: ['surprise', 'surprise', 'pair', 'pair', 'pair', 'pair', 'pair', 'pair', 'pair', 'pair', 'pair', 'pair', 'omit'],
@@ -157,6 +161,22 @@
     return spikes;
   }
 
+  /**
+   * Peri-stimulus time histogram of several spike trains: mean firing rate (spikes per second) in each bin.
+   * @param {number[][]} trains  spike times of each train, seconds
+   * @param {number[]} span      [first second, last second]
+   * @param {number} bin         width of a bin, seconds
+   * @returns {number[]} one rate per bin
+   */
+  function psth(trains, span, bin) {
+    const count = new Array(Math.round((span[1] - span[0]) / bin)).fill(0);
+    trains.forEach((train) => train.forEach((t) => {
+      const index = Math.floor((t - span[0]) / bin);
+      if (index >= 0 && index < count.length) count[index] += 1;
+    }));
+    return count.map((n) => n / (trains.length * bin));
+  }
+
   /** Value just before the cue: what an unpredictable future trial is worth on average (author's formula). */
   function restingValue(interTrialInterval, trialDuration, timescale) {
     return (timescale / (interTrialInterval + timescale)) * Math.exp(-trialDuration / timescale);
@@ -220,7 +240,7 @@
     return { natural, drug };
   }
 
-  const models = { randomFrom, createLearner, learnTrial, dopamineSpikes, restingValue, serotoninTrial, hijackRounds };
+  const models = { randomFrom, createLearner, learnTrial, dopamineSpikes, psth, restingValue, serotoninTrial, hijackRounds };
 
   const api = { models, CONFIG };
   if (typeof window !== 'undefined') window.GuideSignals = api;

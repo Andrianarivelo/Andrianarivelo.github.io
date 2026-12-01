@@ -5,6 +5,7 @@
  *   TRAY       six glazed molecules that rock when picked (frames played on a canvas by js/sequence.js)
  *   DOPAMINE   a cream plinth: a mouse, a bell and a spout stand on it; a gold neuron lies on its front face
  *              and its axon runs along the plinth. The simulated recording is PRINTED on that face.
+ *              Under the axon, a raster: twelve simulated neurons see each trial. Above it, their histogram.
  *   SEROTONIN  the same plinth with hills: a sun rises behind them as the outlook improves.
  *   DRUG       two jars filled round after round (one picture per round), and a cart held on a ramp.
  *   LOOP       a clay ring with four stations; a marble rolls round it and the track takes the colour
@@ -39,8 +40,8 @@
     timeTo: 0.42,                   // and stops this far before the right edge of the plinth
     face: {                         // heights on the front face of the plinth, as fractions from its top
       stamp: 0.115,                 // base line of the stamped verdicts
-      bandTop: 0.17, bandBase: 0.44,   // the band of what is expected (or of the outlook)
-      rowsTop: 0.635, rowsBase: 0.945, // the band under the axon: earlier trials, or the firing rate
+      bandTop: 0.185, bandBase: 0.475, // the upper band: the histogram of the neurons, or the outlook
+      rowsTop: 0.615, rowsBase: 0.945, // the band under the axon: the raster, or the firing rate
     },
     type: {                         // sizes of the words, in picture pixels, for both shapes
       wide: { label: 17.5, stamp: 27, sign: 46 },
@@ -176,11 +177,24 @@
 
     /** Words stamped on the face at a moment (a verdict). */
     stamp(words, t, colour) {
-      // on the phone picture the words would run off the plinth: they are aligned on its right edge
-      const x = this.shape === 'narrow' ? this.face.right - 22 : Math.min(this.face.right - 18, Math.max(this.x0 + 6, this.x(t)));
-      const anchor = this.shape === 'narrow' || x > this.face.left + (this.face.right - this.face.left) * 0.74 ? 'end' : 'start';
+      if (this.shape === 'narrow') this.stamps.replaceChildren();          // the phone picture has room for one verdict
       const y = this.fy(CONFIG.face.stamp);
-      return label(words, { x: x + (anchor === 'end' ? -8 : 8), y, class: 'sig-stamp', fill: colour, 'font-size': this.type.stamp, 'text-anchor': anchor, transform: `rotate(-2.5 ${x} ${y})` }, this.stamps);
+      const node = label(words, { x: 0, y, class: 'sig-stamp', fill: colour, 'font-size': this.type.stamp }, this.stamps);
+      // the words are measured, then placed: they start under their moment, stay on the plinth,
+      // and move to the right of an earlier verdict rather than land on it
+      const length = node.getComputedTextLength();
+      const last = this.face.right - 18 - length;
+      let x = this.shape === 'narrow' ? last : Math.min(last, Math.max(this.x0 + 6, this.x(t) + 8));
+      Array.from(this.stamps.children).forEach((other) => {
+        if (other === node) return;
+        const [from, to] = [Number(other.dataset.from), Number(other.dataset.to)];
+        if (x < to + 16 && from < x + length + 16) x = Math.min(last, to + 16);
+      });
+      node.setAttribute('x', x.toFixed(1));
+      node.setAttribute('transform', `rotate(-2 ${x.toFixed(1)} ${y.toFixed(1)})`);
+      node.dataset.from = x;
+      node.dataset.to = x + length;
+      return node;
     }
 
     /** Uncover the live print up to a moment and move the playhead there. */
@@ -328,7 +342,9 @@
       this.svg.setAttribute('viewBox', `0 0 ${A.size[0]} ${A.size[1]}`);       // the stage has its shape before its pictures
       this.random = SIGNALS.models.randomFrom(SIGNALS.CONFIG.rpe.seed);
       this.learner = SIGNALS.models.createLearner();
-      this.rows = [];              // the trials on the stage: { kind, spikes }
+      this.rows = [];              // the raster of the trial on the stage: one spike train per neuron
+      this.psth = [];              // their histogram: mean firing rate in each bin
+      this.before = null;          // the histogram of the trial before, drawn pale under the new one
       this.kind = null;
       this.storyAt = 0;
     }
@@ -343,24 +359,72 @@
       this.timeline = null;
       this.frame = new Stage(this.svg, {
         id: 'rpe', span: SIGNALS.CONFIG.rpe.window, neuron: 'gold', hills: false,
-        titles: isNarrow() ? { top: ['what is', 'expected'], bottom: ['trial', 'after trial'] } : { top: ['what is expected'], bottom: ['the neuron,', 'trial after trial'] },
+        titles: isNarrow() ? { top: ['firing', 'rate'], bottom: ['12', 'neurons'] } : { top: ['their firing rate'], bottom: ['12 dopamine', 'neurons'] },
       });
-      this.drawRows();
+      this.rest();
+      if (this.rows.length) { this.print(this.frame.past); this.frame.reveal(SIGNALS.CONFIG.rpe.window[1]); }
     }
 
-    /** Height of a row of spikes in the lower band. */
+    /** Height of the row of one neuron in the lower band. */
     rowY(index) {
       const F = this.frame;
-      return F.fy(CONFIG.face.rowsTop) + index * ((CONFIG.face.rowsBase - CONFIG.face.rowsTop) * F.face.height / SIGNALS.CONFIG.rpe.rows);
+      return F.fy(CONFIG.face.rowsTop) + index * this.rowStep();
     }
 
-    /** One tick per spike, one row per trial; the newest row is the darkest. */
-    drawRows() {
+    /** Distance between two rows of the raster. */
+    rowStep() { return (CONFIG.face.rowsBase - CONFIG.face.rowsTop) * this.frame.face.height / SIGNALS.CONFIG.rpe.neurons; }
+
+    /** The dashed line of the resting rate: what is under it is a pause. */
+    rest() {
+      const R = SIGNALS.CONFIG.rpe;
       const F = this.frame;
-      F.past.replaceChildren();
-      this.rows.forEach((row, index) => {
-        const y = this.rowY(index);
-        el('path', { d: row.spikes.map((t) => `M${F.x(t).toFixed(1)} ${y.toFixed(1)}v${(F.type.label * 0.55).toFixed(1)}`).join(''), class: 'sig-tick', stroke: CONFIG.ink, opacity: (0.3 + 0.7 * ((index + 1) / this.rows.length)).toFixed(2) }, F.past);
+      const y = F.bandY(R.baseline, R.psthTop).toFixed(1);
+      el('path', { d: `M${F.x(R.window[0]).toFixed(1)} ${y}H${F.x(R.window[1]).toFixed(1)}`, class: 'sig-rest' }, F.guides);
+    }
+
+    /** Pauses of the histogram on the stage: runs of bins that are almost empty, as [first bin, bin after the last]. */
+    pauses() {
+      const R = SIGNALS.CONFIG.rpe;
+      const runs = [];
+      let start = -1;
+      this.psth.concat([Infinity]).forEach((rate, index) => {
+        const silent = rate < R.baseline * R.pauseBelow;
+        if (silent && start < 0) start = index;
+        if (!silent && start >= 0) { if (index - start >= R.pauseBins) runs.push([start, index]); start = -1; }
+      });
+      return runs;
+    }
+
+    /** Outline of a histogram: one step per bin; closed down to the base line when it is to be filled. */
+    steps(rates, closed) {
+      const R = SIGNALS.CONFIG.rpe;
+      const F = this.frame;
+      const base = F.bandY(0).toFixed(1);
+      let d = '';
+      rates.forEach((rate, index) => {
+        const y = F.bandY(Math.min(rate, R.psthTop), R.psthTop).toFixed(1);
+        const left = F.x(R.window[0] + index * R.bin).toFixed(1);
+        const right = F.x(R.window[0] + (index + 1) * R.bin).toFixed(1);
+        d += `${index ? 'L' : 'M'}${left} ${y}H${right}`;
+      });
+      return closed ? `${d}V${base}H${F.x(R.window[0]).toFixed(1)}Z` : d;
+    }
+
+    /** Print the trial: the histogram in the upper band, the spikes of the first neuron on the axon, the raster below. */
+    print(into) {
+      const F = this.frame;
+      const tick = (this.rowStep() * 0.7).toFixed(1);
+      el('path', { d: this.steps(this.psth, true), class: 'sig-area', fill: 'url(#rpe-hatch)' }, into);
+      this.pauses().forEach(([from, to]) => {                // what is missing under the resting line, in violet
+        const R = SIGNALS.CONFIG.rpe;
+        const x = F.x(R.window[0] + from * R.bin);
+        const top = F.bandY(R.baseline, R.psthTop);
+        el('rect', { x: x.toFixed(1), y: top.toFixed(1), width: (F.x(R.window[0] + to * R.bin) - x).toFixed(1), height: (F.bandY(0) - top).toFixed(1), class: 'sig-pause', fill: 'url(#value-hatch-low)' }, into);
+      });
+      el('path', { d: this.steps(this.psth, false), class: 'sig-line sig-line--step', stroke: CONFIG.print.gold }, into);
+      el('path', { d: this.rows[0].map((t) => `M${F.x(t).toFixed(1)} ${(F.wireY - F.type.label * 0.55).toFixed(1)}v${(F.type.label * 1.1).toFixed(1)}`).join(''), class: 'sig-tick sig-tick--wire', stroke: CONFIG.print.gold }, into);
+      this.rows.forEach((train, index) => {
+        el('path', { d: train.map((t) => `M${F.x(t).toFixed(1)} ${this.rowY(index).toFixed(1)}v${tick}`).join(''), class: 'sig-tick', stroke: CONFIG.ink }, into);
       });
     }
 
@@ -369,21 +433,19 @@
       if (run === 'forget') {
         this.learner = M.createLearner();
         this.rows = [];
+        this.psth = [];
+        this.before = null;
         this.kind = null;
         this.timeline?.kill();
         this.timeline = null;
         this.frame.clear();
+        this.rest();
         this.frame.reveal(SIGNALS.CONFIG.rpe.window[0]);
         this.say('forgot', 'forget');
         return;
       }
-      if (run === 'pair-learned') {                       // the finished picture: train silently, then show trained trials
-        for (let i = 0; i < 12; i += 1) M.learnTrial(this.learner, { bell: true, drop: true });
-        this.kind = 'pair';
-        for (let i = 0; i < 5; i += 1) {
-          const { errors } = M.learnTrial(this.learner, { bell: true, drop: true });
-          this.rows.push({ kind: 'pair', spikes: M.dopamineSpikes(errors, this.random) });
-        }
+      if (run === 'pair-learned') {                       // the finished picture: train silently, then show a trained trial
+        for (let i = 0; i < 16; i += 1) M.learnTrial(this.learner, { bell: true, drop: true });
         this.play('pair', true);
         return;
       }
@@ -393,7 +455,7 @@
     /** The story played while nobody touches the scene. */
     next() {
       const story = SIGNALS.CONFIG.rpe.story;
-      if (this.storyAt >= story.length) {                 // start again with a neuron that knows nothing
+      if (this.storyAt >= story.length) {                 // start again with neurons that know nothing
         this.storyAt = 0;
         this.learner = SIGNALS.models.createLearner();
       }
@@ -412,32 +474,29 @@
       const R = SIGNALS.CONFIG.rpe;
       const M = SIGNALS.models;
       const F = this.frame;
-      this.timeline?.kill();                              // an interrupted trial is dropped: its row is already kept
+      this.timeline?.kill();                              // an interrupted trial is dropped
       this.timeline = null;
-      if (kind !== this.kind) this.rows = [];
+      this.before = kind === this.kind && this.psth.length ? this.psth : null;
       this.kind = kind;
       const trial = { bell: kind !== 'surprise', drop: kind !== 'omit' };
       const knew = trial.bell ? this.learner.weights[this.learner.weights.length - 1] : 0;   // expectation just before the drop
       const result = M.learnTrial(this.learner, trial);
-      const spikes = M.dopamineSpikes(result.errors, this.random);
+      // the same trial seen by several neurons: each draws its own spikes around the same prediction error
+      this.rows = Array.from({ length: R.neurons }, () => M.dopamineSpikes(result.errors, this.random));
+      this.psth = M.psth(this.rows, R.window, R.bin);
 
       // ---- the toys of this trial ----
       F.clear();
-      if (this.rows.length >= R.rows) this.rows.shift();
-      this.drawRows();
+      this.rest();
       const bell = trial.bell ? F.prop(['stand', 'bell'], 0) : null;
       const spout = F.prop(['spout'], R.rewardAt);
       const drop = picture(F.A.toys.drop, spout.group, 0, F.dy);
       const fall = { from: F.anchor('tip')[1] - F.anchor('drop_centre')[1] + 18, to: F.anchor('bowl')[1] - F.anchor('drop_centre')[1] - 6 };
       drop.setAttribute('opacity', 0);
 
-      // ---- the print: what was expected, the spikes on the axon, and the row this trial leaves ----
-      const area = result.expects.map(({ t, v }) => [F.x(t), F.bandY(Math.max(0, Math.min(1.05, v)), 1.1)]);
-      el('path', { d: `${through(area)}V${F.bandY(0).toFixed(1)}H${F.x(R.window[0]).toFixed(1)}Z`, class: 'sig-area', fill: 'url(#rpe-hatch)' }, F.live);
-      el('path', { d: through(area), class: 'sig-line', stroke: CONFIG.print.gold }, F.live);
-      el('path', { d: spikes.map((t) => `M${F.x(t).toFixed(1)} ${(F.wireY - F.type.label * 0.6).toFixed(1)}v${(F.type.label * 1.2).toFixed(1)}`).join(''), class: 'sig-tick sig-tick--wire', stroke: CONFIG.print.gold }, F.live);
-      el('path', { d: spikes.map((t) => `M${F.x(t).toFixed(1)} ${this.rowY(this.rows.length).toFixed(1)}v${(F.type.label * 0.55).toFixed(1)}`).join(''), class: 'sig-tick sig-tick--new', stroke: CONFIG.ink }, F.live);
-      this.rows.push({ kind, spikes });
+      // ---- the print: the histogram of the trial before (pale), then this trial ----
+      if (this.before) el('path', { d: this.steps(this.before, true), class: 'sig-area', fill: 'url(#rpe-hatch)' }, F.ghost);
+      this.print(F.live);
 
       // ---- the words ----
       let key;

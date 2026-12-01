@@ -18,8 +18,8 @@
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/main.css?v=field-index-1">
   <link rel="stylesheet" href="./css/visit.css?v=glass-tip-1">
-  <link rel="stylesheet" href="./css/guide.css?v=dioramas-3">
-  <link rel="stylesheet" href="./css/guide-signals.css?v=dioramas-3">
+  <link rel="stylesheet" href="./css/guide.css?v=dioramas-4">
+  <link rel="stylesheet" href="./css/guide-signals.css?v=dioramas-4">
   <link rel="stylesheet" href="./css/guide-acts.css?v=acts-4">
   <link rel="stylesheet" href="./css/factors.css?v=autumn-gust-1">
   <link rel="stylesheet" href="./css/factor-botany.css?v=field-studies-1">
@@ -961,15 +961,15 @@
             <button type="button" class="guide__pick guide__pick--quiet" data-run="forget" aria-pressed="false">forget it all</button>
           </p>
           <div class="signal__says" aria-live="polite">
-            <p data-say="surprise"><b>Better than expected.</b> A drop of juice arrives without warning. The neuron answers with a burst.</p>
+            <p data-say="surprise"><b>Better than expected.</b> A drop of juice arrives without warning. The neurons answer with a burst.</p>
             <p data-say="early" class="signal__say--live"><b>The bell means nothing yet.</b> The drop is still a surprise, so the burst comes at the drop. Ring again.</p>
             <p data-say="moving" class="signal__say--live"><b>The burst is moving.</b> The bell begins to announce the drop: a burst grows at the bell and fades at the drop.</p>
             <p data-say="learned"><b>As expected.</b> Once the bell reliably announces the drop, the burst comes at the bell. The drop itself changes nothing: it was predicted.</p>
-            <p data-say="omission"><b>Worse than expected.</b> Bell, but no drop. The neuron falls silent at the very moment the drop was due.</p>
+            <p data-say="omission"><b>Worse than expected.</b> Bell, but no drop. The neurons fall silent at the very moment the drop was due: their rate drops under the dashed resting line.</p>
             <p data-say="nothing" class="signal__say--live"><b>Nothing was expected.</b> No drop, but the bell had promised none yet. Nothing to report.</p>
             <p data-say="forgot" class="signal__say--live"><b>A fresh start.</b> The bell means nothing again. Ring it.</p>
           </div>
-          <p class="guide__ref mono">Reward prediction error &middot; <a href="https://doi.org/10.1126/science.275.5306.1593" target="_blank" rel="noopener">Schultz, Dayan &amp; Montague, 1997</a> &middot; the neuron is simulated with the learning rule of that article.</p>
+          <p class="guide__ref mono">Reward prediction error &middot; <a href="https://doi.org/10.1126/science.275.5306.1593" target="_blank" rel="noopener">Schultz, Dayan &amp; Montague, 1997</a> &middot; twelve neurons simulated with the learning rule of that article; the band above the raster is their histogram.</p>
         </div>
         <figure class="signal__stage">
           <img class="signal__still" src="./assets/img/signal-rpe.webp" width="1440" height="900" loading="lazy" alt="A cream plinth. On it a toy mouse pricks its ears before a gold bell on a stand and a spout with a blue drop over a bowl. On the front of the plinth lies a gold neuron whose axon runs along it; printed around the axon, the expectation rises at the bell and the spikes of the neuron bunch at the bell, not at the drop.">
@@ -1825,10 +1825,10 @@
   <script src="./js/behavior-scene.js?v=30"></script>
   <script src="./js/neuron-scene.js?v=field-index-1"></script>
   <script src="./js/compute-scene.js?v=held-out-scale-1"></script>
-  <script src="./js/guide-signals.js?v=dioramas-3"></script>
-  <script src="./js/guide-art-data.js?v=dioramas-3"></script>
-  <script src="./js/guide-dioramas.js?v=dioramas-3"></script>
-  <script src="./js/guide.js?v=dioramas-3"></script>
+  <script src="./js/guide-signals.js?v=dioramas-4"></script>
+  <script src="./js/guide-art-data.js?v=dioramas-4"></script>
+  <script src="./js/guide-dioramas.js?v=dioramas-4"></script>
+  <script src="./js/guide.js?v=dioramas-4"></script>
   <script src="./js/guide-acts.js?v=acts-4"></script>
   <script src="./js/visit.js?v=30"></script>
   <script src="./js/main.js?v=field-index-1"></script>

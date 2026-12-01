@@ -40,7 +40,8 @@
 [data-signal].is-live .signal__says > .is-on { visibility: visible; opacity: 1; }
 [data-signal]:not(.is-live) .signal__say--live { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  [data-signal].is-live .signal__says > * { transition: opacity .35s ease, visibility .35s; }
+  /* only the caption that arrives fades in: the one that leaves goes at once, so two captions are never read over each other */
+  [data-signal].is-live .signal__says > .is-on { transition: opacity .35s ease; }
 }
 
 /* ---------- 3. the dioramas: words and print ---------------------------------------------------
@@ -54,6 +55,9 @@
 .sig-area { stroke: none; }
 .sig-line { fill: none; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
 .sig-line--bold { stroke-width: 4.2; }
+.sig-line--step { stroke-width: 2.2; stroke-linejoin: miter; stroke-linecap: butt; }
+.sig-pause { stroke: none; opacity: .95; }
+.sig-rest { fill: none; stroke: #15102e; stroke-width: 1.3; stroke-dasharray: 7 6; opacity: .5; }
 .sig-tick { fill: none; stroke-width: 1.7; stroke-linecap: round; }
 .sig-tick--new { stroke-width: 2.3; }
 .sig-tick--wire { stroke-width: 2.6; }
