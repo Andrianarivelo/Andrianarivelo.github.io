@@ -767,7 +767,11 @@
     }
 
     press(run) {
-      if (run === 'brake') { this.setBrake(!this.braked, this.still); return; }
+      if (run === 'brake') {                              // the brake is a separate drawing: the jars go on filling
+        this.setBrake(!this.braked, this.still);
+        if (this.active) this.later(CONFIG.hijack.every, () => this.next());
+        return;
+      }
       this.round = 0;                                     // "again": empty both jars and replay the rounds
       this.fill();
       if (this.still) { this.round = this.rounds.natural.length; this.fill(); return; }
