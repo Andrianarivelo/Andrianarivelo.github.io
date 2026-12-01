@@ -63,7 +63,7 @@
 /* The loop: a Blender render of a clay ring with four stations. The marble rolls clockwise; each arc of the
    track takes the colour of the stage reached (the stroke is multiplied on the cream clay, so it reads as paint);
    when the four arcs are painted the ring is closed, and the next departure wipes it. */
-.guide__loop { position: relative; margin-top: .9rem; }
+.guide__loop { position: relative; margin: .9rem 0 1.6rem; }
 .guide__orbit { display: block; width: 100%; height: auto; overflow: visible; fill: none; }
 .orbit__arc { fill: none; stroke: var(--c); stroke-linecap: butt; mix-blend-mode: multiply; }
 .guide__stops { position: absolute; inset: 0; }
@@ -72,11 +72,9 @@
 .guide__station.is-on img { filter: drop-shadow(0 0 .9rem var(--c)); }
 .guide__stop { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: baseline; gap: .42em;
   white-space: nowrap; color: var(--paper); font: 520 clamp(.84rem, .7rem + .55vw, 1.12rem)/1.1 var(--f-display); }
-.guide__station--top .guide__stop { bottom: calc(100% + .5rem); }
-/* the two front stations: their names go in the dark middle of the ring, beside the toy */
-.guide__station--low .guide__stop { top: 34%; transform: none; }
-.guide__station--low:nth-child(3) .guide__stop { left: auto; right: calc(100% + .35rem); }
-.guide__station--low:nth-child(4) .guide__stop { left: calc(100% + .35rem); }
+.guide__station--top .guide__stop { bottom: calc(100% + 1rem); }
+/* the two front stations: their names go under the front edge of the ring */
+.guide__station--low .guide__stop { top: 118%; }
 .guide__stop i { font: 600 .78em/1 var(--f-mono); color: var(--c); }
 .guide__station.is-on .guide__stop { color: var(--c); }
 .guide__station:is(:hover, :focus-visible) .guide__stop { text-decoration: underline; text-underline-offset: .2em; }
@@ -200,7 +198,7 @@
   #dat-amphetamine:checked ~ .cab-tray label[for="dat-amphetamine"] .cab-mol,
   #dat-mdma:checked ~ .cab-tray label[for="dat-mdma"] .cab-mol,
   #dat-mdpv:checked ~ .cab-tray label[for="dat-mdpv"] .cab-mol,
-  #dat-mephedrone:checked ~ .cab-tray label[for="dat-mephedrone"] .cab-mol { filter: drop-shadow(0 .7rem 1.2rem rgba(255, 218, 122, .3)); }
+  #dat-mephedrone:checked ~ .cab-tray label[for="dat-mephedrone"] .cab-mol { transform: scale(1.12); }
   .cab-particle { animation-duration: 6s; animation-delay: var(--delay); animation-iteration-count: infinite; animation-timing-function: linear; }
   .cab-inward { animation-name: cab-inward; }
   .cab-outward { animation-name: cab-outward; }

@@ -33,7 +33,7 @@
   const CONFIG = {
     narrowBelow: 700,               // under this window width the phone shape of the plinth is used
     near: '700px',                  // a scene loads its pictures when it is this close to the window
-    timeFrom: 1.62,                 // the time axis starts this far (scene units) to the right of the mouse
+    timeFrom: 1.95,                 // the time axis starts this far (scene units) to the right of the mouse
     timeTo: 0.42,                   // and stops this far before the right edge of the plinth
     face: {                         // heights on the front face of the plinth, as fractions from its top
       stamp: 0.115,                 // base line of the stamped verdicts
@@ -44,9 +44,9 @@
       wide: { label: 17.5, stamp: 27, sign: 46 },
       narrow: { label: 23, stamp: 33, sign: 58 },
     },
-    sun: { low: -0.32, high: 2.0 }, // height of the sun over the plinth (scene units) for the worst and best outlook
+    sun: { low: -0.5, high: 2.35 }, // height of the sun over the plinth (scene units) for the worst and best outlook
     ink: '#15102e', paper: '#f6efe2', gold: '#ffc531', rose: '#ff8fa3', sky: '#7cc8ff', coral: '#ff5436', lilac: '#8f7fd6',
-    print: { gold: '#b87400', rose: '#d23f6b', lilac: '#6a55c9' },     // the same colours as ink on cream
+    print: { gold: '#a86600', rose: '#c2255c', lilac: '#5a45bd' },     // the same colours as ink on cream
     tray: { rock: 3.4, hover: 0.9 },   // seconds of one rocking movement of the picked molecule, and of a hovered one
     marble: './assets/img/marble-coral.webp',
   };
@@ -123,7 +123,7 @@
       const textX = P.soma[0] + 0.66 * A.ppu;
       titles.top.forEach((line, index) => label(line, { x: textX, y: this.fy(0.27) + index * this.type.label * 1.25, class: 'sig-band', 'font-size': this.type.label }, svg));
       titles.bottom.forEach((line, index) => label(line, { x: textX, y: this.fy(0.75) + index * this.type.label * 1.25, class: 'sig-band', 'font-size': this.type.label }, svg));
-      label('simulated', { x: this.face.right - 14, y: this.fy(0.955), class: 'sig-band sig-band--end', 'font-size': this.type.label }, svg);
+      label('simulated', { x: textX, y: this.fy(0.925), class: 'sig-band', 'font-size': this.type.label }, svg);      // bottom left: the traces end on the right
       picture(P.neuron[neuron], svg);
       this.pulses = el('g', {}, svg);
       this.stamps = el('g', {}, svg);
@@ -543,7 +543,8 @@
       };
 
       // the toys: the bell of an announced run, then the spout and its drop, or the cloud
-      const bells = runs.filter((run) => run.p.trialDuration > 0).map((run) => ({ run, prop: F.prop(['stand', 'bell'], -run.p.trialDuration, { ghost: Boolean(run.ghost) }) }));
+      // (the pale run of a comparison is only printed: a half-transparent bell on the plinth would look broken)
+      const bells = runs.filter((run) => run.p.trialDuration > 0 && !run.ghost).map((run) => ({ run, prop: F.prop(['stand', 'bell'], -run.p.trialDuration, { ghost: Boolean(run.ghost) }) }));
       const event = F.prop(unpleasant ? ['cloud'] : ['spout'], 0);
       const drop = unpleasant ? null : picture(F.A.toys.drop, event.group, 0, F.dy);
       const fall = { from: F.anchor('tip')[1] - F.anchor('drop_centre')[1] + 18, to: F.anchor('bowl')[1] - F.anchor('drop_centre')[1] - 6 };
@@ -609,8 +610,8 @@
     const defs = el('defs', {}, svg);
     [['rpe-hatch', CONFIG.print.gold], ['value-hatch', CONFIG.print.rose], ['value-hatch-low', CONFIG.print.lilac]].forEach(([id, colour]) => {
       const pattern = el('pattern', { id, width: 9, height: 9, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(38)' }, defs);
-      el('rect', { width: 9, height: 9, fill: colour, opacity: 0.16 }, pattern);
-      el('path', { d: 'M1 0V9M5.5 0V9', stroke: colour, 'stroke-width': 1.4, opacity: 0.75 }, pattern);
+      el('rect', { width: 9, height: 9, fill: colour, opacity: 0.24 }, pattern);
+      el('path', { d: 'M1 0V9M5.5 0V9', stroke: colour, 'stroke-width': 1.6, opacity: 0.9 }, pattern);
       el('path', { d: 'M3.2 0V9', stroke: colour, 'stroke-width': 0.6, opacity: 0.5 }, pattern);
     });
   }
@@ -655,7 +656,7 @@
       label('is worth', { x: middle, y: J.worth[0][1] + size * 0.72, class: 'sig-note', 'font-size': size * 0.72 }, svg);
       el('path', { d: `M${middle - 62} ${J.worth[0][1] + 4}h-34M${middle + 62} ${J.worth[0][1] + 4}h34`, class: 'sig-note-line' }, svg);
       label('the surprise, round after round', { x: middle, y: J.stars[0][1] + 62, class: 'sig-band sig-band--mid', 'font-size': size * 0.72 }, svg);
-      label('simulated', { x: J.face[2] - 14, y: J.face[3] - 14, class: 'sig-band sig-band--end', 'font-size': size * 0.66 }, svg);
+      label('simulated', { x: J.face[2] - 18, y: J.face[3] - 24, class: 'sig-band sig-band--end', 'font-size': size * 0.66 }, svg);
       this.count = label('', { x: J.face[0] + 14, y: J.face[1] + size * 1.05, class: 'sig-band', 'font-size': size * 0.66 }, svg);
     }
 
@@ -681,10 +682,11 @@
       this.cart = picture(B.cart, svg);
       this.flower = picture(B.flower, svg);
       const size = isNarrow() ? 30 : 23;
-      label('compulsive use', { x: B.flagTop[0] + 8, y: B.flagTop[1] - 16, class: 'sig-note sig-note--start', 'font-size': size * 0.8 }, svg);
+      label('compulsive use', { x: B.flagTop[0] + 26, y: B.flagTop[1] - 30, class: 'sig-note sig-note--start', 'font-size': size * 0.8 }, svg);
+      el('path', { d: `M${B.flagTop[0] + 22} ${B.flagTop[1] - 26}L${B.flagTop[0] + 6} ${B.flagTop[1] - 6}`, class: 'sig-note-line' }, svg);
       label('the star pushes: dopamine', { x: B.face[0] + 16, y: B.face[1] + (B.face[3] - B.face[1]) * 0.42, class: 'sig-band', 'font-size': size * 0.72 }, svg);
       label('the flower holds: serotonin', { x: B.face[0] + 16, y: B.face[1] + (B.face[3] - B.face[1]) * 0.42 + size, class: 'sig-band', 'font-size': size * 0.72 }, svg);
-      label('in mice', { x: B.face[2] - 14, y: B.face[3] - 14, class: 'sig-band sig-band--end', 'font-size': size * 0.66 }, svg);
+      label('in mice', { x: B.face[2] - 18, y: B.face[3] - 24, class: 'sig-band sig-band--end', 'font-size': size * 0.66 }, svg);
       this.placeCart();
     }
 

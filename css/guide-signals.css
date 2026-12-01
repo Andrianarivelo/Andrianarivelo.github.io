@@ -46,14 +46,14 @@
 /* ---------- 3. the dioramas: words and print ---------------------------------------------------
    The pictures are Blender renders. What is computed is printed on the cream front face of the plinth, in ink.
    Sizes of the words are set by js/guide-dioramas.js (they differ between the wide and the phone picture). */
-.sig-band { font-family: var(--f-mono); font-weight: 500; letter-spacing: .02em; fill: #15102e; opacity: .66; }
+.sig-band { font-family: var(--f-mono); font-weight: 500; letter-spacing: .02em; fill: #15102e; opacity: .74; }
 .sig-band--end { text-anchor: end; }
 .sig-band--mid { text-anchor: middle; }
 .sig-mark { fill: none; stroke: #15102e; stroke-width: 1.2; stroke-dasharray: 2 6; opacity: .34; }
 .sig-head { fill: none; stroke: #15102e; stroke-width: 1.2; opacity: .4; }
 .sig-area { stroke: none; }
-.sig-line { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
-.sig-line--bold { stroke-width: 3.6; }
+.sig-line { fill: none; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.sig-line--bold { stroke-width: 4.2; }
 .sig-tick { fill: none; stroke-width: 1.7; stroke-linecap: round; }
 .sig-tick--new { stroke-width: 2.3; }
 .sig-tick--wire { stroke-width: 2.6; }
