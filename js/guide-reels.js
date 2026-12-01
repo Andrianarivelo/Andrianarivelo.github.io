@@ -53,7 +53,10 @@
   // 1. PARAMETERS
   // ====================================================================================
   const CONFIG = {
-    minHeight: 700,           // under this window height the chapter stays vertical
+    compactUnit: 0.75,        // on a phone one unit of the timeline is this share of the window HEIGHT (if larger than its width)
+    tallRest: 0.5,            // a screen read by scrolling down rests this long at its bottom before leaving
+    swipe: 60,                // a sideways swipe of this many pixels goes to the next or the previous screen
+    rebuild: 0.2,             // the reels are built again when a screen grows or shrinks by this share of the window height
     scrub: 0.6,               // seconds the picture takes to catch up with the scroll
     screens: 0.85,            // scroll needed for one unit of the timeline, in window widths
     hold: 0.45,               // a screen stays still this long (timeline units) before leaving
@@ -137,7 +140,7 @@
    * @param {HTMLElement} reel
    * @param {{setPinned: function(boolean)}} api   helpers of js/main.js
    */
-  function makeReel(reel, api) {
+  function makeReel(reel, api, compact) {
     const gsap = window.gsap;
     const pin = $('.reel__pin', reel);
     const track = $('.reel__track', reel);
@@ -146,6 +149,8 @@
     const guide = $('.reel__guide', reel);
     const dots = $$('.reel__dot', reel);
     const size = { w: 0, h: 0 };
+    /** Scroll, in pixels, for one unit of the timeline. */
+    const perUnit = () => (compact ? Math.max(size.w, size.h * CONFIG.compactUnit) : size.w) * CONFIG.screens;
 
     // ---- the screens ("stops"): a panel is one, or several when it spans more than one screen ----
     const stops = [];
@@ -158,6 +163,8 @@
           panel, scope: parts[k] || panel, name: span > 1 ? `${panel.dataset.panel}-${k + 1}` : panel.dataset.panel,
           leave: k < span - 1 ? (panel.dataset.innerLeave || 'slide') : (panel.dataset.leave || 'slide'),
           steps: span === 1 ? Number(panel.dataset.steps || 0) : 0,
+          column: k,          // which screen of its panel it is
+          over: 0,            // pixels of this screen that do not fit in the window (read by scrolling down inside it)
         });
       }
     });
@@ -170,14 +177,51 @@
       const style = getComputedStyle(panels[0]);
       const roomW = size.w - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
       const roomH = size.h - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+      const slack = compact ? 4 : parseFloat(style.paddingBottom);
       panels.forEach((panel) => {
         const box = $('.reel__fit', panel);
-        if (Number(panel.dataset.span || 1) > 1) {             // several screens: its own stylesheet rules lay it out
+        const mine = stops.filter((stop) => stop.panel === panel);
+        panel.classList.remove('is-tall');
+        if (mine.length > 1) {                                 // several screens: its own stylesheet rules lay it out
           box.style.setProperty('--fit-w', `${Math.round(roomW)}px`);
           box.style.setProperty('--fit-s', '1');
           box.style.setProperty('--room-h', `${Math.round(roomH)}px`);
-        } else fit(box, roomW, roomH);
+          const heights = columnHeights(box, mine.length);
+          mine.forEach((stop, k) => { stop.over = Math.max(0, Math.round(heights[k] - roomH)); });
+        } else {
+          if (compact) {                                       // a phone: full width, never scaled; what is too tall scrolls
+            box.style.setProperty('--fit-w', `${Math.round(roomW)}px`);
+            box.style.setProperty('--fit-s', '1');
+          } else fit(box, roomW, roomH);
+          const scale = Number(box.style.getPropertyValue('--fit-s') || 1);
+          mine[0].over = Math.max(0, Math.round(box.offsetHeight * scale - roomH));
+        }
+        // a part may run a little into the empty band at the bottom of the window; beyond that it is "tall":
+        // it starts at the top of the window and is read by scrolling down inside its screen
+        if (mine.some((stop) => stop.over > slack)) panel.classList.add('is-tall');
+        else mine.forEach((stop) => { stop.over = 0; });
       });
+    }
+
+    /**
+     * A panel of several screens is one grid whose columns are one window wide: the height of each
+     * column, from the top of the grid. Offsets are used: they ignore the transforms of the reel.
+     */
+    function columnHeights(box, count) {
+      const items = [];
+      const collect = (parent) => Array.from(parent.children).forEach((child) => {
+        if (getComputedStyle(child).display === 'contents') collect(child); else items.push(child);
+      });
+      collect(box.firstElementChild || box);
+      if (!items.length) return new Array(count).fill(0);
+      const left = Math.min(...items.map((item) => item.offsetLeft));
+      const top = Math.min(...items.map((item) => item.offsetTop));
+      const heights = new Array(count).fill(0);
+      items.forEach((item) => {
+        const k = Math.max(0, Math.min(count - 1, Math.floor((item.offsetLeft - left + 2) / size.w)));
+        heights[k] = Math.max(heights[k], item.offsetTop + item.offsetHeight - top);
+      });
+      return heights;
     }
     layout();
 
@@ -214,6 +258,7 @@
     }
 
     const labels = [];
+    let shown = 0;                 // the screen the reader is on
     const steps = [];
     const jumps = [];
     const timeline = gsap.timeline({ defaults: { ease: 'none' } });
@@ -224,6 +269,13 @@
       timeline.addLabel(`stop-${index}`);
       if (stop.steps) steps.push({ count: stop.steps, start: timeline.duration(), controls: $$(stop.panel.dataset.stepControls, stop.panel), current: -1 });
       timeline.to({}, { duration: stop.steps ? stop.steps * CONFIG.stepHold : CONFIG.hold });    // the screen stays still for a while
+      stop.built = stop.over;
+      if (stop.over > 0) {
+        // too tall for the window (a phone, a low window): the reader scrolls down inside it, at the speed of
+        // the scroll, before it leaves sideways
+        timeline.to(stop.panel, { y: () => -stop.over, duration: stop.over / perUnit() });
+        timeline.to({}, { duration: CONFIG.tallRest });
+      }
       const next = stops[index + 1];
       if (!next) return;
       const zooming = (stop.leave === 'zoom-in' || stop.leave === 'zoom-out') && next.panel !== stop.panel;
@@ -247,6 +299,8 @@
       }
       const at = timeline.duration();
       timeline.to(track, { x: shift(index + 1), duration: CONFIG.slide });
+      // two screens of ONE panel: the next one is read from its top again
+      if (next.panel === stop.panel && stop.over > 0) timeline.to(stop.panel, { y: 0, duration: CONFIG.slide }, at);
       if (stop.leave === 'jump' && traveller) jumps.push({ from: stop.scope, to: next.scope, start: at, a: null, b: null });
       else if (guide) {
         // the little guide walks with the reader: it hops on the spot while the parts go by
@@ -267,7 +321,7 @@
       timeline.fromTo(state, { p: 0 }, {
         p: 1, duration: CONFIG.slide, ease: 'none',
         onUpdate() {
-          if (!jump.a) jump.a = anchorOf(jump.from);            // the scenes draw their mouse when they wake up
+          jump.a = anchorOf(jump.from) || jump.a;               // the scenes draw their mouse when they wake up; a tall screen moves
           jump.b = anchorOf(jump.to) || jump.b;                 // the place of landing may move (the cart on the ring)
           // ONE mouse: once it has taken off, the screen it left has no mouse any more, and the screen
           // it is going to has none until it lands there
@@ -307,7 +361,7 @@
       animation: timeline,
       trigger: pin,
       start: 'top top',
-      end: () => `+=${Math.round(timeline.duration() * size.w * CONFIG.screens)}`,
+      end: () => `+=${Math.round(timeline.duration() * perUnit())}`,
       pin: true,
       scrub: CONFIG.scrub,
       anticipatePin: 1,
@@ -319,6 +373,7 @@
         const time = self.progress * timeline.duration();
         let current = 0;
         labels.forEach((label, index) => { if (time >= label - 0.25) current = index; });
+        shown = current;
         dots.forEach((dot, index) => dot.classList.toggle('is-on', index === current));
         // a panel with steps: press the button of the step the scroll has reached
         steps.forEach((item) => {
@@ -336,10 +391,28 @@
       const label = labels[Math.max(0, Math.min(labels.length - 1, index))];
       const y = trigger.start + (label + CONFIG.hold * 0.4) / timeline.duration() * (trigger.end - trigger.start);
       if (window.__lenis) window.__lenis.scrollTo(y, { immediate: immediate !== false, force: true });
-      else window.scrollTo(0, y);
+      else window.scrollTo({ top: y, behavior: immediate === false ? 'smooth' : 'auto' });
       return y;
     }
     dots.forEach((dot, index) => dot.addEventListener('click', () => goTo(index, false)));
+
+    // ---- a finger that swipes sideways goes to the next or the previous screen (a tap stays a tap) ----
+    const touch = { x: 0, y: 0, on: false };
+    const onTouchStart = (event) => {
+      touch.on = event.touches.length === 1;
+      if (touch.on) { touch.x = event.touches[0].clientX; touch.y = event.touches[0].clientY; }
+    };
+    const onTouchEnd = (event) => {
+      if (!touch.on || !event.changedTouches.length) return;
+      touch.on = false;
+      const dx = event.changedTouches[0].clientX - touch.x;
+      const dy = event.changedTouches[0].clientY - touch.y;
+      if (Math.abs(dx) < CONFIG.swipe || Math.abs(dx) < 1.6 * Math.abs(dy)) return;
+      const target = shown + (dx < 0 ? 1 : -1);
+      if (target >= 0 && target < stops.length && trigger.isActive) goTo(target, false);
+    };
+    pin.addEventListener('touchstart', onTouchStart, { passive: true });
+    pin.addEventListener('touchend', onTouchEnd, { passive: true });
 
     return {
       id: reel.dataset.reel, reel, panels, stops, names: stops.map((stop) => stop.name), timeline, trigger, labels, goTo, layout,
@@ -349,12 +422,19 @@
         if (found < 0) found = stops.findIndex((stop) => stop.panel.contains(element));
         return found;
       },
+      /** True when a screen is no longer as tall as when the timeline was built (rotation, resized window). */
+      stale() {
+        return stops.some((stop) => Math.abs(stop.over - stop.built) > size.h * CONFIG.rebuild || (stop.over > 0) !== (stop.built > 0));
+      },
       kill() {
+        pin.removeEventListener('touchstart', onTouchStart);
+        pin.removeEventListener('touchend', onTouchEnd);
         trigger.kill(true);
         timeline.kill();
         gsap.set([track, traveller, guide, ...panels].filter(Boolean), { clearProps: 'all' });
         stops.forEach((stop) => stop.scope.classList.remove('is-flying'));
         panels.forEach((panel) => {
+          panel.classList.remove('is-tall');
           panel.style.removeProperty('--span');
           const box = $('.reel__fit', panel);
           ['--fit-w', '--fit-s', '--room-h'].forEach((name) => box.style.removeProperty(name));
@@ -512,30 +592,59 @@
 
   /**
    * Called by js/guide.js at the start of its own build, inside the ordered build of js/main.js.
-   * @param {boolean} isDesktop
+   * @param {boolean} isDesktop   false on a phone or in a narrow window: full-width screens that scroll inside themselves
    * @param {object} api          helpers of js/main.js ({ setPinned })
    * @returns {function|undefined} cleanup, called when the layout changes
    */
   function build(isDesktop, api) {
     const guide = $('#guide');
     const gsap = window.gsap;
-    if (!guide || !isDesktop || !gsap || !window.ScrollTrigger) return undefined;
-    if (window.innerHeight < CONFIG.minHeight) return undefined;      // too low a window to hold a part
+    const ScrollTrigger = window.ScrollTrigger;
+    if (!guide || !gsap || !ScrollTrigger) return undefined;
     const reels = $$('.reel[data-reel]', guide);
     if (!reels.length) return undefined;
+    const compact = !isDesktop;                                       // a phone or a narrow window
     guide.classList.add('has-reels');
-    reels.forEach((reel) => live.push(makeReel(reel, api)));
+    guide.classList.toggle('reels-compact', compact);
+    if (compact) ScrollTrigger.config({ ignoreMobileResize: true });  // the address bar that comes and goes must not rebuild the page
+    reels.forEach((reel) => live.push(makeReel(reel, api, compact)));
+
+    // A rotated phone or a resized window can make a screen much taller or shorter than when its
+    // timeline was built: the reels are then built again, in the order of the page.
+    let again = 0;
+    const onRefresh = () => {
+      if (again || !live.some((item) => item.stale())) return;
+      again = window.setTimeout(() => {
+        // js/main.js creates every ScrollTrigger of the page in a chosen order (a chapter's colour change
+        // comes AFTER the pinned scenes it holds, so that it counts their length). The new reels take the
+        // exact places of the old ones in that order: sorting by position would put them after their chapter.
+        const order = new Map();
+        ScrollTrigger.getAll().forEach((item, index) => order.set(item, index));
+        const places = live.map((item) => order.get(item.trigger));
+        live.splice(0).forEach((item) => item.kill());
+        reels.forEach((reel) => live.push(makeReel(reel, api, compact)));
+        live.forEach((item, index) => order.set(item.trigger, places[index]));
+        ScrollTrigger.sort((one, two) => (order.has(one) ? order.get(one) : 1e9) - (order.has(two) ? order.get(two) : 1e9));
+        ScrollTrigger.refresh();
+        again = 0;
+        window.__reelsRebuilt = (window.__reelsRebuilt || 0) + 1;      // for the tests
+      }, 60);
+    };
+    ScrollTrigger.addEventListener('refresh', onRefresh);
+
     // the scenes draw their toys a moment after the page is built: dress them then
     let undo = [];
     const later = window.setTimeout(() => { undo = [ride()]; }, 1800);
     document.addEventListener('click', onLink, true);
     window.__reels = live;
     return () => {
+      ScrollTrigger.removeEventListener('refresh', onRefresh);
+      window.clearTimeout(again);
       document.removeEventListener('click', onLink, true);
       window.clearTimeout(later);
       undo.forEach((fn) => fn());
       live.splice(0).forEach((item) => item.kill());
-      guide.classList.remove('has-reels');
+      guide.classList.remove('has-reels', 'reels-compact');
     };
   }
 

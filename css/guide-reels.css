@@ -30,16 +30,23 @@
 /* one column that never grows with what it holds: a track is as wide as all its panels together */
 .guide.has-reels { grid-template-columns: minmax(0, 1fr); }
 .guide.has-reels .reel { display: block; margin-inline: calc(var(--pad) * -1); min-width: 0; }
-.guide.has-reels .reel__pin { display: block; position: relative; height: 100vh; overflow: hidden; }
+/* svh: on a phone the pinned window never hides under the address bar */
+.guide.has-reels .reel__pin { display: block; position: relative; height: 100vh; height: 100svh; overflow: hidden; }
 .guide.has-reels .reel__track { display: flex; height: 100%; width: max-content; will-change: transform; }
 .guide.has-reels .reel__panel {
   display: grid; place-items: center; flex: 0 0 calc(var(--reel-w, 100vw) * var(--span, 1)); width: calc(var(--reel-w, 100vw) * var(--span, 1)); height: 100%;
   box-sizing: border-box; padding: calc(var(--bar-h) + 1.1rem) var(--pad) 2.6rem; min-width: 0;
+  grid-template-rows: minmax(0, 1fr);      /* the row never grows with a part that is scaled down: the part stays centred */
 }
 /* --fit-w and --fit-s are set by the script: the widest width at which the part fits the window */
 .guide.has-reels .reel__fit { display: block; width: min(100%, var(--fit-w, 100%)); transform: scale(var(--fit-s, 1)); transform-origin: center; min-width: 0; }
 .guide.has-reels .meet__how { display: block; opacity: 0.6; text-transform: none; }
+/* a part taller than the window (a phone, a low window) starts at the top and is scrolled inside its screen */
+.guide.has-reels .reel__panel.is-tall { align-items: start; }
+.guide.has-reels .reel__panel.is-tall > .reel__fit { transform-origin: top center; }
+.guide.has-reels .reel__panel.is-tall .hijack { align-items: start; }
 
+@media (min-width: 900px) {
 /* the synapse cabinet is taller than a window when its parts are piled up: in a reel its words
    stand on the left and the instrument (tray of molecules, two synapses, legend) on the right */
 .guide.has-reels .cabinet {
@@ -52,6 +59,7 @@
 .guide.has-reels .cabinet > .cab-intro { grid-area: intro; }
 .guide.has-reels .cabinet > .cab-instrument { grid-area: instrument; min-width: 0; }
 .guide.has-reels .cabinet > .guide__ref { grid-area: ref; }
+}
 
 /* the mouse in mid-air between two plinths; meanwhile the mice drawn on the plinths are hidden */
 .guide.has-reels .reel__mouse { display: block; position: absolute; left: 0; top: 0; height: auto; visibility: hidden; pointer-events: none; z-index: 3; }
@@ -73,12 +81,20 @@
 .guide.has-reels .hijack > .hijack__pair { display: contents; }
 .guide.has-reels .hijack > .signal__words { grid-column: 1; grid-row: 1; max-width: 60rem; }
 .guide.has-reels .hijack > .hijack__next { grid-column: 2; grid-row: 3; }
+@media (min-width: 900px) {
 .guide.has-reels .hijack__half { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr); column-gap: clamp(1rem, 2.6vw, 3rem); row-gap: 0.5rem; align-content: center; box-sizing: border-box; padding-inline: var(--pad); }
 .guide.has-reels .hijack__half:nth-of-type(1) { grid-column: 1; grid-row: 2; }
 .guide.has-reels .hijack__half:nth-of-type(2) { grid-column: 2; grid-row: 1 / span 2; }
 .guide.has-reels .hijack__half > h4 { grid-column: 1 / -1; order: -2; }
-.guide.has-reels .hijack__half > figure { grid-column: 1; grid-row: 2 / span 6; align-self: center; }
+/* the picture is never so large that its half is taller than the window (--room-h is set by the script) */
+.guide.has-reels .hijack__half > figure { grid-column: 1; grid-row: 2 / span 6; align-self: center; justify-self: center; width: 100%; max-width: max(26rem, calc((var(--room-h, 100vh) - 19rem) * 1.25)); }
+/* the first idea fills the rows under the title; the link to the next screen closes the second column */
+.guide.has-reels .hijack { grid-template-rows: auto auto 1fr; }
+.guide.has-reels .hijack > .hijack__next { align-self: start; }
+.guide.has-reels .hijack__half:nth-of-type(1) { grid-row: 2 / span 2; }
 .guide.has-reels .hijack__half > :not(figure):not(h4) { grid-column: 2; max-width: none; }
+}
+
 /* during a leap of the cart: the cart has left its ramp, the molecule that blocked it is gone */
 .is-flying image[href*="brake-rider"] { visibility: hidden !important; }
 .is-flying .sig-block { opacity: 0 !important; transition: opacity 0.3s; }
@@ -91,6 +107,7 @@
 .guide.has-reels .guide__third > .guide__note { margin: 1.2rem 0 0; }
 .guide.has-reels .acts { display: contents; }
 .guide.has-reels .reel__panel[data-panel="symptoms"] .reel__fit { display: grid; gap: clamp(1.2rem, 3vh, 2.2rem); }
+@media (min-width: 900px) {
 /* act one in one screen: words on the left, the seas and the fine print on the right, the three counts under both */
 .guide.has-reels .act--care {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); column-gap: clamp(1.4rem, 3vw, 3.5rem); row-gap: 0.6rem; align-items: start;
@@ -118,6 +135,7 @@
 /* the two figures that close the part, large on their own screen */
 .guide.has-reels .reel__panel[data-panel="numbers"] .acts__notes { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 70rem; border-top: 0; font-size: clamp(1rem, 1.3vw, 1.3rem); }
 .guide.has-reels .reel__panel[data-panel="numbers"] .acts__notes b { display: block; font-size: clamp(3rem, 7vw, 7rem); margin: 0 0 0.6rem; }
+}
 
 /* where we are in the theme */
 .guide.has-reels .reel__dots { display: flex; position: absolute; left: 50%; bottom: 0.95rem; transform: translateX(-50%); gap: 0.6rem; z-index: 4; margin: 0; }
@@ -129,3 +147,14 @@
 @media (max-width: 900px) {
   .meet { grid-template-columns: minmax(0, 1fr); }
 }
+/* a phone: the parts keep their own piled-up shapes, one window wide */
+.guide.reels-compact .reel__panel { padding-bottom: 3.6rem; }
+.guide.reels-compact .reel__guide { display: none; }
+.guide.reels-compact .hijack { align-items: start; }
+.guide.reels-compact .hijack__half { box-sizing: border-box; padding-inline: var(--pad); }
+/* as on wide windows: the first idea fills the rows under the title, the link to the next screen follows the second */
+.guide.reels-compact .hijack { grid-template-rows: auto auto 1fr; }
+.guide.reels-compact .hijack > .hijack__next { align-self: start; }
+.guide.reels-compact .hijack__half:nth-of-type(1) { grid-column: 1; grid-row: 2 / span 2; }
+.guide.reels-compact .hijack__half:nth-of-type(2) { grid-column: 2; grid-row: 1 / span 2; }
+.guide.reels-compact .reel__dots { padding: 0.45rem 0.7rem; border-radius: 999px; background: color-mix(in srgb, var(--ink, #1b1333) 82%, transparent); }
