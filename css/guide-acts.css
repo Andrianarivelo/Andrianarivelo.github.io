@@ -166,7 +166,11 @@
 
 .rig { position: relative; width: 100%; aspect-ratio: var(--rig-ratio); container-type: inline-size; min-width: 0; }
 .rig--circuit { margin-top: 1.6rem; }
-.rig--cast .rig__bead { width: clamp(5px, 1cqw, 12px); }      /* thinner fibres, smaller beads */
+/* act two: the fibres are seen through the skin of the brain, which washes them out a little:
+   richer inks underneath, a slightly lighter veil on top */
+.rig--cast .rig__line { filter: saturate(1.7) contrast(1.06); }
+.rig--cast .rig__veil { opacity: 0.86; }
+.rig--cast .rig__bead { width: clamp(6px, 1.3cqw, 14px); }    /* beads seen through the skin of the brain */
 .rig__layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
 /* the D2 blocker and its tag only show when the reader adds it */
 .rig__shield, .rig__name--shield { opacity: 0; visibility: hidden; }
@@ -191,7 +195,7 @@
 .rig__name--top { transform: translate(-50%, -100%); }
 .rig__name--foot { transform: translate(-50%, 0); }
 .rig__name--left { transform: translate(-100%, -50%); }
-.rig__name.is-dim { opacity: 0.28; }
+.rig__name.is-dim { opacity: 0.28 !important; }      /* wins over the opacity GSAP leaves inline after the entrance */
 
 /* where a hypothesis slips: a dashed ring that turns, and a few words */
 .rig__slip {

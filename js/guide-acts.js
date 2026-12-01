@@ -513,7 +513,7 @@
     // the entrance, once: the base rises, the lines appear, the cells pop one after the other
     const base = $('.rig__base', stage);
     const lineImages = layers.map((layer) => layer.el);
-    const others = $$('.rig__dial, .rig__needle', stage);
+    const others = $$('.rig__dial, .rig__needle, .rig__veil', stage);   // veil: the translucent skin of the brain, laid over the fibres
     const names = $$('.rig__name:not(.rig__word):not(.rig__name--shield)', stage);
     gsap.set([base, ...others, holder, ...names], { autoAlpha: 0 });
     gsap.set(lineImages, { autoAlpha: 0 });
@@ -525,7 +525,7 @@
         .to(lineImages, { autoAlpha: 1, duration: 0.6, stagger: 0.08, onComplete: () => { lineImages.forEach((el) => { el.style.visibility = 'inherit'; }); paint(); } }, '-=0.35')
         .fromTo(cells.map((cell) => cell.el), { autoAlpha: 0, yPercent: -9 },
           { autoAlpha: 1, yPercent: 0, duration: 0.7, stagger: 0.09, ease: 'bounce.out' }, '-=0.5')
-        .to(others, { autoAlpha: 1, duration: 0.5 }, '-=0.4')
+        .to(others, { autoAlpha: 1, duration: 0.5, clearProps: 'opacity' }, '-=0.4')      // then the stylesheet rules again (the veil is not fully opaque)
         .to([holder, ...names], { autoAlpha: 1, duration: 0.5, stagger: 0.03 }, '-=0.3');
     }
 
