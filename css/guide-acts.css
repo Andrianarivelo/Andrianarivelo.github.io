@@ -132,7 +132,6 @@
   .act__pick { font-size: 0.86rem; padding: 0.6em 0.85em; }
   .acts__notes { grid-template-columns: minmax(0, 1fr); }
 }
-}
 
 /* ==========================================================================
    7. FLOW DRAWINGS (acts two and three)
