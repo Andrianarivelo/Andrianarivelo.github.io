@@ -12,6 +12,11 @@
  *                                    start, resistant later). It is a schematic, not data.
  *     the tally                      three grids of one hundred dots that light up, with the
  *                                    figure counting up beside each.
+ *     act two   "A cast of five"     five chemical messengers as coloured beads travelling
+ *                                    between five places of the brain; a button shows one alone.
+ *     act three "Four places"        one small circuit; each hypothesis changes the pace of
+ *                                    some lines, one link after the other, and a dial shows the
+ *                                    dopamine signal received; a button adds a D2 blocker.
  *
  *   The script starts by itself on the window "load" event and needs nothing from js/main.js.
  *   It reads the class "motion" that main.js puts on <html> when animation is allowed:
@@ -56,6 +61,17 @@
       cycleEvery: 8,            // seconds between two courses while nobody has chosen one
       startRatio: 0.3,          // share of the drawing that must be visible to start the story
     },
+    flow: {                     // acts two and three
+      speed: 34,                // how far a bead travels per second at the usual pace (drawing units)
+      gap: 24,                  // distance between two beads at the usual pace
+      gapMin: 11,               // closest beads (very active line)
+      gapMax: 64,               // farthest beads (almost silent line)
+      faint: 0.14,              // opacity of a silent line
+      change: 0.9,              // seconds for a line to reach its new pace
+      stepDelay: 0.6,           // seconds between two links of the chain, and between two steps
+      cycleEvery: 7,            // seconds between two states while nobody has chosen one
+      blocked: 0.3,             // share of the dopamine signal still received behind a D2 blocker
+    },
     tally: {
       stagger: 0.022,           // seconds between two dots that light up
       countUp: 1.3,             // seconds for a figure to count up
@@ -65,6 +81,12 @@
 
   const $ = (selector, scope) => (scope || document).querySelector(selector);
   const $$ = (selector, scope) => Array.from((scope || document).querySelectorAll(selector));
+
+  // The class "is-live" changes the height of the block (one card at a time instead of all of
+  // them). It is added now, while the page is being read and before js/main.js measures the
+  // chapters for its scroll triggers; only the animations wait for the load event.
+  const block = $('[data-acts]');
+  if (block) block.classList.add('is-live');
 
   // ====================================================================================
   // 2. THE WAVE FORMULAS (the same as in tools/build_acts.py)
@@ -176,6 +198,8 @@
       api.touched = true;                     // the reader has chosen: stop the automatic tour
       setCourse(button.dataset.coursePick);
     }));
+    // the tour also stops as soon as the reader points at, touches or tabs into the act
+    ['pointerenter', 'touchstart', 'focusin'].forEach((type) => act.addEventListener(type, () => { api.touched = true; }, { passive: true }));
 
     if (!moving) { draw(); return api; }
 
@@ -269,7 +293,174 @@
   }
 
   // ====================================================================================
-  // 5. START
+  // 5. FLOW DRAWINGS (acts two and three)
+  // ====================================================================================
+
+  /**
+   * Bring one flow drawing to life: beads travel along its lines, buttons choose a state.
+   *
+   * What the HTML gives (written by tools/acts_flow.py):
+   *   stage[data-states]      JSON {state: {line: level}}; a line that is not named has the level
+   *                           of "*" if present, otherwise 1. Level 1 = usual pace, 0 = silent.
+   *   stage[data-rest]        the state shown first
+   *   [data-link][data-order] a line (group with .flow__beads); order = its place along the chain
+   *   [data-for="a b"]        an element that stays lit only in the states a and b
+   *   [data-fault="a"]        a mark shown only in the state a
+   *   [data-gauge="line"]     a dial whose needle follows one line
+   *   [data-flow-pick], [data-flow-card], [data-blocker]   buttons and cards of the act
+   *
+   * @param {HTMLElement} stage   the element [data-flow]
+   * @param {HTMLElement} act     the act around it
+   * @param {boolean} moving      false = still drawing, buttons switch at once
+   * @returns {object} small API used by the tests
+   */
+  function initFlow(stage, act, moving) {
+    const F = CONFIG.flow;
+    const gsap = window.gsap;
+    const states = JSON.parse(stage.dataset.states);
+    const rest = stage.dataset.rest;
+    const order = Object.keys(states);
+    const links = $$('[data-link]', stage).map((group) => ({
+      id: group.dataset.link,
+      group,
+      beads: $('.flow__beads', group),
+      order: Number(group.dataset.order || 0),
+      level: 1,                 // what is drawn now (tweened)
+      offset: 0,                // how far the beads have travelled
+    }));
+    const lit = $$('[data-for]', stage).map((el) => ({ el, states: el.dataset.for.split(' ') }));
+    const faults = $$('[data-fault]', stage);
+    const gauge = $('[data-gauge]', stage);
+    const needle = gauge ? $('[data-needle]', gauge) : null;
+    const gaugeLink = gauge ? links.find((link) => link.id === gauge.dataset.gauge) : null;
+    const picks = $$('[data-flow-pick]', act);
+    const cards = $$('[data-flow-card]', act);
+    const blocker = $('[data-blocker]', act);
+    const api = { state: rest, blocked: false, touched: false, links, frames: 0 };
+
+    /** Level of one line in one state. */
+    const levelOf = (state, id) => {
+      const table = states[state] || {};
+      if (id in table) return table[id];
+      return '*' in table ? table['*'] : 1;
+    };
+
+    /** Draw the lines from their levels: faint and slow when low, bright and quick when high. */
+    function paint() {
+      for (const link of links) {
+        link.group.style.opacity = (F.faint + (1 - F.faint) * Math.min(1, link.level)).toFixed(3);
+        const gap = Math.max(F.gapMin, Math.min(F.gapMax, F.gap / Math.max(link.level, 0.3)));
+        link.beads.style.strokeDasharray = `0.1 ${gap.toFixed(1)}`;
+        link.beads.style.strokeDashoffset = (-link.offset).toFixed(1);
+      }
+      if (needle && gaugeLink) {
+        const received = gaugeLink.level * (api.blocked ? F.blocked : 1);
+        const turn = -80 + 160 * Math.max(0, Math.min(1, received / Number(gauge.dataset.full)));
+        needle.style.transform = `rotate(${turn.toFixed(1)}deg)`;
+        api.needle = turn;
+      }
+      api.frames += 1;
+    }
+
+    /** Light the numbered steps of the visible card one after the other. */
+    function walkSteps(card) {
+      $$('.act__steps li', act).forEach((item) => item.classList.remove('is-lit'));
+      if (!card) return;
+      $$('.act__steps li', card).forEach((item, index) => {
+        if (moving) {
+          gsap.delayedCall(index * F.stepDelay, () => { if (card.classList.contains('is-on')) item.classList.add('is-lit'); });
+        } else item.classList.add('is-lit');
+      });
+    }
+
+    /** Show one state: buttons, card, lit elements, marks, then the lines along the chain. */
+    function setState(state) {
+      if (!(state in states)) return;
+      api.state = state;
+      stage.dataset.state = state;
+      picks.forEach((button) => {
+        const on = button.dataset.flowPick === state;
+        button.classList.toggle('is-on', on);
+        button.setAttribute('aria-pressed', String(on));
+      });
+      let shown = null;
+      cards.forEach((card) => {
+        const on = card.dataset.flowCard === state;
+        card.classList.toggle('is-on', on);
+        if (on) shown = card;
+      });
+      walkSteps(shown);
+      lit.forEach((item) => item.el.classList.toggle('is-dim', state !== rest && !item.states.includes(state)));
+      faults.forEach((mark) => mark.classList.toggle('is-on', mark.dataset.fault === state));
+      for (const link of links) {
+        const target = levelOf(state, link.id);
+        if (moving) {
+          gsap.to(link, { level: target, duration: F.change, delay: link.order * F.stepDelay, ease: 'power2.inOut', overwrite: 'auto' });
+        } else link.level = target;
+      }
+      if (!moving) paint();
+    }
+    api.setState = setState;
+
+    /** Put the D2 blocker in front of the last cell, or take it away. */
+    function setBlocker(on) {
+      api.blocked = on;
+      stage.classList.toggle('has-blocker', on);
+      if (blocker) {
+        blocker.setAttribute('aria-pressed', String(on));
+        blocker.textContent = on ? 'remove the D2 blocker' : 'add a D2 blocker';
+        blocker.closest('.act__blocker').classList.toggle('is-on', on);
+      }
+      if (!moving) paint();
+    }
+    api.setBlocker = setBlocker;
+
+    picks.forEach((button) => button.addEventListener('click', () => {
+      api.touched = true;
+      setState(button.dataset.flowPick);
+    }));
+    if (blocker) blocker.addEventListener('click', () => { api.touched = true; setBlocker(!api.blocked); });
+    // the tour also stops as soon as the reader points at, touches or tabs into the act
+    ['pointerenter', 'touchstart', 'focusin'].forEach((type) => act.addEventListener(type, () => { api.touched = true; }, { passive: true }));
+
+    // first picture: the resting state, without waiting
+    for (const link of links) link.level = levelOf(rest, link.id);
+    stage.dataset.state = rest;
+    walkSteps($('.act__card.is-on', act));
+    paint();
+    if (!moving) return api;
+
+    // ---- moving: beads travel while the drawing is visible; a tour runs until the reader chooses ----
+    let visible = false;
+    let frame = 0;
+    let lastTime = 0;
+    let sinceChange = 0;
+    function tick(now) {
+      frame = 0;
+      if (!visible) return;
+      const dt = Math.min(0.05, (now - lastTime) / 1000 || 0);
+      lastTime = now;
+      for (const link of links) link.offset += dt * F.speed * link.level;
+      if (!api.touched) {
+        sinceChange += dt;
+        if (sinceChange >= F.cycleEvery) {
+          sinceChange = 0;
+          setState(order[(order.indexOf(api.state) + 1) % order.length]);
+        }
+      }
+      paint();
+      frame = requestAnimationFrame(tick);
+    }
+    const watcher = new IntersectionObserver((entries) => {
+      visible = entries[entries.length - 1].isIntersecting;
+      if (visible && !frame) { lastTime = performance.now(); frame = requestAnimationFrame(tick); }
+    }, { threshold: 0.05 });
+    watcher.observe(stage);
+    return api;
+  }
+
+  // ====================================================================================
+  // 6. START
   // ====================================================================================
 
   function start() {
@@ -283,9 +474,11 @@
     if (stage) api.waves = initWaves(stage, stage.closest('.act'), moving);
     const list = $('[data-tally-list]', root);
     if (list && moving) initTally(list);
+    api.flows = $$('[data-flow]', root).map((flowStage) => initFlow(flowStage, flowStage.closest('.act'), moving));
     window.__acts = api;                      // for the tests
   }
 
+  // Start after the load event has finished, so that building the drawings does not delay it.
   if (document.readyState === 'complete') start();
-  else window.addEventListener('load', start);
+  else window.addEventListener('load', () => window.setTimeout(start, 0));
 }());
