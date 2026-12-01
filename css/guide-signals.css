@@ -104,3 +104,6 @@
 /* the recording floats in a thought cloud above the toys (js/guide-dioramas.js, drawCloud) */
 .sig-cloud rect, .sig-cloud circle, .sig-puff { fill: #ece4d5; }
 .sig-block { pointer-events: none; }
+
+/* the white mouse of the jars (js/guide-dioramas.js, drawTank) */
+.sig-tank image { pointer-events: none; }

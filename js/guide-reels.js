@@ -85,13 +85,6 @@
       lap: 18,                  // seconds for one turn
       rest: 5,                  // seconds the ride waits after the reader picks a station
     },
-    drug: {                   // the mouse plays in the tank of the drug (percent of the picture of the jars)
-      rest: [13, 57],           // where it stands on the plinth (its feet)
-      tank: [75, 36],           // where it floats in the red jar
-      width: 22,                // its width
-      arc: 17,                  // height of its hop
-      sunk: 42,                 // share of the mouse hidden by the liquid
-    },
   };
 
   const $ = (selector, scope) => (scope || document).querySelector(selector);
@@ -479,56 +472,6 @@
     };
   }
 
-  /**
-   * "When a drug cuts in", first picture: the mouse plays in the tank of the drug. It hops from
-   * the plinth into the red jar, bobs and splashes there, hops out, shakes itself, and goes
-   * back in: the drug keeps its pull. A picture of the mouse is laid over the scene; GSAP moves it.
-   * @returns {function} undo
-   */
-  function play() {
-    const gsap = window.gsap;
-    const D = CONFIG.drug;
-    const stage = $('#hijack .hijack__half figure');
-    if (!stage) return () => {};
-    const mouse = document.createElement('img');
-    mouse.className = 'reel-drug-mouse';
-    mouse.src = CONFIG.sprites.right;
-    mouse.alt = '';
-    mouse.setAttribute('aria-hidden', 'true');
-    mouse.setAttribute('data-mouse-anchor', '');
-    const splash = document.createElement('span');
-    splash.className = 'reel-drug-splash';
-    stage.classList.add('has-drug-mouse');
-    stage.append(mouse, splash);
-    const pos = (spot) => ({ left: `${spot[0]}%`, top: `${spot[1]}%` });
-    gsap.set(mouse, { ...pos(D.rest), width: `${D.width}%`, xPercent: -50, yPercent: -100, transformOrigin: '50% 100%' });
-    gsap.set(splash, { ...pos(D.tank), xPercent: -50, yPercent: -50, scale: 0, autoAlpha: 0 });
-    const up = (from, to) => ({ left: `${(from[0] + to[0]) / 2}%`, top: `${Math.min(from[1], to[1]) - D.arc}%` });
-    const fun = gsap.timeline({ repeat: -1, repeatDelay: 0.6, paused: true, defaults: { ease: 'power1.inOut' } });
-    fun
-      .to(mouse, { rotation: -6, scaleY: 0.9, duration: 0.25 })                               // it crouches
-      .to(mouse, { ...up(D.rest, D.tank), rotation: -18, scaleY: 1, duration: 0.42, ease: 'power2.out' })
-      .to(mouse, { ...pos(D.tank), rotation: 14, duration: 0.36, ease: 'power2.in' })          // and dives in
-      .set(mouse, { clipPath: `inset(0% 0% ${D.sunk}% 0%)` })
-      .fromTo(splash, { scale: 0.2, autoAlpha: 0.9 }, { scale: 1.5, autoAlpha: 0, duration: 0.6, ease: 'power2.out' }, '<')
-      .to(mouse, { rotation: -9, y: -8, duration: 0.3, yoyo: true, repeat: 5, ease: 'sine.inOut' })   // fun: it bobs and wriggles
-      .to(mouse, { rotation: 0, y: 0, duration: 0.2 })
-      .set(mouse, { clipPath: 'none' })
-      .to(mouse, { ...up(D.tank, D.rest), rotation: 16, duration: 0.42, ease: 'power2.out' })  // out again
-      .to(mouse, { ...pos(D.rest), rotation: 0, duration: 0.36, ease: 'power2.in' })
-      .to(mouse, { x: 5, duration: 0.06, yoyo: true, repeat: 7 })                              // it shakes itself dry
-      .to(mouse, { x: 0, duration: 0.05 });
-    const seen = new IntersectionObserver((entries) => fun.paused(!entries[entries.length - 1].isIntersecting), { threshold: 0.3 });
-    seen.observe(stage);
-    return () => {
-      seen.disconnect();
-      fun.kill();
-      mouse.remove();
-      splash.remove();
-      stage.classList.remove('has-drug-mouse');
-    };
-  }
-
   // ====================================================================================
   // 5. ALL THE REELS
   // ====================================================================================
@@ -584,7 +527,7 @@
     reels.forEach((reel) => live.push(makeReel(reel, api)));
     // the scenes draw their toys a moment after the page is built: dress them then
     let undo = [];
-    const later = window.setTimeout(() => { undo = [ride(), play()]; }, 1800);
+    const later = window.setTimeout(() => { undo = [ride()]; }, 1800);
     document.addEventListener('click', onLink, true);
     window.__reels = live;
     return () => {

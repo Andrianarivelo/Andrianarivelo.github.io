@@ -32,6 +32,16 @@
   // PARAMETERS (safe to change)
   // --------------------------------------------------------------------------
   const CONFIG = {
+    tank: {                         // the white mouse that plays in the jar of the drug (tools/build_reel_swim.py)
+      hopAt: 1,                     // it hops in once this many rounds have been played (the jar is empty before)
+      hop: 0.95,                    // seconds of the hop from the plinth into the jar
+      apex: 62,                     // how high above the rim it flies (drawing units)
+      fps: 12,                      // pictures per second of the paddling
+      follow: 0.45,                 // seconds it takes to rise with the level
+      splash: 6,                    // drops thrown up when it dives
+      nameLift: 112,                // the names of the jars stand this far above the rim (room for the mouse on the dome)
+      data: {"frames": 24, "stand": {"src": "./assets/img/art/stage-mouse-tank-stand.webp", "x": 293.25, "y": 246.38, "w": 214.88, "h": 107.25}, "fly": {"src": "./assets/img/art/stage-mouse-tank-fly.webp", "x": 293.25, "y": 246.38, "w": 214.88, "h": 107.25}, "body": {"x": 298.5, "y": 246.75, "w": 164.62, "h": 96.75}, "swim": {"src": "./assets/img/art/stage-mouse-tank-swim.webp", "x": 492.75, "y": 124.88, "w": 139.5, "h": 88.0}, "axis": [562.5, 190.31], "levels": [null, 69.39, 32.57, 6.8, -11.23, -23.86, -35.37, -46.87, -58.38, -69.88, -86.36, -88.32, -90.29, -92.26, -94.23, -96.2, -98.17], "front": {"src": "./assets/img/art/tank-front.webp", "x": 474.38, "y": 97.5, "w": 176.25, "h": 107.62}, "drop": {"src": "./assets/img/art/tank-drop.webp", "x": 555.38, "y": 190.12, "w": 14.25, "h": 14.25}},
+    },
     thought: { gap: 30, pad: 30 },   // the cloud that holds the recording: room under it, and around the print (picture pixels)
     rider: {                        // the cart with the mouse on it (tools/build_reel_rider.py), and the molecule that blocks it
       src: './assets/img/art/brake-rider.webp', empty: './assets/img/art/brake-cart-only.webp',
@@ -150,7 +160,7 @@
   /** The part of the picture of the jars that is shown: from just above their names. */
   function jarsBox() {
     const J = ART.jars;
-    const top = Math.max(0, Math.floor(J.rim[0][1] - 74 - noteSize() * 1.25 - CONFIG.skyMargin));
+    const top = Math.floor(J.rim[0][1] - CONFIG.tank.nameLift - noteSize() * 1.25 - CONFIG.skyMargin);      // may be above the render: the sky is the page
     return `0 ${top} ${J.size[0]} ${J.size[1] - top}`;
   }
 
@@ -804,9 +814,10 @@
       for (let index = 0; index < J.frames; index += 1) {
         this.frames.push(el('image', { href: `./assets/seq/${J.seq}/${String(index).padStart(3, '0')}.webp`, width: J.size[0], height: J.size[1], opacity: index === 0 ? 1 : 0 }, svg));
       }
+      this.drawTank(svg);
       const size = isNarrow() ? 30 : 23;
-      label('a drop of juice', { x: J.jars[0][0], y: J.rim[0][1] - 74, class: 'sig-jar-name', 'font-size': size * 1.25 }, svg);
-      label('a drug', { x: J.jars[1][0], y: J.rim[1][1] - 74, class: 'sig-jar-name', 'font-size': size * 1.25 }, svg);
+      label('a drop of juice', { x: J.jars[0][0], y: J.rim[0][1] - CONFIG.tank.nameLift, class: 'sig-jar-name', 'font-size': size * 1.25 }, svg);
+      label('a drug', { x: J.jars[1][0], y: J.rim[1][1] - CONFIG.tank.nameLift, class: 'sig-jar-name', 'font-size': size * 1.25 }, svg);
       const middle = (J.jars[0][0] + J.jars[1][0]) / 2;
       label('what it', { x: middle, y: J.worth[0][1] - 4, class: 'sig-note', 'font-size': size * 0.72 }, svg);
       label('is worth', { x: middle, y: J.worth[0][1] + size * 0.72, class: 'sig-note', 'font-size': size * 0.72 }, svg);
@@ -826,6 +837,129 @@
       });
       this.count.textContent = shown ? `round ${shown} of ${this.rounds.natural.length}` : '';
       this.say(shown < 4 ? 'start' : 'apart');
+      this.placeTank(animate);
+    }
+
+    /**
+     * The white mouse of the jars. Its pictures are Blender renders made with the camera of the jars:
+     *   stand  on the plinth, with its shadow      fly   the same mouse alone, for the hop
+     *   swim   a strip of pictures of the mouse paddling round; the liquid hid what is under the surface when
+     *          they were rendered, so they are only ever moved straight up and down with the level
+     *   front  the plum ring and the lip of the jar, drawn again over the mouse where it is behind them
+     */
+    drawTank(svg) {
+      const T = CONFIG.tank;
+      const D = T.data;
+      const J = ART.jars;
+      this.tankLoop?.kill();
+      this.tankLoop = null;
+      this.tankHop?.kill();
+      const group = el('g', { class: 'sig-tank' }, svg);
+      const defs = el('defs', {}, group);
+      const sea = el('clipPath', { id: 'tank-dive' }, defs);                    // a diving mouse vanishes under the surface
+      this.tankSea = el('rect', { x: -50, y: -400, width: J.size[0] + 100, height: 400 }, sea);
+      const behind = el('mask', { id: 'tank-behind', maskUnits: 'userSpaceOnUse', x: 0, y: -300, width: J.size[0], height: J.size[1] + 300, style: 'mask-type: alpha' }, defs);
+      el('use', { href: '#tank-swimmer' }, behind);                            // "front" shows only where the mouse is
+      this.tankStand = picture(D.stand, group);
+      this.tankDiver = el('g', {}, group);                                     // clipped at the surface during the dive
+      this.tankMover = el('g', {}, this.tankDiver);                            // carries the mouse along its hop
+      this.tankFly = picture(D.fly, this.tankMover);                           // turns on itself
+      this.tankSwim = el('g', { id: 'tank-swimmer' }, group);                  // moved with the level of the drug
+      const frame = el('svg', { x: D.swim.x, y: D.swim.y, width: D.swim.w, height: D.swim.h, viewBox: `0 0 ${D.swim.w} ${D.swim.h}` }, this.tankSwim);
+      this.tankStrip = el('image', { href: D.swim.src, x: 0, y: 0, width: D.swim.w * D.frames, height: D.swim.h }, frame);
+      picture(D.front, group).setAttribute('mask', 'url(#tank-behind)');
+      this.tankDrops = Array.from({ length: T.splash }, () => el('image', { href: D.drop.src, width: D.drop.w, height: D.drop.h, opacity: 0 }, group));
+      // where the mouse is, for the leap of js/guide-reels.js to the next screen
+      this.tankAnchor = el('rect', { 'data-mouse-anchor': '', fill: 'none', width: D.body.w, height: D.body.h }, group);
+      this.tankState = '';
+      this.tankFrame = Math.round(D.frames * 0.75);                            // this picture swims to the right, like the standing mouse
+      this.showTankFrame();
+    }
+
+    showTankFrame() {
+      const D = CONFIG.tank.data;
+      this.tankStrip.setAttribute('x', (-(Math.floor(this.tankFrame) % D.frames) * D.swim.w).toFixed(2));
+    }
+
+    /** Put the mouse where it belongs for the round shown: on the plinth before the first drop, in the drug after. */
+    placeTank(animate) {
+      const T = CONFIG.tank;
+      const D = T.data;
+      const level = D.levels[this.round];                                      // how far the swimming pictures move up (null: empty jar)
+      const inside = level !== null && level !== undefined && this.round >= T.hopAt;
+      const show = (node, on) => { node.style.visibility = on ? 'visible' : 'hidden'; };
+      const anchor = (x, y) => { this.tankAnchor.setAttribute('x', x.toFixed(1)); this.tankAnchor.setAttribute('y', y.toFixed(1)); };
+      const swimAt = (dy, slowly) => {
+        if (slowly && gsap) gsap.to(this.tankSwim, { y: dy, duration: T.follow, ease: 'power1.inOut', overwrite: 'auto' });
+        else { if (gsap) gsap.set(this.tankSwim, { y: dy }); else this.tankSwim.setAttribute('transform', `translate(0 ${dy})`); }
+        anchor(D.axis[0] - D.body.w / 2, D.axis[1] + dy - D.body.h * 0.8);
+      };
+      if (!inside) {                                                           // on the plinth
+        this.tankHop?.kill();
+        if (gsap) gsap.killTweensOf([this.tankFly, this.tankMover]);
+        this.tankLoop?.pause();
+        this.tankState = 'out';
+        show(this.tankStand, true); show(this.tankFly, false); show(this.tankSwim, false);
+        anchor(D.body.x, D.body.y);
+        return;
+      }
+      if (this.tankState === 'in') { swimAt(level, animate); return; }
+      if (this.tankState === 'hop') return;                                    // in the air: it lands at the level of that moment
+      const arrive = () => {
+        this.tankState = 'in';
+        show(this.tankStand, false); show(this.tankFly, false); show(this.tankSwim, true);
+        swimAt(D.levels[this.round], false);
+        if (!gsap || this.still) return;
+        if (!this.tankLoop) {
+          const state = this;
+          this.tankLoop = gsap.to(state, { tankFrame: `+=${D.frames}`, duration: D.frames / T.fps, ease: 'none', repeat: -1, onUpdate: () => state.showTankFrame() });
+        }
+        this.tankLoop.paused(!this.active);
+      };
+      if (!animate || !gsap || this.still) { arrive(); return; }
+
+      // ---- the hop: up from the plinth, over the rim, and a dive into the drug ----
+      this.tankState = 'hop';
+      show(this.tankStand, false); show(this.tankFly, true); show(this.tankSwim, false);
+      this.tankDiver.removeAttribute('clip-path');
+      const from = [D.body.x + D.body.w / 2, D.body.y + D.body.h / 2];           // the middle of the standing mouse
+      const top = ART.jars.rim[1][1] - T.apex;
+      gsap.set(this.tankMover, { x: 0, y: 0 });
+      gsap.set(this.tankFly, { rotation: 0, transformOrigin: '50% 50%' });
+      this.tankHop = gsap.timeline({
+        onComplete: () => {
+          arrive();
+          gsap.fromTo(this.tankSwim, { opacity: 0 }, { opacity: 1, duration: 0.18 });
+          this.splashTank();
+        },
+      });
+      this.tankHop
+        .to(this.tankFly, { rotation: -10, duration: T.hop * 0.14, ease: 'power1.out' })                              // it gathers itself
+        .to(this.tankMover, { x: D.axis[0] - from[0], duration: T.hop * 0.86, ease: 'power1.inOut' }, '>')
+        .to(this.tankMover, { y: top - from[1], duration: T.hop * 0.46, ease: 'power2.out' }, '<')
+        .to(this.tankFly, { rotation: -26, duration: T.hop * 0.3, ease: 'power1.out' }, '<')
+        .call(() => {                                                                                                // at the top: from now on the surface hides it
+          const surface = D.axis[1] + D.levels[this.round];
+          this.tankSea.setAttribute('height', (400 + surface).toFixed(1));
+          this.tankDiver.setAttribute('clip-path', 'url(#tank-dive)');
+          gsap.to(this.tankMover, { y: surface - from[1] + D.body.h * 0.55, duration: T.hop * 0.4, ease: 'power2.in' });
+          gsap.to(this.tankFly, { rotation: 40, duration: T.hop * 0.34, ease: 'power1.inOut' });
+        }, null, T.hop * 0.6);
+    }
+
+    /** Drops fly out of the jar where the mouse dived. */
+    splashTank() {
+      const D = CONFIG.tank.data;
+      const surface = D.axis[1] + D.levels[this.round];
+      this.tankDrops.forEach((drop, index) => {
+        const side = index % 2 ? 1 : -1;
+        const reach = 20 + 13 * Math.floor(index / 2);
+        const height = 26 + 12 * ((index * 5) % 4);
+        gsap.set(drop, { x: D.axis[0] - D.drop.w / 2 + side * 10, y: surface - D.drop.h, opacity: 1, scale: 0.55 - 0.1 * (index % 3), transformOrigin: '50% 50%' });
+        gsap.to(drop, { x: `+=${side * reach}`, duration: 0.5, ease: 'none' });
+        gsap.to(drop, { y: `-=${height}`, duration: 0.25, ease: 'power2.out' });
+        gsap.to(drop, { y: `+=${height * 0.8}`, opacity: 0, duration: 0.25, delay: 0.25, ease: 'power2.in' });
+      });
     }
 
     /** The ramp, the rope, the flower that ties it, and the cart. */
@@ -915,6 +1049,7 @@
       if (active) this.wake();
       if (this.still) return;
       if (active) this.next(); else this.wait?.kill();
+      if (this.tankLoop) this.tankLoop.paused(!active || this.tankState !== 'in');
     }
 
     redraw() { this.drawJars(); this.drawBrake(); this.fill(); this.setBrake(this.braked, true); }

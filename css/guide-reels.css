@@ -79,11 +79,6 @@
 .guide.has-reels .hijack__half > h4 { grid-column: 1 / -1; order: -2; }
 .guide.has-reels .hijack__half > figure { grid-column: 1; grid-row: 2 / span 6; align-self: center; }
 .guide.has-reels .hijack__half > :not(figure):not(h4) { grid-column: 2; max-width: none; }
-/* the mouse laid over the two pictures by the script (it watches the jars, it rides the cart) */
-.has-drug-mouse { position: relative; }
-.reel-drug-mouse { position: absolute; left: 0; top: 0; height: auto; pointer-events: none; z-index: 2; }
-/* the ring it lands in when it dives into the drug */
-.reel-drug-splash { position: absolute; width: 16%; aspect-ratio: 2.4; border: 2px solid var(--paper); border-radius: 50%; opacity: 0; pointer-events: none; z-index: 2; }
 /* during a leap of the cart: the cart has left its ramp, the molecule that blocked it is gone */
 .is-flying image[href*="brake-rider"] { visibility: hidden !important; }
 .is-flying .sig-block { opacity: 0 !important; transition: opacity 0.3s; }
