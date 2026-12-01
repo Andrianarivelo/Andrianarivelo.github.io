@@ -294,10 +294,23 @@
     }
 
     /** A sign above the head ("!" or "?"), or none. */
-    sign(word, colour) {
+    sign(word, colour, atOnce) {
       this.mark.textContent = word;
       this.mark.setAttribute('fill', colour || C.paper);
-      if (gsap && word) gsap.fromTo(this.mark, { scale: 0.2, autoAlpha: 0, svgOrigin: '4 -30' }, { scale: 1, autoAlpha: 1, duration: 0.35, ease: 'back.out(3)' });
+      if (gsap && word && !atOnce) gsap.fromTo(this.mark, { scale: 0.2, autoAlpha: 0, svgOrigin: '4 -30' }, { scale: 1, autoAlpha: 1, duration: 0.35, ease: 'back.out(3)' });
+    }
+
+    /** Back to a neutral face; any movement in progress is stopped. */
+    reset() {
+      if (gsap) {
+        gsap.killTweensOf([this.body, this.ears, this.tongue, this.mark]);
+        gsap.set(this.body, { x: 0, y: 0 });
+        gsap.set(this.mark, { scale: 1, autoAlpha: 1 });
+        gsap.set(this.tongue, { scaleY: 1 });
+      }
+      this.sign('');
+      this.tongue.setAttribute('opacity', 0);
+      this.mood(0.5, 0);
     }
 
     /**
@@ -305,12 +318,12 @@
      * 'flinch' pulls back. With `atOnce` the end pose is set without movement (finished pictures).
      */
     react(kind, atOnce) {
-      if (kind === 'perk') { this.mood(1, atOnce ? 0 : 0.25); this.sign('!', C.gold); }
-      if (kind === 'sad') { this.mood(0, atOnce ? 0 : 0.5); this.sign('?', C.sky); }
+      if (kind === 'perk') { this.mood(1, atOnce ? 0 : 0.25); this.sign('!', C.gold, atOnce); }
+      if (kind === 'sad') { this.mood(0, atOnce ? 0 : 0.5); this.sign('?', C.sky, atOnce); }
       if (kind === 'sip') this.tongue.setAttribute('opacity', 1);
       if (atOnce || !gsap) return;
       if (kind === 'joy') gsap.fromTo(this.body, { y: 0 }, { y: -11, duration: 0.2, ease: 'power2.out', yoyo: true, repeat: 3 });
-      if (kind === 'sip') gsap.fromTo(this.tongue, { scaleY: 0.3, svgOrigin: '23 9' }, { scaleY: 1, duration: 0.14, yoyo: true, repeat: 5 });
+      if (kind === 'sip') gsap.fromTo(this.tongue, { scaleY: 0.3, svgOrigin: '23 9' }, { scaleY: 1, duration: 0.14, yoyo: true, repeat: 4 });
       if (kind === 'flinch') gsap.fromTo(this.body, { x: 0 }, { x: -7, duration: 0.09, yoyo: true, repeat: 5 });
       if (kind === 'sad') gsap.to(this.body, { y: 3, duration: 0.5, ease: 'power2.out' });
     }
@@ -544,7 +557,8 @@
     play(kind, atOnce = false, fast = false) {
       const R = CONFIG.rpe;
       const F = this.frame;
-      this.timeline?.progress(1).kill();
+      this.timeline?.kill();                              // an interrupted trial is dropped: its row is already kept
+      this.timeline = null;
       if (kind !== this.kind) this.rows = [];
       this.kind = kind;
       const trial = { bell: kind !== 'surprise', drop: kind !== 'omit' };
@@ -582,10 +596,7 @@
       if (trial.drop) faces.push(['sip', R.rewardAt]);
       if (result.atDrop > 0.45) faces.push(['joy', R.rewardAt]);
       if (result.atDrop < -0.45) faces.push(['sad', R.rewardAt]);
-      F.mouse.sign('');
-      F.mouse.tongue.setAttribute('opacity', 0);
-      F.mouse.mood(0.5, 0);
-      if (gsap) gsap.set(F.mouse.body, { x: 0, y: 0 });
+      F.mouse.reset();
       const finish = () => {
         verdicts.forEach(([words, t, colour]) => F.stamp(words, t, colour));
         faces.forEach(([face]) => F.mouse.react(face, true));
