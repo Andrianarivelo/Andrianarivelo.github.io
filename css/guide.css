@@ -34,7 +34,9 @@
 .guide__name { font-family: var(--f-display); font-size: clamp(1.9rem, 3.6vw, 3.6rem); font-weight: 560; line-height: 1; letter-spacing: -0.03em; font-variation-settings: "SOFT" 100, "WONK" 1; }
 
 /* ---------- 3. the map ---------------------------------------------------------------------- */
-.guide__map { position: relative; aspect-ratio: 100 / 64; }
+/* The render of the brain has empty margins (15 % of its height above, 24 % below): negative margins take most of
+   them back, otherwise they read as a blank band around the picture. Percentages are of the width of the picture. */
+.guide__map { position: relative; aspect-ratio: 100 / 64; margin-top: -7%; margin-bottom: -13%; }
 .guide__float { position: absolute; inset: 0; }
 .guide__brain { display: block; width: 100%; height: 100%; object-fit: contain; }
 .guide__canvas { display: none; }

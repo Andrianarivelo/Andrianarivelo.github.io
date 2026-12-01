@@ -47,7 +47,8 @@
       wide: { label: 17.5, stamp: 27, sign: 46 },
       narrow: { label: 23, stamp: 33, sign: 58 },
     },
-    sun: { low: -0.5, high: 2.35 }, // height of the sun over the plinth (scene units) for the worst and best outlook
+    sun: { low: -0.5, high: 2.0 },
+    skyMargin: 16,                  // pixels of picture kept above the tallest thing shown // height of the sun over the plinth (scene units) for the worst and best outlook
     ink: '#15102e', paper: '#f6efe2', gold: '#ffc531', rose: '#ff8fa3', sky: '#7cc8ff', coral: '#ff5436', lilac: '#8f7fd6',
     print: { gold: '#a86600', rose: '#c2255c', lilac: '#5a45bd' },     // the same colours as ink on cream
     tray: { rock: 3.4, hover: 0.9 },   // seconds of one rocking movement of the picked molecule, and of a hovered one
@@ -82,6 +83,43 @@
   const through = (points) => points.map(([x, y], index) => `${index ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
   const isNarrow = () => window.innerWidth < CONFIG.narrowBelow;
 
+  /**
+   * The part of a plinth picture that is shown, as an SVG viewBox. The renders keep room above the toys for the
+   * sun of the serotonin scene; a scene without a sun would show that room as a blank band, so the box starts
+   * just above the tallest thing the scene can show (a stand, the sign over the mouse, the sun at its highest).
+   * @param {boolean} hills  true for the scene with the hills and the sun
+   */
+  function stageBox(hills) {
+    const A = ART.stage;
+    const shape = isNarrow() ? 'narrow' : 'wide';
+    const P = A.shapes[shape];
+    const dy = P.origin[1] - A.anchors.origin[1];
+    const foot = A.anchors.origin[1] + dy;
+    const k = CONFIG.propScale[shape];
+    const props = foot - (foot - (Math.min(A.toys.stand.y, A.toys.spout.y, A.toys.cloud.y) + dy)) * k;
+    const sign = A.toys.mouse_perk.y + dy - 10 - CONFIG.type[shape].sign * 0.8;
+    const sun = hills ? P.origin[1] - CONFIG.sun.high * A.up - A.toys.sun.h / 2 : Infinity;
+    const top = Math.max(0, Math.floor(Math.min(props, sign, sun) - CONFIG.skyMargin));
+    return `0 ${top} ${P.size[0]} ${P.size[1] - top}`;
+  }
+
+  /** Size of the words around the jars and the ramp, in picture pixels. */
+  const noteSize = () => (isNarrow() ? 30 : 23);
+
+  /** The part of the picture of the jars that is shown: from just above their names. */
+  function jarsBox() {
+    const J = ART.jars;
+    const top = Math.max(0, Math.floor(J.rim[0][1] - 74 - noteSize() * 1.25 - CONFIG.skyMargin));
+    return `0 ${top} ${J.size[0]} ${J.size[1] - top}`;
+  }
+
+  /** The part of the picture of the ramp that is shown: from just above the flower and the words over the flag. */
+  function brakeBox() {
+    const B = ART.brake;
+    const top = Math.max(0, Math.floor(Math.min(B.flower.y, B.flagTop[1] - 30 - noteSize() * 0.8) - CONFIG.skyMargin));
+    return `0 ${top} ${B.size[0]} ${B.size[1] - top}`;
+  }
+
   // --------------------------------------------------------------------------
   // 1. THE PLINTH OF THE TWO SIGNAL SCENES
   // --------------------------------------------------------------------------
@@ -106,7 +144,7 @@
       this.type = CONFIG.type[shape];
       this.shape = shape;
       this.neuronColour = neuron;
-      svg.setAttribute('viewBox', `0 0 ${P.size[0]} ${P.size[1]}`);
+      svg.setAttribute('viewBox', stageBox(hills));
       svg.replaceChildren();
       this.dy = P.origin[1] - A.anchors.origin[1];                          // the toys were photographed with the wide camera
       this.x0 = P.origin[0] + (P.mouseX + CONFIG.timeFrom) * A.ppu;         // left and right ends of the time axis
@@ -338,8 +376,7 @@
   class RpeScene extends Scene {
     constructor(root, still) {
       super(root, still);
-      const A = ART.stage.shapes[isNarrow() ? 'narrow' : 'wide'];
-      this.svg.setAttribute('viewBox', `0 0 ${A.size[0]} ${A.size[1]}`);       // the stage has its shape before its pictures
+      this.svg.setAttribute('viewBox', stageBox(false));                       // the stage has its shape before its pictures
       this.random = SIGNALS.models.randomFrom(SIGNALS.CONFIG.rpe.seed);
       this.learner = SIGNALS.models.createLearner();
       this.rows = [];              // the raster of the trial on the stage: one spike train per neuron
@@ -560,8 +597,7 @@
   class ValueScene extends Scene {
     constructor(root, still) {
       super(root, still);
-      const A = ART.stage.shapes[isNarrow() ? 'narrow' : 'wide'];
-      this.svg.setAttribute('viewBox', `0 0 ${A.size[0]} ${A.size[1]}`);
+      this.svg.setAttribute('viewBox', stageBox(true));
       this.storyAt = 0;
       this.current = SIGNALS.CONFIG.value.order[0];
     }
@@ -694,8 +730,8 @@
       this.round = 0;              // rounds played so far; the picture shown is frame number `round`
       this.braked = true;
       this.at = 0.36;              // place of the cart along the ramp (fraction): 0.36 held, 0.93 released
-      this.svg.setAttribute('viewBox', `0 0 ${ART.jars.size[0]} ${ART.jars.size[1]}`);
-      this.brakeSvg.setAttribute('viewBox', `0 0 ${ART.brake.size[0]} ${ART.brake.size[1]}`);
+      this.svg.setAttribute('viewBox', jarsBox());
+      this.brakeSvg.setAttribute('viewBox', brakeBox());
     }
 
     build() {
@@ -710,6 +746,7 @@
     drawJars() {
       const J = ART.jars;
       const svg = this.svg;
+      svg.setAttribute('viewBox', jarsBox());
       svg.replaceChildren();
       this.frames = [];
       for (let index = 0; index < J.frames; index += 1) {
@@ -743,6 +780,7 @@
     drawBrake() {
       const B = ART.brake;
       const svg = this.brakeSvg;
+      svg.setAttribute('viewBox', brakeBox());
       svg.replaceChildren();
       picture(B.base, svg);
       this.rope = el('path', { d: '', class: 'sig-rope' }, svg);
