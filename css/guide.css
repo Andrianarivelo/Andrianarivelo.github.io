@@ -5,7 +5,7 @@
      1. tokens and section layout
      2. a scene: a picture and a few words side by side
      3. the map (clay brain + canvas)
-     4. the addiction cycle and its three stage labels
+     4. the addiction cycle and its four labels
      5. cards (one at a time)
      6. three illustrated symptom families and the numbers
      7. small screens
@@ -56,19 +56,21 @@
 .guide__thread { display: block; width: 100%; height: auto; }
 .guide__portrait {
   position: absolute;
-  width: 30%;
+  width: 23%;
   height: auto;
   pointer-events: none;
 }
-.guide__portrait--reach { left: 7%; bottom: 55%; }
-.guide__portrait--withdraw { left: 60.15%; bottom: 51%; }
-.guide__portrait--anticipate { left: 32.7%; bottom: 9%; }
+.guide__portrait--reach { left: 13.5%; bottom: 63%; }
+.guide__portrait--withdraw { left: 63.5%; bottom: 63%; }
+.guide__portrait--anticipate { left: 63.5%; bottom: 9%; }
+.guide__portrait--relapse { left: 13.5%; bottom: 9%; transform: scaleX(-1); }
+.guide__print[data-cycle-active="4"] { --stage-ink: #e4a087; }
 .guide__orbit { display: none; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .guide.is-live .guide__orbit { display: block; }
 .guide__orbit [data-cycle-trail] { stroke: var(--stage-ink); stroke-width: 1.8; stroke-linecap: round; }
 .guide__orbit circle { fill: var(--stage-ink); stroke: var(--night); stroke-width: 1; }
 .guide__station::before {
-  content: ""; position: absolute; width: 30cqw; height: 29cqw;
+  content: ""; position: absolute; width: 23cqw; height: 22.4cqw;
   left: 50%; bottom: 100%; transform: translateX(-50%);
 }
 .guide.is-live .guide__print:not(.is-in-view) *, .guide.is-live .guide__family:not(.is-in-view) * {
@@ -81,9 +83,10 @@
   font-weight: 580; line-height: 1.08; color: var(--paper); text-decoration: none;
   width: max-content; white-space: nowrap;
 }
-.guide__station[data-station]:nth-of-type(1) { --x: 22%; --y: 45.7%; --accent: #f3bd46; }
-.guide__station[data-station]:nth-of-type(2) { --x: 75.15%; --y: 49.8%; --accent: #bfa9cd; }
-.guide__station[data-station]:nth-of-type(3) { --x: 47.7%; --y: 91.8%; --accent: #b7cba7; }
+.guide__station[data-station]:nth-of-type(1) { --x: 25%; --y: 37%; --accent: #f3bd46; }
+.guide__station[data-station]:nth-of-type(2) { --x: 75%; --y: 37%; --accent: #bfa9cd; }
+.guide__station[data-station]:nth-of-type(3) { --x: 75%; --y: 91.8%; --accent: #b7cba7; }
+.guide__station[data-station]:nth-of-type(4) { --x: 25%; --y: 91.8%; --accent: #e4a087; }
 .guide__station span { background: var(--night); box-shadow: .14em 0 var(--night), -.14em 0 var(--night); }
 .guide__station i { background: var(--night); padding: .08em .35em; border: 1px solid var(--accent); color: var(--accent); border-radius: 50%; font: 600 .85em/1.1 var(--f-mono); }
 .guide__station.is-on i { color: var(--night); background: var(--accent); text-shadow: none; }

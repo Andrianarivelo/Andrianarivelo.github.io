@@ -5,7 +5,7 @@
  *   1. MAP      a clay mouse brain (rendered with Blender). On top of it a canvas draws the
  *               dopamine pathways from a schematic midbrain marker and the marbles that travel
  *               along them. Picking a region (on the picture or by its name) shows one line about it.
- *   2. CYCLE    Three portraits on a printed loop. Pick a stage label to hold its description.
+ *   2. CYCLE    Four portraits on a printed loop. Pick a stage label to hold its description.
  *   3. FAMILIES Three animated prints illustrate examples of schizophrenia symptoms.
  *   4. NUMBERS  a field of 1,000 dots with a few lit, and an age that counts up.
  *
@@ -48,7 +48,7 @@
       paper: '#f6efe2',
     },
     cycle: {
-      stops: [0, 0.323, 0.674],       // fractions along the clockwise path beside each portrait
+      stops: [0, 0.323, 0.554, 0.824],       // fractions along the clockwise path beside each portrait
       travel: 1.15,                   // seconds for one third of the loop
       dwell: 6.5,                     // reading time before the next stage
     },
