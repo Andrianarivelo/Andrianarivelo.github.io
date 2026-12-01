@@ -32,6 +32,12 @@
   // PARAMETERS (safe to change)
   // --------------------------------------------------------------------------
   const CONFIG = {
+    thought: { gap: 30, pad: 30 },   // the cloud that holds the recording: room under it, and around the print (picture pixels)
+    rider: {                        // the cart with the mouse on it (tools/build_reel_rider.py), and the molecule that blocks it
+      src: './assets/img/art/brake-rider.webp', empty: './assets/img/art/brake-cart-only.webp',
+      x: 82.0, y: 42.0, w: 214.5, h: 144.8,
+      block: { src: './assets/img/art/serotonin-block.webp', x: 372, y: 128, w: 112, h: 110 },
+    },
     narrowBelow: 700,               // under this window width the phone shape of the plinth is used
     near: '700px',                  // a scene loads its pictures when it is this close to the window
     timeFrom: 1.95,                 // the time axis starts this far (scene units) to the right of the mouse
@@ -89,7 +95,7 @@
    * just above the tallest thing the scene can show (a stand, the sign over the mouse, the sun at its highest).
    * @param {boolean} hills  true for the scene with the hills and the sun
    */
-  function stageBox(hills) {
+  function stageTallest(hills) {
     const A = ART.stage;
     const shape = isNarrow() ? 'narrow' : 'wide';
     const P = A.shapes[shape];
@@ -99,8 +105,43 @@
     const props = foot - (foot - (Math.min(A.toys.stand.y, A.toys.spout.y, A.toys.cloud.y) + dy)) * k;
     const sign = A.toys.mouse_perk.y + dy - 10 - CONFIG.type[shape].sign * 0.8;
     const sun = hills ? P.origin[1] - CONFIG.sun.high * A.up - A.toys.sun.h / 2 : Infinity;
-    const top = Math.max(0, Math.floor(Math.min(props, sign, sun) - CONFIG.skyMargin));
+    return { P, tallest: Math.min(props, sign, sun) };
+  }
+
+  /**
+   * Where the thought cloud of a stage sits: above the tallest toy. The recording keeps its size
+   * and its place from left to right (the dotted lines still fall under the bell and the drop).
+   * @returns {{top: number, bottom: number, lift: number}} lift = how far the print moves up
+   */
+  function thoughtBox(P, tallest) {
+    const T = CONFIG.thought;
+    const bottom = tallest - T.gap;
+    const top = bottom - (P.face[3] - P.face[1]) - 2 * T.pad;
+    return { top, bottom, lift: P.face[1] - (top + T.pad) };
+  }
+
+  function stageBox(hills) {
+    const { P, tallest } = stageTallest(hills);
+    const top = Math.floor(thoughtBox(P, tallest).top - CONFIG.skyMargin);     // may be above the render: the sky is the page
     return `0 ${top} ${P.size[0]} ${P.size[1] - top}`;
+  }
+
+  /** A cloud around the place of the print: a soft box with round bumps along its top and bottom. */
+  function drawCloud(group, face, pad) {
+    const left = face.left - pad * 0.3;
+    const right = face.right + pad * 0.3;
+    const top = face.top - pad;
+    const bottom = face.bottom + pad;
+    const height = bottom - top;
+    const cloud = el('g', { class: 'sig-cloud' }, group);
+    el('rect', { x: left, y: top, width: right - left, height, rx: height * 0.3 }, cloud);
+    const bumps = Math.max(4, Math.round((right - left) / (height * 0.62)));
+    for (let i = 0; i < bumps; i += 1) {
+      const x = left + (right - left) * (i + 0.5) / bumps;
+      const r = height * (0.17 + 0.06 * ((i * 7) % 3));
+      el('circle', { cx: x.toFixed(1), cy: (top + r * 0.2).toFixed(1), r: r.toFixed(1) }, cloud);
+      el('circle', { cx: (x + r * 0.5).toFixed(1), cy: (bottom - r * 0.2).toFixed(1), r: (r * 0.8).toFixed(1) }, cloud);
+    }
   }
 
   /** Size of the words around the jars and the ramp, in picture pixels. */
@@ -156,19 +197,24 @@
       this.back = el('g', {}, svg);                                         // what rises behind the plinth (the sun)
       picture(P.base, svg);
       if (hills) picture(P.hills, svg);
-      // ---- the print on the front face ----
-      this.guides = el('g', {}, svg);                                       // dotted lines under the bell and the drop
-      this.ghost = el('g', { class: 'sig-ghost' }, svg);                    // an earlier run, kept pale
-      this.past = el('g', {}, svg);                                         // earlier trials
-      this.live = el('g', { 'clip-path': `url(#${id}-reveal)` }, svg);
-      this.head = el('path', { d: `M0 ${this.fy(0.04)}V${this.fy(0.96)}`, class: 'sig-head' }, svg);
+      // ---- the recording: what the mouse has in mind. It used to be printed on the front face; it is drawn
+      //      exactly as before, inside one group that is lifted above the toys, on a cloud ----
+      const cloud = thoughtBox(P, stageTallest(hills).tallest);
+      this.thought = el('g', { class: 'sig-thought', transform: `translate(0 ${(-cloud.lift).toFixed(1)})` }, svg);
+      drawCloud(this.thought, this.face, CONFIG.thought.pad);
+      const T = this.thought;
+      this.guides = el('g', {}, T);                                       // dotted lines under the bell and the drop
+      this.ghost = el('g', { class: 'sig-ghost' }, T);                    // an earlier run, kept pale
+      this.past = el('g', {}, T);                                         // earlier trials
+      this.live = el('g', { 'clip-path': `url(#${id}-reveal)` }, T);
+      this.head = el('path', { d: `M0 ${this.fy(0.04)}V${this.fy(0.96)}`, class: 'sig-head' }, T);
       const textX = P.soma[0] + 0.66 * A.ppu;
-      titles.top.forEach((line, index) => label(line, { x: textX, y: this.fy(0.27) + index * this.type.label * 1.25, class: 'sig-band', 'font-size': this.type.label }, svg));
-      titles.bottom.forEach((line, index) => label(line, { x: textX, y: this.fy(0.75) + index * this.type.label * 1.25, class: 'sig-band', 'font-size': this.type.label }, svg));
-      label('simulated', { x: textX, y: this.fy(0.105), class: 'sig-band', 'font-size': this.type.label * 0.9 }, svg);   // top left corner of the print: free on both pictures
-      picture(P.neuron[neuron], svg);
-      this.pulses = el('g', {}, svg);
-      this.stamps = el('g', {}, svg);
+      titles.top.forEach((line, index) => label(line, { x: textX, y: this.fy(0.27) + index * this.type.label * 1.25, class: 'sig-band', 'font-size': this.type.label }, T));
+      titles.bottom.forEach((line, index) => label(line, { x: textX, y: this.fy(0.75) + index * this.type.label * 1.25, class: 'sig-band', 'font-size': this.type.label }, T));
+      label('simulated', { x: textX, y: this.fy(0.105), class: 'sig-band', 'font-size': this.type.label * 0.9 }, T);   // top left corner of the print: free on both pictures
+      picture(P.neuron[neuron], T);
+      this.pulses = el('g', {}, T);
+      this.stamps = el('g', {}, T);
       // ---- the toys on the top ----
       this.toys = el('g', {}, svg);
       const shift = (P.origin[0] - A.anchors.origin[0]) + (P.mouseX - A.anchors.mouse_x) * A.ppu;   // from the wide picture to this one
@@ -180,6 +226,12 @@
         this.poses[pose].setAttribute('opacity', pose === 'neutral' ? 1 : 0);
       });
       this.pose = 'neutral';
+      // three puffs rise from the head of the mouse to its cloud
+      const puffFrom = [this.foot[0] + 1.05 * A.ppu, A.toys.mouse_perk.y + this.dy - 8];
+      [0.18, 0.5, 0.86].forEach((t, index) => el('circle', {
+        class: 'sig-puff', r: 6 + index * 5,
+        cx: (puffFrom[0] + 34 * t).toFixed(1), cy: (puffFrom[1] + (cloud.bottom + 4 - puffFrom[1]) * t).toFixed(1),
+      }, svg));
       this.mark = label('', { x: this.foot[0] + 0.5 * A.ppu, y: A.toys.mouse_perk.y + this.dy - 10, class: 'sig-mark-word', 'font-size': this.type.sign }, svg);
     }
 
@@ -784,13 +836,18 @@
       svg.replaceChildren();
       picture(B.base, svg);
       this.rope = el('path', { d: '', class: 'sig-rope' }, svg);
-      this.cart = picture(B.cart, svg);
+      this.cart = picture(CONFIG.rider, svg);                 // the white mouse rides the cart
+      this.cart.setAttribute('data-empty-href', CONFIG.rider.empty);
       this.flower = picture(B.flower, svg);
+      this.rope.style.display = 'none';                       // the flower and its rope gave way to the molecule
+      this.flower.style.display = 'none';
+      this.block = picture(CONFIG.rider.block, svg);          // the serotonin molecule, in the way of the cart
+      this.block.setAttribute('class', 'sig-block');
       const size = isNarrow() ? 30 : 23;
       label('compulsive use', { x: B.flagTop[0] + 26, y: B.flagTop[1] - 30, class: 'sig-note sig-note--start', 'font-size': size * 0.8 }, svg);
       el('path', { d: `M${B.flagTop[0] + 22} ${B.flagTop[1] - 26}L${B.flagTop[0] + 6} ${B.flagTop[1] - 6}`, class: 'sig-note-line' }, svg);
       label('the star pushes: dopamine', { x: B.face[0] + 16, y: B.face[1] + (B.face[3] - B.face[1]) * 0.42, class: 'sig-band', 'font-size': size * 0.72 }, svg);
-      label('the flower holds: serotonin', { x: B.face[0] + 16, y: B.face[1] + (B.face[3] - B.face[1]) * 0.42 + size, class: 'sig-band', 'font-size': size * 0.72 }, svg);
+      label('the molecule blocks: serotonin', { x: B.face[0] + 16, y: B.face[1] + (B.face[3] - B.face[1]) * 0.42 + size, class: 'sig-band', 'font-size': size * 0.72 }, svg);
       label('in mice', { x: B.face[2] - 18, y: B.face[3] - 24, class: 'sig-band sig-band--end', 'font-size': size * 0.66 }, svg);
       this.placeCart();
     }
@@ -822,6 +879,11 @@
       $$('[data-brake-say]', this.root).forEach((node) => node.classList.toggle('is-on', (node.dataset.brakeSay === 'on') === braked));
       const button = $('[data-run="brake"]', this.root);
       if (button) { button.setAttribute('aria-pressed', String(!braked)); button.textContent = braked ? 'take the serotonin rise away' : 'give the serotonin rise back'; }
+      if (this.block) {                                    // the molecule stands in the way, or is lifted off the ramp
+        const origin = `${CONFIG.rider.block.x + CONFIG.rider.block.w / 2} ${CONFIG.rider.block.y + CONFIG.rider.block.h}`;
+        if (atOnce || !gsap) this.block.style.opacity = braked ? 1 : 0;
+        else gsap.to(this.block, { autoAlpha: braked ? 1 : 0, y: braked ? 0 : -90, rotation: braked ? 0 : -35, svgOrigin: origin, duration: braked ? 0.55 : 0.5, ease: braked ? 'back.out(1.7)' : 'power2.in' });
+      }
       if (atOnce || !gsap) { this.at = goal; this.placeCart(); return; }
       this.roll = gsap.to(this, { at: goal, duration: braked ? 1.0 : 1.7, ease: braked ? 'back.out(1.2)' : 'power2.in', onUpdate: () => this.placeCart() });
     }

@@ -100,3 +100,7 @@
   .signal .signal__says, .signal .signal__words > .guide__ref { order: 2; }
   .hijack__pair { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
 }
+
+/* the recording floats in a thought cloud above the toys (js/guide-dioramas.js, drawCloud) */
+.sig-cloud rect, .sig-cloud circle, .sig-puff { fill: #ece4d5; }
+.sig-block { pointer-events: none; }

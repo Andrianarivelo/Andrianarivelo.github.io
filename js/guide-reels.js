@@ -69,17 +69,28 @@
     landing: 0.97,            // and lands on the next one at this share
     hops: 3,                  // hops of the little guide during one slide
     hopHeight: 0.035,         // height of a hop, in window heights
-    mouseFiles: ['stage-mouse'],   // pictures of the mouse drawn by the scenes (js/guide-dioramas.js)
-    sprites: {                // the white mouse (Blender renders of the other scenes)
+    mouseFiles: ['stage-mouse', 'brake-rider', 'brake-cart-only'],   // pictures of the mouse (or of its cart) drawn by the scenes
+    sprites: {                // the white mouse and its cart (Blender renders)
       right: './assets/img/art/stage-mouse-perk.webp',
       left: './assets/img/art/stage-mouse-perk-left.webp',
-      calm: './assets/img/art/stage-mouse-neutral.webp',
+      cart: './assets/img/art/brake-rider.webp',
+      cartLeft: './assets/img/art/brake-rider-left.webp',
     },
-    rider: { marker: '[data-cycle-marker]', width: 150, height: 88 },   // on the ring of the cycle (units of its drawing)
-    drug: {                   // "when a drug cuts in": where the mouse stands in each picture
-      watcher: { left: 0, bottom: 47, width: 23 },      // beside the jars: percent of the picture
-      cartFile: 'brake-cart',                           // the cart it rides on the ramp
-      onCart: { width: 1.05, lift: 0.62, tilt: 15 },    // size (cart widths), how high it sits, slope of the ramp (degrees)
+    seat: { x: 0.36, w: 0.64 },   // where the mouse sits in the picture of the cart (shares of its width)
+    rider: {                  // the cart on the ring of the cycle
+      marker: '[data-cycle-marker]',
+      width: 126, height: 85,   // its size, in units of the drawing of the ring
+      sleepers: 60,             // sleepers of the railroad
+      gauge: 9,                 // half the distance between the two rails
+      lap: 18,                  // seconds for one turn
+      rest: 5,                  // seconds the ride waits after the reader picks a station
+    },
+    drug: {                   // the mouse plays in the tank of the drug (percent of the picture of the jars)
+      rest: [13, 57],           // where it stands on the plinth (its feet)
+      tank: [75, 36],           // where it floats in the red jar
+      width: 22,                // its width
+      arc: 17,                  // height of its hop
+      sunk: 42,                 // share of the mouse hidden by the liquid
     },
   };
 
@@ -187,16 +198,16 @@
       const mine = $('[data-mouse-anchor]', scope);               // a mouse put there by this script
       const drawn = $$('image', scope).filter((item) => CONFIG.mouseFiles.some((file) => hrefOf(item).includes(file)));
       let best = null;
-      const measure = (element, tag) => {
+      const measure = (element, tag, kind) => {
         tag.classList.add('reel-plinth-mouse');
-        const hidden = tag.style.visibility;
-        tag.style.visibility = 'visible';
         const box = element.getBoundingClientRect();
-        tag.style.visibility = hidden;
-        if (box.width && (!best || box.width > best.w)) best = { x: box.left - frame.left, y: box.top - frame.top, w: box.width, h: box.height };
+        if (box.width && (!best || box.width > best.w)) best = { x: box.left - frame.left, y: box.top - frame.top, w: box.width, h: box.height, kind, element };
       };
-      if (mine) measure(mine, mine);
-      else drawn.forEach((image) => measure(image, image.parentNode));   // a scene keeps one picture per pose in one group
+      if (mine) measure(mine, mine, 'mouse');
+      else drawn.forEach((image) => {
+        const plinth = hrefOf(image).includes('stage-mouse');     // a scene keeps one picture per pose in one group
+        measure(image, plinth ? image.parentNode : image, plinth ? 'mouse' : 'cart');
+      });
       return best;
     }
 
@@ -263,25 +274,37 @@
       timeline.fromTo(state, { p: 0 }, {
         p: 1, duration: CONFIG.slide, ease: 'none',
         onUpdate() {
-          if (!jump.a) jump.a = anchorOf(jump.from);            // the scenes draw their mouse when they wake up:
-          if (!jump.b) jump.b = anchorOf(jump.to);              // look for it when the leap begins
+          if (!jump.a) jump.a = anchorOf(jump.from);            // the scenes draw their mouse when they wake up
+          jump.b = anchorOf(jump.to) || jump.b;                 // the place of landing may move (the cart on the ring)
           // ONE mouse: once it has taken off, the screen it left has no mouse any more, and the screen
           // it is going to has none until it lands there
           const known = Boolean(jump.a && jump.b);
           const gone = known && state.p > CONFIG.takeOff;
           const landed = state.p >= CONFIG.landing;
           const flying = gone && !landed;
+          const cartFlies = known && jump.a.kind === 'cart';     // the cart leaves with its mouse
+          const ontoCart = known && !cartFlies && jump.b.kind === 'cart';
           jump.from.classList.toggle('is-flying', gone);
-          jump.to.classList.toggle('is-flying', known && state.p > 0 && !landed);
+          if (ontoCart) {
+            // an empty cart waits for the mouse: its picture is swapped until the mouse sits on it
+            const image = jump.b.element;
+            const wanted = state.p > 0 && !landed ? image.getAttribute('data-empty-href') : CONFIG.sprites.cart;
+            if (wanted && image.getAttribute('href') !== wanted) image.setAttribute('href', wanted);
+          } else jump.to.classList.toggle('is-flying', known && state.p > 0 && !landed);
+          const sprite = cartFlies ? CONFIG.sprites.cart : CONFIG.sprites.right;
+          if (traveller.getAttribute('src') !== sprite) traveller.setAttribute('src', sprite);
           traveller.style.visibility = flying ? 'visible' : 'hidden';
           if (guide) guide.style.visibility = flying ? 'hidden' : 'visible';
+          if (!flying) return;
+          // the mouse lands on the SEAT of the cart, at its own size: not on the whole picture of the cart
+          const b = ontoCart ? { x: jump.b.x + jump.b.w * CONFIG.seat.x, y: jump.b.y, w: jump.b.w * CONFIG.seat.w } : jump.b;
           if (!flying) return;
           const x = Number(gsap.getProperty(track, 'x'));
           const t = Math.min(1, (state.p - CONFIG.takeOff) / (CONFIG.landing - CONFIG.takeOff));   // the leap itself, 0 to 1
           const ease = t * t * (3 - 2 * t);                                         // leaves and lands softly, exactly on the two mice
-          const left = jump.a.x + (jump.b.x - jump.a.x) * ease + x;
-          const top = jump.a.y + (jump.b.y - jump.a.y) * ease - Math.sin(Math.PI * t) * size.h * CONFIG.jumpHeight;
-          const width = jump.a.w + (jump.b.w - jump.a.w) * ease;
+          const left = jump.a.x + (b.x - jump.a.x) * ease + x;
+          const top = jump.a.y + (b.y - jump.a.y) * ease - Math.sin(Math.PI * t) * size.h * CONFIG.jumpHeight;
+          const width = jump.a.w + (b.w - jump.a.w) * ease;
           gsap.set(traveller, { x: left, y: top, width, rotation: -26 * Math.cos(Math.PI * t) * Math.sin(Math.PI * t) * 2 });
         },
       }, jump.start);
@@ -354,83 +377,155 @@
   // ====================================================================================
 
   /**
-   * js/guide.js rolls a marble round the ring of the cycle (class CycleRing). Here the marble
-   * becomes the white mouse: its picture is swapped, it looks where it goes, and it is drawn
-   * larger. Nothing else changes: the ring still decides where it is.
+   * The ring of the addiction cycle becomes a railroad that the mouse rides on its cart, round
+   * and round. js/guide.js owns the ring (class CycleRing, window.__guide.ring): its marble is
+   * dressed as the cart, rails and sleepers are drawn along its route, and its `progress` is
+   * turned without end; each time the cart passes a station, that station is selected.
+   * A click on a station still takes the cart there (the ring does it); the ride resumes after.
    * @returns {function} undo
    */
   function ride() {
+    const gsap = window.gsap;
     const R = CONFIG.rider;
+    const ring = window.__guide && window.__guide.ring;
     const marker = $(R.marker);
-    if (!marker || !('MutationObserver' in window)) return () => {};
+    if (!ring || !marker || ring.still) return () => {};
+    const svg = marker.ownerSVGElement;
     const keys = ['href', 'x', 'y', 'width', 'height'];
     const before = Object.fromEntries(keys.map((key) => [key, marker.getAttribute(key)]));
-    const place = () => (marker.getCTM ? marker.getCTM().e : 0);          // where it is, from left to right
-    let last = place();
+
+    // ---- rails and sleepers along the route ----
+    const rails = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    rails.setAttribute('class', 'reel-rails');
+    const at = (fraction) => ring.onPicture(ring.path.getPointAtLength((((fraction % 1) + 1) % 1) * ring.length));
+    const inner = [];
+    const outer = [];
+    let sleepers = '';
+    for (let i = 0; i <= R.sleepers; i += 1) {
+      const p = at(i / R.sleepers);
+      const q = at(i / R.sleepers + 0.004);
+      const length = Math.hypot(q.x - p.x, q.y - p.y) || 1;
+      const nx = -(q.y - p.y) / length;
+      const ny = (q.x - p.x) / length;
+      inner.push(`${(p.x - nx * R.gauge).toFixed(1)} ${(p.y - ny * R.gauge * 0.6).toFixed(1)}`);
+      outer.push(`${(p.x + nx * R.gauge).toFixed(1)} ${(p.y + ny * R.gauge * 0.6).toFixed(1)}`);
+      sleepers += `M${(p.x - nx * R.gauge * 1.5).toFixed(1)} ${(p.y - ny * R.gauge * 0.9).toFixed(1)}L${(p.x + nx * R.gauge * 1.5).toFixed(1)} ${(p.y + ny * R.gauge * 0.9).toFixed(1)}`;
+    }
+    rails.innerHTML = `<path class="reel-rails__sleepers" d="${sleepers}"/><path class="reel-rails__rail" d="M${inner.join('L')}Z"/><path class="reel-rails__rail" d="M${outer.join('L')}Z"/>`;
+    svg.insertBefore(rails, marker);
+
+    // ---- the marble becomes the cart with the mouse ----
     let heading = 'right';
-    marker.setAttribute('href', CONFIG.sprites.right);
-    marker.setAttribute('width', R.width);
-    marker.setAttribute('height', R.height);
-    marker.setAttribute('x', -R.width / 2);
-    marker.setAttribute('y', -R.height * 0.92);                            // its feet on the track
-    const watcher = new MutationObserver(() => {
-      const now = place();
-      if (Math.abs(now - last) < 0.6) return;
-      const next = now > last ? 'right' : 'left';
-      last = now;
-      if (next !== heading) { heading = next; marker.setAttribute('href', CONFIG.sprites[heading]); }
-    });
-    watcher.observe(marker, { attributes: true, attributeFilter: ['transform', 'style'] });
+    const dress = () => {
+      marker.setAttribute('href', CONFIG.sprites[heading === 'right' ? 'cart' : 'cartLeft']);
+      marker.setAttribute('width', R.width);
+      marker.setAttribute('height', R.height);
+      marker.setAttribute('x', -R.width / 2);
+      marker.setAttribute('y', -R.height * 0.9);                           // its wheels on the rails
+    };
+    dress();
+
+    // ---- round and round ----
+    let lastX = at(ring.progress).x;
+    const turn = () => {
+      ring.put();
+      const now = at(ring.progress);
+      if (Math.abs(now.x - lastX) > 0.8) {                                  // it looks where it goes
+        const next = now.x > lastX ? 'right' : 'left';
+        lastX = now.x;
+        if (next !== heading) { heading = next; dress(); }
+      }
+      // the station it has just passed
+      const place = ((ring.progress % 1) + 1) % 1;
+      let station = ring.stops.length - 1;
+      ring.stops.forEach((stop, index) => { if (place >= stop - 0.012) station = index; });
+      if (place < ring.stops[0] - 0.012) station = ring.stops.length - 1;
+      if (station !== ring.station) ring.select(station, true);
+    };
+    let loop = null;
+    const start = () => {
+      if (loop) loop.kill();
+      if (ring.move) ring.move.kill();
+      if (ring.call) ring.call.kill();
+      ring.held = true;                                                    // the ring no longer tours by itself
+      loop = gsap.to(ring, { progress: ring.progress + 1000, duration: 1000 * R.lap, ease: 'none', onUpdate: turn });
+      loop.paused(!visible);
+    };
+    // a click on a station: the ring takes the cart there; the ride resumes a moment later
+    let resume = null;
+    const onPick = () => {
+      if (loop) { loop.kill(); loop = null; }
+      if (resume) resume.kill();
+      resume = gsap.delayedCall(R.rest, start);
+    };
+    ring.buttons.forEach((button) => button.addEventListener('click', onPick));
+    const watching = new MutationObserver(() => { if (!loop) { const now = at(ring.progress); const next = now.x >= lastX ? 'right' : 'left'; lastX = now.x; if (next !== heading) { heading = next; dress(); } } });
+    watching.observe(marker, { attributes: true, attributeFilter: ['transform'] });
+    let visible = false;
+    const seen = new IntersectionObserver((entries) => {
+      visible = entries[entries.length - 1].isIntersecting;
+      if (loop) loop.paused(!visible);
+    }, { threshold: 0.2 });
+    seen.observe(svg);
+    start();
     return () => {
-      watcher.disconnect();
+      if (loop) loop.kill();
+      if (resume) resume.kill();
+      seen.disconnect();
+      watching.disconnect();
+      ring.buttons.forEach((button) => button.removeEventListener('click', onPick));
+      rails.remove();
       keys.forEach((key) => { if (before[key] !== null) marker.setAttribute(key, before[key]); });
     };
   }
 
   /**
-   * "When a drug cuts in": the mouse watches the jars, then rides the cart that the serotonin
-   * flower holds back. Two pictures of the mouse are laid over the two scenes; the one on the
-   * cart follows the cart of the scene at every frame.
+   * "When a drug cuts in", first picture: the mouse plays in the tank of the drug. It hops from
+   * the plinth into the red jar, bobs and splashes there, hops out, shakes itself, and goes
+   * back in: the drug keeps its pull. A picture of the mouse is laid over the scene; GSAP moves it.
    * @returns {function} undo
    */
-  function dress() {
+  function play() {
     const gsap = window.gsap;
     const D = CONFIG.drug;
-    const halves = $$('#hijack .hijack__half');
-    if (halves.length < 2) return () => {};
-    const stages = halves.map((half) => $('figure', half));
-    const make = (stage, src) => {
-      const image = document.createElement('img');
-      image.className = 'reel-drug-mouse';
-      image.src = src;
-      image.alt = '';
-      image.setAttribute('aria-hidden', 'true');
-      image.setAttribute('data-mouse-anchor', '');
-      stage.classList.add('has-drug-mouse');
-      stage.appendChild(image);
-      return image;
-    };
-    // beside the jars: it looks at them, and nods now and then
-    const watcher = make(stages[0], CONFIG.sprites.right);
-    Object.assign(watcher.style, { left: `${D.watcher.left}%`, bottom: `${D.watcher.bottom}%`, width: `${D.watcher.width}%` });
-    const nod = gsap.to(watcher, { rotation: 4, y: -4, duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: -1, repeatDelay: 1.6, transformOrigin: '50% 100%' });
-    // on the cart: glued to the cart of the scene
-    const rider = make(stages[1], CONFIG.sprites.right);
-    const follow = () => {
-      const cart = $$('image', stages[1]).find((item) => hrefOf(item).includes(D.cartFile));
-      if (!cart) return;
-      const box = cart.getBoundingClientRect();
-      const frame = stages[1].getBoundingClientRect();
-      if (!box.width || box.right < 0 || box.left > window.innerWidth) return;
-      const width = box.width * D.onCart.width;
-      gsap.set(rider, { x: box.left - frame.left + (box.width - width) / 2, y: box.top - frame.top - width * 0.59 * D.onCart.lift, width, rotation: D.onCart.tilt });
-    };
-    gsap.ticker.add(follow);
+    const stage = $('#hijack .hijack__half figure');
+    if (!stage) return () => {};
+    const mouse = document.createElement('img');
+    mouse.className = 'reel-drug-mouse';
+    mouse.src = CONFIG.sprites.right;
+    mouse.alt = '';
+    mouse.setAttribute('aria-hidden', 'true');
+    mouse.setAttribute('data-mouse-anchor', '');
+    const splash = document.createElement('span');
+    splash.className = 'reel-drug-splash';
+    stage.classList.add('has-drug-mouse');
+    stage.append(mouse, splash);
+    const pos = (spot) => ({ left: `${spot[0]}%`, top: `${spot[1]}%` });
+    gsap.set(mouse, { ...pos(D.rest), width: `${D.width}%`, xPercent: -50, yPercent: -100, transformOrigin: '50% 100%' });
+    gsap.set(splash, { ...pos(D.tank), xPercent: -50, yPercent: -50, scale: 0, autoAlpha: 0 });
+    const up = (from, to) => ({ left: `${(from[0] + to[0]) / 2}%`, top: `${Math.min(from[1], to[1]) - D.arc}%` });
+    const fun = gsap.timeline({ repeat: -1, repeatDelay: 0.6, paused: true, defaults: { ease: 'power1.inOut' } });
+    fun
+      .to(mouse, { rotation: -6, scaleY: 0.9, duration: 0.25 })                               // it crouches
+      .to(mouse, { ...up(D.rest, D.tank), rotation: -18, scaleY: 1, duration: 0.42, ease: 'power2.out' })
+      .to(mouse, { ...pos(D.tank), rotation: 14, duration: 0.36, ease: 'power2.in' })          // and dives in
+      .set(mouse, { clipPath: `inset(0% 0% ${D.sunk}% 0%)` })
+      .fromTo(splash, { scale: 0.2, autoAlpha: 0.9 }, { scale: 1.5, autoAlpha: 0, duration: 0.6, ease: 'power2.out' }, '<')
+      .to(mouse, { rotation: -9, y: -8, duration: 0.3, yoyo: true, repeat: 5, ease: 'sine.inOut' })   // fun: it bobs and wriggles
+      .to(mouse, { rotation: 0, y: 0, duration: 0.2 })
+      .set(mouse, { clipPath: 'none' })
+      .to(mouse, { ...up(D.tank, D.rest), rotation: 16, duration: 0.42, ease: 'power2.out' })  // out again
+      .to(mouse, { ...pos(D.rest), rotation: 0, duration: 0.36, ease: 'power2.in' })
+      .to(mouse, { x: 5, duration: 0.06, yoyo: true, repeat: 7 })                              // it shakes itself dry
+      .to(mouse, { x: 0, duration: 0.05 });
+    const seen = new IntersectionObserver((entries) => fun.paused(!entries[entries.length - 1].isIntersecting), { threshold: 0.3 });
+    seen.observe(stage);
     return () => {
-      gsap.ticker.remove(follow);
-      nod.kill();
-      [watcher, rider].forEach((image) => image.remove());
-      stages.forEach((stage) => stage.classList.remove('has-drug-mouse'));
+      seen.disconnect();
+      fun.kill();
+      mouse.remove();
+      splash.remove();
+      stage.classList.remove('has-drug-mouse');
     };
   }
 
@@ -489,7 +584,7 @@
     reels.forEach((reel) => live.push(makeReel(reel, api)));
     // the scenes draw their toys a moment after the page is built: dress them then
     let undo = [];
-    const later = window.setTimeout(() => { undo = [ride(), dress()]; }, 1800);
+    const later = window.setTimeout(() => { undo = [ride(), play()]; }, 1800);
     document.addEventListener('click', onLink, true);
     window.__reels = live;
     return () => {

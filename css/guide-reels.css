@@ -82,7 +82,14 @@
 /* the mouse laid over the two pictures by the script (it watches the jars, it rides the cart) */
 .has-drug-mouse { position: relative; }
 .reel-drug-mouse { position: absolute; left: 0; top: 0; height: auto; pointer-events: none; z-index: 2; }
-.hijack__half:nth-of-type(1) .reel-drug-mouse { top: auto; }
+/* the ring it lands in when it dives into the drug */
+.reel-drug-splash { position: absolute; width: 16%; aspect-ratio: 2.4; border: 2px solid var(--paper); border-radius: 50%; opacity: 0; pointer-events: none; z-index: 2; }
+/* during a leap of the cart: the cart has left its ramp, the molecule that blocked it is gone */
+.is-flying image[href*="brake-rider"] { visibility: hidden !important; }
+.is-flying .sig-block { opacity: 0 !important; transition: opacity 0.3s; }
+/* the ring of the cycle as a railroad */
+.reel-rails__sleepers { fill: none; stroke: #6c5a4c; stroke-width: 4.2; stroke-linecap: round; opacity: 0.85; }
+.reel-rails__rail { fill: none; stroke: #3a1e6e; stroke-width: 2.4; }
 
 /* schizophrenia: this reel lives inside the part, whose own grid gives way to it */
 .guide.has-reels .guide__third { display: block; min-width: 0; }
