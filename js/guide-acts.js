@@ -56,7 +56,8 @@
       stepDelay: 0.6,           // seconds between two links of the chain, and between two steps
       cycleEvery: 7,            // seconds between two states while nobody has chosen one
       blocked: 0.3,             // share of the dopamine signal still received behind a D2 blocker
-      swell: 1.045,             // how much a cell swells when it throbs
+      swell: 1.2,               // a firing cell: how much its halo of light grows
+      halo: 0.8,                // ... and how bright the halo gets (0 to 1)
       beat: 0.7,                // seconds of one swell at the usual pace
       startRatio: 0.25,         // share of the picture that must be visible to start the entrance
     },
@@ -502,7 +503,14 @@
       }
     }
     cells.forEach((cell, index) => {
-      cell.beat = gsap.to(cell.el, { scale: R.swell, duration: R.beat, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true, delay: index * 0.13 });
+      // a soft halo on the body of the cell (the picture itself stays still: its dendrites lie on their shadows)
+      const [left, top] = cell.el.style.transformOrigin.split(' ');
+      cell.halo = document.createElement('span');
+      cell.halo.className = 'rig__halo';
+      Object.assign(cell.halo.style, { left, top });
+      cell.el.after(cell.halo);
+      gsap.set(cell.halo, { xPercent: -50, yPercent: -50 });
+      cell.beat = gsap.fromTo(cell.halo, { opacity: 0, scale: 0.7 }, { opacity: R.halo, scale: R.swell, duration: R.beat, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true, delay: index * 0.13 });
       loops.push(cell.beat);
     });
     const rings = $$('.rig__slip', stage);

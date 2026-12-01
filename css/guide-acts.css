@@ -178,6 +178,11 @@
 
 /* the beads: small glossy marbles in the ink of their messenger (made by the script) */
 .rig__beads { position: absolute; inset: 0; pointer-events: none; }
+/* the light of a firing cell: a soft round halo on its body (placed and pulsed by the script) */
+.rig__halo {
+  position: absolute; width: 7.5%; aspect-ratio: 1; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0, rgba(255, 255, 255, 0.4) 36%, rgba(255, 255, 255, 0) 68%);
+}
 .rig__bead {
   position: absolute; width: clamp(6px, 1.25cqw, 15px); aspect-ratio: 1; border-radius: 50%;
   transform: translate(-50%, -50%);
@@ -195,6 +200,9 @@
 .rig__name--top { transform: translate(-50%, -100%); }
 .rig__name--foot { transform: translate(-50%, 0); }
 .rig__name--left { transform: translate(-100%, -50%); }
+.rig__name--right { transform: translate(0, -50%); }
+/* the tags of the circuit lie on a cream slab: a thin dark edge keeps them apart from it */
+.rig--circuit .rig__name:not(.rig__word) { box-shadow: 0 0 0 1px rgba(21, 16, 46, 0.3), 0 0.1em 0.5em rgba(21, 16, 46, 0.28); }
 .rig__name.is-dim { opacity: 0.28 !important; }      /* wins over the opacity GSAP leaves inline after the entrance */
 
 /* where a hypothesis slips: a dashed ring that turns, and a few words */
