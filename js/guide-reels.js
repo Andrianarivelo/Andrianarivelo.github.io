@@ -63,6 +63,11 @@
     stepHold: 0.8,            // a panel with steps gives each step this much
     slide: 1,                 // length of a slide
     zoom: 0.9,                // length of a zoom
+    back: 1.15,               // length of a "return": a picture of one screen shrinks back to its place in the next (the brain into the head)
+    head: { x: 0.745, y: 0.43, w: 0.20 },   // where the brain is in the picture of the standing mouse: middle (shares of its width and height) and width
+    backFade: 0.2,            // share of a return during which the rest of the screen fades away
+    backShow: [0.62, 0.92],   // the next screen appears between these shares of a return (earlier it would be hugely enlarged)
+    backLand: 0.8,            // from this share on the picture has landed and melts into its place
     reveal: 0.28,             // before a dive: what is inside appears during this long (the brain in the head)
     revealHold: 0.14,         // and is left to be seen this long before the dive starts
     zoomBig: 3.2,             // how large a panel grows when we dive into it
@@ -259,6 +264,50 @@
       return `${((box.left + box.width / 2 - frame.left) / frame.width * 100).toFixed(1)}% ${((box.top + box.height / 2 - frame.top) / frame.height * 100).toFixed(1)}%`;
     }
 
+    const carried = $('.reel__brain', reel);         // the picture that travels during a "return"
+
+    /** The box of an element inside its panel, whatever scale the panel has at this moment. */
+    function boxIn(element, panel) {
+      const box = element.getBoundingClientRect();
+      const frame = panel.getBoundingClientRect();
+      const scale = frame.width / panel.offsetWidth || 1;
+      return { x: (box.left - frame.left) / scale, y: (box.top - frame.top) / scale, w: box.width / scale, h: box.height / scale };
+    }
+
+    /** One step of a "return" (see the timeline): p from 0 (this screen) to 1 (the next one). */
+    function comeBack(stop, next, source, p) {
+      const settle = (panel, alpha) => gsap.set(panel, { scale: 1, autoAlpha: alpha });
+      const mouse = $$('image', next.scope).find((image) => hrefOf(image).includes('stage-mouse-neutral')) || (anchorOf(next.scope) || {}).element;
+      if (p <= 0 || p >= 1 || !source || !mouse) {         // before, after, or nothing to carry: plain screens
+        settle(stop.panel, p >= 1 ? 0 : 1);
+        settle(next.panel, p >= 1 ? 1 : 0);
+        gsap.set(carried, { autoAlpha: 0 });
+        if (source) source.style.visibility = '';
+        return;
+      }
+      // where the picture is now (this panel may have been moved up on a phone), and where it must land
+      const from = boxIn(source, stop.panel);
+      from.y += Number(gsap.getProperty(stop.panel, 'y')) || 0;
+      const body = boxIn(mouse, next.panel);
+      const land = { x: body.x + body.w * CONFIG.head.x, y: body.y + body.h * CONFIG.head.y };
+      const small = Math.min(0.9, body.w * CONFIG.head.w / from.w);            // the picture ends this many times smaller
+      const centre = { x: from.x + from.w / 2, y: from.y + from.h / 2 };
+      // the fixed point of the pull-back: the point from which `centre`, brought `small` times closer, falls on `land`
+      const pole = { x: (land.x - small * centre.x) / (1 - small), y: (land.y - small * centre.y) / (1 - small) };
+      const ease = p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p);
+      const scale = 1 + (small - 1) * ease;                                    // of the picture; the next screen has scale / small
+      const between = (a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
+      source.style.visibility = 'hidden';                                      // the travelling copy has taken its place
+      gsap.set(stop.panel, { scale: 1, autoAlpha: 1 - between(0, CONFIG.backFade) });
+      // force3D off: the browser draws the enlarged screen afresh instead of stretching a cached picture of it
+      gsap.set(next.panel, { scale: scale / small, transformOrigin: `${pole.x.toFixed(1)}px ${pole.y.toFixed(1)}px`, autoAlpha: between(CONFIG.backShow[0], CONFIG.backShow[1]), force3D: false });
+      const width = from.w * scale;
+      gsap.set(carried, {
+        x: pole.x + (centre.x - pole.x) * scale - width / 2, y: pole.y + (centre.y - pole.y) * scale - width * from.h / from.w / 2,
+        width, height: width * from.h / from.w, scaleX: -1, autoAlpha: 1 - between(CONFIG.backLand, 1),
+      });
+    }
+
     const labels = [];
     let shown = 0;                 // the screen the reader is on
     const steps = [];
@@ -280,6 +329,21 @@
       }
       const next = stops[index + 1];
       if (!next) return;
+      if (stop.leave === 'return' && next.panel !== stop.panel && carried) {
+        // One pull-back of the camera: the picture of this screen (the brain) shrinks to the place it has in
+        // the next screen (the head of the mouse) while that screen appears around it, enlarged by the very
+        // same factor about the very same point. The picture therefore stays ON its place all the way.
+        const at = timeline.duration();
+        const state = { p: 0 };
+        const source = $(stop.panel.dataset.returnFrom, stop.panel);
+        timeline.set(next.panel, { x: () => -size.w, autoAlpha: 0 }, at);
+        timeline.fromTo(state, { p: 0 }, {
+          p: 1, duration: CONFIG.back, ease: 'none',
+          onUpdate() { comeBack(stop, next, source, state.p); },
+        }, at);
+        timeline.set(track, { x: shift(index + 1) }).set(next.panel, { x: 0 });
+        return;
+      }
       const zooming = (stop.leave === 'zoom-in' || stop.leave === 'zoom-out') && next.panel !== stop.panel;
       if (zooming) {
         // The next panel is laid over this one for the time of the zoom, so that the two are seen
@@ -441,7 +505,7 @@
         pin.removeEventListener('touchend', onTouchEnd);
         trigger.kill(true);
         timeline.kill();
-        gsap.set([track, traveller, guide, ...panels].filter(Boolean), { clearProps: 'all' });
+        gsap.set([track, traveller, guide, carried, ...panels].filter(Boolean), { clearProps: 'all' });
         stops.forEach((stop) => stop.scope.classList.remove('is-flying'));
         panels.forEach((panel) => {
           panel.classList.remove('is-tall');
@@ -449,6 +513,7 @@
           const box = $('.reel__fit', panel);
           ['--fit-w', '--fit-s', '--room-h'].forEach((name) => box.style.removeProperty(name));
           $$('[data-reveal-on-zoom]', panel).forEach((el) => gsap.set(el, { clearProps: 'all' }));
+          if (panel.dataset.returnFrom) $$(panel.dataset.returnFrom, panel).forEach((el) => { el.style.visibility = ''; });
         });
         reel.style.removeProperty('--reel-w');
       },

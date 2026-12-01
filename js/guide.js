@@ -34,12 +34,13 @@
   const CONFIG = {
     map: {
       box: [100, 64],                 // the picture fills this box; positions below are in its units
-      // where the regions fall in the picture (from blender/renders/mouse_brain/regions.json)
-      source: { key: 'vta', at: [60.74, 35.99], label: 'midbrain', colour: '#ffc531' },
+      // where the regions fall in the picture (from blender/renders/mouse_brain/regions.json), MIRRORED: the
+      // picture is shown with the front of the brain on the right, like the mouse (css/guide-reels.css)
+      source: { key: 'vta', at: [39.26, 35.99], label: 'midbrain', colour: '#ffc531' },
       targets: [
-        { key: 'nac', at: [34.37, 35.99], bend: [47, 43.5], label: 'NAc', colour: '#ff5436' },
-        { key: 'mpfc', at: [27.28, 22.55], bend: [41, 33.5], label: 'mPFC', colour: '#12a58c' },
-        { key: 'striatum', at: [41.47, 28.11], bend: [52.5, 29], label: 'striatum', colour: '#4a5cf0' },
+        { key: 'nac', at: [65.63, 35.99], bend: [53, 43.5], label: 'NAc', colour: '#ff5436' },
+        { key: 'mpfc', at: [72.72, 22.55], bend: [59, 33.5], label: 'mPFC', colour: '#12a58c' },
+        { key: 'striatum', at: [58.53, 28.11], bend: [47.5, 29], label: 'striatum', colour: '#4a5cf0' },
       ],
       marker: 2.5,                    // radius of a region marker, box units
       fibre: 0.85,                    // width of a fibre, box units

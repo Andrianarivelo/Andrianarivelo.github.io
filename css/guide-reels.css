@@ -12,7 +12,10 @@
 /* "display: contents" removes the boxes of the wrappers: the parts they hold are laid out by
    the grid of the chapter exactly as before. */
 .reel, .reel__pin, .reel__track, .reel__panel, .reel__fit { display: contents; }
-.reel__mouse, .reel__guide, .reel__dots, .meet__how { display: none; }
+.reel__mouse, .reel__guide, .reel__dots, .reel__brain, .meet__how { display: none; }
+/* the brain of "where dopamine goes" looks to the right, like the mouse everywhere in the guide: its picture
+   is shown mirrored, and the places drawn over it are mirrored in js/guide.js (tools/patches/p83) */
+.guide__map .guide__brain { transform: scaleX(-1); }
 
 /* ---------- 2. the opening panel -------------------------------------------------------- */
 .meet { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 5rem); align-items: center; }
@@ -64,6 +67,8 @@
 
 /* the mouse in mid-air between two plinths; meanwhile the mice drawn on the plinths are hidden */
 .guide.has-reels .reel__mouse { display: block; position: absolute; left: 0; top: 0; height: auto; visibility: hidden; pointer-events: none; z-index: 3; }
+/* the brain that goes back into the head of the mouse between two screens (moved by the script) */
+.guide.has-reels .reel__brain { display: block; position: absolute; left: 0; top: 0; object-fit: contain; visibility: hidden; pointer-events: none; z-index: 3; }
 /* a scene may draw its mouse again when it wakes up, and it shows one picture per pose: the
    pictures themselves are hidden, whatever group they sit in */
 .is-flying .reel-plinth-mouse, .is-flying .reel-plinth-mouse * { visibility: hidden !important; }
