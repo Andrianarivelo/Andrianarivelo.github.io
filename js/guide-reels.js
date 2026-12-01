@@ -63,6 +63,8 @@
     stepHold: 0.8,            // a panel with steps gives each step this much
     slide: 1,                 // length of a slide
     zoom: 0.9,                // length of a zoom
+    reveal: 0.28,             // before a dive: what is inside appears during this long (the brain in the head)
+    revealHold: 0.14,         // and is left to be seen this long before the dive starts
     zoomBig: 3.2,             // how large a panel grows when we dive into it
     zoomSmall: 0.32,          // how small the next panel starts
     minWidth: 0.6,            // a part may be narrowed to this share of the window before it is scaled
@@ -286,8 +288,8 @@
         const diving = stop.leave === 'zoom-in';
         const at = timeline.duration();
         const reveal = $('[data-reveal-on-zoom]', stop.panel);  // something that appears as we dive (the brain in the head)
-        if (reveal) timeline.fromTo(reveal, { autoAlpha: 0 }, { autoAlpha: 1, duration: CONFIG.zoom * 0.3, ease: 'power1.out' }, at);
-        const from = at + (reveal ? CONFIG.zoom * 0.2 : 0);
+        if (reveal) timeline.fromTo(reveal, { autoAlpha: 0 }, { autoAlpha: 1, duration: CONFIG.reveal, ease: 'power1.inOut' }, at);
+        const from = at + (reveal ? CONFIG.reveal + CONFIG.revealHold : 0);
         timeline
           .set(next.panel, { x: () => -size.w, autoAlpha: 0 }, from)
           .to(stop.panel, { scale: diving ? CONFIG.zoomBig : CONFIG.zoomSmall, autoAlpha: 0, transformOrigin: () => focusOf(stop.panel), duration: CONFIG.zoom, ease: 'power2.in' }, from)

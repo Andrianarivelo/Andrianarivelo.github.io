@@ -18,10 +18,11 @@
 .meet { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 5rem); align-items: center; }
 .meet__figure { position: relative; margin: -9% -14% -9% -18%; }      /* the picture has wide empty margins: the mouse fills its column */
 .meet__mouse { display: block; width: 100%; height: auto; }
-/* the brain shows through the head when we dive in (the mouse looks to the right: the picture of
-   the brain, whose front is on the left, is mirrored) */
-.meet__brain { position: absolute; left: 60%; top: 35%; width: 21%; height: auto; transform: scaleX(-1) rotate(-6deg); opacity: 0; visibility: hidden; }
-.meet__focus { position: absolute; left: 72%; top: 45%; width: 1px; height: 1px; }      /* where the dive aims: the head */
+/* the brain is seen INSIDE the head when we dive in: a Blender picture of the same mouse, by the same
+   camera, with a clear window over the skull. It is laid exactly over the mouse (its place and the aim
+   of the dive are written on the elements by tools/patches/p80_reels.py) and fades in. */
+.meet__brain { position: absolute; height: auto; opacity: 0; visibility: hidden; }
+.meet__focus { position: absolute; width: 1px; height: 1px; }
 .meet__words { display: grid; gap: 1.05rem; align-content: center; }
 .meet__kicker { opacity: 0.6; }
 .meet__text { max-width: 30em; font-size: clamp(1.05rem, 1.35vw, 1.4rem); line-height: 1.4; text-wrap: pretty; }
