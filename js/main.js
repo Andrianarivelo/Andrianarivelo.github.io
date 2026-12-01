@@ -166,7 +166,7 @@
   // 4. MOTION WIDGETS
   // --------------------------------------------------------------------------
   const { ScrollTrigger, SplitText, DrawSVGPlugin } = window;
-  gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin);
+  gsap.registerPlugin(...[ScrollTrigger, SplitText, DrawSVGPlugin].filter(Boolean));
   root.classList.add('motion');
   if (factors) factors.animate = true;
 
@@ -426,19 +426,34 @@
   // --------------------------------------------------------------------------
   // 5. SCROLL SCENES (rebuilt as a whole when the layout changes)
   // --------------------------------------------------------------------------
-  /** Background/label change when a chapter crosses the middle of the screen. */
-  function themeTrigger(section) {
-    // pinned scenes pin an inner element, so the chapter keeps its whole scroll height
-    ScrollTrigger.create({
-      trigger: section, start: 'top 55%', end: 'bottom 55%',
-      onToggle: (self) => { if (self.isActive) setTheme(section); },
-    });
+  // Measure the visible chapter independently of pinned scenes and their refresh order.
+  const chapters = $$('.chapter');
+  let activeChapter = null;
+  let themeFrame = 0;
+  function syncChapterTheme() {
+    themeFrame = 0;
+    const midpoint = innerHeight * 0.55;
+    const section = chapters.find((chapter) => chapter.getBoundingClientRect().bottom > midpoint)
+      ?? chapters[chapters.length - 1];
+    if (section && section !== activeChapter) {
+      activeChapter = section;
+      setTheme(section);
+    }
   }
+  function queueChapterTheme() {
+    if (!themeFrame) themeFrame = requestAnimationFrame(syncChapterTheme);
+  }
+  window.addEventListener('scroll', queueChapterTheme, { passive: true });
+  window.addEventListener('resize', queueChapterTheme);
+  window.addEventListener('pageshow', queueChapterTheme);
+  ScrollTrigger.addEventListener('refresh', queueChapterTheme);
+  root.classList.add('chapter-themes');
+  queueChapterTheme();
 
   /** Headline: words rise one after the other. Other blocks: fade up. */
   function reveals(scope) {
     $$('[data-reveal]', scope).forEach((element) => {
-      if (element.classList.contains('display')) {
+      if (element.classList.contains('display') && SplitText?.create) {
         SplitText.create(element, {
           type: 'words', aria: 'auto',
           onSplit: (self) => gsap.from(self.words, {
@@ -724,10 +739,9 @@
       faculty: () => (window.VisitScenes ? window.VisitScenes.faculty(isDesktop, visitApi) : undefined),
       contact: () => sceneContact(),
     };
-    $$('.chapter').forEach((section) => {
+    chapters.forEach((section) => {
       const cleanup = scenes[section.id] && scenes[section.id]();
       if (typeof cleanup === 'function') cleanups.push(cleanup);
-      themeTrigger(section);
     });
     ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom top', onToggle: (self) => { heroVisible = self.isActive; } });
     // the top bar slides away while reading downwards and returns when scrolling up
@@ -748,7 +762,7 @@
   // --------------------------------------------------------------------------
   function intro() {
     const loader = $('.loader');
-    const words = SplitText.create('.hero__word', { type: 'chars', aria: 'none' });
+    const letters = SplitText?.create('.hero__word', { type: 'chars', aria: 'none' }).chars ?? $$('.hero__word');
     gsap.set('.hero__title', { autoAlpha: 1 });
     const timeline = gsap.timeline({ defaults: { ease: 'power4.out' }, onComplete: () => ScrollTrigger.refresh() });
     if (loader) {
@@ -759,7 +773,7 @@
         .add(() => loader.remove());
     }
     timeline
-      .from(words.chars, { yPercent: 75, autoAlpha: 0, rotation: 9, duration: 1, stagger: 0.035 }, 0.55)
+      .from(letters, { yPercent: 75, autoAlpha: 0, rotation: 9, duration: 1, stagger: 0.035 }, 0.55)
       .from('.hero__eyebrow', { y: 20, autoAlpha: 0, duration: 0.7 }, 0.7)
       .from('.hero__brain', { scale: 0, rotation: -50, duration: 1.3, ease: 'back.out(1.5)' }, 0.75)
       .from('.hero__land', { yPercent: 45, autoAlpha: 0, duration: 1.3 }, 0.85)
