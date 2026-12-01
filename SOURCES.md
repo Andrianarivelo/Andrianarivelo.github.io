@@ -54,6 +54,21 @@ Factor cards, in tree order:
 - The accumbens and dorsal caudate comparison comes from microdialysis in freely moving rats. The three-stage addiction cycle is a synthesis of evidence across brain systems. [Di Chiara and Imperato, 1988](https://doi.org/10.1073/pnas.85.14.5274), [Koob and Volkow, 2016](https://doi.org/10.1016/S2215-0366(16)00104-8).
 - For schizophrenia, 29 lifetime prevalence estimates for persons supplied the median of 4.0 per 1,000. The review included 188 studies across all prevalence measures and populations. For schizophrenia-spectrum disorders and primary psychotic states, 36 studies contributed to the onset analysis (peak 20.5 years, median 25). The full onset review included 192 studies across diagnoses. [Saha et al., 2005](https://doi.org/10.1371/journal.pmed.0020141), [Solmi et al., 2022](https://doi.org/10.1038/s41380-021-01161-7).
 
+<!-- acts-sources:start -->
+### Schizophrenia: treatments, messengers, proposed pathways
+
+The three drawings that close the schizophrenia part are original (SVG written for this site by `tools/build_acts.py`, animated by `js/guide-acts.js`). They summarise figures 2 to 4 of Lim DXE et al. (2026). *Neural Regen Res* 21(3):1089-1103. https://doi.org/10.4103/NRR.NRR-D-24-01375. Nothing was traced from that article. Each figure quoted on the page was read in the abstract of its own reference:
+
+- The wave field is a schematic of three courses under treatment (responds, resistant from the start, resistant later), not measured data, and the page says so. The review draws negative and cognitive symptoms as flat lines; the page draws them as "barely moving" because the trials below report small effects, not none.
+- 23 % against 14 % with a good response, 51 % against 30 % with at least a minimal response, 167 trials, 28,102 participants: Leucht S et al. (2017). *Am J Psychiatry* 174:927-942. https://doi.org/10.1176/appi.ajp.2017.16121358
+- Twenty years after a first episode, 373 people: continuous severe positive symptoms 9.1 %, continuous negative symptoms 49.0 %: Starzer M et al. (2023). *World Psychiatry* 22:424-432. https://doi.org/10.1002/wps.21121
+- 168 placebo-controlled trials on negative symptoms, no clinically meaningful improvement: Fusar-Poli P et al. (2015). *Schizophr Bull* 41:892-899. https://doi.org/10.1093/schbul/sbu170
+- Small cognitive gains after two months, 817 people, five antipsychotics, no placebo group: Keefe RSE et al. (2007). *Arch Gen Psychiatry* 64:633-647. https://doi.org/10.1001/archpsyc.64.6.633
+- Treatment resistance in first-episode groups, 22.8 % across 12 studies: Siskind D et al. (2022). *Br J Psychiatry* 220:115-120. https://doi.org/10.1192/bjp.2021.61
+- 23 % resistant over ten years in 323 people, 84 % of them from the onset: Demjaha A et al. (2017). *Psychol Med* 47:1981-1989. https://doi.org/10.1017/S0033291717000435
+- 70 % of the resistant group resistant from the onset, 246 people over five years: Lally J et al. (2016). *Psychol Med* 46:3231-3240. https://doi.org/10.1017/S0033291716002014
+<!-- acts-sources:end -->
+
 ## Molecule gallery
 
 - Structures: 3D conformer records from PubChem (National Library of Medicine, https://pubchem.ncbi.nlm.nih.gov), downloaded once and stored in `js/molecules-data.js`; the page requests nothing from PubChem. Each record was checked against its molecular formula by counting atoms: dopamine CID 681 (C8H11NO2), serotonin CID 5202 (C10H12N2O), ethanol CID 702 (C2H6O), cocaine CID 446220 (C17H21NO4), MDMA CID 1615 (C11H15NO2), mephedrone CID 45266826 (C11H15NO). Mephedrone stands for the cathinone family.
