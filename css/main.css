@@ -109,7 +109,7 @@ em { font-style: italic; }
 #tools { --sec-bg: var(--blush); --sec-fg: var(--ink); }
 #about { --sec-bg: var(--lilac); --sec-fg: var(--ink); }
 #contact { --sec-bg: var(--coral); --sec-fg: var(--ink); }
-html.chapter-themes .chapter { background: transparent; color: inherit; }
+html.motion .chapter { background: transparent; color: inherit; }
 
 .kicker { opacity: 0.75; margin-bottom: 1.2rem; }
 .display {
