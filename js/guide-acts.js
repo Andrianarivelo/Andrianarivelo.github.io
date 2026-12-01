@@ -12,11 +12,12 @@
  *                                    Three buttons choose the course. It is a schematic, not data.
  *     the tally                      three grids of one hundred dots that light up, with the
  *                                    figure counting up beside each.
- *     act two   "A cast of five"     five chemical messengers as coloured beads travelling
- *                                    between five places of the brain; a button shows one alone.
- *     act three "Four places"        one small circuit; each hypothesis changes the pace of
- *                                    some lines, one link after the other, and a dial shows the
- *                                    dopamine signal received; a button adds a D2 blocker.
+ *     act two   "A cast of five"     the glazed brain of the site, five places, and the fibres of
+ *                                    five chemical messengers; glossy beads travel along them and
+ *                                    a button lights one messenger alone.
+ *     act three "Four places"        a circuit of glazed toy neurons; each hypothesis changes the
+ *                                    pace of some axons, one link after the other; cells throb, a
+ *                                    needle swings on a dial, a button drops a D2 blocker in.
  *
  *   The script starts by itself on the window "load" event and needs nothing from js/main.js.
  *   It reads the class "motion" that main.js puts on <html> when animation is allowed:
@@ -46,16 +47,18 @@
       cycleEvery: 9,            // seconds between two courses while nobody has chosen one
       startRatio: 0.3,          // share of the picture that must be visible to start the story
     },
-    flow: {                     // acts two and three
-      speed: 34,                // how far a bead travels per second at the usual pace (drawing units)
-      gap: 24,                  // distance between two beads at the usual pace
-      gapMin: 11,               // closest beads (very active line)
-      gapMax: 64,               // farthest beads (almost silent line)
-      faint: 0.14,              // opacity of a silent line
-      change: 0.9,              // seconds for a line to reach its new pace
+    rig: {                      // acts two and three
+      speed: 0.06,              // how far a bead travels per second at the usual pace (picture widths)
+      spacing: 0.052,           // distance between two beads (picture widths)
+      maxBeads: 6,              // beads on the longest link
+      faint: 0.32,              // opacity of the picture of a silent link
+      change: 0.9,              // seconds for a link to reach its new pace
       stepDelay: 0.6,           // seconds between two links of the chain, and between two steps
       cycleEvery: 7,            // seconds between two states while nobody has chosen one
       blocked: 0.3,             // share of the dopamine signal still received behind a D2 blocker
+      swell: 1.045,             // how much a cell swells when it throbs
+      beat: 0.7,                // seconds of one swell at the usual pace
+      startRatio: 0.25,         // share of the picture that must be visible to start the entrance
     },
     tally: {
       stagger: 0.022,           // seconds between two dots that light up
@@ -311,73 +314,92 @@
   }
 
   // ====================================================================================
-  // 5. FLOW DRAWINGS (acts two and three)
+  // 5. RIGS (acts two and three): Blender layers that GSAP sets in motion
   // ====================================================================================
 
   /**
-   * Bring one flow drawing to life: beads travel along its lines, buttons choose a state.
+   * Bring one rig to life. A rig is a stack of Blender pictures taken by the same camera
+   * (written by tools/acts_flow.py) plus a few things laid on top:
    *
-   * What the HTML gives (written by tools/acts_flow.py):
-   *   stage[data-states]      JSON {state: {line: level}}; a line that is not named has the level
-   *                           of "*" if present, otherwise 1. Level 1 = usual pace, 0 = silent.
-   *   stage[data-rest]        the state shown first
-   *   [data-link][data-order] a line (group with .flow__beads); order = its place along the chain
-   *   [data-for="a b"]        an element that stays lit only in the states a and b
-   *   [data-fault="a"]        a mark shown only in the state a
-   *   [data-gauge="line"]     a dial whose needle follows one line
+   *   stage[data-states]   JSON {state: {link: level}}; a link that is not named has the level
+   *                        of "*" if present, otherwise 1. Level 1 = usual pace, 0 = silent.
+   *   stage[data-rest]     the state shown first
+   *   [data-rig-data]      JSON {links: {key: {line: [[left %, top %], ...], tint, order}}, gauge}
+   *   [data-lines="a b"]   the picture of one or several links (fibres, an axon): it fades with them
+   *   [data-cell][data-fires]  the picture of a cell; it throbs at the pace of the link it fires
+   *   [data-needle], [data-shield]   the needle of the dial and the D2 blocker
+   *   [data-for="a b"]     a label that stays lit only in the states a and b
+   *   [data-fault="a"]     a mark shown only in the state a
    *   [data-flow-pick], [data-flow-card], [data-blocker]   buttons and cards of the act
    *
-   * @param {HTMLElement} stage   the element [data-flow]
+   * What GSAP does: glossy beads travel along every link (one endless keyframe tween per bead,
+   * whose timeScale follows the level of the link), cells throb, the needle swings, the shield
+   * drops in, and a state change runs down the chain link after link.
+   *
+   * @param {HTMLElement} stage   the element [data-rig]
    * @param {HTMLElement} act     the act around it
-   * @param {boolean} moving      false = still drawing, buttons switch at once
+   * @param {boolean} moving      false = still picture, buttons switch at once
    * @returns {object} small API used by the tests
    */
-  function initFlow(stage, act, moving) {
-    const F = CONFIG.flow;
+  function initRig(stage, act, moving) {
+    const R = CONFIG.rig;
     const gsap = window.gsap;
     const states = JSON.parse(stage.dataset.states);
+    const data = JSON.parse($('[data-rig-data]', stage).textContent);
     const rest = stage.dataset.rest;
     const order = Object.keys(states);
-    const links = $$('[data-link]', stage).map((group) => ({
-      id: group.dataset.link,
-      group,
-      beads: $('.flow__beads', group),
-      order: Number(group.dataset.order || 0),
-      level: 1,                 // what is drawn now (tweened)
-      offset: 0,                // how far the beads have travelled
-    }));
+    const ratio = stage.clientWidth / Math.max(1, stage.clientHeight);
+    const links = Object.keys(data.links).map((id) => ({ id, level: 1, beads: [], tweens: [], ...data.links[id] }));
+    const byId = Object.fromEntries(links.map((link) => [link.id, link]));
+    const layers = $$('[data-lines]', stage).map((el) => ({ el, ids: el.dataset.lines.split(' ') }));
+    const cells = $$('[data-cell]', stage).map((el) => ({ el, fires: byId[el.dataset.fires] }));
     const lit = $$('[data-for]', stage).map((el) => ({ el, states: el.dataset.for.split(' ') }));
     const faults = $$('[data-fault]', stage);
-    const gauge = $('[data-gauge]', stage);
-    const needle = gauge ? $('[data-needle]', gauge) : null;
-    const gaugeLink = gauge ? links.find((link) => link.id === gauge.dataset.gauge) : null;
+    const needle = $('[data-needle]', stage);
+    const shield = $('[data-shield]', stage);
+    const gauge = data.gauge ? { link: byId[data.gauge.link], full: data.gauge.full } : null;
     const picks = $$('[data-flow-pick]', act);
     const cards = $$('[data-flow-card]', act);
     const blocker = $('[data-blocker]', act);
-    const api = { state: rest, blocked: false, touched: false, links, frames: 0 };
+    const api = { state: rest, blocked: false, touched: false, links, frames: 0, needle: 0 };
 
-    /** Level of one line in one state. */
+    /** Level of one link in one state. */
     const levelOf = (state, id) => {
       const table = states[state] || {};
       if (id in table) return table[id];
       return '*' in table ? table['*'] : 1;
     };
 
-    /** Draw the lines from their levels: faint and slow when low, bright and quick when high. */
+    /** Angle of the needle for a level of the gauge link (degrees from straight up). */
+    const needleAngle = (level) => -80 + 160 * Math.max(0, Math.min(1, (level * (api.blocked ? R.blocked : 1)) / gauge.full));
+
+    /** From the levels to the picture: called while a level is tweened. */
     function paint() {
-      for (const link of links) {
-        link.group.style.opacity = (F.faint + (1 - F.faint) * Math.min(1, link.level)).toFixed(3);
-        const gap = Math.max(F.gapMin, Math.min(F.gapMax, F.gap / Math.max(link.level, 0.3)));
-        link.beads.style.strokeDasharray = `0.1 ${gap.toFixed(1)}`;
-        link.beads.style.strokeDashoffset = (-link.offset).toFixed(1);
+      for (const layer of layers) {
+        const level = Math.max(...layer.ids.map((id) => byId[id].level));
+        layer.el.style.opacity = (R.faint + (1 - R.faint) * Math.min(1, level)).toFixed(3);
       }
-      if (needle && gaugeLink) {
-        const received = gaugeLink.level * (api.blocked ? F.blocked : 1);
-        const turn = -80 + 160 * Math.max(0, Math.min(1, received / Number(gauge.dataset.full)));
-        needle.style.transform = `rotate(${turn.toFixed(1)}deg)`;
-        api.needle = turn;
+      for (const link of links) {
+        const pace = Math.max(0.02, link.level);
+        link.tweens.forEach((tween) => tween.timeScale(pace));
+        const alpha = Math.min(1, link.level * 1.25).toFixed(3);
+        link.beads.forEach((bead) => { bead.style.opacity = alpha; });
+      }
+      for (const cell of cells) {
+        if (cell.beat) cell.beat.timeScale(Math.max(0.15, cell.fires ? cell.fires.level : 1));
       }
       api.frames += 1;
+    }
+
+    /** Swing the needle to where the dopamine link (and the blocker) put it. */
+    function swing(level, delay) {
+      if (!needle || !gauge) return;
+      api.needle = needleAngle(level);
+      if (moving) {
+        gsap.killTweensOf(needle, 'rotation');          // the last order wins, even over one still waiting
+        gsap.to(needle, { rotation: api.needle, duration: 0.8, delay: delay || 0, ease: 'back.out(1.7)' });
+      }
+      else needle.style.transform = `rotate(${api.needle.toFixed(1)}deg)`;
     }
 
     /** Light the numbered steps of the visible card one after the other. */
@@ -386,12 +408,12 @@
       if (!card) return;
       $$('.act__steps li', card).forEach((item, index) => {
         if (moving) {
-          gsap.delayedCall(index * F.stepDelay, () => { if (card.classList.contains('is-on')) item.classList.add('is-lit'); });
+          gsap.delayedCall(index * R.stepDelay, () => { if (card.classList.contains('is-on')) item.classList.add('is-lit'); });
         } else item.classList.add('is-lit');
       });
     }
 
-    /** Show one state: buttons, card, lit elements, marks, then the lines along the chain. */
+    /** Show one state: buttons, card, labels, marks, then the links one after the other along the chain. */
     function setState(state) {
       if (!(state in states)) return;
       api.state = state;
@@ -413,9 +435,10 @@
       for (const link of links) {
         const target = levelOf(state, link.id);
         if (moving) {
-          gsap.to(link, { level: target, duration: F.change, delay: link.order * F.stepDelay, ease: 'power2.inOut', overwrite: 'auto' });
+          gsap.to(link, { level: target, duration: R.change, delay: link.order * R.stepDelay, ease: 'power2.inOut', overwrite: 'auto', onUpdate: paint });
         } else link.level = target;
       }
+      if (gauge) swing(levelOf(state, gauge.link.id), moving ? gauge.link.order * R.stepDelay : 0);
       if (!moving) paint();
     }
     api.setState = setState;
@@ -429,7 +452,11 @@
         blocker.textContent = on ? 'remove the D2 blocker' : 'add a D2 blocker';
         blocker.closest('.act__blocker').classList.toggle('is-on', on);
       }
-      if (!moving) paint();
+      if (shield && moving) {
+        if (on) gsap.fromTo(shield, { autoAlpha: 0, yPercent: -16, scale: 0.6 }, { autoAlpha: 1, yPercent: 0, scale: 1, duration: 0.65, ease: 'back.out(2)', overwrite: true });
+        else gsap.to(shield, { autoAlpha: 0, scale: 0.6, duration: 0.3, ease: 'power2.in', overwrite: true });
+      }
+      if (gauge) swing(levelOf(api.state, gauge.link.id), on ? 0.35 : 0);
     }
     api.setBlocker = setBlocker;
 
@@ -445,34 +472,76 @@
     for (const link of links) link.level = levelOf(rest, link.id);
     stage.dataset.state = rest;
     walkSteps($('.act__card.is-on', act));
+    if (gauge) { api.needle = needleAngle(levelOf(rest, gauge.link.id)); needle.style.transform = `rotate(${api.needle.toFixed(1)}deg)`; }
     paint();
     if (!moving) return api;
 
-    // ---- moving: beads travel while the drawing is visible; a tour runs until the reader chooses ----
-    let visible = false;
-    let frame = 0;
-    let lastTime = 0;
-    let sinceChange = 0;
-    function tick(now) {
-      frame = 0;
-      if (!visible) return;
-      const dt = Math.min(0.05, (now - lastTime) / 1000 || 0);
-      lastTime = now;
-      for (const link of links) link.offset += dt * F.speed * link.level;
-      if (!api.touched) {
-        sinceChange += dt;
-        if (sinceChange >= F.cycleEvery) {
-          sinceChange = 0;
-          setState(order[(order.indexOf(api.state) + 1) % order.length]);
-        }
+    // ---- moving: beads, throbbing cells, a turning ring on every slip mark ----
+    const holder = $('[data-beads]', stage);
+    const loops = [];                           // every endless tween, paused while the rig is out of the window
+    for (const link of links) {
+      // length of the line in units of picture width, to give every bead the same speed
+      let length = 0;
+      for (let i = 1; i < link.line.length; i += 1) {
+        length += Math.hypot(link.line[i][0] - link.line[i - 1][0], (link.line[i][1] - link.line[i - 1][1]) / ratio);
       }
-      paint();
-      frame = requestAnimationFrame(tick);
+      const count = Math.max(2, Math.min(R.maxBeads, Math.round(length / R.spacing)));
+      const lefts = link.line.map((point) => `${point[0]}%`);
+      const tops = link.line.map((point) => `${point[1]}%`);
+      for (let i = 0; i < count; i += 1) {
+        const bead = document.createElement('span');
+        bead.className = `rig__bead rig__bead--${link.tint}`;
+        holder.appendChild(bead);
+        link.beads.push(bead);
+        const tween = gsap.to(bead, {
+          keyframes: { left: lefts, top: tops, easeEach: 'none' },
+          duration: length / R.speed, ease: 'none', repeat: -1, paused: true,
+        }).progress(i / count);
+        link.tweens.push(tween);
+        loops.push(tween);
+      }
     }
+    cells.forEach((cell, index) => {
+      cell.beat = gsap.to(cell.el, { scale: R.swell, duration: R.beat, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true, delay: index * 0.13 });
+      loops.push(cell.beat);
+    });
+    const rings = $$('.rig__slip', stage);
+    if (rings.length) loops.push(gsap.to(rings, { rotation: 360, duration: 9, ease: 'none', repeat: -1, paused: true }));
+    if (shield) gsap.set(shield, { autoAlpha: 0 });
+    paint();
+
+    // the entrance, once: the base rises, the lines appear, the cells pop one after the other
+    const base = $('.rig__base', stage);
+    const lineImages = layers.map((layer) => layer.el);
+    const others = $$('.rig__dial, .rig__needle', stage);
+    const names = $$('.rig__name:not(.rig__word):not(.rig__name--shield)', stage);
+    gsap.set([base, ...others, holder, ...names], { autoAlpha: 0 });
+    gsap.set(lineImages, { autoAlpha: 0 });
+    gsap.set(cells.map((cell) => cell.el), { autoAlpha: 0 });
+    function enter() {
+      const story = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => { api.entered = true; } });
+      story
+        .fromTo(base, { autoAlpha: 0, yPercent: 8 }, { autoAlpha: 1, yPercent: 0, duration: 0.8 })
+        .to(lineImages, { autoAlpha: 1, duration: 0.6, stagger: 0.08, onComplete: () => { lineImages.forEach((el) => { el.style.visibility = 'inherit'; }); paint(); } }, '-=0.35')
+        .fromTo(cells.map((cell) => cell.el), { autoAlpha: 0, yPercent: -9 },
+          { autoAlpha: 1, yPercent: 0, duration: 0.7, stagger: 0.09, ease: 'bounce.out' }, '-=0.5')
+        .to(others, { autoAlpha: 1, duration: 0.5 }, '-=0.4')
+        .to([holder, ...names], { autoAlpha: 1, duration: 0.5, stagger: 0.03 }, '-=0.3');
+    }
+
+    // the automatic tour of the states, until the reader chooses
+    const tour = gsap.delayedCall(R.cycleEvery, () => {
+      if (api.entered && !api.touched && api.visible) setState(order[(order.indexOf(api.state) + 1) % order.length]);
+      if (!api.touched) tour.restart(true);
+    });
+
+    let started = false;
     const watcher = new IntersectionObserver((entries) => {
-      visible = entries[entries.length - 1].isIntersecting;
-      if (visible && !frame) { lastTime = performance.now(); frame = requestAnimationFrame(tick); }
-    }, { threshold: 0.05 });
+      const entry = entries[entries.length - 1];
+      api.visible = entry.isIntersecting;
+      loops.forEach((tween) => tween.paused(!api.visible));
+      if (api.visible && !started && entry.intersectionRatio >= R.startRatio) { started = true; enter(); }
+    }, { threshold: [0, R.startRatio, 0.6] });
     watcher.observe(stage);
     return api;
   }
@@ -492,7 +561,7 @@
     if (stage) api.waves = initSeas(stage, stage.closest('.act'), moving);
     const list = $('[data-tally-list]', root);
     if (list && moving) initTally(list);
-    api.flows = $$('[data-flow]', root).map((flowStage) => initFlow(flowStage, flowStage.closest('.act'), moving));
+    api.flows = $$('[data-rig]', root).map((rigStage) => initRig(rigStage, rigStage.closest('.act'), moving));
     window.__acts = api;                      // for the tests
   }
 

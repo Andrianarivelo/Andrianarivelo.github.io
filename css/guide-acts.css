@@ -134,88 +134,80 @@
 }
 
 /* ==========================================================================
-   7. FLOW DRAWINGS (acts two and three)
-      Coloured beads travel along lines between cells. The script moves the
-      beads (stroke-dashoffset) and fades a line with its level of activity.
+   7. RIGS (acts two and three)
+      A rig is a stack of Blender pictures taken by the same camera: every layer
+      fills the same box. Glossy beads, name tags and slip marks are laid on top
+      at percentages written by the generator from the coordinates Blender
+      exported. js/guide-acts.js (initRig) animates all of it with GSAP.
    ========================================================================== */
 .acts {
-  /* inks of the five messengers */
+  /* inks of the five messengers (the same as the glazes of the Blender scenes) */
   --ink-da: #ffc531;             /* dopamine: sun */
   --ink-glu: #8fd0ff;            /* glutamate: sky */
   --ink-gaba: #c8b8ff;           /* GABA: lilac */
-  --ink-ach: #ff9ec4;            /* acetylcholine: rose */
+  --ink-ach: #ff6aa6;            /* acetylcholine: deep rose */
   --ink-5ht: #a8e6bd;            /* serotonin: mint */
-  --flow-name: 17px;             /* size of the words written in the drawings (drawing units) */
-  --bead: 7px;                   /* diameter of a travelling bead */
 }
-.flow--da, .cell--da, .act__pick--dopamine { --tint: var(--ink-da); }
-.flow--glu, .cell--glu, .act__pick--glutamate { --tint: var(--ink-glu); }
-.flow--gaba, .cell--gaba, .act__pick--gaba { --tint: var(--ink-gaba); }
-.flow--ach, .cell--ach, .act__pick--acetylcholine, .act__pick--muscarinic { --tint: var(--ink-ach); }
-.flow--5ht, .cell--5ht, .act__pick--serotonin { --tint: var(--ink-5ht); }
-.cell--paper { --tint: var(--paper); }
+.rig__bead--da, .act__pick--dopamine { --tint: var(--ink-da); }
+.rig__bead--glu, .act__pick--glutamate { --tint: var(--ink-glu); }
+.rig__bead--gaba, .act__pick--gaba { --tint: var(--ink-gaba); }
+.rig__bead--ach, .act__pick--acetylcholine, .act__pick--muscarinic { --tint: var(--ink-ach); }
+.rig__bead--5ht, .act__pick--serotonin { --tint: var(--ink-5ht); }
 
 /* picture and words side by side on wide screens */
 .act__split { display: grid; gap: clamp(1.4rem, 3vw, 3rem); align-items: start; }
 .act__side { display: grid; gap: 1.2rem; align-content: start; min-width: 0; }
+.act__main { display: grid; gap: 1.2rem; min-width: 0; }
+.act__main .act__blocker { max-width: 44em; }
 @media (min-width: 1100px) {
-  .act__split { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+  .act__split { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
   .act__split .act__cards { max-width: none; }
 }
 
-.flow-stage { min-width: 0; }
-.flow-svg { display: block; width: 100%; height: auto; overflow: visible; }
-.flow, .cell, .region, .flow__name { transition: opacity 0.5s; }
-.is-dim { opacity: 0.2; }
-.flow__rail { fill: none; stroke: var(--tint); stroke-width: 1.4; opacity: 0.3; }
-.flow__beads { fill: none; stroke: var(--tint); stroke-width: var(--bead); stroke-linecap: round; stroke-dasharray: 0.1 22; }
-.flow__mark { fill: none; stroke: var(--tint); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.rig { position: relative; width: 100%; aspect-ratio: var(--rig-ratio); container-type: inline-size; min-width: 0; }
+.rig--circuit { margin-top: 1.6rem; }
+.rig--cast .rig__bead { width: clamp(5px, 1cqw, 12px); }      /* thinner fibres, smaller beads */
+.rig__layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
+/* the D2 blocker and its tag only show when the reader adds it */
+.rig__shield, .rig__name--shield { opacity: 0; visibility: hidden; }
+.rig.has-blocker .rig__shield, .rig.has-blocker .rig__name--shield { opacity: 1; visibility: visible; }
 
-.cell__body { fill: var(--tint); }
-.cell__ring { fill: none; stroke: var(--tint); stroke-width: 1.2; opacity: 0.55; }
-.cell__spines { fill: none; stroke: var(--tint); stroke-width: 2.6; stroke-linecap: round; }
-.cell__shine { fill: #fff; opacity: 0.6; }
+/* the beads: small glossy marbles in the ink of their messenger (made by the script) */
+.rig__beads { position: absolute; inset: 0; pointer-events: none; }
+.rig__bead {
+  position: absolute; width: clamp(6px, 1.25cqw, 15px); aspect-ratio: 1; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 34% 30%, #fff 0 9%, var(--tint) 40%, color-mix(in srgb, var(--tint) 58%, #15102e) 100%);
+  box-shadow: 0 0.14em 0.32em rgba(21, 16, 46, 0.4);
+}
 
-/* the places of act two: translucent discs that overlap like coloured glass */
-.region__disc { mix-blend-mode: screen; }
-.region--pfc .region__disc { fill: rgba(200, 184, 255, 0.17); }
-.region--hippo .region__disc { fill: rgba(255, 158, 196, 0.15); }
-.region--nac .region__disc { fill: rgba(255, 197, 49, 0.13); }
-.region--mid .region__disc { fill: rgba(143, 208, 255, 0.15); }
-.region--stem .region__disc { fill: rgba(168, 230, 189, 0.17); }
-.region__ring { fill: none; stroke: rgba(246, 239, 226, 0.4); stroke-width: 1.2; stroke-dasharray: 0.1 8; stroke-linecap: round; }
+/* name tags laid on the picture */
+.rig__name {
+  position: absolute; margin: 0; padding: 0.3em 0.68em; border-radius: 999px; transform: translate(-50%, -50%);
+  background: var(--paper); color: var(--ink);
+  font: 500 clamp(0.56rem, 1.55cqw, 0.9rem)/1.1 var(--f-mono); letter-spacing: 0.01em; white-space: nowrap;
+  box-shadow: 0 0.1em 0.5em rgba(21, 16, 46, 0.28); pointer-events: none; transition: opacity 0.4s;
+}
+.rig__name--top { transform: translate(-50%, -100%); }
+.rig__name--foot { transform: translate(-50%, 0); }
+.rig__name--left { transform: translate(-100%, -50%); }
+.rig__name.is-dim { opacity: 0.28; }
 
-.flow__name { fill: var(--paper); font: 500 var(--flow-name) var(--f-mono); letter-spacing: 0.02em; }
-.flow__name--region { font: italic 560 calc(var(--flow-name) * 1.45) var(--f-display); letter-spacing: -0.01em; }
-.flow__name--small { font-size: calc(var(--flow-name) * 0.86); opacity: 0.8; }
+/* where a hypothesis slips: a dashed ring that turns, and a few words */
+.rig__slip {
+  position: absolute; width: 6.4cqw; aspect-ratio: 1; margin: -3.2cqw 0 0 -3.2cqw; border-radius: 50%;
+  border: max(2px, 0.3cqw) dashed var(--ink); box-shadow: 0 0 0 max(1px, 0.14cqw) rgba(246, 239, 226, 0.75);
+  opacity: 0; scale: 0.4; transition: opacity 0.4s, scale 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); pointer-events: none;
+}
+.rig__slip.is-on { opacity: 1; scale: 1; }
+.rig__name.rig__word { background: var(--ink); color: var(--paper); font-style: italic; opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0.4s; }
+.rig__name.rig__word.is-on { opacity: 1; visibility: visible; }
 
 /* a small dot of the messenger's ink in its button */
 .act__pick[class*="act__pick--"]:not(.act__pick--all):not(.act__pick--rest)::before {
   content: ""; display: inline-block; width: 0.62em; height: 0.62em; margin-right: 0.5em; border-radius: 50%;
   background: var(--tint); vertical-align: 0.02em; box-shadow: 0 0 0 1px rgba(21, 16, 46, 0.35);
 }
-
-/* act three: where the chain slips, the dial, the D2 blocker */
-.fault { opacity: 0; transition: opacity 0.45s; }
-.fault.is-on { opacity: 1; }
-.fault__ring { fill: none; stroke: var(--paper); stroke-width: 2.2; stroke-dasharray: 4 5; transform-box: fill-box; transform-origin: center; }
-.fault__lead { fill: none; stroke: var(--paper); stroke-width: 1; opacity: 0.5; stroke-dasharray: 2 4; }
-.fault__words { font-style: italic; }
-@media (prefers-reduced-motion: no-preference) {
-  .fault.is-on .fault__ring { animation: fault-turn 7s linear infinite; }
-}
-@keyframes fault-turn { to { transform: rotate(360deg); } }
-
-.gauge__arc { fill: none; stroke: rgba(246, 239, 226, 0.55); stroke-width: 2; }
-.gauge__hot { fill: none; stroke: var(--ink-da); stroke-width: 6; stroke-linecap: round; }
-.gauge__ticks { fill: none; stroke: var(--paper); stroke-width: 1.5; opacity: 0.6; }
-.gauge__needle { transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1); }
-.gauge__needle path { fill: none; stroke: var(--paper); stroke-width: 3.2; stroke-linecap: round; }
-.gauge__hub { fill: var(--paper); }
-
-.shield { opacity: 0; transition: opacity 0.45s; }
-.flow-stage.has-blocker .shield { opacity: 1; }
-.shield__plate { fill: none; stroke: var(--paper); stroke-width: 9; stroke-linecap: round; }
 
 /* the numbered steps of a hypothesis */
 .act__card > p + p, .act__card > ol + p { margin-top: 0.7rem; }
@@ -233,22 +225,18 @@
 .acts.is-live .act__blocker-note { opacity: 0.35; }
 .acts.is-live .act__blocker.is-on .act__blocker-note { opacity: 1; }
 
-@media (max-width: 640px) {
-  .acts { --flow-name: 27px; --bead: 10px; }
-  .flow__name--region { font-size: calc(var(--flow-name) * 1.2); }
-}
-
-/* act three: the D2 blocker sits under the drawing it acts on */
-.act__main { display: grid; gap: 1.2rem; min-width: 0; }
-.act__main .act__blocker { max-width: 44em; }
-
-/* below the two-column layout, act three reads: drawing, hypotheses, D2 blocker, card
-   (each control stays right under the drawing it changes) */
+/* below the two-column layout, act three reads: picture, hypotheses, D2 blocker, card
+   (each control stays right under the picture it changes) */
 @media (max-width: 1099px) {
   .act--paths .act__split { display: flex; flex-direction: column; align-items: stretch; }
   .act--paths .act__main, .act--paths .act__side { display: contents; }
-  .act--paths .flow-stage { order: 1; }
+  .act--paths .rig { order: 1; }
   .act--paths .act__picks { order: 2; }
   .act--paths .act__blocker { order: 3; padding-top: 0; border-top: 0; }
   .act--paths .act__cards { order: 4; }
+}
+@media (max-width: 640px) {
+  /* on a phone the pictures run to both edges of the window */
+  .rig { width: auto; margin-inline: calc(var(--pad) * -0.6); }
+  .rig__where { display: none; }                 /* shorter tags: the place is in the card */
 }
