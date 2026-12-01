@@ -65,6 +65,8 @@
     minWidth: 0.6,            // a part may be narrowed to this share of the window before it is scaled
     minScale: 0.74,           // and never scaled below this
     jumpHeight: 0.2,          // height of the leap, in window heights
+    takeOff: 0.05,            // the mouse leaves its screen at this share of the slide
+    landing: 0.97,            // and lands on the next one at this share
     hops: 3,                  // hops of the little guide during one slide
     hopHeight: 0.035,         // height of a hop, in window heights
     mouseFiles: ['stage-mouse'],   // pictures of the mouse drawn by the scenes (js/guide-dioramas.js)
@@ -263,18 +265,24 @@
         onUpdate() {
           if (!jump.a) jump.a = anchorOf(jump.from);            // the scenes draw their mouse when they wake up:
           if (!jump.b) jump.b = anchorOf(jump.to);              // look for it when the leap begins
-          const flying = state.p > 0.04 && state.p < 0.96 && Boolean(jump.a && jump.b);
-          jump.from.classList.toggle('is-flying', flying);
-          jump.to.classList.toggle('is-flying', flying);
+          // ONE mouse: once it has taken off, the screen it left has no mouse any more, and the screen
+          // it is going to has none until it lands there
+          const known = Boolean(jump.a && jump.b);
+          const gone = known && state.p > CONFIG.takeOff;
+          const landed = state.p >= CONFIG.landing;
+          const flying = gone && !landed;
+          jump.from.classList.toggle('is-flying', gone);
+          jump.to.classList.toggle('is-flying', known && state.p > 0 && !landed);
           traveller.style.visibility = flying ? 'visible' : 'hidden';
           if (guide) guide.style.visibility = flying ? 'hidden' : 'visible';
           if (!flying) return;
           const x = Number(gsap.getProperty(track, 'x'));
-          const ease = state.p * state.p * (3 - 2 * state.p);                       // leaves and lands softly
+          const t = Math.min(1, (state.p - CONFIG.takeOff) / (CONFIG.landing - CONFIG.takeOff));   // the leap itself, 0 to 1
+          const ease = t * t * (3 - 2 * t);                                         // leaves and lands softly, exactly on the two mice
           const left = jump.a.x + (jump.b.x - jump.a.x) * ease + x;
-          const top = jump.a.y + (jump.b.y - jump.a.y) * ease - Math.sin(Math.PI * state.p) * size.h * CONFIG.jumpHeight;
+          const top = jump.a.y + (jump.b.y - jump.a.y) * ease - Math.sin(Math.PI * t) * size.h * CONFIG.jumpHeight;
           const width = jump.a.w + (jump.b.w - jump.a.w) * ease;
-          gsap.set(traveller, { x: left, y: top, width, rotation: -26 * Math.cos(Math.PI * state.p) });
+          gsap.set(traveller, { x: left, y: top, width, rotation: -26 * Math.cos(Math.PI * t) * Math.sin(Math.PI * t) * 2 });
         },
       }, jump.start);
     });

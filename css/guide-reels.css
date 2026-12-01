@@ -55,7 +55,11 @@
 
 /* the mouse in mid-air between two plinths; meanwhile the mice drawn on the plinths are hidden */
 .guide.has-reels .reel__mouse { display: block; position: absolute; left: 0; top: 0; height: auto; visibility: hidden; pointer-events: none; z-index: 3; }
-.is-flying .reel-plinth-mouse { visibility: hidden !important; }
+/* a scene may draw its mouse again when it wakes up, and it shows one picture per pose: the
+   pictures themselves are hidden, whatever group they sit in */
+.is-flying .reel-plinth-mouse, .is-flying .reel-plinth-mouse * { visibility: hidden !important; }
+.is-flying image[href*="stage-mouse"] { visibility: hidden !important; }
+.is-flying image[*|href*="stage-mouse"] { visibility: hidden !important; }
 
 /* the little guide: the white mouse sits in the corner of every theme and hops when the parts go by */
 .guide.has-reels .reel__guide { display: block; position: absolute; left: clamp(0.8rem, 2.2vw, 2.6rem); bottom: 0.5rem; width: clamp(4.2rem, 6vw, 7rem); height: auto; pointer-events: none; z-index: 3; transform-origin: 50% 100%; }
