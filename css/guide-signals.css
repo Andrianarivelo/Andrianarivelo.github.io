@@ -1,0 +1,99 @@
+/* ==========================================================================
+   guide-signals.css - the three drawn scenes of the field guide
+   (what dopamine says, what serotonin says, when a drug cuts in)
+
+     1. a scene: words on one side, the stage on the other
+     2. buttons and captions (one caption at a time when the scene is live)
+     3. the drawing itself (classes used by js/guide-signals.js inside the <svg>)
+     4. the drug scene: two halves, and "the catch"
+     5. small screens
+   Without scripts each scene shows a finished picture and all of its main captions.
+   ========================================================================== */
+
+/* ---------- 1. a scene ------------------------------------------------------------------ */
+.signal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: clamp(1.5rem, 4vw, 5rem);
+  align-items: center; scroll-margin-top: var(--bar-h); }
+.signal--flip { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.signal--flip > .signal__stage { order: -1; }
+.signal__words { display: grid; gap: 1.05rem; align-content: center; }
+.signal__lede { max-width: 24em; font: 420 clamp(1.2rem, 1.75vw, 1.7rem)/1.3 var(--f-display); }
+.signal__lede em { font-style: italic; color: #ffda7a; }
+.signal__lede q { font-style: italic; }
+.signal__stage { min-width: 0; margin: 0; }
+.signal__still { display: block; width: 100%; height: auto; }
+.signal__svg { display: none; width: 100%; height: auto; overflow: visible; }
+[data-signal].is-live .signal__svg { display: block; }
+[data-signal].is-live .signal__still { display: none; }
+
+/* ---------- 2. buttons and captions --------------------------------------------------------- */
+.signal__picks { display: none; }
+[data-signal].is-live .signal__picks { display: flex; flex-wrap: wrap; gap: .4rem; }
+.signal__picks .guide__pick { min-height: 2.3rem; cursor: pointer; }
+.signal__picks .guide__pick[aria-pressed="true"] { background: var(--paper); color: var(--night); border-color: var(--paper); }
+.guide__pick--quiet { border-style: dashed; opacity: .78; }
+.signal__says { display: grid; gap: 1rem; }
+.signal__says p { max-width: 31rem; }
+.signal__says b { display: block; margin-bottom: .3rem; font: 560 clamp(1.25rem, 1.9vw, 1.7rem)/1.15 var(--f-display); letter-spacing: -.02em; }
+/* live: the captions share one grid cell, so the page keeps its height when the caption changes */
+[data-signal].is-live .signal__says { gap: 0; }
+[data-signal].is-live .signal__says > * { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
+[data-signal].is-live .signal__says > .is-on { visibility: visible; opacity: 1; }
+[data-signal]:not(.is-live) .signal__say--live { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-signal].is-live .signal__says > * { transition: opacity .35s ease, visibility .35s; }
+}
+
+/* ---------- 3. the drawing ------------------------------------------------------------------ */
+.sig-band { font: 500 10.5px/1 var(--f-mono); letter-spacing: .02em; fill: var(--paper); opacity: .64; }
+.sig-band--end { text-anchor: end; }
+.sig-band--mid { text-anchor: middle; }
+.sig-ground { fill: none; stroke: #998a9f; stroke-width: 1; opacity: .7; }
+.sig-mark { fill: none; stroke: #998a9f; stroke-width: 1; stroke-dasharray: 2 5; }
+.sig-head { fill: none; stroke: var(--paper); stroke-width: 1; opacity: .45; }
+.sig-ink { stroke: var(--paper); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sig-ink--bold { fill: none; stroke-width: 2.6; }
+.sig-ink--lilac { stroke: #c8b8ff; stroke-width: 2.4; }
+.sig-icon--absent path { stroke-dasharray: 3 4; opacity: .75; }
+.sig-icon--ghost { opacity: .4; }
+.sig-soma, .sig-sun { stroke: var(--night); stroke-width: 1.6; }
+.sig-area { opacity: .3; }
+.sig-line { fill: none; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.sig-line--bold { stroke-width: 2.7; }
+.sig-tick { fill: none; stroke-width: 1.5; stroke-linecap: round; }
+.sig-tick--new { stroke-width: 1.9; }
+.sig-ghost { opacity: .34; }
+.sig-stamp { font: italic 620 19px/1 var(--f-display); font-variation-settings: "SOFT" 100, "WONK" 1; paint-order: stroke; stroke: var(--night); stroke-width: 5px; stroke-linejoin: round; }
+.sig-star { stroke: var(--night); stroke-width: 1.1; }
+.sig-liquid { opacity: .92; }
+.sig-worth { fill: none; stroke: var(--paper); stroke-width: 1.4; stroke-dasharray: 5 5; }
+.sig-jar-name { font: 560 19px/1 var(--f-display); fill: var(--paper); text-anchor: middle; }
+.sig-hill { fill: rgba(246, 239, 226, .07); }
+.sig-rope { fill: none; stroke: #ff9eae; stroke-width: 2.6; stroke-linecap: round; }
+
+/* ---------- 4. the drug scene ----------------------------------------------------------------- */
+.hijack { display: grid; gap: clamp(1.6rem, 4vh, 2.8rem); scroll-margin-top: var(--bar-h); }
+.hijack__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.6rem, 5vw, 6rem); align-items: start; }
+.hijack__half { display: grid; gap: .9rem; align-content: start; min-width: 0; }
+.hijack__half h4 { font: 560 clamp(1.35rem, 2.2vw, 2rem)/1.12 var(--f-display); letter-spacing: -.02em; }
+.hijack__half .signal__stage { width: min(100%, 31rem); }
+/* "the catch": what speaks against the idea, on a dashed slip */
+.hijack__catch { display: grid; gap: .55rem; max-width: 33rem; margin-top: .3rem; padding: .95rem 1.1rem 1rem; border: 1.5px dashed rgba(246, 239, 226, .5); border-radius: .5rem; font-size: .95em; }
+.hijack__catch::before { content: "the catch"; font: 600 .74rem/1 var(--f-mono); letter-spacing: .06em; color: #ffda7a; }
+.hijack__catch li { line-height: 1.4; }
+.hijack__catch a { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.hijack__next { font: italic 520 clamp(1.15rem, 1.7vw, 1.6rem)/1.2 var(--f-display); }
+.hijack__next a { text-decoration: underline; text-decoration-style: wavy; text-decoration-color: #ffda7a; text-underline-offset: .28em; }
+
+/* ---------- 5. small screens ------------------------------------------------------------------ */
+@media (max-width: 900px) {
+  /* one column: title, buttons, then the stage, then the caption that describes it */
+  .signal, .signal--flip { grid-template-columns: minmax(0, 1fr); gap: 1.05rem; }
+  .signal > .signal__words { display: contents; }
+  .signal > .signal__stage, .signal--flip > .signal__stage { order: 1; }
+  .signal .signal__says, .signal .signal__words > .guide__ref { order: 2; }
+  .hijack__pair { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+}
+@media (max-width: 700px) {
+  .sig-band { font-size: 11.5px; }
+  .sig-stamp { font-size: 18px; }
+}

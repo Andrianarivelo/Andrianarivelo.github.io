@@ -7,6 +7,7 @@
  *               along them. Picking a region (on the picture or by its name) shows one line about it.
  *   2. CYCLE    Four animated prints and, under them, a drawn loop with four stations. A marble
  *               travels round it and paints the arcs it has covered. Pick a station to stay there.
+ *   (The scenes on what dopamine and serotonin signal, and on drugs, are in js/guide-signals.js.)
  *   3. FAMILIES Three animated prints illustrate examples of schizophrenia symptoms.
  *   4. NUMBERS  a field of 1,000 dots with a few lit, and an age that counts up.
  *
@@ -447,6 +448,8 @@
       if (!still) new IntersectionObserver((entries) => ring.setActive(entries[entries.length - 1].intersectionRatio > 0.4), { threshold: [0, 0.4, 0.8] }).observe(ringStage);
       Object.assign(parts, { ring, stages });
     }
+    // the three drawn scenes (dopamine, serotonin, drug) live in js/guide-signals.js
+    if (window.GuideSignals) parts.signals = window.GuideSignals.create(section, still);
     window.__guide = parts;     // used by the tests in tools/
     return parts;
   }

@@ -18,7 +18,8 @@
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/main.css?v=field-index-1">
   <link rel="stylesheet" href="./css/visit.css?v=glass-tip-1">
-  <link rel="stylesheet" href="./css/guide.css?v=drawn-loop-1">
+  <link rel="stylesheet" href="./css/guide.css?v=signals-1">
+  <link rel="stylesheet" href="./css/guide-signals.css?v=signals-1">
   <link rel="stylesheet" href="./css/guide-acts.css?v=acts-1">
   <link rel="stylesheet" href="./css/factors.css?v=autumn-gust-1">
   <link rel="stylesheet" href="./css/factor-botany.css?v=field-studies-1">
@@ -825,56 +826,12 @@
       <div class="guide__head">
         <p class="kicker mono">03 / field guide</p>
         <h2 class="display" data-reveal>A short field guide.</h2>
-        <p class="guide__lede" data-reveal>Addiction and schizophrenia, in pictures.</p>
+        <p class="guide__lede" data-reveal>Drugs, dopamine, serotonin, addiction and schizophrenia, in pictures.</p>
       </div>
 
-      <!-- ---------- one: where dopamine goes ---------- -->
-      <div class="guide__scene">
-        <div class="guide__picture guide__map" data-guide-map>
-          <div class="guide__float">
-            <img class="guide__brain" src="./assets/img/mouse-brain.webp" width="1400" height="896" loading="lazy" alt="A clay model of a mouse brain seen from the side: olfactory bulb on the left, smooth cortex, cerebellum and brain stem on the right.">
-            <canvas class="guide__canvas" data-live-canvas role="img" aria-label="A schematic groups midbrain dopamine neurons at one marker. The routes lead to the nucleus accumbens, medial prefrontal cortex and dorsal striatum. Marbles travel along them. Picking a region shows one line about it."></canvas>
-          </div>
-        </div>
-        <div class="guide__side">
-          <p class="guide__num mono">one</p>
-          <h3 class="guide__name">Where dopamine goes</h3>
-          <p class="guide__picks" data-guide-places>
-            <button type="button" class="guide__pick" data-pick="vta" aria-pressed="false"><i style="background:#ffc531"></i>Midbrain</button>
-            <button type="button" class="guide__pick" data-pick="nac" aria-pressed="false"><i style="background:#ff5436"></i>NAc</button>
-            <button type="button" class="guide__pick" data-pick="mpfc" aria-pressed="false"><i style="background:#12a58c"></i>mPFC</button>
-            <button type="button" class="guide__pick" data-pick="striatum" aria-pressed="false"><i style="background:#4a5cf0"></i>Dorsal striatum</button>
-          </p>
-          <div class="guide__cards">
-            <div class="guide__card" data-place="all">
-              <b>A mouse brain, from the side.</b>
-              <p>Different groups of midbrain dopamine neurons reach different destinations. Pick a region.</p>
-            </div>
-            <div class="guide__card" data-place="vta">
-              <b>Midbrain dopamine neurons</b>
-              <p>The ventral tegmental area sends dopamine to the accumbens and prefrontal cortex. The substantia nigra supplies much of the dorsal striatum. Many midbrain dopamine cells briefly fire faster when a reward exceeds expectations.</p>
-              <p class="guide__ref mono"><a href="https://doi.org/10.1126/science.275.5306.1593" target="_blank" rel="noopener">Schultz et al., 1997</a> &middot; <a href="https://doi.org/10.7554/eLife.10032" target="_blank" rel="noopener">Menegas et al., 2015</a></p>
-            </div>
-            <div class="guide__card" data-place="nac">
-              <b>Nucleus accumbens</b>
-              <p>In freely moving rats, several drugs, including nicotine and cocaine, raised extracellular dopamine more here than in the dorsal caudate.</p>
-              <p class="guide__ref mono"><a href="https://doi.org/10.1073/pnas.85.14.5274" target="_blank" rel="noopener">Di Chiara &amp; Imperato, 1988</a></p>
-            </div>
-            <div class="guide__card" data-place="mpfc">
-              <b>Medial prefrontal cortex</b>
-              <p>The prefrontal cortex helps regulate attention and behavior. Addiction can disrupt its capacity to control drug seeking.</p>
-              <p class="guide__ref mono"><a href="https://doi.org/10.1016/S2215-0366(16)00104-8" target="_blank" rel="noopener">Koob &amp; Volkow, 2016</a></p>
-            </div>
-            <div class="guide__card" data-place="striatum">
-              <b>Dorsal striatum</b>
-              <p>One hypothesis links psychosis to increased dopamine production and release from nerve endings in the striatum.</p>
-              <p class="guide__ref mono"><a href="https://doi.org/10.1093/schbul/sbp006" target="_blank" rel="noopener">Howes &amp; Kapur, 2009</a></p>
-            </div>
-          </div>
-        </div>
-      </div>
-
+      <!-- ---------- one: what the drugs do at the synapse ---------- -->
       <section id="dopamine-transporter" class="cabinet" aria-labelledby="cab-heading">
+        <p class="guide__num mono">one</p>
         <h3 class="guide__name" id="cab-heading">Two synapses under glass</h3>
         <p class="cab-intro">Pick a molecule to change the scene. Follow the gold stars of dopamine and the pink petals of serotonin from the nerve ending to the synaptic cleft, or back into storage.</p>
         <fieldset class="cab-instrument">
@@ -1125,7 +1082,158 @@
         <p class="guide__ref mono">Experimental studies and reviews · <a href="https://doi.org/10.1126/science.2820058" target="_blank" rel="noopener">Ritz et al., 1987</a> · <a href="https://doi.org/10.1016/j.pneurobio.2005.04.003" target="_blank" rel="noopener">Sulzer et al., 2005</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/1347426/" target="_blank" rel="noopener">Rudnick &amp; Wall, 1992</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3692398/" target="_blank" rel="noopener">Eshleman et al., 2013</a> · <a href="https://doi.org/10.1007/164_2018_178" target="_blank" rel="noopener">Baumann et al., 2018</a> · <a href="#approach">Rotate the molecules in chapter 03</a>.</p>
       </section>
 
-      <!-- ---------- two: the cycle ---------- -->
+      <!-- ---------- two: where dopamine goes ---------- -->
+      <div class="guide__scene">
+        <div class="guide__picture guide__map" data-guide-map>
+          <div class="guide__float">
+            <img class="guide__brain" src="./assets/img/mouse-brain.webp" width="1400" height="896" loading="lazy" alt="A clay model of a mouse brain seen from the side: olfactory bulb on the left, smooth cortex, cerebellum and brain stem on the right.">
+            <canvas class="guide__canvas" data-live-canvas role="img" aria-label="A schematic groups midbrain dopamine neurons at one marker. The routes lead to the nucleus accumbens, medial prefrontal cortex and dorsal striatum. Marbles travel along them. Picking a region shows one line about it."></canvas>
+          </div>
+        </div>
+        <div class="guide__side">
+          <p class="guide__num mono">two</p>
+          <h3 class="guide__name">Where dopamine goes</h3>
+          <p class="guide__picks" data-guide-places>
+            <button type="button" class="guide__pick" data-pick="vta" aria-pressed="false"><i style="background:#ffc531"></i>Midbrain</button>
+            <button type="button" class="guide__pick" data-pick="nac" aria-pressed="false"><i style="background:#ff5436"></i>NAc</button>
+            <button type="button" class="guide__pick" data-pick="mpfc" aria-pressed="false"><i style="background:#12a58c"></i>mPFC</button>
+            <button type="button" class="guide__pick" data-pick="striatum" aria-pressed="false"><i style="background:#4a5cf0"></i>Dorsal striatum</button>
+          </p>
+          <div class="guide__cards">
+            <div class="guide__card" data-place="all">
+              <b>A mouse brain, from the side.</b>
+              <p>Different groups of midbrain dopamine neurons reach different destinations. Pick a region.</p>
+            </div>
+            <div class="guide__card" data-place="vta">
+              <b>Midbrain dopamine neurons</b>
+              <p>The ventral tegmental area sends dopamine to the accumbens and prefrontal cortex. The substantia nigra supplies much of the dorsal striatum. Many midbrain dopamine cells briefly fire faster when a reward exceeds expectations.</p>
+              <p class="guide__ref mono"><a href="https://doi.org/10.1126/science.275.5306.1593" target="_blank" rel="noopener">Schultz et al., 1997</a> &middot; <a href="https://doi.org/10.7554/eLife.10032" target="_blank" rel="noopener">Menegas et al., 2015</a></p>
+            </div>
+            <div class="guide__card" data-place="nac">
+              <b>Nucleus accumbens</b>
+              <p>In freely moving rats, several drugs, including nicotine and cocaine, raised extracellular dopamine more here than in the dorsal caudate.</p>
+              <p class="guide__ref mono"><a href="https://doi.org/10.1073/pnas.85.14.5274" target="_blank" rel="noopener">Di Chiara &amp; Imperato, 1988</a></p>
+            </div>
+            <div class="guide__card" data-place="mpfc">
+              <b>Medial prefrontal cortex</b>
+              <p>The prefrontal cortex helps regulate attention and behavior. Addiction can disrupt its capacity to control drug seeking.</p>
+              <p class="guide__ref mono"><a href="https://doi.org/10.1016/S2215-0366(16)00104-8" target="_blank" rel="noopener">Koob &amp; Volkow, 2016</a></p>
+            </div>
+            <div class="guide__card" data-place="striatum">
+              <b>Dorsal striatum</b>
+              <p>One hypothesis links psychosis to increased dopamine production and release from nerve endings in the striatum.</p>
+              <p class="guide__ref mono"><a href="https://doi.org/10.1093/schbul/sbp006" target="_blank" rel="noopener">Howes &amp; Kapur, 2009</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- signals:start  Three drawn scenes. Everything they show is SIMULATED in the browser by js/guide-signals.js
+           (see SOURCES.md): no recording is reproduced. The pictures in <img> are the same scenes, finished,
+           made by tools/build_signal_stills.mjs for readers without scripts. -->
+      <!-- ---------- three: what dopamine says ---------- -->
+      <section class="signal" id="dopamine-signal" data-signal="rpe" aria-labelledby="rpe-heading">
+        <div class="signal__words">
+          <p class="guide__num mono">three</p>
+          <h3 class="guide__name" id="rpe-heading">What dopamine says</h3>
+          <p class="signal__lede">Not <q>this is good</q>. Rather: <em>this is better, or worse, than I expected.</em></p>
+          <p class="signal__picks" role="group" aria-label="Choose what happens next">
+            <button type="button" class="guide__pick" data-run="surprise" aria-pressed="false">a drop, out of the blue</button>
+            <button type="button" class="guide__pick" data-run="pair" aria-pressed="false">bell, then drop</button>
+            <button type="button" class="guide__pick" data-run="omit" aria-pressed="false">bell, no drop</button>
+            <button type="button" class="guide__pick guide__pick--quiet" data-run="forget" aria-pressed="false">forget it all</button>
+          </p>
+          <div class="signal__says" aria-live="polite">
+            <p data-say="surprise"><b>Better than expected.</b> A drop of juice arrives without warning. The neuron answers with a burst.</p>
+            <p data-say="early" class="signal__say--live"><b>The bell means nothing yet.</b> The drop is still a surprise, so the burst comes at the drop. Ring again.</p>
+            <p data-say="moving" class="signal__say--live"><b>The burst is moving.</b> The bell begins to announce the drop: a burst grows at the bell and fades at the drop.</p>
+            <p data-say="learned"><b>As expected.</b> Once the bell reliably announces the drop, the burst comes at the bell. The drop itself changes nothing: it was predicted.</p>
+            <p data-say="omission"><b>Worse than expected.</b> Bell, but no drop. The neuron falls silent at the very moment the drop was due.</p>
+            <p data-say="nothing" class="signal__say--live"><b>Nothing was expected.</b> No drop, but the bell had promised none yet. Nothing to report.</p>
+            <p data-say="forgot" class="signal__say--live"><b>A fresh start.</b> The bell means nothing again. Ring it.</p>
+          </div>
+          <p class="guide__ref mono">Reward prediction error &middot; <a href="https://doi.org/10.1126/science.275.5306.1593" target="_blank" rel="noopener">Schultz, Dayan &amp; Montague, 1997</a> &middot; the neuron is simulated with the learning rule of that article.</p>
+        </div>
+        <figure class="signal__stage">
+          <img class="signal__still" src="./assets/img/signal-rpe.webp" width="1440" height="800" loading="lazy" alt="Three bands on a time line. A bell rings, a drop falls two seconds later. The expectation rises at the bell and holds until the drop. The simulated dopamine neuron fires a burst at the bell and nothing more at the drop.">
+          <svg class="signal__svg" data-signal-svg role="img" aria-label="A bell, a drop of juice and a simulated dopamine neuron on a time line. Trial after trial, the burst of the neuron moves from the drop to the bell. When the announced drop is left out, the neuron falls silent."></svg>
+        </figure>
+      </section>
+
+      <!-- ---------- four: what serotonin says ---------- -->
+      <section class="signal signal--flip" id="serotonin-signal" data-signal="value" aria-labelledby="value-heading">
+        <div class="signal__words">
+          <p class="guide__num mono">four</p>
+          <h3 class="guide__name" id="value-heading">What serotonin says</h3>
+          <p class="signal__lede">A recent proposal: <em>how good the near future looks.</em> And it says so loudest when that outlook changes.</p>
+          <p class="signal__picks" role="group" aria-label="Choose what happens">
+            <button type="button" class="guide__pick" data-run="ramp" aria-pressed="false">a drop is coming</button>
+            <button type="button" class="guide__pick" data-run="bell" aria-pressed="false">bell, then drop</button>
+            <button type="button" class="guide__pick" data-run="surprise" aria-pressed="false">a drop, out of the blue</button>
+            <button type="button" class="guide__pick" data-run="unpleasant" aria-pressed="false">something unpleasant</button>
+          </p>
+          <div class="signal__says" aria-live="polite">
+            <p data-say="ramp"><b>Closer, better.</b> A drop is on its way. The nearer it gets, the better the near future looks, and the neuron ramps up.</p>
+            <p data-say="bell"><b>A burst, then a plateau.</b> The bell lifts the outlook at once and the neuron bursts. Then it adapts, and holds a plateau until the drop.</p>
+            <p data-say="surprise"><b>Stronger when unannounced.</b> With no bell, the outlook jumps only when the drop lands. The response is larger than for the announced drop, shown as the pale trace.</p>
+            <p data-say="unpleasant"><b>Active for bad news too.</b> A puff of air is announced. The outlook sinks and the neuron falls silent: it cannot fire less than nothing. As the moment passes the outlook recovers, and the neuron fires. The article reports no bonus for surprise here, unlike for rewards.</p>
+          </div>
+          <p class="guide__ref mono">A prospective code for value &middot; <a href="https://doi.org/10.1038/s41586-025-08731-7" target="_blank" rel="noopener">Harkin et al., 2025</a> &middot; model and settings from <a href="https://efharkin.com/blog/2025-03-value/" target="_blank" rel="noopener">the first author's summary</a> &middot; recordings it accounts for include <a href="https://doi.org/10.7554/eLife.06346" target="_blank" rel="noopener">Cohen et al., 2015</a>.</p>
+        </div>
+        <figure class="signal__stage">
+          <img class="signal__still" src="./assets/img/signal-value.webp" width="1440" height="800" loading="lazy" alt="Three bands on a time line. A drop is on its way. The outlook is drawn as a hill that rises towards the drop, with a sun on it. The simulated serotonin neuron fires more and more as the drop approaches.">
+          <svg class="signal__svg" data-signal-svg role="img" aria-label="The outlook, drawn as a hill with a sun riding on it, and a simulated serotonin neuron on a time line. The neuron follows the outlook and fires most when the outlook rises quickly."></svg>
+        </figure>
+      </section>
+
+      <!-- ---------- five: when a drug cuts in ---------- -->
+      <section class="hijack" id="hijack" data-signal="hijack" aria-labelledby="hijack-heading">
+        <div class="signal__words">
+          <p class="guide__num mono">five</p>
+          <h3 class="guide__name" id="hijack-heading">When a drug cuts in</h3>
+          <p class="signal__lede">Two ideas from the laboratory, one for each signal. <em>Neither is the whole story.</em></p>
+        </div>
+        <div class="hijack__pair">
+          <div class="hijack__half">
+            <h4>Dopamine: a surprise that does not wear off</h4>
+            <figure class="signal__stage">
+              <img class="signal__still" src="./assets/img/signal-jars.webp" width="800" height="660" loading="lazy" alt="Two jars. The expectation for a drop of juice fills its jar up to a dashed line and stops; the surprise under it shrinks to nothing. The expectation for a drug passes the line and overflows; the surprise under it never shrinks.">
+              <svg class="signal__svg" data-signal-svg role="img" aria-label="Two jars filled round after round. For a drop of juice the expectation stops at what the drop is worth. For a drug it keeps climbing and overflows."></svg>
+            </figure>
+            <div class="signal__says" aria-live="polite">
+              <p data-say="start"><b>A drop of juice surprises less and less.</b> The expectation climbs to what the drop is worth, then stops. The surprise is gone.</p>
+              <p data-say="apart"><b>The drug keeps surprising.</b> In this model a drug adds, by its own chemistry, a share of surprise that no expectation can cancel. So the expectation never stops climbing.</p>
+            </div>
+            <p class="signal__picks"><button type="button" class="guide__pick" data-run="again">play it again</button></p>
+            <ul class="hijack__catch">
+              <li>In rats, a tone already paired with cocaine still blocked learning about a new light. The model said it could not. <a class="guide__ref" href="https://doi.org/10.1016/j.pbb.2007.03.005" target="_blank" rel="noopener">Panlilio et al., 2007</a></li>
+              <li>As rats took more and more cocaine, the brief dopamine release in their striatum went down, not up. <a class="guide__ref" href="https://doi.org/10.1038/nn.3694" target="_blank" rel="noopener">Willuhn et al., 2014</a></li>
+              <li>Whether these dopamine errors cause addiction had not been tested directly when this review was written. <a class="guide__ref" href="https://doi.org/10.1016/j.neuron.2015.08.037" target="_blank" rel="noopener">Keiflin &amp; Janak, 2015</a></li>
+            </ul>
+            <p class="guide__ref mono">A model &middot; <a href="https://doi.org/10.1126/science.1102384" target="_blank" rel="noopener">Redish, 2004</a></p>
+          </div>
+          <div class="hijack__half">
+            <h4>Serotonin: a brake</h4>
+            <figure class="signal__stage">
+              <img class="signal__still" src="./assets/img/signal-brake.webp" width="800" height="660" loading="lazy" alt="A cart on a slope, pushed by a gold star of dopamine and held back by a rope tied with a pink petal of serotonin, above a line marked compulsive use.">
+              <svg class="signal__svg" data-brake-svg role="img" aria-label="A cart on a slope, pushed by dopamine and held by a rope of serotonin. When the rope is let go, the cart rolls past the line marked compulsive use."></svg>
+            </figure>
+            <div class="signal__says" aria-live="polite">
+              <p data-brake-say="on" class="is-on"><b>Cocaine also raises serotonin.</b> In mice, that rise holds back the slide into compulsive use.</p>
+              <p data-brake-say="off"><b>Without the rise, the brake is gone.</b> In mice whose serotonin transporter no longer binds cocaine, more animals moved on to compulsive use. Raising serotonin did the opposite.</p>
+            </div>
+            <p class="signal__picks"><button type="button" class="guide__pick" data-run="brake" aria-pressed="false">take the serotonin rise away</button></p>
+            <ul class="hijack__catch">
+              <li>The drawing shows a direction, not a size. And the outlook signal of part four was described without any drug: nothing here says how a drug distorts it.</li>
+            </ul>
+            <p class="guide__ref mono">In mice &middot; <a href="https://doi.org/10.1126/science.abi9086" target="_blank" rel="noopener">Li et al., 2021</a></p>
+          </div>
+        </div>
+        <p class="hijack__next"><a href="#addiction-cycle">Next: the cycle, stage by stage.</a></p>
+      </section>
+      <!-- signals:end -->
+
+      <!-- ---------- six: the cycle ---------- -->
       <div class="guide__scene guide__scene--flip" id="addiction-cycle">
         <div class="guide__picture guide__ring" data-guide-cycle>
           <div class="guide__print">
@@ -1158,7 +1266,7 @@
           </div>
         </div>
         <div class="guide__side">
-          <p class="guide__num mono">two</p>
+          <p class="guide__num mono">six</p>
           <h3 class="guide__name">The addiction cycle</h3>
           <p class="guide__intro">The first three drawings follow stages that can overlap. The fourth shows how a return to use can restart the cycle. <span class="guide__select-step">Select any step to stay with its drawing.</span></p>
           <div class="guide__cards" data-cycle-cards>
@@ -1191,10 +1299,10 @@
         </div>
       </div>
 
-      <!-- ---------- three: schizophrenia ---------- -->
+      <!-- ---------- seven: schizophrenia ---------- -->
       <div class="guide__third" id="schizophrenia-symptoms">
         <div class="guide__side">
-          <p class="guide__num mono">three</p>
+          <p class="guide__num mono">seven</p>
           <h3 class="guide__name">Schizophrenia, three families of symptoms</h3>
           <p class="guide__intro">Experiences vary from person to person. Each scene illustrates one possible symptom.</p>
         </div>
@@ -1227,7 +1335,7 @@
         <div class="acts" data-acts>
           <section class="act act--care" id="schizophrenia-treatment" data-act="care">
             <header class="act__head">
-              <p class="act__num mono">3.1 / treatment</p>
+              <p class="act__num mono">7.1 / treatment</p>
               <h4 class="act__title">Three rough seas. The medicines calm <em>one</em>.</h4>
               <p class="act__lede">Antipsychotic medicines mainly ease positive symptoms. Negative and cognitive symptoms change far less, and almost a quarter of people get little relief from two different medicines.</p>
             </header>
@@ -1865,7 +1973,8 @@
   <script src="./js/behavior-scene.js?v=30"></script>
   <script src="./js/neuron-scene.js?v=field-index-1"></script>
   <script src="./js/compute-scene.js?v=held-out-scale-1"></script>
-  <script src="./js/guide.js?v=drawn-loop-1"></script>
+  <script src="./js/guide-signals.js?v=signals-1"></script>
+  <script src="./js/guide.js?v=signals-1"></script>
   <script src="./js/guide-acts.js?v=acts-1"></script>
   <script src="./js/visit.js?v=30"></script>
   <script src="./js/main.js?v=field-index-1"></script>
