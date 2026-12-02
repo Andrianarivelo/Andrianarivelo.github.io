@@ -64,7 +64,7 @@
       narrow: { label: 23, stamp: 33, sign: 58 },
     },
     sun: { low: -0.5, high: 2.0 },
-    drink: { short: 46, go: 0.75, back: 1.15, hop: 7, step: 4, nod: 5, lap: 0.17, laps: 8, stay: 0.7, tongue: { at: { perk: [0.95, 0.5], neutral: [0.95, 0.62], sad: [0.95, 0.72] }, long: 46, wide: 12, down: 30, ink: '#f47c9c' }, left: 0.12 },   // the mouse at the bowl: pixels its nose stops before the middle of the bowl, seconds to go and to walk back, height of a hop and of a backward step, degrees and seconds of half a lap, number of laps, seconds it stays; the tongue: where the mouth is in each picture of the mouse (shares of its width and height), its length and width in pixels, its slope in degrees, its colour; share of the drop left when the mouse has drunk
+    drink: { short: 46, go: 0.75, back: 1.15, hop: 7, step: 4, nod: 5, lap: 0.17, laps: 8, stay: 0.7, tongue: { at: { perk: [0.9, 0.5], neutral: [0.9, 0.62], sad: [0.9, 0.72] }, long: 54, wide: 19, down: 50, ink: '#ff8fab' }, left: 0.12 },   // the mouse at the bowl: pixels its nose stops before the middle of the bowl, seconds to go and to walk back, height of a hop and of a backward step, degrees and seconds of half a lap, number of laps, seconds it stays; the tongue: where the mouth is in each picture of the mouse (shares of its width and height), its length and width in pixels, its slope in degrees, its colour; share of the drop left when the mouse has drunk
     skyMargin: 16,                  // pixels of picture kept above the tallest thing shown // height of the sun over the plinth (scene units) for the worst and best outlook
     ink: '#15102e', paper: '#f6efe2', gold: '#ffc531', rose: '#ff8fa3', sky: '#7cc8ff', coral: '#ff5436', lilac: '#8f7fd6',
     print: { gold: '#a86600', rose: '#c2255c', lilac: '#5a45bd' },     // the same colours as ink on cream
@@ -359,12 +359,14 @@
       const box = this.poses.perk.getBBox();
       if (!this.tongue) {                                   // drawn once, at the mouth, inside the mouse: it moves with it
         const T = CONFIG.drink.tongue;
-        this.tongue = el('path', {
-          d: `M0 ${-T.wide / 2}H${T.long - T.wide / 2}a${T.wide / 2} ${T.wide / 2} 0 0 1 0 ${T.wide}H0Z`,
-          fill: T.ink, stroke: '#c9506f', 'stroke-width': 1.2, opacity: 0,
-        }, this.mouse);
-        this.tongueLick = el('g', {}, this.mouse);          // the tongue sits in a group of its own, so that GSAP can stretch it
-        this.tongueLick.appendChild(this.tongue);
+        // a small round tongue with a soft line down its middle. It is drawn BEHIND the picture of the mouse and starts
+        // inside its muzzle: only what passes the lip is seen, so it comes out of the mouth with no gap
+        const w = T.wide / 2;
+        this.tongueLick = el('g', {});
+        this.mouse.insertBefore(this.tongueLick, this.mouse.firstChild);
+        this.tongue = el('g', { opacity: 0 }, this.tongueLick);
+        el('path', { d: `M0 ${-w * 0.7}C${T.long * 0.5} ${-w * 0.8} ${T.long - w} ${-w} ${T.long - w} 0S${T.long * 0.5} ${w * 0.8} 0 ${w * 0.7}Z`, fill: T.ink, stroke: '#e0607f', 'stroke-width': 1.3, 'stroke-linejoin': 'round' }, this.tongue);
+        el('path', { d: `M${T.long * 0.3} 0H${T.long - w * 1.9}`, fill: 'none', stroke: '#ffc2d1', 'stroke-width': 2, 'stroke-linecap': 'round' }, this.tongue);
       }
       const mouth = () => {                                 // the mouth of the face the mouse shows at that moment
         const T = CONFIG.drink.tongue;
@@ -392,7 +394,7 @@
         // a change of face that was under way would finish after this one: the drinking face is put back once it is over
         .add(() => { this.pose = 'perk'; Object.entries(this.poses).forEach(([key, image]) => image.setAttribute('opacity', key === 'perk' ? 1 : 0)); }, 0.12)
         .add(mouth, D.go)
-        .set(this.tongue, { opacity: 1, scaleX: 0.1, transformOrigin: '0% 50%' }, D.go)
+        .set(this.tongue, { opacity: 1, scaleX: 0.45, svgOrigin: '0 0' }, D.go)
         .to(this.tongue, { scaleX: 1, duration: D.lap, ease: 'sine.inOut', yoyo: true, repeat: D.laps * 2 - 1 }, D.go)   // out at every lap
         .set(this.tongue, { opacity: 0 }, leave - D.stay)
         .add(() => { if (drop) gsap.to(drop, { scale: D.left, opacity: 0.25, transformOrigin: '50% 100%', duration: D.lap * 2 * D.laps, ease: 'none' }); }, D.go)   // the drop goes down
