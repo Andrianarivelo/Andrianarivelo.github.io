@@ -64,6 +64,7 @@
       narrow: { label: 23, stamp: 33, sign: 58 },
     },
     sun: { low: -0.5, high: 2.0 },
+    drink: { short: 46, go: 0.75, hop: 7, nod: 5, lap: 0.16, stay: 0.9 },   // the mouse at the bowl: pixels its nose stops before the middle of the bowl, seconds to go, height of a hop, degrees and seconds of a lap, seconds it stays
     skyMargin: 16,                  // pixels of picture kept above the tallest thing shown // height of the sun over the plinth (scene units) for the worst and best outlook
     ink: '#15102e', paper: '#f6efe2', gold: '#ffc531', rose: '#ff8fa3', sky: '#7cc8ff', coral: '#ff5436', lilac: '#8f7fd6',
     print: { gold: '#a86600', rose: '#c2255c', lilac: '#5a45bd' },     // the same colours as ink on cream
@@ -336,7 +337,8 @@
     }
 
     /** One reaction: 'perk', 'joy' (a bounce), 'sip' (a nod), 'sad', 'flinch'. `atOnce` sets the end pose only. */
-    react(kind, atOnce) {
+    react(kind, atOnce, x) {
+      if (kind === 'drink') { this.drink(x, atOnce); return; }
       if (kind === 'perk') { this.setPose('perk', atOnce); this.sign('!', CONFIG.gold, atOnce); }
       if (kind === 'sad') { this.setPose('sad', atOnce); this.sign('?', CONFIG.sky, atOnce); }
       if (atOnce || !gsap) return;
@@ -347,7 +349,31 @@
     }
 
     /** Pose from a mood between 0 (low) and 1 (high), with a margin so that it does not flicker. */
+    /**
+     * The mouse goes and drinks: it trots until its nose is over the bowl (x = middle of the bowl, in the picture),
+     * laps three times, stays a moment, then trots back. `atOnce` leaves it at the bowl (the finished picture).
+     */
+    drink(x, atOnce) {
+      this.setPose('perk', true);
+      this.sign('');
+      const box = this.poses.perk.getBBox();
+      const reach = Math.max(0, x - CONFIG.drink.short - (box.x + box.width));    // how far the nose is from the bowl
+      if (!gsap || atOnce) { if (gsap) gsap.set(this.mouse, { x: reach, y: 0, rotation: 0 }); this.away = true; return; }
+      const D = CONFIG.drink;
+      const origin = [this.foot[0] + box.width * 0.42, this.foot[1]].join(' ');     // it nods around its front paws
+      this.away = true;
+      gsap.killTweensOf(this.mouse);
+      gsap.timeline()
+        .to(this.mouse, { x: reach, duration: D.go, ease: 'power1.inOut' }, 0)
+        .to(this.mouse, { y: -D.hop, duration: D.go / 6, ease: 'power1.out', yoyo: true, repeat: 5 }, 0)
+        .to(this.mouse, { rotation: D.nod, svgOrigin: origin, duration: D.lap, ease: 'sine.inOut', yoyo: true, repeat: 5 }, D.go)
+        .to(this.mouse, { x: 0, duration: D.go, ease: 'power1.inOut' }, D.go + D.lap * 6 + D.stay)
+        .to(this.mouse, { y: -D.hop, duration: D.go / 6, ease: 'power1.out', yoyo: true, repeat: 5 }, D.go + D.lap * 6 + D.stay)
+        .add(() => { this.away = false; this.setPose('neutral'); });
+    }
+
     mood(level, atOnce) {
+      if (this.away) return;                                 // the mouse is at the bowl: it keeps its face
       if (level > 0.68) this.setPose('perk', atOnce);
       else if (level < 0.3) this.setPose('sad', atOnce);
       else if (level > 0.38 && level < 0.6) this.setPose('neutral', atOnce);
@@ -357,6 +383,8 @@
     resetMouse() {
       if (gsap) { gsap.killTweensOf([this.mouse, this.mark]); gsap.set(this.mouse, { x: 0, scaleX: 1, scaleY: 1, rotation: 0 }); gsap.set(this.mark, { scale: 1, autoAlpha: 1 }); }
       this.sign('');
+      this.away = false;
+      if (gsap) gsap.set(this.mouse, { y: 0 });
       this.setPose('neutral', true);
     }
 
@@ -610,13 +638,12 @@
       else if (trial.drop && trial.bell) verdicts.push(['as expected', R.rewardAt, '#8a8296']);
       const faces = [];                                   // what the mouse shows
       if (trial.bell && result.atBell > 0.45) faces.push(['perk', 0]);
-      if (trial.drop) faces.push(['sip', R.rewardAt]);
-      if (result.atDrop > 0.45) faces.push(['joy', R.rewardAt]);
-      if (result.atDrop < -0.45) faces.push(['sad', R.rewardAt]);
+      if (trial.drop) faces.push(['drink', R.rewardAt]);       // a drop: the mouse goes and drinks it
+      else if (trial.bell) faces.push(['sad', R.rewardAt]);    // the bell and no drop: it is sad
 
       const finish = () => {
         verdicts.forEach(([words, t, colour]) => F.stamp(words, t, colour));
-        faces.forEach(([face]) => F.react(face, true));
+        faces.forEach(([face, t]) => F.react(face, true, F.x(t)));
         if (trial.drop) { drop.setAttribute('opacity', 1); drop.setAttribute('transform', `translate(0 ${fall.to})`); }
         F.reveal(R.window[1]);
       };
@@ -648,7 +675,7 @@
           if (colour === CONFIG.print.gold) F.pulse(CONFIG.gold);
         }, at(t) + 0.12);
       });
-      faces.forEach(([face, t]) => timeline.add(() => F.react(face), at(t) + 0.05));
+      faces.forEach(([face, t]) => timeline.add(() => F.react(face, false, F.x(t)), at(t) + (face === 'drink' ? 0.3 : 0.05)));
       this.timeline = timeline;
     }
   }
@@ -753,11 +780,12 @@
       if (drop) {
         timeline.fromTo(drop, { y: fall.from, opacity: 0, scale: 0.4, svgOrigin: F.anchor('tip').join(' ') }, { opacity: 1, scale: 1, duration: 0.22, ease: 'back.out(2)' }, Math.max(0, at(0) - 0.5))
           .to(drop, { y: fall.to, duration: 0.26, ease: 'power2.in' }, Math.max(0, at(0) - 0.26));
-        timeline.add(() => F.react('sip'), at(0) + 0.05);
+        timeline.add(() => F.react('drink', false, F.x(0)), at(0) + 0.3);
       } else {
         timeline.fromTo(event.parts.cloud, { y: -70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'back.out(1.6)' }, Math.max(0, at(0) - 0.35))
           .to(event.parts.cloud, { x: 5, duration: 0.06, yoyo: true, repeat: 7 }, at(0));
         timeline.add(() => F.react('flinch'), at(0) + 0.05);
+        timeline.add(() => { F.away = true; F.setPose('sad'); }, at(0) + 0.6);      // and it stays sad
       }
       timeline.add(() => {
         const node = F.stamp(words[0], words[1], tint);
