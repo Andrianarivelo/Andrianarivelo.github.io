@@ -115,6 +115,7 @@
 .bdx__three .bd__stage { --bdx-picture: 33vh; align-self: end; }
 .bdx__three .bd__stage[data-shape="scale"] { --ratio: 1.093; }
 .bdx__three .bd__stage[data-shape="tray"] { --ratio: 0.949; }
+.bdx__three .bd__stage[data-shape="bench"] { --ratio: 2.1; }      /* four clay people side by side */
 .bdx__other { display: grid; gap: 0.35rem; padding: 0.85rem 1.1rem; border: 1px dashed var(--bdx-line); border-radius: 0.6rem; }
 .bdx__other b { color: var(--bdx-sky); }
 

@@ -45,6 +45,7 @@
       auto: 7,
       voices: { spot: 'side', every: 1.0, burst: 1, gap: 0 },
       drive: { spot: 'front', every: 1.7, burst: 6, gap: 0.12 },
+      cerebellum: { spot: 'back', every: 1.9, burst: 3, gap: 0.14 },     // short bursts (theta-burst protocols), drawn far slower
       flight: 0.55,
     },
     rail: { roll: 1.5, wait: 0.35 },
@@ -229,13 +230,14 @@
 
     /** A tray of a hundred: the ones with involuntary movements tremble. */
     moves(root) {
-      const scene = art.tray;
-      const picked = new Set(art.picks.order.slice(0, CONFIG.facts.moves));
+      // one in four: four clay people on a bench, one of them moves without choosing to (older builds: a tray of 100)
+      const scene = art.bench || art.tray;
+      const picked = art.bench ? new Set([art.bench.pick]) : new Set(art.picks.order.slice(0, CONFIG.facts.moves));
       let trembling = [];
       let tweens = [];
       return {
         build() {
-          const box = layers($('.bd__stage', root), 'tray');
+          const box = layers($('.bd__stage', root), art.bench ? 'bench' : 'tray');
           trembling = [];
           scene.places.forEach((place, i) => {
             const figure = standing(box, scene, picked.has(i) ? 'rose' : 'lilac', place);
@@ -248,9 +250,11 @@
           tweens = trembling.map((figure, k) => gsap.fromTo(figure, { rotation: -c.angle, x: -c.shift }, {
             rotation: c.angle, x: c.shift, duration: c.beat + (k % 5) * 0.012, ease: 'sine.inOut', yoyo: true, repeat: 9,
             delay: (k % 7) * 0.21, repeatRefresh: false, onComplete() { this.restart(true); },
+            // the clay people have two poses of a movement nobody chose: an arm and the head go by themselves
+            onRepeat() { if (scene.sprites.rose2 && this.iteration() % 3 === 0) dress(figure, scene.kind, figure.dataset.ink === 'rose' ? 'rose2' : 'rose'); },
           }));
         },
-        leave() { tweens.forEach((t) => t.kill()); tweens = []; if (motion) gsap.set(trembling, { rotation: 0, x: 0 }); },
+        leave() { tweens.forEach((t) => t.kill()); tweens = []; if (motion) gsap.set(trembling, { rotation: 0, x: 0 }); trembling.forEach((f) => dress(f, scene.kind, 'rose')); },
       };
     },
 
@@ -260,7 +264,8 @@
       const gone = art.picks.order.slice(0, CONFIG.facts.stopped);
       let figures = [];
       let story = null;
-      const finished = (i) => (gone.includes(i) ? 'dim' : 'sky');
+      const away = scene.sprites.away ? 'away' : 'dim';        // the clay people turn their back when they give the medicine up
+      const finished = (i) => (gone.includes(i) ? away : 'sky');
       const tell = () => {
         if (story) story.kill();
         figures.forEach((f, i) => dress(f, 'pawn', 'sky'));
@@ -268,7 +273,7 @@
         gone.forEach((i, k) => {
           const at = k * CONFIG.leave.step;
           story.to(figures[i], { y: -12, duration: 0.14, ease: 'power2.out' }, at);
-          story.call(() => dress(figures[i], 'pawn', 'dim'), null, at + 0.14);
+          story.call(() => dress(figures[i], 'pawn', away), null, at + 0.14);
           story.to(figures[i], { y: 0, duration: 0.4, ease: 'bounce.out' }, at + 0.15);
         });
       };
