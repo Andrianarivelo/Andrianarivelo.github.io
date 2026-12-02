@@ -74,7 +74,12 @@
     reveal: 0.28,             // before a dive: what is inside appears during this long (the brain in the head)
     revealHold: 0.14,         // and is left to be seen this long before the dive starts
     zoomBig: 3.2,             // how large a panel grows when we dive into it
+    // where a zoom is centred in a panel that has no [data-focus]: an element of the panel and a point in it
+    // (shares of its width and height). The circuit: the midbrain marker of the map (39.26, 35.99 in the 100 x 64
+    // box of js/guide.js), so that stepping back from the two synapses lands on the midbrain they belong to.
+    focus: { circuit: { within: '.guide__map', at: [0.3926, 0.5623] } },
     zoomSmall: 0.32,          // how small the next panel starts
+    zoomInto: 0.07,           // stepping back: how small the panel we leave becomes, at the focus of the next one
     minWidth: 0.6,            // a part may be narrowed to this share of the window before it is scaled
     minScale: 0.74,           // and never scaled below this
     jumpHeight: 0.2,          // height of the leap, in window heights
@@ -260,11 +265,13 @@
 
     /** Focus of a zoom: the middle of [data-focus] inside the panel, as a transform origin. */
     function focusOf(panel) {
-      const target = $('[data-focus]', panel);
+      const named = CONFIG.focus[panel.dataset.panel];
+      const target = named ? $(named.within, panel) : $('[data-focus]', panel);
       if (!target) return '50% 50%';
+      const [fx, fy] = named ? named.at : [0.5, 0.5];
       const box = target.getBoundingClientRect();
       const frame = panel.getBoundingClientRect();
-      return `${((box.left + box.width / 2 - frame.left) / frame.width * 100).toFixed(1)}% ${((box.top + box.height / 2 - frame.top) / frame.height * 100).toFixed(1)}%`;
+      return `${((box.left + box.width * fx - frame.left) / frame.width * 100).toFixed(1)}% ${((box.top + box.height * fy - frame.top) / frame.height * 100).toFixed(1)}%`;
     }
 
     const carried = $('.reel__brain', reel);         // the picture that travels during a "return"
@@ -364,8 +371,35 @@
         const from = at + (reveal ? CONFIG.reveal + CONFIG.revealHold : 0);
         timeline
           .set(next.panel, { x: () => -size.w, autoAlpha: 0 }, from)
-          .to(stop.panel, { scale: diving ? CONFIG.zoomBig : CONFIG.zoomSmall, autoAlpha: 0, transformOrigin: () => focusOf(stop.panel), duration: CONFIG.zoom, ease: 'power2.in' }, from)
-          .fromTo(next.panel, { scale: diving ? CONFIG.zoomSmall : CONFIG.zoomBig, autoAlpha: 0, transformOrigin: () => focusOf(next.panel) },
+          .set(next.panel, { transformOrigin: () => focusOf(next.panel) }, from);     // measured when the zoom starts, not when the page is built
+        if (diving) {
+          timeline.to(stop.panel, { scale: CONFIG.zoomBig, autoAlpha: 0, transformOrigin: () => focusOf(stop.panel), duration: CONFIG.zoom, ease: 'power2.in' }, from);
+        } else {
+          // Stepping back: the panel we leave shrinks INTO the focus of the next one (the two synapses into the
+          // midbrain of the map). It is steered at every frame towards where that focus is on screen at that
+          // moment, because the next panel is itself still settling; it only fades at the end.
+          const state = { p: 0 };
+          const place = () => {
+            const named = CONFIG.focus[next.panel.dataset.panel];
+            const target = named ? $(named.within, next.panel) : $('[data-focus]', next.panel);
+            gsap.set(stop.panel, { x: 0, y: 0, scale: 1, transformOrigin: '50% 50%' });
+            if (!target || state.p === 0) return;
+            const [fx, fy] = named ? named.at : [0.5, 0.5];
+            const box = target.getBoundingClientRect();
+            const frame = stop.panel.getBoundingClientRect();
+            const k = gsap.parseEase('power2.inOut')(state.p);
+            gsap.set(stop.panel, {
+              x: (box.left + box.width * fx - (frame.left + frame.width / 2)) * k,
+              y: (box.top + box.height * fy - (frame.top + frame.height / 2)) * k,
+              scale: 1 + (CONFIG.zoomInto - 1) * k,
+            });
+          };
+          timeline
+            .to(state, { p: 1, duration: CONFIG.zoom, ease: 'none', onUpdate: place }, from)
+            .to(stop.panel, { autoAlpha: 0, duration: CONFIG.zoom * 0.35, ease: 'power1.in' }, from + CONFIG.zoom * 0.65);
+        }
+        timeline
+          .fromTo(next.panel, { scale: diving ? CONFIG.zoomSmall : CONFIG.zoomBig, autoAlpha: 0 },
             { scale: 1, autoAlpha: 1, duration: CONFIG.zoom * 0.7, ease: 'power2.out', immediateRender: false }, from + CONFIG.zoom * 0.42)
           .set(track, { x: shift(index + 1) })
           .set(next.panel, { x: 0 });
