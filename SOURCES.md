@@ -133,6 +133,29 @@ The three pictures that close the schizophrenia part are original Blender render
 - MAMIR is a private beta and NEMIR is in development: name and logo only, with a contact link.
 - Other tools link to public repositories of https://github.com/Andrianarivelo, with their own repository descriptions.
 
+<!-- burden-sources:start -->
+## The weight of schizophrenia, and circuit treatments
+
+Checked on PubMed on 2026-12-02. The drawings are original Blender toys (`assets/img/burden/`), animated by `js/guide-burden.js`; the number of coloured pieces is the published figure, rounded to whole pieces.
+
+- 14.5 years of potential life lost (95 % CI 11.2 to 17.8; 11 studies, up to 247,603 patients), average life expectancy 64.7 years: Hjorthøj C et al. (2017). *Lancet Psychiatry* 4:295-301. https://doi.org/10.1016/S2215-0366(17)30078-0
+- 23.6 million people in 2019, 14.2 million in 1990: Solmi M et al. (2023). *Mol Psychiatry* 28:5319-5327. https://doi.org/10.1038/s41380-023-02138-4
+- Weight against placebo, 100 trials, 25,952 people, median 6 weeks: Pillinger T et al. (2020). *Lancet Psychiatry* 7:64-77. https://doi.org/10.1016/S2215-0366(19)30416-X
+- Tardive dyskinesia on rating scales, 25.3 % over 41 studies: Carbon M et al. (2017). *J Clin Psychiatry* 78:e264-e278. https://doi.org/10.4088/JCP.16r10832
+- 74 % stopped the assigned medicine before 18 months (1,432 people): Lieberman JA et al. (2005). *N Engl J Med* 353:1209-1223. https://doi.org/10.1056/NEJMoa051688
+- Death rate with and without antipsychotic use, 62,250 people, observational: Taipale H et al. (2020). *World Psychiatry* 19:61-68. https://doi.org/10.1002/wps.20699
+- Response against placebo, and negative against positive symptoms: Leucht S et al. (2017). *Am J Psychiatry* 174:927-942. https://doi.org/10.1176/appi.ajp.2017.16121358
+- Treatment resistance after a first episode: Siskind D et al. (2022). *Br J Psychiatry* 220:115-120. https://doi.org/10.1192/bjp.2021.61
+- TMS for hallucinations, 25 trials: Slotema CW et al. (2014). *Biol Psychiatry* 76:101-110. https://doi.org/10.1016/j.biopsych.2013.09.038
+- A trial of 62 people, no better than sham: Slotema CW et al. (2011). *Biol Psychiatry* 69:450-456. https://doi.org/10.1016/j.biopsych.2010.09.051
+- Stimulation for negative symptoms, 57 trials: Lorentzen R et al. (2022). *Schizophrenia* 8:35. https://doi.org/10.1038/s41537-022-00248-6
+- Multicentre trial, 175 people, not better than sham: Wobrock T et al. (2015). *Biol Psychiatry* 77:979-988. https://doi.org/10.1016/j.biopsych.2014.10.009
+- Improvement under sham stimulation: Wang et al. (2024). *Front Psychiatry* 15:1377257. https://doi.org/10.3389/fpsyt.2024.1377257
+- Deep TMS in obsessive-compulsive disorder, 99 patients: Carmi L et al. (2019). *Am J Psychiatry* 176:931-938. https://doi.org/10.1176/appi.ajp.2019.18101180
+- Intensive imaging-guided TMS in depression, 29 people: Cole EJ et al. (2022). *Am J Psychiatry* 179:132-141. https://doi.org/10.1176/appi.ajp.2021.20101429
+- Deep-brain stimulation in Parkinson's disease, 156 patients: Deuschl G et al. (2006). *N Engl J Med* 355:896-908. https://doi.org/10.1056/NEJMoa060281
+<!-- burden-sources:end -->
+
 ## Illustrations
 
 - Brain, mouse brain, dopamine molecule, medium spiny neuron, toy mouse, risk landscape and marbles: original procedural 3D models, rendered with Blender (Cycles) for this site. No external 3D model or image generator was used. They are conceptual illustrations, not anatomical or experimental figures.

@@ -1,0 +1,186 @@
+/* ==========================================================================
+   guide-burden.css - the screens on the weight of schizophrenia, its treatments, and circuit treatments
+   (markup: tools/patches/p90_burden.py, drawings: js/guide-burden.js)
+
+     1. tokens (change colours and sizes here)
+     2. the head of a screen, choices, cards, keys, references
+     3. stages: a Blender picture and the layers laid over it
+     4. the screens one by one
+     5. wide windows
+   Without JavaScript every still picture and every card is shown.
+   ========================================================================== */
+
+/* ---------- 1. tokens ------------------------------------------------------------------- */
+.bdx {
+  --bdx-sun: #ffc531;
+  --bdx-sky: #8fd0ff;
+  --bdx-rose: #ff9ec4;
+  --bdx-lilac: #b7a4ff;
+  --bdx-dim: #6d6190;
+  --bdx-line: rgba(246, 239, 226, 0.28);
+  --bdx-picture: 40vh;               /* tallest a picture may be, so that a screen fits a window */
+  display: grid; gap: clamp(0.9rem, 2.4vh, 1.7rem); align-content: start; min-width: 0;
+}
+.circuits { margin-top: clamp(3rem, 9vh, 7rem); }
+
+/* ---------- 2. head, choices, cards ------------------------------------------------------ */
+.bdx__head { display: grid; gap: 0.55rem; max-width: 62rem; }
+.bdx__num { margin: 0; opacity: 0.6; }
+.bdx__title {
+  margin: 0; font-family: var(--f-display); font-size: clamp(1.75rem, 3vw, 3.1rem);
+  font-weight: 560; line-height: 1.02; letter-spacing: -0.03em;
+  font-variation-settings: "SOFT" 100, "WONK" 1; text-wrap: balance;
+}
+.bdx__title em { font-style: italic; color: var(--bdx-sun); }
+.bdx__lede { margin: 0; max-width: 46em; font-size: clamp(1rem, 1.15vw, 1.25rem); line-height: 1.4; text-wrap: pretty; }
+.bdx p, .bdx figure, .bdx ul { margin: 0; }
+.bdx ul { padding: 0; list-style: none; }
+.bdx a { text-decoration: underline; text-underline-offset: 3px; }
+.bdx .mono { text-transform: none; }
+.bdx__ref { font-size: clamp(0.74rem, 0.7vw, 0.86rem); opacity: 0.72; }
+.bdx__fine { font-size: clamp(0.82rem, 0.8vw, 0.98rem); line-height: 1.45; opacity: 0.74; max-width: 62em; text-wrap: pretty; }
+.bdx__text { font-size: clamp(0.95rem, 0.96vw, 1.18rem); line-height: 1.42; text-wrap: pretty; }
+.bdx__h { margin: 0; font: 600 clamp(1.15rem, 1.4vw, 1.5rem)/1.1 var(--f-display); letter-spacing: -0.015em; }
+.bdx__big { display: block; font: 560 clamp(2rem, 3.1vw, 3.3rem)/1 var(--f-display); letter-spacing: -0.035em; white-space: nowrap; }
+
+.bd__picks { display: flex; flex-wrap: wrap; gap: 0.45rem 0.55rem; }
+.bd:not(.is-live) .bd__picks { display: none; }
+.bd__pick {
+  font: 500 0.92rem/1 var(--f-body); padding: 0.6em 1em; border: 1px solid var(--bdx-line); border-radius: 999px;
+  background: transparent; color: inherit; cursor: pointer; transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+.bd__pick:hover { border-color: var(--paper); }
+.bd__pick:focus-visible { outline: 2px solid var(--bdx-sun); outline-offset: 3px; }
+.bd__pick.is-on { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+
+/* cards: all shown in the static page; one at a time in one grid cell when live (the height never changes) */
+.bd__cards { display: grid; gap: 0.7rem; }
+.bd.is-live .bd__cards { gap: 0; }
+.bd.is-live .bd__card { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.15s, visibility 0.15s; }
+/* the new card waits until the old one is gone: two texts are never read through each other */
+.bd.is-live .bd__card.is-on { opacity: 1; visibility: visible; transition: opacity 0.3s 0.16s, visibility 0s 0.16s; }
+
+.bdx__key { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 1.2rem; font-size: clamp(0.85rem, 0.82vw, 1rem); }
+.bdx__key li { display: flex; align-items: center; gap: 0.5em; }
+.bdx__dot { display: inline-block; flex: none; width: 0.8em; height: 0.8em; border-radius: 50%; background: var(--tint, var(--paper)); }
+.bdx__dot--square { border-radius: 0.2em; }
+.t-sun { --tint: var(--bdx-sun); }
+.t-sky { --tint: var(--bdx-sky); }
+.t-rose { --tint: var(--bdx-rose); }
+.t-lilac { --tint: var(--bdx-lilac); }
+.t-dim { --tint: var(--bdx-dim); }
+
+/* ---------- 3. stages -------------------------------------------------------------------- */
+.bd { display: grid; gap: 0.7rem; align-content: start; min-width: 0; }
+.bd__stage { position: relative; width: min(100%, calc(var(--bdx-picture) * var(--ratio, 1))); justify-self: center; }
+.bd__still { display: block; width: 100%; height: auto; }
+.bd__layers { position: absolute; inset: 0; visibility: hidden; pointer-events: none; user-select: none; }
+.bd__stage.is-drawn > .bd__layers { visibility: visible; }
+.bd__stage.is-drawn > .bd__still { opacity: 0; }
+.bd__layers img { position: absolute; display: block; max-width: none; height: auto; }
+.bd__layers img.bd__base { left: 0; top: 0; width: 100%; height: 100%; }
+.bd__half-later.is-half { clip-path: inset(0 50% 0 0); }
+.bd__tag { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 600 0.78rem/1 var(--f-body); }
+.bd__tag--dial { color: var(--ink); font-size: clamp(0.6rem, 0.8vw, 0.85rem); }
+.bd__tag--post { color: var(--paper); font-weight: 500; }
+.bd__tag--ball {
+  margin-top: -3.1em; padding: 0.34em 0.6em; border-radius: 999px; background: var(--ink); color: var(--tint);
+  opacity: 0; transition: opacity 0.35s; z-index: 2;
+}
+.bd__tag--ball.is-on { opacity: 1; }
+.bd__tag--sun { --tint: #ffc531; }
+.bd__tag--sky { --tint: #8fd0ff; }
+.bd__tag--rose { --tint: #ff9ec4; }
+.bd__tag--station {
+  padding: 0.42em 0.8em; border-radius: 999px; background: var(--ink); color: var(--paper);
+  text-transform: lowercase; transition: background-color 0.3s, color 0.3s, transform 0.3s; z-index: 3;
+}
+.bd__tag--station.is-on { background: var(--bdx-sun, #ffc531); color: var(--ink); transform: translate(-50%, -50%) scale(1.14); }
+.bd__ring, .bd__glow { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none; }
+.bd__ring { width: 9%; aspect-ratio: 1; border: 3px solid #ffc531; opacity: 0; z-index: 2; box-shadow: 0 0 12px rgba(255, 197, 49, 0.7); }
+.bd__glow { width: 17%; aspect-ratio: 1; background: radial-gradient(circle, rgba(255, 236, 150, 0.95) 0%, rgba(255, 197, 49, 0.45) 38%, rgba(255, 197, 49, 0) 70%); mix-blend-mode: screen; z-index: 1; }
+.bd__layers img.bd__coil { z-index: 3; }
+.bd__fill { will-change: clip-path; }
+
+/* ---------- 4. the screens --------------------------------------------------------------- */
+/* the weight: a life in squares (the "numbers" screen) */
+.bdx--burden .bd__stage { --ratio: 1.3; --bdx-picture: 54vh; }
+/* the four figures: the selectors are long on purpose, they must beat the rules of guide-reels.css for this screen */
+.guide .reel__panel[data-panel="numbers"] .bdx--burden .acts__notes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem 1.6rem; max-width: none; border-top: 0; padding-top: 0.3rem; font-size: clamp(0.9rem, 0.95vw, 1.15rem); }
+.guide .reel__panel[data-panel="numbers"] .bdx--burden .acts__notes b { display: block; margin: 0 0 0.18em; font-size: clamp(1.9rem, 3vw, 4.4rem); }
+
+/* what the medicines cost */
+.bdx__three { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 2.4rem; }
+.bdx__three .bd { grid-template-rows: auto auto auto auto 1fr; }
+.bdx__three .bd__stage { --bdx-picture: 33vh; align-self: end; }
+.bdx__three .bd__stage[data-shape="scale"] { --ratio: 1.093; }
+.bdx__three .bd__stage[data-shape="tray"] { --ratio: 0.949; }
+.bdx__other { display: grid; gap: 0.35rem; padding: 0.85rem 1.1rem; border: 1px dashed var(--bdx-line); border-radius: 0.6rem; }
+.bdx__other b { color: var(--bdx-sky); }
+
+/* why the search goes on */
+.bdx__split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem 3rem; }
+.bdx__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.2rem; }
+.bdx__pair .bd__stage { --ratio: 0.949; --bdx-picture: 38vh; }
+.bdx__tally { font-size: clamp(0.92rem, 0.92vw, 1.1rem); text-align: center; line-height: 1.3; }
+.bdx__tally b { display: block; font: 560 clamp(1.8rem, 2.6vw, 2.8rem)/1 var(--f-display); letter-spacing: -0.03em; }
+.bdx__tally .bdx__dot { margin-right: 0.4em; }
+.bdx__notes { display: grid; gap: 1.05rem; align-content: center; }
+.bdx__notes > li { display: grid; gap: 0.25rem; padding-top: 0.85rem; border-top: 1px solid var(--bdx-line); }
+
+/* the head and the coil */
+.bdx--tms .bd__stage { --ratio: 1.045; --bdx-picture: 64vh; }
+.bdx--tms .bd__picks { margin-bottom: 0.2rem; }
+
+/* where circuit treatments work */
+.bdx__proof { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 3rem; }
+.bdx__proof .bd__pair-title { display: grid; gap: 0.3rem; }
+.bdx__proof .bdx__pair .bd__stage { --bdx-picture: 31vh; }
+.bdx__proof .bdx__gauges .bd__stage { --ratio: 0.493; --bdx-picture: 31vh; }
+.bdx__implant { padding-top: 0.85rem; border-top: 1px solid var(--bdx-line); }
+
+/* the ruler */
+.bdx--ruler .bd__stage { --ratio: 2.616; --bdx-picture: 36vh; width: min(100%, 68rem, calc(var(--bdx-picture) * var(--ratio))); }
+.bdx__legend { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem 1.8rem; }
+.bdx__legend > li { display: grid; gap: 0.3rem; align-content: start; padding-top: 0.7rem; border-top: 3px solid var(--tint); }
+.bdx__legend .bdx__big { color: var(--tint); }
+
+/* the loop */
+.bdx--loop .bd__stage { --ratio: 1.28; --bdx-picture: 52vh; }
+.bdx__focus {
+  font: italic 560 clamp(1.35rem, 2.1vw, 2.2rem)/1.15 var(--f-display); letter-spacing: -0.02em; color: var(--bdx-sun);
+  font-variation-settings: "SOFT" 100, "WONK" 1; text-wrap: balance;
+}
+.bdx__open { display: grid; gap: 0.3rem; }
+.bdx__open li::before { content: "? "; color: var(--bdx-sun); font-weight: 700; }
+.bdx__note { margin: 1.2rem 0 0; }
+
+/* the way into the circuit screens from the chapter index */
+.index__strip {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; margin-top: clamp(.45rem, 1vw, .95rem);
+  padding: 0.75rem 1.1rem; border-radius: .2rem .65rem .25rem .25rem; background: #cfe0f4; color: var(--ink); text-decoration: none;
+}
+.index__strip b { font: 560 clamp(1.13rem, 1.85vw, 1.6rem)/1.07 var(--f-display); letter-spacing: -.03em; }
+.index__strip:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.index__strip:hover b { text-decoration: underline; text-underline-offset: .12em; }
+
+/* ---------- 5. wide windows -------------------------------------------------------------- */
+@media (min-width: 900px) {
+  .bdx--burden { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: clamp(1.6rem, 3.4vw, 4rem); grid-template-rows: auto auto auto; align-content: center; }
+  .bdx--burden > .bd { grid-column: 1; grid-row: 1 / span 3; align-self: center; }
+  .bdx--burden > :not(.bd) { grid-column: 2; }
+  .bdx__three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bdx__split { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+  .bdx--tms, .bdx--loop { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: clamp(1.6rem, 3.6vw, 4.5rem); align-items: center; }
+  .bdx__proof { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+  .bdx__legend { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 899px) {
+  .bdx { --bdx-picture: 70vh; }
+  .bdx .bd__stage { width: 100%; }
+  .bdx__proof .bdx__gauges .bd__stage, .bdx__gauges .bd__stage { width: min(100%, 11rem); }
+  .bdx__pair { gap: 0.5rem 0.6rem; }
+  .bd__tag--station, .bd__tag--post { font-size: 0.68rem; }
+  .bd__tag--ball { display: none; }               /* no room on the ruler: the figures stand under it, in the same colours */
+  .bdx--burden .acts__notes { gap: 0.9rem 1rem; }
+}
