@@ -432,7 +432,7 @@
       let story = null;
       const tags = {};
       const state = { at: CONFIG.loop.stops[0][1] % scene.path.length };
-      const ink = art.rail.sprites.sun;
+      const ink = { ax: 0.5, ay: 0.78 };                      // where the marble touches the track, in its picture
       function put() {
         const n = scene.path.length;
         const at = ((state.at % n) + n) % n;
@@ -469,7 +469,7 @@
       return {
         build() {
           const box = layers($('.bd__stage', root), 'loop');
-          ball = picture('ball-sun', 'bd__sprite', box);
+          ball = picture('marble-sun', 'bd__sprite', box);       // a marble runs round the loop
           Object.assign(ball.style, { width: `${scene.ball.w}%`, aspectRatio: String(scene.ball.ratio) });
           Object.entries(scene.tags).forEach(([name, place], i) => { tags[name] = label(box, `${i + 1} ${name}`, place, 'bd__tag--station'); });
           put();
