@@ -661,7 +661,7 @@
       const faces = [];                                   // what the mouse shows
       if (trial.bell && result.atBell > 0.45) faces.push(['perk', 0]);
       if (trial.drop) faces.push(['drink', R.rewardAt]);       // a drop: the mouse goes and drinks it
-      else if (trial.bell) faces.push(['sad', R.rewardAt]);    // the bell and no drop: it is sad
+      else if (trial.bell && knew > 0.3) faces.push(['sad', R.rewardAt]);   // the bell and no drop: it is sad IF it had learned to expect one
 
       const finish = () => {
         verdicts.forEach(([words, t, colour]) => F.stamp(words, t, colour));
@@ -779,7 +779,7 @@
 
       runs.forEach((run, index) => { if (run.ghost) draw(traces[index], F.ghost); });
       draw(traces[main], F.live);
-      const words = { ramp: ['closer, better', -2.4], bell: ['a burst, then a plateau', -2.9], omit: [isNarrow() ? 'no drop: a pause' : 'no drop: the neuron pauses', -2.9], surprise: ['bigger when unannounced', -2.6], unpleasant: [isNarrow() ? 'it fires as it passes' : 'it fires as the bad moment passes', -2.9] }[name];
+      const words = { ramp: ['closer, better', -2.4], bell: ['a burst, then a plateau', -2.9], omit: [isNarrow() ? 'model: a pause' : 'no drop: the model predicts a pause', -2.9], surprise: ['bigger when unannounced', -2.6], unpleasant: [isNarrow() ? 'it fires as it passes' : 'it fires as the bad moment passes', -2.9] }[name];
       if (atOnce || !gsap) {
         F.reveal(span[1]);
         place(name === 'unpleasant' ? span[1] : 0);        // the finished picture keeps the telling moment
