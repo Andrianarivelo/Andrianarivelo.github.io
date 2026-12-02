@@ -404,7 +404,7 @@
             const [start, end] = scene.lanes[i];
             const x = start[0] + (end[0] - start[0]) * (fact.value - low) / (high - low);
             const ball = standing(box, scene, fact.ink, [motion ? start[0] : x, start[1]]);
-            const tag = label(box, fact.value.toFixed(2), [x, start[1]], `bd__tag--ball bd__tag--${fact.ink}`);
+            const tag = label(box, fact.value.toFixed(2), [x, start[1] - 17], `bd__tag--ball bd__tag--${fact.ink}`);   // above the head of the clay person
             const anchor = scene.sprites[fact.ink].ax * scene.sprites[fact.ink].w;     // the foot, inside the sprite
             return { ball, tag, from: `${start[0] - anchor}%`, to: `${x - anchor}%` };
           });
