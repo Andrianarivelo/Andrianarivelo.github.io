@@ -64,7 +64,7 @@
       narrow: { label: 23, stamp: 33, sign: 58 },
     },
     sun: { low: -0.5, high: 2.0 },
-    drink: { short: 46, go: 0.75, hop: 7, nod: 5, lap: 0.16, stay: 0.9 },   // the mouse at the bowl: pixels its nose stops before the middle of the bowl, seconds to go, height of a hop, degrees and seconds of a lap, seconds it stays
+    drink: { short: 46, go: 0.75, back: 1.15, hop: 7, step: 4, nod: 5, lap: 0.17, laps: 8, stay: 0.7 },   // the mouse at the bowl: pixels its nose stops before the middle of the bowl, seconds to go and to walk back, height of a hop and of a backward step, degrees and seconds of half a lap, number of laps, seconds it stays
     skyMargin: 16,                  // pixels of picture kept above the tallest thing shown // height of the sun over the plinth (scene units) for the worst and best outlook
     ink: '#15102e', paper: '#f6efe2', gold: '#ffc531', rose: '#ff8fa3', sky: '#7cc8ff', coral: '#ff5436', lilac: '#8f7fd6',
     print: { gold: '#a86600', rose: '#c2255c', lilac: '#5a45bd' },     // the same colours as ink on cream
@@ -358,18 +358,33 @@
       this.sign('');
       const box = this.poses.perk.getBBox();
       const reach = Math.max(0, x - CONFIG.drink.short - (box.x + box.width));    // how far the nose is from the bowl
-      if (!gsap || atOnce) { if (gsap) gsap.set(this.mouse, { x: reach, y: 0, rotation: 0 }); this.away = true; return; }
+      if (!gsap || atOnce) { if (gsap) { if (this.trip) this.trip.kill(); gsap.killTweensOf(this.mouse); gsap.set(this.mouse, { x: reach, y: 0, rotation: 0 }); } this.away = true; return; }
       const D = CONFIG.drink;
       const origin = [this.foot[0] + box.width * 0.42, this.foot[1]].join(' ');     // it nods around its front paws
       this.away = true;
+      if (this.trip) this.trip.kill();                       // a walk back that was still going on
       gsap.killTweensOf(this.mouse);
-      gsap.timeline()
+      const leave = D.go + D.lap * 2 * D.laps + D.stay;       // when it starts to walk back
+      this.trip = gsap.timeline()
         .to(this.mouse, { x: reach, duration: D.go, ease: 'power1.inOut' }, 0)
         .to(this.mouse, { y: -D.hop, duration: D.go / 6, ease: 'power1.out', yoyo: true, repeat: 5 }, 0)
-        .to(this.mouse, { rotation: D.nod, svgOrigin: origin, duration: D.lap, ease: 'sine.inOut', yoyo: true, repeat: 5 }, D.go)
-        .to(this.mouse, { x: 0, duration: D.go, ease: 'power1.inOut' }, D.go + D.lap * 6 + D.stay)
-        .to(this.mouse, { y: -D.hop, duration: D.go / 6, ease: 'power1.out', yoyo: true, repeat: 5 }, D.go + D.lap * 6 + D.stay)
+        .to(this.mouse, { rotation: D.nod, svgOrigin: origin, duration: D.lap, ease: 'sine.inOut', yoyo: true, repeat: D.laps * 2 - 1 }, D.go)
+        .add(this.walkBack(), leave);
+    }
+
+    /** The mouse walks BACKWARD to its place, in small steps, still facing the bowl. Returns the timeline. */
+    walkBack() {
+      const D = CONFIG.drink;
+      return gsap.timeline()
+        .to(this.mouse, { x: 0, duration: D.back, ease: 'none' }, 0)
+        .to(this.mouse, { rotation: 0, duration: 0.15 }, 0)
+        .to(this.mouse, { y: -D.step, duration: D.back / 12, ease: 'sine.out', yoyo: true, repeat: 11 }, 0)
         .add(() => { this.away = false; this.setPose('neutral'); });
+    }
+
+    /** Seconds until the mouse is back at its place (0 if it is there). The automatic story waits that long. */
+    tripLeft() {
+      return this.trip && this.trip.isActive() ? this.trip.duration() - this.trip.time() + 0.35 : 0;
     }
 
     mood(level, atOnce) {
@@ -381,7 +396,14 @@
 
     /** Neutral mouse, no sign, every movement in progress stopped. */
     resetMouse() {
-      if (gsap) { gsap.killTweensOf([this.mouse, this.mark]); gsap.set(this.mouse, { x: 0, scaleX: 1, scaleY: 1, rotation: 0 }); gsap.set(this.mark, { scale: 1, autoAlpha: 1 }); }
+      const far = gsap && this.away && Math.abs(Number(gsap.getProperty(this.mouse, 'x'))) > 4;     // still at the bowl
+      if (gsap) {
+        if (this.trip) this.trip.kill();
+        gsap.killTweensOf([this.mouse, this.mark]);
+        gsap.set(this.mouse, far ? { scaleX: 1, scaleY: 1 } : { x: 0, scaleX: 1, scaleY: 1, rotation: 0 });
+        gsap.set(this.mark, { scale: 1, autoAlpha: 1 });
+      }
+      if (far) { this.sign(''); this.trip = this.walkBack(); return; }      // it walks back, it does not jump back
       this.sign('');
       this.away = false;
       if (gsap) gsap.set(this.mouse, { y: 0 });
@@ -655,7 +677,7 @@
       const clock = { t: R.window[0] };
       const timeline = gsap.timeline({ paused: !this.active, onComplete: () => {
         this.timeline = null;
-        if (!this.touched) this.later(kind === 'omit' ? 4.5 : R.rest, () => this.next());
+        if (!this.touched) this.later(Math.max(kind === 'omit' ? 4.5 : R.rest, F.tripLeft()), () => this.next());
       } });
       timeline.to(clock, { t: R.window[1], duration, ease: 'none', onUpdate: () => F.reveal(clock.t) }, 0);
       if (bell) timeline.fromTo(bell.parts.bell, { rotation: -26, svgOrigin: F.anchor('hook').join(' ') }, { rotation: 0, duration: 1.1, ease: 'elastic.out(1.3, 0.22)' }, at(0));
@@ -770,7 +792,7 @@
       const at = (t) => V.sweep * (t - span[0]) / (span[1] - span[0]);
       const timeline = gsap.timeline({ paused: !this.active, onComplete: () => {
         this.timeline = null;
-        if (!this.touched) this.later(V.dwell, () => this.next());
+        if (!this.touched) this.later(Math.max(V.dwell, F.tripLeft()), () => this.next());
       } });
       place(span[0]);
       timeline.to(clock, { t: span[1], duration: V.sweep, ease: 'none', onUpdate: () => { F.reveal(clock.t); place(clock.t); } }, 0);
