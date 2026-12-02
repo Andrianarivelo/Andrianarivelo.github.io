@@ -998,12 +998,14 @@
           <p class="signal__picks" role="group" aria-label="Choose what happens">
             <button type="button" class="guide__pick" data-run="ramp" aria-pressed="false">a drop is coming</button>
             <button type="button" class="guide__pick" data-run="bell" aria-pressed="false">bell, then drop</button>
+            <button type="button" class="guide__pick" data-run="omit" aria-pressed="false">bell, no drop</button>
             <button type="button" class="guide__pick" data-run="surprise" aria-pressed="false">a drop, out of the blue</button>
             <button type="button" class="guide__pick" data-run="unpleasant" aria-pressed="false">something unpleasant</button>
           </p>
           <div class="signal__says" aria-live="polite">
             <p data-say="ramp"><b>Closer, better.</b> A drop is on its way. The nearer it gets, the better the near future looks, and the neuron ramps up.</p>
             <p data-say="bell"><b>A burst, then a plateau.</b> The bell lifts the outlook at once and the neuron bursts. Then it adapts, and holds a plateau until the drop.</p>
+            <p data-say="omit"><b>A pause when the drop fails.</b> The bell rings, the neuron bursts and holds its plateau. No drop comes: the outlook falls back at once, and the neuron, still adapted to the better outlook, falls silent before it recovers. The pale trace is the trial with its drop. This is what the model predicts when its reward is left out, an extension of the author's settings made for this page, not a recording from the article.</p>
             <p data-say="surprise"><b>Stronger when unannounced.</b> With no bell, the outlook jumps only when the drop lands. The response is larger than for the announced drop, shown as the pale trace.</p>
             <p data-say="unpleasant"><b>Active for bad news too.</b> A puff of air is announced. The outlook sinks and the neuron falls silent: it cannot fire less than nothing. As the moment passes the outlook recovers, and the neuron fires. The article reports no bonus for surprise here, unlike for rewards.</p>
           </div>
@@ -1876,9 +1878,9 @@
   <script src="./js/behavior-scene.js?v=30"></script>
   <script src="./js/neuron-scene.js?v=field-index-1"></script>
   <script src="./js/compute-scene.js?v=held-out-scale-1"></script>
-  <script src="./js/guide-signals.js?v=dioramas-5"></script>
+  <script src="./js/guide-signals.js?v=signals-omit-1"></script>
   <script src="./js/guide-art-data.js?v=dioramas-5"></script>
-  <script src="./js/guide-dioramas.js?v=dioramas-drink-2"></script>
+  <script src="./js/guide-dioramas.js?v=dioramas-omit-1"></script>
   <script src="./js/guide.js?v=dioramas-8"></script>
   <script src="./js/guide-acts.js?v=acts-8"></script>
   <script src="./js/guide-reels.js?v=reels-9"></script><!--reel-->

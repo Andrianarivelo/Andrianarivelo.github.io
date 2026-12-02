@@ -728,7 +728,8 @@
       this.timeline?.kill();
       this.timeline = null;
       this.current = name;
-      const runs = V.scenes[name].map((run) => ({ ...run, p: { ...V.presets[run.preset], ...(run.rewardDuration ? { rewardDuration: run.rewardDuration } : {}) } }));
+      const runs = V.scenes[name].map((run) => ({ ...run, p: { ...V.presets[run.preset], ...(run.rewardDuration ? { rewardDuration: run.rewardDuration } : {}), ...(run.omitted ? { omitted: true } : {}) } }));
+      const omitted = runs.some((run) => !run.ghost && run.p.omitted);       // the bell rings and no drop comes
       const longest = Math.max(...runs.map((run) => run.p.trialDuration));
       const padding = CONFIG.padding[isNarrow() ? 'narrow' : 'wide'];
       const span = [-(longest + padding[0]), Math.max(...runs.map((run) => run.p.rewardDuration)) + padding[1]];
@@ -778,11 +779,12 @@
 
       runs.forEach((run, index) => { if (run.ghost) draw(traces[index], F.ghost); });
       draw(traces[main], F.live);
-      const words = { ramp: ['closer, better', -2.4], bell: ['a burst, then a plateau', -2.9], surprise: ['bigger when unannounced', -2.6], unpleasant: [isNarrow() ? 'it fires as it passes' : 'it fires as the bad moment passes', -2.9] }[name];
+      const words = { ramp: ['closer, better', -2.4], bell: ['a burst, then a plateau', -2.9], omit: [isNarrow() ? 'no drop: a pause' : 'no drop: the neuron pauses', -2.9], surprise: ['bigger when unannounced', -2.6], unpleasant: [isNarrow() ? 'it fires as it passes' : 'it fires as the bad moment passes', -2.9] }[name];
       if (atOnce || !gsap) {
         F.reveal(span[1]);
         place(name === 'unpleasant' ? span[1] : 0);        // the finished picture keeps the telling moment
-        if (drop) { drop.setAttribute('opacity', 1); drop.setAttribute('transform', `translate(0 ${fall.to})`); }
+        if (drop && !omitted) { drop.setAttribute('opacity', 1); drop.setAttribute('transform', `translate(0 ${fall.to})`); }
+        if (omitted) { F.away = true; F.setPose('sad', true); }
         F.stamp(words[0], words[1], tint);
         return;
       }
@@ -799,7 +801,12 @@
       bells.forEach(({ run, prop }) => {
         if (!run.ghost) timeline.fromTo(prop.parts.bell, { rotation: -26, svgOrigin: F.anchor('hook').join(' ') }, { rotation: 0, duration: 1.1, ease: 'elastic.out(1.3, 0.22)' }, at(-run.p.trialDuration));
       });
-      if (drop) {
+      if (drop && omitted) {                               // the drop that does not come: a pale shape that fades at the tip
+        timeline.fromTo(drop, { y: fall.from, opacity: 0 }, { opacity: 0.4, duration: 0.25 }, Math.max(0, at(0) - 0.3))
+          .to(drop, { x: 3, duration: 0.06, yoyo: true, repeat: 5 }, at(0))
+          .to(drop, { opacity: 0, duration: 0.5 }, at(0) + 0.35);
+        timeline.add(() => { F.away = true; F.react('sad'); }, at(0) + 0.3);
+      } else if (drop) {
         timeline.fromTo(drop, { y: fall.from, opacity: 0, scale: 0.4, svgOrigin: F.anchor('tip').join(' ') }, { opacity: 1, scale: 1, duration: 0.22, ease: 'back.out(2)' }, Math.max(0, at(0) - 0.5))
           .to(drop, { y: fall.to, duration: 0.26, ease: 'power2.in' }, Math.max(0, at(0) - 0.26));
         timeline.add(() => F.react('drink', false, F.x(0)), at(0) + 0.3);

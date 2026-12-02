@@ -63,10 +63,11 @@
       scenes: {
         ramp: [{ preset: 'ramp' }],
         bell: [{ preset: 'bell' }],
+        omit: [{ preset: 'bell', ghost: true }, { preset: 'bell', omitted: true }],     // the same trial without its drop (a prediction of the model)
         surprise: [{ preset: 'bell', ghost: true, rewardDuration: 0.5 }, { preset: 'surprise' }],
         unpleasant: [{ preset: 'unpleasantAnnounced' }],
       },
-      order: ['ramp', 'bell', 'surprise', 'unpleasant'],
+      order: ['ramp', 'bell', 'omit', 'surprise', 'unpleasant'],
       seed: 5,
     },
     hijack: {
@@ -186,7 +187,8 @@
    * Value and firing rate of the serotonin model for one trial, on a time axis whose zero is the start of the reward.
    * Value: 1 at the start of the reward, discounted exponentially before it, falling back while the reward is consumed.
    * Neuron: rate = gain x value - strength x adaptation, never below zero; adaptation follows the rate slowly.
-   * @param {object} p        a preset of CONFIG.value.presets
+   * @param {object} p        a preset of CONFIG.value.presets; with `omitted: true` the reward is left out: from its
+   *                          time on, the value is back at its resting level
    * @param {number} from     first second shown (negative: before the reward)
    * @param {number} to       last second shown
    * @returns {{time: number[], value: number[], rate: number[], cueAt: number|null, rewardEnds: number}}
@@ -204,6 +206,7 @@
       const t = from + i * dt;
       let v = rest;                                                              // before the cue and after the reward
       if (t >= -p.trialDuration && t <= 0) v = Math.exp(t / p.discountingTimescale);                      // waiting
+      else if (t > 0 && p.omitted) v = rest;                                     // the reward does not come: nothing is expected any more
       else if (t > 0 && t <= p.rewardDuration) v = fall * (1 - Math.exp((t - p.rewardDuration) / p.discountingTimescale)) + rest;
       const drive = v * p.multiplier + p.baselineFiringRate;
       let r;
