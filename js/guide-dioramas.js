@@ -64,7 +64,7 @@
       narrow: { label: 23, stamp: 33, sign: 58 },
     },
     sun: { low: -0.5, high: 2.0 },
-    drink: { short: 46, go: 0.75, back: 1.15, hop: 7, step: 4, nod: 5, lap: 0.17, laps: 8, stay: 0.7 },   // the mouse at the bowl: pixels its nose stops before the middle of the bowl, seconds to go and to walk back, height of a hop and of a backward step, degrees and seconds of half a lap, number of laps, seconds it stays
+    drink: { short: 46, go: 0.75, back: 1.15, hop: 7, step: 4, nod: 5, lap: 0.17, laps: 8, stay: 0.7, tongue: { at: { perk: [0.95, 0.5], neutral: [0.95, 0.62], sad: [0.95, 0.72] }, long: 46, wide: 12, down: 30, ink: '#f47c9c' }, left: 0.12 },   // the mouse at the bowl: pixels its nose stops before the middle of the bowl, seconds to go and to walk back, height of a hop and of a backward step, degrees and seconds of half a lap, number of laps, seconds it stays; the tongue: where the mouth is in each picture of the mouse (shares of its width and height), its length and width in pixels, its slope in degrees, its colour; share of the drop left when the mouse has drunk
     skyMargin: 16,                  // pixels of picture kept above the tallest thing shown // height of the sun over the plinth (scene units) for the worst and best outlook
     ink: '#15102e', paper: '#f6efe2', gold: '#ffc531', rose: '#ff8fa3', sky: '#7cc8ff', coral: '#ff5436', lilac: '#8f7fd6',
     print: { gold: '#a86600', rose: '#c2255c', lilac: '#5a45bd' },     // the same colours as ink on cream
@@ -337,8 +337,8 @@
     }
 
     /** One reaction: 'perk', 'joy' (a bounce), 'sip' (a nod), 'sad', 'flinch'. `atOnce` sets the end pose only. */
-    react(kind, atOnce, x) {
-      if (kind === 'drink') { this.drink(x, atOnce); return; }
+    react(kind, atOnce, x, drop) {
+      if (kind === 'drink') { this.drink(x, atOnce, drop); return; }
       if (kind === 'perk') { this.setPose('perk', atOnce); this.sign('!', CONFIG.gold, atOnce); }
       if (kind === 'sad') { this.setPose('sad', atOnce); this.sign('?', CONFIG.sky, atOnce); }
       if (atOnce || !gsap) return;
@@ -353,10 +353,30 @@
      * The mouse goes and drinks: it trots until its nose is over the bowl (x = middle of the bowl, in the picture),
      * laps three times, stays a moment, then trots back. `atOnce` leaves it at the bowl (the finished picture).
      */
-    drink(x, atOnce) {
+    drink(x, atOnce, drop) {
       this.setPose('perk', true);
       this.sign('');
       const box = this.poses.perk.getBBox();
+      if (!this.tongue) {                                   // drawn once, at the mouth, inside the mouse: it moves with it
+        const T = CONFIG.drink.tongue;
+        this.tongue = el('path', {
+          d: `M0 ${-T.wide / 2}H${T.long - T.wide / 2}a${T.wide / 2} ${T.wide / 2} 0 0 1 0 ${T.wide}H0Z`,
+          fill: T.ink, stroke: '#c9506f', 'stroke-width': 1.2, opacity: 0,
+        }, this.mouse);
+        this.tongueLick = el('g', {}, this.mouse);          // the tongue sits in a group of its own, so that GSAP can stretch it
+        this.tongueLick.appendChild(this.tongue);
+      }
+      const mouth = () => {                                 // the mouth of the face the mouse shows at that moment
+        const T = CONFIG.drink.tongue;
+        const face = this.poses[this.pose] ? this.pose : 'perk';
+        const shown = this.poses[face].getBoundingClientRect();        // on screen: the picture carries its own shift
+        const at = T.at[face] || T.at.perk;
+        const point = this.svg.createSVGPoint();
+        point.x = shown.left + shown.width * at[0];
+        point.y = shown.top + shown.height * at[1];
+        const here = point.matrixTransform(this.mouse.getScreenCTM().inverse());   // the same place, in the drawing of the mouse
+        this.tongueLick.setAttribute('transform', `translate(${here.x.toFixed(1)} ${here.y.toFixed(1)}) rotate(${T.down})`);
+      };
       const reach = Math.max(0, x - CONFIG.drink.short - (box.x + box.width));    // how far the nose is from the bowl
       if (!gsap || atOnce) { if (gsap) { if (this.trip) this.trip.kill(); gsap.killTweensOf(this.mouse); gsap.set(this.mouse, { x: reach, y: 0, rotation: 0 }); } this.away = true; return; }
       const D = CONFIG.drink;
@@ -369,6 +389,13 @@
         .to(this.mouse, { x: reach, duration: D.go, ease: 'power1.inOut' }, 0)
         .to(this.mouse, { y: -D.hop, duration: D.go / 6, ease: 'power1.out', yoyo: true, repeat: 5 }, 0)
         .to(this.mouse, { rotation: D.nod, svgOrigin: origin, duration: D.lap, ease: 'sine.inOut', yoyo: true, repeat: D.laps * 2 - 1 }, D.go)
+        // a change of face that was under way would finish after this one: the drinking face is put back once it is over
+        .add(() => { this.pose = 'perk'; Object.entries(this.poses).forEach(([key, image]) => image.setAttribute('opacity', key === 'perk' ? 1 : 0)); }, 0.12)
+        .add(mouth, D.go)
+        .set(this.tongue, { opacity: 1, scaleX: 0.1, transformOrigin: '0% 50%' }, D.go)
+        .to(this.tongue, { scaleX: 1, duration: D.lap, ease: 'sine.inOut', yoyo: true, repeat: D.laps * 2 - 1 }, D.go)   // out at every lap
+        .set(this.tongue, { opacity: 0 }, leave - D.stay)
+        .add(() => { if (drop) gsap.to(drop, { scale: D.left, opacity: 0.25, transformOrigin: '50% 100%', duration: D.lap * 2 * D.laps, ease: 'none' }); }, D.go)   // the drop goes down
         .add(this.walkBack(), leave);
     }
 
@@ -403,6 +430,7 @@
         gsap.set(this.mouse, far ? { scaleX: 1, scaleY: 1 } : { x: 0, scaleX: 1, scaleY: 1, rotation: 0 });
         gsap.set(this.mark, { scale: 1, autoAlpha: 1 });
       }
+      if (this.tongue && gsap) { gsap.killTweensOf(this.tongue); gsap.set(this.tongue, { opacity: 0 }); }
       if (far) { this.sign(''); this.trip = this.walkBack(); return; }      // it walks back, it does not jump back
       this.sign('');
       this.away = false;
@@ -697,7 +725,7 @@
           if (colour === CONFIG.print.gold) F.pulse(CONFIG.gold);
         }, at(t) + 0.12);
       });
-      faces.forEach(([face, t]) => timeline.add(() => F.react(face, false, F.x(t)), at(t) + (face === 'drink' ? 0.3 : 0.05)));
+      faces.forEach(([face, t]) => timeline.add(() => F.react(face, false, F.x(t), drop), at(t) + (face === 'drink' ? 0.3 : 0.05)));
       this.timeline = timeline;
     }
   }
@@ -809,7 +837,7 @@
       } else if (drop) {
         timeline.fromTo(drop, { y: fall.from, opacity: 0, scale: 0.4, svgOrigin: F.anchor('tip').join(' ') }, { opacity: 1, scale: 1, duration: 0.22, ease: 'back.out(2)' }, Math.max(0, at(0) - 0.5))
           .to(drop, { y: fall.to, duration: 0.26, ease: 'power2.in' }, Math.max(0, at(0) - 0.26));
-        timeline.add(() => F.react('drink', false, F.x(0)), at(0) + 0.3);
+        timeline.add(() => F.react('drink', false, F.x(0), drop), at(0) + 0.3);
       } else {
         timeline.fromTo(event.parts.cloud, { y: -70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'back.out(1.6)' }, Math.max(0, at(0) - 0.35))
           .to(event.parts.cloud, { x: 5, duration: 0.06, yoyo: true, repeat: 7 }, at(0));
