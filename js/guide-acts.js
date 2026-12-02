@@ -521,7 +521,7 @@
     // the entrance, once: the base rises, the lines appear, the cells pop one after the other
     const base = $('.rig__base', stage);
     const lineImages = layers.map((layer) => layer.el);
-    const others = $$('.rig__dial, .rig__needle, .rig__veil', stage);   // veil: the translucent skin of the brain, laid over the fibres
+    const others = $$('.rig__dial, .rig__needle, .rig__top', stage);    // top: the buttons of the brain, laid over the bands
     const names = $$('.rig__name:not(.rig__word):not(.rig__name--shield)', stage);
     gsap.set([base, ...others, holder, ...names], { autoAlpha: 0 });
     gsap.set(lineImages, { autoAlpha: 0 });

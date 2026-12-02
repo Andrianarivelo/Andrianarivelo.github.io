@@ -166,11 +166,9 @@
 
 .rig { position: relative; width: 100%; aspect-ratio: var(--rig-ratio); container-type: inline-size; min-width: 0; }
 .rig--circuit { margin-top: 1.6rem; }
-/* act two: the fibres are seen through the skin of the brain, which washes them out a little:
-   richer inks underneath, a slightly lighter veil on top */
-.rig--cast .rig__line { filter: saturate(1.7) contrast(1.06); }
-.rig--cast .rig__veil { opacity: 0.86; }
-.rig--cast .rig__bead { width: clamp(6px, 1.3cqw, 14px); }    /* beads seen through the skin of the brain */
+/* act two: bands of glaze lie on the brain. The buttons of the five places are a picture of their own, laid
+   over the bands and the beads, which therefore end under them */
+.rig--cast .rig__bead { width: clamp(6px, 1.3cqw, 14px); }
 .rig__layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
 /* the D2 blocker and its tag only show when the reader adds it */
 .rig__shield, .rig__name--shield { opacity: 0; visibility: hidden; }
@@ -201,8 +199,8 @@
 .rig__name--foot { transform: translate(-50%, 0); }
 .rig__name--left { transform: translate(-100%, -50%); }
 .rig__name--right { transform: translate(0, -50%); }
-/* the tags of the circuit lie on a cream slab: a thin dark edge keeps them apart from it */
-.rig--circuit .rig__name:not(.rig__word) { box-shadow: 0 0 0 1px rgba(21, 16, 46, 0.3), 0 0.1em 0.5em rgba(21, 16, 46, 0.28); }
+/* name tags lie on a cream slab or on a pale brain: a thin dark edge keeps them apart from it */
+.rig .rig__name:not(.rig__word) { box-shadow: 0 0 0 1px rgba(21, 16, 46, 0.3), 0 0.1em 0.5em rgba(21, 16, 46, 0.28); }
 .rig__name.is-dim { opacity: 0.28 !important; }      /* wins over the opacity GSAP leaves inline after the entrance */
 
 /* where a hypothesis slips: a dashed ring that turns, and a few words */
