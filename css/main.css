@@ -434,9 +434,11 @@ html:not(.js) .crossing-controls { display: none; }
 .tools__head { display: grid; gap: 1.2rem; margin-bottom: 3rem; }
 .tools__lede { max-width: 34rem; }
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; perspective: 1200px; }
-.card { border-radius: var(--radius); background: var(--paper); color: var(--ink); transform-style: preserve-3d; box-shadow: 0 1.4rem 2.6rem -1.6rem rgba(21, 16, 46, 0.5); }
+/* the cards take the colour of the page: a thin edge and their shadow keep them apart from it */
+.card { border-radius: var(--radius); background: var(--sec-bg, var(--blush)); color: var(--ink); transform-style: preserve-3d; border: 1.5px solid rgba(21, 16, 46, 0.14); box-shadow: 0 1.4rem 2.6rem -1.6rem rgba(21, 16, 46, 0.5); }
 .card a { display: grid; gap: 0.6rem; height: 100%; padding: 1.5rem; text-decoration: none; align-content: start; }
-.card__logo { width: 5.6rem; height: 5.6rem; object-fit: contain; border-radius: 1.1rem; margin-bottom: 0.6rem; transform: translateZ(30px); }
+/* animated logos (SVG files with their own animation, built by tools/build_tool_logos.py): no tile, drawn on the card */
+.card__logo { width: 6.4rem; height: 6.4rem; object-fit: contain; object-position: left center; margin-bottom: 0.6rem; transform: translateZ(30px); }
 .card h3 { font-family: var(--f-display); font-size: 1.9rem; line-height: 1; letter-spacing: -0.03em; font-weight: 620; }
 .card p { font-size: 0.98em; line-height: 1.35; }
 .card__tag { margin-top: auto; padding-top: 1rem; opacity: 0.7; }

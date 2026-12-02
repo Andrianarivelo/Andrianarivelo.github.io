@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 184">
+<defs>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="172"><stop offset="0" stop-color="#7df0d9"/><stop offset="0.5" stop-color="#3fd8c6"/><stop offset="1" stop-color="#3a9cf2"/></linearGradient>
+<radialGradient id="shine" gradientUnits="userSpaceOnUse" cx="92" cy="104" r="42"><stop offset="0" stop-color="#ffffff" stop-opacity="0.6"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+</defs>
+<style>
+@keyframes ants{to{stroke-dashoffset:-24}}
+@keyframes fire{0%{stroke-dashoffset:16;opacity:0}10%{opacity:.95}70%{stroke-dashoffset:-100;opacity:.95}80%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes glow{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes grab{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.ants{fill:none;stroke:#15102e;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:7 5;animation:ants 1.6s linear infinite}
+.spark{stroke-dasharray:16 200;stroke-dashoffset:16;opacity:0;animation:fire 2.8s linear infinite}
+.d1{animation-delay:0.00s}.d2{animation-delay:0.35s}.d3{animation-delay:0.70s}.d4{animation-delay:1.05s}.d5{animation-delay:1.40s}.d6{animation-delay:1.75s}.d7{animation-delay:2.10s}
+.shine{animation:glow 2.8s ease-in-out infinite}
+.handle{fill:#ffffff;stroke:#15102e;stroke-width:2.2;transform-box:fill-box;transform-origin:center;animation:grab 2.8s ease-in-out infinite}
+.handle + .handle{animation-delay:1.4s}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+<path d="M95,10 L98.6,10 C100,30 103,46 107,60 C110,84 126,108 144,124 C150,130 146,135 138,138 C116,146 84,146 62,138 C54,135 50,130 56,124 C74,108 90,84 93,60 C94,44 95,28 95,10 Z" fill="url(#g)"/><path d="M60,120 C48,132 36,142 20,148 L22,152.5 C42,150 58,143 72,134 Z" fill="url(#g)"/><path d="M140,120 C152,131 163,139 180,143 L178,147.6 C160,147 143,142 128,134 Z" fill="url(#g)"/><path d="M76,24 C86,27 92,33 96,42" stroke="url(#g)" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="M127,27 C117,37 109,46 103,57" stroke="url(#g)" stroke-width="4.8" fill="none" stroke-linecap="round"/><path d="M40,171 C39,161 42,152 47,145" stroke="url(#g)" stroke-width="4.0" fill="none" stroke-linecap="round"/><path d="M173,126 C166,133 161,138 154,141" stroke="url(#g)" stroke-width="4.0" fill="none" stroke-linecap="round"/>
+<ellipse class="shine" cx="92" cy="104" rx="42" ry="36" fill="url(#shine)"/>
+<path class="spark d1" d="M97,13 C98,34 99,50 100,72" stroke="#ffffff" stroke-width="3.4" fill="none" stroke-linecap="round" pathLength="100"/><path class="spark d2" d="M76,24 C86,27 92,33 96,42" stroke="#ffffff" stroke-width="2.0" fill="none" stroke-linecap="round" pathLength="100"/><path class="spark d3" d="M127,27 C117,37 109,46 103,57" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round" pathLength="100"/><path class="spark d4" d="M22,150 C42,146 56,138 68,127" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round" pathLength="100"/><path class="spark d5" d="M40,171 C39,161 42,152 47,145" stroke="#ffffff" stroke-width="1.9" fill="none" stroke-linecap="round" pathLength="100"/><path class="spark d6" d="M179,145 C160,144 146,138 132,127" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round" pathLength="100"/><path class="spark d7" d="M173,126 C166,133 161,138 154,141" stroke="#ffffff" stroke-width="1.9" fill="none" stroke-linecap="round" pathLength="100"/>
+<path class="ants" d="M100,52 Q104.5,52 106.5,58 C113,84 131,107 151,123 Q158,130 150,136 C124,152 76,152 50,136 Q42,130 49,123 C69,107 87,84 93.5,58 Q95.5,52 100,52 Z"/>
+<rect class="handle" x="73" y="84" width="11" height="11" rx="2"/>
+<rect class="handle" x="116" y="85" width="11" height="11" rx="2"/>
+</svg>
