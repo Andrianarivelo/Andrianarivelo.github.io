@@ -260,27 +260,29 @@
 
     /** A tray of a hundred: seventy-four leave the medicine, one after the other. */
     stop(root) {
-      const scene = art.tray;
-      const gone = art.picks.order.slice(0, CONFIG.facts.stopped);
+      // ten clay people, each stands for ten: seven of them turn their back (older builds: a tray of 100)
+      const scene = art.row || art.tray;
+      const gone = art.row ? art.row.leave.slice(0, Math.round(CONFIG.facts.stopped / 10)) : art.picks.order.slice(0, CONFIG.facts.stopped);
+      const kept = art.row ? 'stay' : 'sky';
       let figures = [];
       let story = null;
       const away = scene.sprites.away ? 'away' : 'dim';        // the clay people turn their back when they give the medicine up
-      const finished = (i) => (gone.includes(i) ? away : 'sky');
+      const finished = (i) => (gone.includes(i) ? away : kept);
       const tell = () => {
         if (story) story.kill();
-        figures.forEach((f, i) => dress(f, 'pawn', 'sky'));
+        figures.forEach((f, i) => dress(f, scene.kind, kept));
         story = gsap.timeline({ delay: 0.5 });
         gone.forEach((i, k) => {
-          const at = k * CONFIG.leave.step;
+          const at = k * (art.row ? 0.45 : CONFIG.leave.step);
           story.to(figures[i], { y: -12, duration: 0.14, ease: 'power2.out' }, at);
-          story.call(() => dress(figures[i], 'pawn', away), null, at + 0.14);
+          story.call(() => dress(figures[i], scene.kind, away), null, at + 0.14);
           story.to(figures[i], { y: 0, duration: 0.4, ease: 'bounce.out' }, at + 0.15);
         });
       };
       return {
         build() {
-          const box = layers($('.bd__stage', root), 'tray');
-          figures = scene.places.map((place, i) => standing(box, scene, motion ? 'sky' : finished(i), place));
+          const box = layers($('.bd__stage', root), art.row ? 'row' : 'tray');
+          figures = scene.places.map((place, i) => standing(box, scene, motion ? kept : finished(i), place));
         },
         enter() { if (motion) tell(); },
         leave() {},
@@ -487,8 +489,10 @@
 
   /** Two trays of a hundred ([data-side="on"] and "off"); picks change the counts. */
   function twoTrays(root, ink, counts, start) {
-    const scene = art.tray;
-    const order = frontFirst();
+    // two rows of ten clay people, each stands for ten: those who got better stand up, arms open (older builds: trays of 100)
+    const scene = art.row || art.tray;
+    const order = art.row ? scene.places.map((_, i) => i) : frontFirst();
+    const shown = (n) => (art.row ? Math.round(n / 10) : n);
     let trays = [];
     let current = start;
     function fill(animate) {
@@ -498,12 +502,12 @@
         const n = pair[side === 'on' ? 0 : 1];
         order.forEach((place, k) => {
           const figure = figures[place];
-          const wanted = k < n ? ink : 'dim';
-          if (!animate) { dress(figure, 'pawn', wanted); return; }
+          const wanted = k < shown(n) ? ink : 'dim';
+          if (!animate) { dress(figure, scene.kind, wanted); return; }
           gsap.killTweensOf(figure);
-          gsap.timeline({ delay: k * 0.011 })
-            .to(figure, { y: k < n ? -11 : -3, duration: 0.13, ease: 'power2.out' })
-            .call(() => dress(figure, 'pawn', wanted))
+          gsap.timeline({ delay: k * (art.row ? 0.12 : 0.011) })
+            .to(figure, { y: k < shown(n) ? -11 : -3, duration: 0.13, ease: 'power2.out' })
+            .call(() => dress(figure, scene.kind, wanted))
             .to(figure, { y: 0, duration: 0.38, ease: 'bounce.out' });
         });
         counter($(`[data-tally="${side}"]`, root), n, 0);
@@ -512,14 +516,14 @@
     return {
       build() {
         trays = $$('.bd__stage', root).map((stage) => {
-          const box = layers(stage, 'tray');
+          const box = layers(stage, art.row ? 'row' : 'tray');
           return { side: stage.dataset.side, figures: scene.places.map((place) => standing(box, scene, 'dim', place)) };
         });
         if (!motion) fill(false); else choose(root, current);
       },
       enter() {
         if (!motion) return;
-        trays.forEach(({ figures }) => figures.forEach((f) => dress(f, 'pawn', 'dim')));
+        trays.forEach(({ figures }) => figures.forEach((f) => dress(f, scene.kind, 'dim')));
         $$('[data-tally]', root).forEach((n) => { n.textContent = '0'; });
         fill(true);
       },

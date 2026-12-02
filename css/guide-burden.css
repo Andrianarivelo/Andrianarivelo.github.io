@@ -116,6 +116,9 @@
 .bdx__three .bd__stage[data-shape="scale"] { --ratio: 1.093; }
 .bdx__three .bd__stage[data-shape="tray"] { --ratio: 0.949; }
 .bdx__three .bd__stage[data-shape="bench"] { --ratio: 2.1; }      /* four clay people side by side */
+/* a row of ten clay people: wide and low. Two rows to compare are stacked, so that each keeps the full width */
+.bd__stage[data-shape="row"], .bdx__three .bd__stage[data-shape="row"], .bdx__pair .bd__stage[data-shape="row"], .bdx__proof .bdx__pair .bd__stage[data-shape="row"] { --ratio: 4.84; --bdx-picture: 15vh; }
+.bdx__pair:has(.bd__stage[data-shape="row"]) { grid-template-columns: minmax(0, 1fr); }
 .bdx__other { display: grid; gap: 0.35rem; padding: 0.85rem 1.1rem; border: 1px dashed var(--bdx-line); border-radius: 0.6rem; }
 .bdx__other b { color: var(--bdx-sky); }
 
