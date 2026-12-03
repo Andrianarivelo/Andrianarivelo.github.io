@@ -241,6 +241,9 @@ html:not(.motion) .bar__index[aria-expanded="true"] { background: var(--coral); 
 .index__list li:first-child a { justify-content: flex-end; }
 .index__list li:first-child .index__art { position: absolute; inset: 8% 2% auto auto; width: 48%; height: 84%; }
 .index__list li:first-child .index__title { width: 50%; font-size: clamp(1.5rem, 2.45vw, 2.65rem); }
+/* the last tile closes the grid: with 12 tiles it is alone on its row at 4, 3 and 2 columns, so it takes the row */
+.index__list li:last-child { grid-column: 1 / -1; }
+.index__list li:last-child .index__art { position: absolute; inset: 8% 3% auto auto; width: 34%; height: 84%; }
 .index__summary { width: 49%; margin-top: .5em; font: 500 clamp(.82rem, 1.05vw, 1rem)/1.25 var(--f-body); }
 .index__foot { display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; margin-top: 1rem; color: #d3cad6; overflow-wrap: anywhere; }
 html.index-open { overflow: hidden; }

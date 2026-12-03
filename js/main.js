@@ -435,6 +435,22 @@
     });
   }
 
+  /**
+   * A part of a chapter with its own name in the top bar (data-subchapter, with data-bg, data-fg, data-label).
+   * Entering it shows its label; leaving it upwards gives the label back to its chapter.
+   * Leaving it downwards does nothing: the next chapter's own trigger takes over.
+   * Created after the chapter's scene, so the pins of that scene are already counted.
+   */
+  function subThemeTrigger(part, section) {
+    ScrollTrigger.create({
+      trigger: part, start: 'top 55%', end: 'bottom 55%',
+      onToggle: (self) => {
+        if (self.isActive) setTheme(part);
+        else if (self.direction < 0) setTheme(section);
+      },
+    });
+  }
+
   /** Headline: words rise one after the other. Other blocks: fade up. */
   function reveals(scope) {
     $$('[data-reveal]', scope).forEach((element) => {
@@ -728,6 +744,7 @@
       const cleanup = scenes[section.id] && scenes[section.id]();
       if (typeof cleanup === 'function') cleanups.push(cleanup);
       themeTrigger(section);
+      $$('[data-subchapter]', section).forEach((part) => subThemeTrigger(part, section));
     });
     ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom top', onToggle: (self) => { heroVisible = self.isActive; } });
     // the top bar slides away while reading downwards and returns when scrolling up
