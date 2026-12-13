@@ -24,7 +24,7 @@
   // ====================================================================================
   const CONFIG = {
     root: './assets/img/burden/',
-    version: 'burden-4',
+    version: 'scenes-1',
     seen: 0.35,                 // share of a stage that must be on screen before its story starts
     near: '60% 90%',            // layers are made when a stage comes this close (vertical, horizontal)
     facts: {                    // the same numbers as STATE in tools/build_burden.py
@@ -39,8 +39,8 @@
     },
     years: { drop: 0.014, taken: 0.11, wait: 0.5 },          // seconds between two tiles
     scale: { turn: 1.4, auto: 3.8 },
-    tremble: { angle: 7, shift: 1.6, beat: 0.1 },            // degrees, pixels, seconds
-    leave: { step: 0.028 },
+    tremble: { angle: 2, shift: 0.6, beat: 0.24 },            // degrees, pixels, seconds
+    leave: { step: .33, turn: .58 },
     head: {                      // pulses are drawn far slower than real ones
       auto: 7,
       voices: { spot: 'side', every: 1.0, burst: 1, gap: 0 },
@@ -70,12 +70,18 @@
     return node;
   }
 
+  // The next chapter shares the layout but uses its original clay figures.
+  function piece(name, parent) {
+    const local = (name === 'row' || name === 'person-dim') && parent.closest('#reel-schizophrenia');
+    return src(local ? 'guide-' + name : name);
+  }
+
   function picture(name, className, parent) {
     const image = element('img', className, parent);
     image.alt = '';
     image.decoding = 'async';
     image.draggable = false;
-    image.src = src(name);
+    image.src = piece(name, parent);
     return image;
   }
 
@@ -106,7 +112,7 @@
   function dress(image, kind, ink) {
     if (image.dataset.ink === ink) return;
     image.dataset.ink = ink;
-    image.src = src(`${kind}-${ink}`);
+    image.src = piece(`${kind}-${ink}`, image);
   }
 
   /** Places of a tray from the front row to the back, left to right: a count reads as full rows. */
@@ -248,7 +254,7 @@
           if (!motion) return;
           const c = CONFIG.tremble;
           tweens = trembling.map((figure, k) => gsap.fromTo(figure, { rotation: -c.angle, x: -c.shift }, {
-            rotation: c.angle, x: c.shift, duration: c.beat + (k % 5) * 0.012, ease: 'sine.inOut', yoyo: true, repeat: 9,
+            rotation: c.angle, x: c.shift, duration: c.beat + (k % 5) * 0.012, ease: 'sine.inOut', yoyo: true, repeat: 9, repeatDelay: .06,
             delay: (k % 7) * 0.21, repeatRefresh: false, onComplete() { this.restart(true); },
             // the clay people have two poses of a movement nobody chose: an arm and the head go by themselves
             onRepeat() { if (scene.sprites.rose2 && this.iteration() % 3 === 0) dress(figure, scene.kind, figure.dataset.ink === 'rose' ? 'rose2' : 'rose'); },
@@ -268,24 +274,42 @@
       let story = null;
       const away = scene.sprites.away ? 'away' : 'dim';        // the clay people turn their back when they give the medicine up
       const finished = (i) => (gone.includes(i) ? away : kept);
-      const tell = () => {
+      const turns = [];
+      function tell() {
         if (story) story.kill();
-        figures.forEach((f, i) => dress(f, scene.kind, kept));
-        story = gsap.timeline({ delay: 0.5 });
+        figures.forEach(f => dress(f, scene.kind, kept));
+        story = gsap.timeline({ delay: .4 });
         gone.forEach((i, k) => {
-          const at = k * (art.row ? 0.45 : CONFIG.leave.step);
-          story.to(figures[i], { y: -12, duration: 0.14, ease: 'power2.out' }, at);
-          story.call(() => dress(figures[i], scene.kind, away), null, at + 0.14);
-          story.to(figures[i], { y: 0, duration: 0.4, ease: 'bounce.out' }, at + 0.15);
+          const figure = figures[i];
+          const turn = turns[i];
+          const at = k * CONFIG.leave.step;
+          const duration = CONFIG.leave.turn;
+          // Nine intermediate views of the same model rotating on its feet.
+          if (turn) {
+            gsap.set(turn, { opacity: 0, backgroundPosition: '0% 50%' });
+            gsap.set(figure, { opacity: 1 });
+            story.set(figure, { opacity: 0 }, at)
+              .set(turn, { opacity: 1 }, at)
+              .to(turn, { backgroundPosition: '100% 50%', ease: 'steps(8)', duration }, at)
+              .call(() => dress(figure, scene.kind, away), null, at + duration * .8)
+              .set(turn, { opacity: 0 }, at + duration)
+              .set(figure, { opacity: 1 }, at + duration);
+          } else story.call(() => dress(figure, scene.kind, away), null, at);
         });
-      };
+      }
       return {
         build() {
           const box = layers($('.bd__stage', root), art.row ? 'row' : 'tray');
           figures = scene.places.map((place, i) => standing(box, scene, motion ? kept : finished(i), place));
+          if (motion && art.row) gone.forEach(i => {
+            const turn = turns[i] = element('span', 'bd__turn', box);
+            const { left, top, width, aspectRatio } = figures[i].style;
+            Object.assign(turn.style, { position: 'absolute', left, top, width, aspectRatio, opacity: 0,
+              background: `url("${src('turn')}") 0% 50% / 900% 100% no-repeat` });
+          });
         },
         enter() { if (motion) tell(); },
-        leave() {},
+        leave() { if (story) story.progress(1); },
       };
     },
 

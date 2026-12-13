@@ -74,7 +74,9 @@ Factor cards, in tree order:
 <!-- acts-sources:start -->
 ### Schizophrenia: treatments, messengers, proposed pathways
 
-The three pictures that close the schizophrenia part are original Blender renders (glazed toys on a pale plinth, one transparent picture per layer, in `assets/acts/`) that `js/guide-acts.js` animates with GSAP; the page block is written by a local generator. The brain of the second picture reuses the shapes of this site's own toy mouse brain. No external model, texture or image is used. They summarise figures 2 to 4 of Lim DXE et al. (2026). *Neural Regen Res* 21(3):1089-1103. https://doi.org/10.4103/NRR.NRR-D-24-01375. Nothing was traced from that article. Each figure quoted on the page was read in the abstract of its own reference:
+The three everyday scenes depict fictional people. OpenAI image generation created the character illustrations and reinterpreted the site's existing renders for the glass mouse brain, the instrument frames and the weighing scale. The animated waveform, petals and memory shapes are illustrative. No audio plays.
+
+The treatment, messenger and pathway scenes combine those backgrounds with Blender models and procedural animation. The branching neurons, dial, shield, terminals and boat are built in `tools/render-guide.py`. The schematic routes follow the original site's coordinates. They summarise figures 2 to 4 of Lim DXE et al. (2026). *Neural Regen Res* 21(3):1089-1103. https://doi.org/10.4103/NRR.NRR-D-24-01375. Nothing was traced from that article. Each figure quoted on the page was read in the abstract of its own reference:
 
 - The three seas are a schematic of three courses under treatment (responds, resistant from the start, resistant later), not measured data, and the page says so. The review draws negative and cognitive symptoms as flat lines; the page draws them as "barely moving" because the trials below report small effects, not none.
 - 23 % against 14 % with a good response, 51 % against 30 % with at least a minimal response, 167 trials, 28,102 participants: Leucht S et al. (2017). *Am J Psychiatry* 174:927-942. https://doi.org/10.1176/appi.ajp.2017.16121358
@@ -136,7 +138,7 @@ The three pictures that close the schizophrenia part are original Blender render
 <!-- burden-sources:start -->
 ## The weight of schizophrenia, and circuit treatments
 
-Checked on PubMed on 2026-12-02. The drawings are original Blender toys (`assets/img/burden/`), animated by `js/guide-burden.js`; the number of coloured pieces is the published figure, rounded to whole pieces.
+Checked on PubMed on 2026-12-02. The illustrations in `assets/img/burden/` combine Blender models with the generated scale described above. The figures and tiles are animated by `js/guide-burden.js`. The captions give exact values where the number of pieces is rounded.
 
 - 14.5 years of potential life lost (95 % CI 11.2 to 17.8; 11 studies, up to 247,603 patients), average life expectancy 64.7 years: Hjorthøj C et al. (2017). *Lancet Psychiatry* 4:295-301. https://doi.org/10.1016/S2215-0366(17)30078-0
 - 23.6 million people in 2019, 14.2 million in 1990: Solmi M et al. (2023). *Mol Psychiatry* 28:5319-5327. https://doi.org/10.1038/s41380-023-02138-4
@@ -158,7 +160,7 @@ Checked on PubMed on 2026-12-02. The drawings are original Blender toys (`assets
 
 ## Illustrations
 
-- Brain, mouse brain, dopamine molecule, medium spiny neuron, toy mouse, risk landscape and marbles: original procedural 3D models, rendered with Blender (Cycles) for this site. No external 3D model or image generator was used. They are conceptual illustrations, not anatomical or experimental figures.
+- Brain, mouse brain, dopamine molecule, medium spiny neuron, toy mouse, risk landscape and marbles: original procedural 3D models, rendered with Blender (Cycles) for this site. These conceptual models also served as references for the illustrated schizophrenia chapter described above.
 - The dopamine render (shown as a still image when animations are off) is built from standard bond lengths and angles (C8H11NO2); it is a didactic model, not an energy-minimised conformation.
 - In the interactive molecule gallery, the five Blender portraits follow experimentally determined protein chains. Each portrait centers the selected binding site at the same point. The small molecule is enlarged for legibility and its approach and final orientation are illustrative.
   - Dopamine at the human D2 receptor [8TZQ](https://www.rcsb.org/structure/8TZQ), serotonin at the human 5-HT1A receptor [7E2Y](https://www.rcsb.org/structure/7E2Y), and cocaine at the human dopamine transporter [9EO4](https://www.rcsb.org/structure/9EO4) use the location of the ligand in the deposited structure.
