@@ -458,20 +458,21 @@
     // the entrance, once: the base rises, the lines appear, the cells pop one after the other
     const base = $('.rig__base', stage);
     const lineImages = layers.map((layer) => layer.el);
-    const others = $$('.rig__dial, .rig__needle, .rig__top', stage);    // top: the buttons of the brain, laid over the bands
+    const foundation = [base, ...$$('.rig__top', stage)];  // glass and sockets arrive together
+    const others = $$('.rig__dial, .rig__needle', stage);
     const names = $$('.rig__name:not(.rig__word):not(.rig__name--shield)', stage);
-    gsap.set([base, ...others, holder, ...names], { autoAlpha: 0 });
+    gsap.set([...foundation, ...others, holder, ...names], { autoAlpha: 0 });
     gsap.set(lineImages, { autoAlpha: 0 });
-    gsap.set(cells.map((cell) => cell.el), { autoAlpha: 0 });
+    if (cells.length) gsap.set(cells.map((cell) => cell.el), { autoAlpha: 0 });
     function enter() {
       const story = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => { api.entered = true; } });
       story
-        .fromTo(base, { autoAlpha: 0, yPercent: 8 }, { autoAlpha: 1, yPercent: 0, duration: 0.8 })
-        .to(lineImages, { autoAlpha: 1, duration: 0.6, stagger: 0.08, onComplete: () => { lineImages.forEach((el) => { el.style.visibility = 'inherit'; }); paint(); } }, '-=0.35')
-        .fromTo(cells.map((cell) => cell.el), { autoAlpha: 0, scale: .35 },
-          { autoAlpha: 1, scale: 1, duration: 0.8, stagger: 0.09, ease: 'back.out(1.25)' }, '-=0.5')
-        .to(others, { autoAlpha: 1, duration: 0.5, clearProps: 'opacity' }, '-=0.4')      // then the stylesheet rules again (the veil is not fully opaque)
-        .to([holder, ...names], { autoAlpha: 1, duration: 0.5, stagger: 0.03 }, '-=0.3');
+        .fromTo(foundation, { autoAlpha: 0, yPercent: 8 }, { autoAlpha: 1, yPercent: 0, duration: 0.8 })
+        .to(lineImages, { autoAlpha: 1, duration: 0.6, stagger: 0.08, onComplete: () => { lineImages.forEach((el) => { el.style.visibility = 'inherit'; }); paint(); } }, '-=0.35');
+      if (cells.length) story.fromTo(cells.map((cell) => cell.el), { autoAlpha: 0, scale: .35 },
+          { autoAlpha: 1, scale: 1, duration: 0.8, stagger: 0.09, ease: 'back.out(1.25)' }, '-=0.5');
+      if (others.length) story.to(others, { autoAlpha: 1, duration: 0.5, clearProps: 'opacity' }, '-=0.4');
+      story.to([holder, ...names], { autoAlpha: 1, duration: 0.5, stagger: 0.03 }, '-=0.3');
     }
 
     // the automatic tour of the states, until the reader chooses

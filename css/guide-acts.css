@@ -276,9 +276,9 @@
   background: radial-gradient(circle, #fff 23%, var(--tint) 62%, transparent 73%);
   box-shadow: 0 0 .45cqw white, 0 0 1.1cqw .38cqw var(--tint);
 }
-.rig__line { filter: saturate(1.6) drop-shadow(0 2px 2px #010219c7); }
+.rig__line { filter: saturate(1.35); }
 .rig__halo { mix-blend-mode: screen; }
-.rig--cast .rig__top { filter: drop-shadow(0 2px 3px #01021999); }
+
 .act__pick.is-on[class*="act__pick--"] {
   background: var(--tint, var(--paper)); border-color: transparent;
 }
