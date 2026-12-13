@@ -25,15 +25,15 @@
     desktopQuery: '(min-width: 900px)',
     smooth: { lerp: 0.11, wheelMultiplier: 1 },        // Lenis smooth scrolling
     theme: { duration: 0.7 },                           // background colour morph between chapters
-    loader: { minimum: 0.35, timeout: 2.4 },             // seconds
+    loader: { minimum: 0.12, timeout: 2.4 },             // seconds
     hero: {
-      brainIdle: 3.2,          // frames per second of the idle brain rotation
-      brainCursor: 16,         // frames of rotation across the full width of the screen
-      brainScroll: 30,         // frames of rotation while the hero scrolls away
+      brainIdle: 2.4,          // frames per second of the idle brain rotation
+      brainCursor: 10,         // frames of rotation across the full width of the screen
+      brainScroll: 15,         // frames of rotation while the hero scrolls away
     },
     film: {
       scrollLength: 5.4,       // pinned scroll distance, in viewport heights
-      scrub: 0.6,
+      scrub: 0.38,
       portraitInk: '#ebdcc7', redInk: '#ff765e', twinInk: '#9bd9c3', coralInk: '#ff8168',
     },
     marquee: { duration: 26 },                          // seconds for one loop
@@ -236,7 +236,7 @@
       const tagged = event.target.closest('[data-cursor]');
       const clickable = event.target.closest('a, button, input');
       // over a canvas the visitor plays with (board, portrait is separate), the decorative dot would trail behind the object in hand
-      const playing = event.target.closest('canvas[data-board], [data-live-canvas]');
+      const playing = event.target.closest('canvas[data-board], [data-live-canvas], .hero, [data-factors], [data-factors-stage], .guide__families, .reel__dots');
       if (tagged) {
         label.textContent = tagged.dataset.cursor;
         gsap.to(cursor, { scale: 1, duration: 0.45, ease: 'back.out(2)', overwrite: 'auto' });
@@ -471,9 +471,7 @@
     });
   }
 
-  // ---- 00 hero: the marbles of the island can be taken and dropped (js/hero-scene.js) --------------------
-  // Created here, before the scroll scenes, because it adds the picture of the empty island that they move.
-  // Without it (script or data missing) the three decorative marbles keep their old animation.
+  // ---- 00 hero: the sleds share the same camera as the illustrated mountain. ----
   const heroScene = (window.HeroScene && window.HERO_ISLAND) ? new window.HeroScene($('.hero'), window.HERO_ISLAND) : null;
   window.__hero = heroScene;   // used by the tests in tools/
 
@@ -481,15 +479,14 @@
   const brainState = { idle: 0, cursor: 0, scroll: 0 };
   function sceneHero(isDesktop) {
     const hero = $('.hero');
-    gsap.to('.hero__land img', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.hero__brain canvas', { yPercent: 35, rotation: 12, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.hero__land', { yPercent: -4, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.hero__brain canvas', { yPercent: -4, rotation: 5, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.hero__title', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to(brainState, { scroll: CONFIG.hero.brainScroll, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-    if (!heroScene) gsap.to('.hero__marble', { yPercent: (index) => [-16, 14, -22][index], duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: 0.4 });
 
     if (!isDesktop || !finePointer) return undefined;
     // pointer parallax: each prop moves according to its data-depth
-    const movers = $$(heroScene ? '.hero [data-depth]:not(.hero__marble)' : '.hero [data-depth]').map((element) => ({
+    const movers = $$('.hero [data-depth]').map((element) => ({
       depth: Number(element.dataset.depth),
       x: gsap.quickTo(element, 'x', { duration: 0.9, ease: 'power3' }),
       y: gsap.quickTo(element, 'y', { duration: 0.9, ease: 'power3' }),
@@ -525,7 +522,7 @@
     const balance = $('.film__balance', film);
     const marks = $$('.ink-circle, .proof-mark', film);
 
-    gsap.set(prints, { opacity: 0, y: 8, color: ink.portraitInk });
+    gsap.set(prints, { color: ink.portraitInk });
     gsap.set('.impression', { color: ink.twinInk });
     gsap.set(marks, { strokeDasharray: 1, strokeDashoffset: 1 });
     gsap.set($$('.film__line', film), { yPercent: isDesktop ? -50 : 0 });
@@ -548,15 +545,19 @@
       if (end !== null) tl.to(elements, { autoAlpha: 0, y: -7, duration: .32 }, end);
     }
 
-    caption('people', 0, 1.9);
-    tl.to(prints, { opacity: 1, y: 0, duration: .38,
-      stagger: { amount: .88, grid: [10, 10], from: 'start' } }, 0);
+    // Complete the opening as the section comes into view. A direct jump
+    // to the pinned chapter must already show all one hundred portraits.
+    const firstLine = $('[data-line="people"]', film);
+    gsap.set(firstLine, { autoAlpha: 1 });
+    gsap.fromTo(plate, { clipPath: 'inset(-1% -1% 101%)' }, { clipPath: 'inset(-1% -1% -1%)', ease: 'power1.out',
+      scrollTrigger: { trigger: film, start: 'top 80%', end: 'top 7%', scrub: true } });
+    tl.to(firstLine, { autoAlpha: 0, y: -7, duration: .32 }, 1.9);
     caption('drug', 2.18, 3.78);
     caption('few', 4.08, 6.8);
     tl.to(prints.filter((face) => !face.hasAttribute('data-ill')), { opacity: .52, duration: .75 }, 4.1)
       .to(selected, { color: ink.redInk, duration: .45, stagger: .026 }, 4.16)
       .to($$('.ink-circle', plate), { strokeDashoffset: 0, duration: .56, stagger: .034 }, 4.24)
-      .to(plate, { autoAlpha: 0, duration: .56 }, 6.72);
+      .fromTo(plate, { autoAlpha: 1 }, { autoAlpha: 0, duration: .56, immediateRender: false }, 6.72);
 
     // One matrix prints twice. The second impression moves into register,
     // leaving the drawing identical on the two sides of each pair.
@@ -573,14 +574,19 @@
       .to($('.impression:last-child .proof-mark', twins), { strokeDashoffset: 0, duration: .42 }, 10.2)
       .to(twins, { autoAlpha: 0, duration: .48 }, 12.28);
 
-    // The asymmetric weights settle around the two suspension points.
     caption('tips', 12.66, null);
-    tl.fromTo(balance, { autoAlpha: 0 }, { autoAlpha: 1, duration: .54 }, 12.66)
-      .fromTo($('.mobile-arm', balance), { rotation: -15, svgOrigin: '201 95' },
-        { rotation: 4, duration: 1.5, ease: 'sine.inOut' }, 12.66)
-      .fromTo($('.mobile-lower', balance), { rotation: 22, svgOrigin: '310 176' },
-        { rotation: -6, duration: 1.65, ease: 'sine.inOut' }, 12.66)
-      .to({}, { duration: .6 });
+    tl.fromTo(balance, { autoAlpha: 0 }, { autoAlpha: 1, duration: .54 }, 12.54);
+    const beam = $('.scale-beam', balance);
+    const pans = $$('.scale-pan', balance);
+    gsap.set(pans[0], { svgOrigin: '78 118', rotation: 12 });
+    gsap.set(pans[1], { svgOrigin: '332 118', rotation: 12 });
+    gsap.set(beam, { svgOrigin: '205 111', rotation: -12 });
+    // Equal and opposite rotations keep the strings vertical, even in reverse.
+    for (const [at, duration, angle] of [[12.65, .92, 10], [13.57, .56, -4], [14.13, .52, 4]]) {
+      tl.to(beam, { rotation: angle, duration, ease: 'sine.inOut' }, at)
+        .to(pans, { rotation: -angle, duration, ease: 'sine.inOut' }, at);
+    }
+    tl.to({}, { duration: .5 });
   }
 
   // ---- 02 model: reveal the illustration and its accompanying text ------------------------------------------
@@ -622,7 +628,7 @@
     const distance = () => track.scrollWidth - window.innerWidth;
     const travel = gsap.to(track, {
       x: () => -distance(), ease: 'none',   // ease "none" keeps scroll and position in step
-      scrollTrigger: { trigger: $('.scales__pin', section), start: 'top top', end: () => `+=${distance()}`, pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true, onToggle: (self) => { pinnedScene = self.isActive; } },
+      scrollTrigger: { trigger: $('.scales__pin', section), start: 'top top', end: () => `+=${distance()}`, pin: true, scrub: 0.38, anticipatePin: 1, invalidateOnRefresh: true, onToggle: (self) => { pinnedScene = self.isActive; } },
     });
 
     gsap.from($$('.panel--intro > *', section), { y: 50, autoAlpha: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: section, start: 'top 60%', once: true } });
@@ -763,6 +769,21 @@
   // --------------------------------------------------------------------------
   // 6. LOADER + INTRO
   // --------------------------------------------------------------------------
+  // Native fragment navigation runs before the pinned chapters have their
+  // final heights. Revisit the requested section once the layout is measured.
+  const entryHash = location.hash;
+  function alignEntry() {
+    if (!entryHash || entryHash !== location.hash) return;
+    const target = document.getElementById(entryHash.slice(1));
+    if (!target || !target.matches('.chapter, .guide__third, .reel, .reel__panel, .reel__panel *')) return;
+    ScrollTrigger.refresh();
+    lenis?.resize();
+    if (window.GuideReels?.goTo(target, true)) return;
+    if (!target.matches('.chapter, .guide__third, .reel')) return;
+    if (lenis) lenis.scrollTo(target, { immediate: true, force: true });
+    else target.scrollIntoView();
+  }
+
   function intro() {
     const loader = $('.loader');
     const words = SplitText.create('.hero__word', { type: 'chars', aria: 'none' });
@@ -776,12 +797,12 @@
         .add(() => loader.remove());
     }
     timeline
-      .from(words.chars, { yPercent: 75, autoAlpha: 0, rotation: 9, duration: 1, stagger: 0.035 }, 0.55)
+      .from(words.chars, { yPercent: 75, autoAlpha: 0, rotation: 9, duration: 1, stagger: 0.025 }, 0.55)
       .from('.hero__eyebrow', { y: 20, autoAlpha: 0, duration: 0.7 }, 0.7)
-      .from('.hero__brain', { scale: 0, rotation: -50, duration: 1.3, ease: 'back.out(1.5)' }, 0.75)
-      .from('.hero__land', { yPercent: 45, autoAlpha: 0, duration: 1.3 }, 0.85)
-      .add(heroScene ? () => heroScene.begin() : gsap.from('.hero__marble', { y: () => -window.innerHeight, duration: 1.3, ease: 'bounce.out', stagger: 0.12 }), 1.0)
-      .from('.hero__copy > *', { y: 34, autoAlpha: 0, duration: 0.9, stagger: 0.12 }, 1.15)
+      .from('.hero__brain', { scale: 0, rotation: -18, duration: 1.05, ease: 'power3.out' }, 0.75)
+      .from('.hero__land', { yPercent: 6, autoAlpha: 0, duration: 1.1 }, 0.56)
+      .add(() => heroScene?.begin(), 1.0)
+      .from('.hero__lede, .hero__lines, .hero__launch', { y: 18, autoAlpha: 0, duration: 0.75, stagger: 0.09 }, 0.78)
       .from('.hero__hint', { autoAlpha: 0, duration: 0.6 }, 1.8)
       .from('.bar > *', { y: -30, autoAlpha: 0, duration: 0.7, stagger: 0.08 }, 0.9);
   }
@@ -814,6 +835,10 @@
         nearby.observe($('.hero'));
       }
       if (sequences.dopamine) sequences.dopamine.loadFirst();
+      if (entryHash) {
+        if (document.readyState === 'complete') alignEntry();
+        else window.addEventListener('load', alignEntry, { once: true });
+      }
       intro();
     });
   }());

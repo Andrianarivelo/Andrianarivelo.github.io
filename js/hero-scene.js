@@ -1,5 +1,5 @@
 /**
- * A hand-sized toboggan run on the Blender island. The original camera and
+ * An illustrated toboggan run over the original Blender terrain. The original camera and
  * terrain keep each runner on the rendered snow. World coordinates and speeds
  * are independent of viewport size; projection, picking and sprite poses share
  * the same ground point. The legacy "marble" geometry names are also used by
@@ -53,17 +53,17 @@
     colours: { wide: 'jade', narrow: 'coral', suits: ['sun', 'paper', 'jade', 'coral'] },
     settledBelow: 0.45,
     stream: {
-      first: 1.65, interval: 3.25, max: 5,
+      first: 1.9, interval: 3.45, max: 5,
       x: -0.15, jitter: 0.46, y: 1.87, height: 0.52,
     },
     cap: 8,
-    leaveTime: 0.65,
+    leaveTime: 0.48,
     rider: {
       atlas: './assets/hero-riders/riders.webp',
       tile: 128, anchorX: 0.50, anchorY: 0.82,
       rows: { sun: 0, paper: 1, jade: 2, coral: 3 },
       poses: { idle: 0, held: 1, launch: 2, slide: 3, settled: 4 },
-      tileRadii: 4, minTile: 27, maxTilt: Math.PI * 24 / 180,
+      tileRadii: 4.65, minTile: 36, maxTilt: Math.PI * 24 / 180,
     },
 
     // --- the hand
@@ -79,12 +79,12 @@
 
     // --- floating marbles (their place and size come from the page: the .hero__marble images)
     floaters: {
-      bob: 0.16,                   // vertical swing, as a fraction of the marble size
+      bob: 0.055,                   // vertical swing, as a fraction of the marble size
       period: 5.2,                 // seconds for one swing
       refill: 2.4,                 // seconds before a taken marble is replaced
       fallIn: 1.25,                // seconds of the bouncing arrival
       stagger: 0.14,               // delay between the arrivals at the start
-      depth: [0.09, 0.06, 0.12],   // pointer parallax of each one (fraction of the window)
+      depth: [0.009],   // pointer parallax of each one (fraction of the window)
       maxFree: 6,                  // marbles left afloat by the visitor, before the oldest goes
       flight: 0.5,                 // seconds for a tapped floating marble to reach the summit
     },
@@ -448,7 +448,7 @@
       this.returning = [];
       this.frame = this.frame.bind(this);
 
-      // These four placements register with the still print while the atlas loads.
+      // Start with a rider on each trail and one in each valley.
       [
         { x: -.36, y: 1.58, colour: 'sun', waitingPose: 'launch', facing: -1, tilt: -CONFIG.rider.maxTilt },
         { x: .62, y: .12, colour: 'paper', waitingPose: 'slide', facing: 1, tilt: CONFIG.rider.maxTilt },
@@ -456,14 +456,8 @@
         { x: 1.55, y: -1.10, colour: 'coral', facing: 1 },
       ].forEach((rider) => this.world.add({ ...rider, state: 'rest' }));
 
-      // the empty island, stacked on the still picture
-      this.island = new Image();
-      this.island.className = 'hero__land-bare';
-      this.island.alt = '';
-      this.island.width = data.crop.width;
-      this.island.height = data.crop.height;
-      this.island.src = data.image;
-      this.figure.appendChild(this.island);
+      this.island = hero.querySelector('.hero__run');
+      const slope = hero.querySelector('.hero__slope');
 
       this.canvas = document.createElement('canvas');
       this.canvas.className = 'hero__play';
@@ -483,8 +477,8 @@
         this.rideAtlas.src = CONFIG.rider.atlas;
       })];
       loads.push(new Promise((resolve, reject) => {
-        if (this.island.complete && this.island.naturalWidth) resolve();
-        else { this.island.addEventListener('load', resolve); this.island.addEventListener('error', reject); }
+        if (slope.complete && slope.naturalWidth) resolve();
+        else { slope.addEventListener('load', resolve); slope.addEventListener('error', reject); }
       }));
       Promise.all(loads).then(() => this.goLive(), () => { /* a picture is missing: the still picture stays */ });
     }
@@ -493,12 +487,15 @@
     /** The canvas takes over from the still picture. */
     goLive() {
       this.live = true;
+      this.hero.classList.add('is-live');
       this.resize();
       this.measure();
       this.draw();
-      this.hero.classList.add('is-live');
-      if (window.ResizeObserver) new ResizeObserver(() => this.resize()).observe(this.hero);
-      else window.addEventListener('resize', () => this.resize());
+      if (window.ResizeObserver) {
+        const layout = new ResizeObserver(() => this.resize());
+        layout.observe(this.hero);
+        layout.observe(this.hero.querySelector('.hero__copy'));
+      } else window.addEventListener('resize', () => this.resize());
       if (window.IntersectionObserver) {
         new IntersectionObserver((entries) => { this.active = entries[entries.length - 1].isIntersecting; }).observe(this.hero);
       }
@@ -561,8 +558,13 @@
         const anchor = before.find((entry) => entry?.image === image) || {
           image, occupant: null, refillAt: Infinity, colour: row in CONFIG.rider.rows ? row : colours[index % colours.length],
         };
-        anchor.x = image.offsetLeft + image.offsetWidth / 2;
-        anchor.y = image.offsetTop + image.offsetHeight / 2;
+        // Ignore temporary transforms on the button row during the entrance.
+        anchor.x = image.offsetWidth / 2;
+        anchor.y = image.offsetHeight / 2;
+        for (let node = image; node && node !== this.hero; node = node.offsetParent) {
+          anchor.x += node.offsetLeft;
+          anchor.y += node.offsetTop;
+        }
         anchor.size = image.offsetWidth;
         anchor.depth = CONFIG.floaters.depth[index % CONFIG.floaters.depth.length];
         if (anchor.occupant) Object.assign(anchor.occupant, { x: anchor.x, y: anchor.y, size: anchor.size });
@@ -889,13 +891,9 @@
       const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       this.tip.textContent = fine ? CONFIG.tip.fine : CONFIG.tip.touch;
       this.tip.style.display = '';
-      // beside the first floating marble, on the side where there is room (never over the text on the left)
-      const gap = anchor.size * 0.5 + 14;
-      const room = this.width - (anchor.x + gap) - 12;
-      const toTheRight = room >= this.tip.offsetWidth;
-      this.tip.style.left = `${toTheRight ? anchor.x + gap : anchor.x - gap}px`;
-      this.tip.style.top = `${anchor.y}px`;
-      this.tip.style.transform = `translate(${toTheRight ? '0' : '-100%'}, -50%)`;
+      this.tip.style.left = `${anchor.x}px`;
+      this.tip.style.top = `${anchor.y + anchor.size * .6}px`;
+      this.tip.style.transform = 'translateX(-50%)';
     }
 
     hideTip() {
@@ -906,7 +904,7 @@
     // ---------------------------------------------------------------- frame ----
     /** One animation frame. deltaTime in milliseconds (GSAP ticker signature). */
     frame(time, deltaTime) {
-      if (!this.live || !this.active || document.hidden) return;
+      if (!this.live || !this.active || document.hidden || document.documentElement.classList.contains('index-open')) return;
       const dt = Math.min(0.05, (deltaTime || 16.7) / 1000);
       this.clock += dt;
       this.measure();
@@ -948,6 +946,18 @@
         if (this.clock >= this.tipAt) { this.tip.classList.add('is-on'); this.tipAt = Infinity; }
       }
 
+      // Clear a landing before the next sled reaches it. Waiting for the
+      // collision would wake the parked rider and leave both sprites stacked.
+      const parked = this.world.marbles.filter(rider => rider.state === 'rest');
+      for (const rider of this.world.marbles) {
+        if (rider.state !== 'roll' || rider.y > .1) continue;
+        const valley = this.world.valleyAt(rider.x, rider.y);
+        for (const other of parked) {
+          if (other.state === 'rest' && this.world.valleyAt(other.x, other.y) === valley &&
+              Math.hypot(rider.x - other.x, rider.y - other.y) < 1.65) this.retire(other);
+        }
+      }
+
       // Enter gradually; banking, footprints and facing follow actual surface velocity.
       this.world.marbles.forEach((rider) => {
         if (rider.state === 'air' && rider.alpha < 1) rider.alpha = Math.min(1, rider.alpha + dt * 5);
@@ -986,7 +996,9 @@
         const start = this.camera.project(rider.x, rider.y, this.world.terrain(rider.x, rider.y));
         const end = this.camera.project(x, y, this.world.terrain(x, y));
         const dx = end.u - start.u, dy = end.v - start.v;
-        if (Math.abs(dx) > .21 * Math.hypot(dx, dy)) rider.facing = dx < 0 ? -1 : 1;
+        // Keep looking downhill through small lateral wobbles and the
+        // final stop. Only a deliberate change of direction flips the pose.
+        if (speed > .55 && Math.abs(dx) > .38 * Math.hypot(dx, dy)) rider.facing = dx < 0 ? -1 : 1;
         const angle = (rider.facing || 1) * Math.atan2(dy, Math.max(.001, Math.abs(dx)));
         tilt = clamp(angle, -CONFIG.rider.maxTilt, CONFIG.rider.maxTilt) * Math.min(1, speed / .55);
       }
@@ -1067,6 +1079,22 @@
       context.clearRect(0, 0, this.width, this.height);
       const islandAlpha = this.islandAlpha;
 
+      // Two depths of slow snow. Use the same clock, origin and pause
+      // conditions as the sleds, without adding a separate animation loop.
+      context.save();
+      context.translate(this.origin.x, this.origin.y);
+      context.scale(this.scale, this.scale);
+      context.fillStyle = '#fffefa';
+      for (let i = 0; i < 53; i++) {
+        const near = i % 3 === 0;
+        const t = ((i * 197 + this.clock * (near ? 42 : 27)) % 695) / 695;
+        const x = 70 + (i * 313 % 860) + Math.sin(i + this.clock * .62) * 17 - t * 32;
+        context.globalAlpha = islandAlpha * Math.sin(Math.PI * t) * (near ? .94 : .74);
+        context.beginPath();
+        context.arc(x, -202 + 695 * t, near ? 4.2 : 2.4, 0, TAU);
+        context.fill();
+      }
+      context.restore();
       const items = this.world.marbles.map((rider) => ({ rider, place: this.riderPlace(rider) }))
         .sort((a, b) => b.place.depth - a.place.depth);
       items.forEach(({ rider, place }) => {

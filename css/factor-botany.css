@@ -61,28 +61,15 @@
 
 /* Most of each cycle is still. The wood and its labels sit above the ink. */
 #factors .is-tree { --gust-period: 11s; }
-#factors .canopy-wind {
-  display: none; position: absolute; pointer-events: none;
-  left: -1%; top: 9%; width: 102%; max-width: none; height: 54%; overflow: hidden;
+#factors .sap {
+  fill: none; stroke: #f88753; stroke-linecap: round; stroke-width: 2.5;
+  stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;
 }
-.canopy-wind path { fill: none; stroke: #ffe0ad; stroke-width: 2; stroke-linecap: round;
-  vector-effect: non-scaling-stroke; stroke-dasharray: .19 1.2; opacity: 0; }
-.canopy-wind path:nth-child(2) { stroke: #f9b887; stroke-width: 1.45; stroke-dasharray: .12 1.2; }
-.canopy-wind path:nth-child(3) { stroke: #f4d0a1; stroke-width: 1; stroke-dasharray: .07 1.2; }
-@keyframes wind-crosses {
-  0%, 6% { opacity: 0; stroke-dashoffset: .2; }
-  10% { opacity: .88; }
-  28% { opacity: .8; }
-  36%, 100% { opacity: 0; stroke-dashoffset: -1.02; }
-}
-
+#factors .sap.has-selection { opacity: 1; stroke-dashoffset: 0; }
+#factors .family.has-selection .family__name { text-decoration: underline; text-underline-offset: .2em; }
+#factors .family.has-selection .family__wood .wood { fill: #ffdd95; }
 @media (prefers-reduced-motion: no-preference) {
-  html.motion #factors .canopy-wind { display: block; }
-  html.motion #factors .canopy-wind path { animation: wind-crosses var(--gust-period) linear infinite paused; }
-  html.motion #factors .canopy-wind path:nth-child(2) { animation-delay: .13s; }
-  html.motion #factors .canopy-wind path:nth-child(3) { animation-delay: .27s; }
-  html.motion #factors .has-breeze .canopy-wind path { animation-play-state: running; }
-
+  #factors .sap { transition: stroke-dashoffset .85s ease-in-out, opacity .28s; }
   /* The blade bends on a separate inner group, so keyboard focus, selection
      and detached-leaf animations retain control of the outer SVG. */
   #factors .family--genetics { --wind-flex: 13deg; }
@@ -156,10 +143,10 @@
 }
 @keyframes rooted-sway {
   0%, 7%, 58%, 100% { transform: skewX(0); }
-  21% { transform: skewX(-2.45deg); }
-  27% { transform: skewX(-1.6deg); }
-  33% { transform: skewX(-2.1deg); }
-  41% { transform: skewX(.8deg); }
+  21% { transform: skewX(-1.25deg); }
+  27% { transform: skewX(-.82deg); }
+  33% { transform: skewX(-1.06deg); }
+  41% { transform: skewX(.4deg); }
   49% { transform: skewX(-.32deg); }
 }
 @keyframes bough-yields {
@@ -168,4 +155,11 @@
   30% { transform: rotate(1.05deg); }
   40% { transform: rotate(-.72deg); }
   47% { transform: rotate(.3deg); }
+}
+
+@media (max-width: 760px), (min-width: 1150px) and (max-width: 1300px) {
+  #factors .family .bead { overflow-wrap: anywhere; }
+  #factors .is-tree .family .bead { padding-left: 0; }
+  #factors .is-tree .family .botanical-leaf { width: 1.7rem; }
+  #factors .family__name { font-size: clamp(1rem, 3.3vw, 1.15rem); }
 }

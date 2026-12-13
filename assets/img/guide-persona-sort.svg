@@ -1,10 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="236" viewBox="0 0 360 236">
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="360" height="236" viewBox="0 0 360 236">
   <title>An art student studies a reference and tries a patterned tile in the arrangement</title>
   <defs>
     <!-- Small broken strokes leave the texture of a second printed ink. -->
     <pattern id="fabric" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
       <rect width="14" height="14" fill="#77969c"/>
       <g fill="none" stroke-width=".75" stroke-linecap="round"><path d="m-2 2 16 7m-1-8 3 1" stroke="#c9dbbe" opacity=".6"/><path d="m-2 4 16 7" stroke="#2f5660" opacity=".34"/></g>
+    </pattern>
+    <clipPath id="window"><path d="M22 215V117C22 49 81 9 180 9S338 49 338 117V215Z"/></clipPath>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#8abcb6"/><stop offset="1" stop-color="#d1d8b7"/>
+    </linearGradient>
+    <pattern id="paper" width="31" height="27" patternUnits="userSpaceOnUse">
+      <path d="M2 5l4-1m14 14 2-.4M9 24l1.5-.5" stroke="#fff1d0" stroke-width=".8" opacity=".34"/>
+      <path d="M12 13l2-.5m12-8 3-.8" stroke="#251f39" opacity=".22" stroke-width=".8"/>
     </pattern>
   </defs>
   <style>
@@ -13,19 +21,55 @@
       .study{animation:glance 7s ease-in-out infinite}.reach{animation:extend 7s ease-in-out infinite}.forearm{animation:place 7s ease-in-out infinite}.fingers{animation:turn 7s ease-in-out infinite}.pupil{animation:read 7s ease-in-out infinite}
       @keyframes glance{0%,100%{transform:rotate(8deg)}18%,35%{transform:rotate(-5deg)}47%,72%{transform:rotate(5deg)}}
       @keyframes extend{0%,100%{transform:rotate(9deg)}24%{transform:rotate(-5deg)}49%,67%{transform:rotate(1deg)}}
-      @keyframes place{0%,100%{transform:rotate(44deg)}27%{transform:rotate(8deg)}52%,70%{transform:rotate(0)}}
+      @keyframes place{0%,100%{transform:rotate(27deg)}27%{transform:rotate(8deg)}52%,70%{transform:rotate(0)}}
       @keyframes turn{0%,100%{transform:rotate(-32deg)}31%{transform:rotate(-19deg)}50%,65%{transform:rotate(8deg)}}
       @keyframes read{0%,100%{transform:translate(.1px,1px)}18%,35%{transform:translate(.9px,-.8px)}55%,73%{transform:translate(.3px,.9px)}}
     }
+    @media (prefers-reduced-motion:no-preference) {
+      .memory {animation: recall 7s ease-in-out infinite}
+      .middle {animation-delay:.19s}
+      .last {animation-name: slips;animation-delay:.38s}
+      @keyframes recall {0%,100% {opacity:.33} 17%,77% {opacity:1}}
+      @keyframes slips {0%,100% {opacity:0} 17%,29% {opacity:1} 48%,91% {opacity:0}}
+    }
+    /* The embedding page selects this fragment for reduced motion. */
+    :root:target * { animation: none !important }
   </style>
+  <g clip-path="url(#window)">
+    <path d="M20 5H340V216H20Z" fill="url(#sky)"/>
+    <!-- The first three shapes on the card are rehearsed above the desk. -->
+    <path d="M22 131H341V215H22Z" fill="#648f8d"/>
+    <path fill="#f3d9aa" d="M22 52l76-29v6L22 66Zm0 24 56-23v5L22 84Z" opacity=".58"/>
+    <g stroke="#355367" stroke-width="1.5" stroke-linejoin="round">
+      <path fill="#d58a70" d="M26 80h13v47H26Z"/>
+      <path fill="#f0c86c" d="M39 66h11v61H39Z"/>
+      <path fill="#7182a2" d="M50 72h18v55H50Z"/>
+      <path stroke="#fff3cd" d="M30 90h6m-6 4h6m6-17h5m-5 37h5m8-30h10m-10 5h10"/>
+      <path fill="#427779" d="M326 95l-7-28h5l5 27Z"/>
+      <path fill="#ed8657" d="M329 96l6-41h5l-7 42Z"/>
+      <path fill="#f1c968" d="M314 92h29l-4 35h-21Z"/>
+      <path fill="#b47263" d="M22 127h318v10H22Z"/>
+    </g>
+    <g fill="#fff3d4" stroke="#416274" stroke-width="1.4">
+      <circle cx="158" cy="64" r="2"/><circle cx="166" cy="59" r="3.5"/>
+      <path d="M177 51q-8-18 10-24 13-6 23 0 12-10 27-4 18-3 20 9 10 5 5 16-4 7-14 7-13 6-24 2-17 6-26 0-17 2-21-6Z"/>
+    </g>
+    <g stroke="#312d45" stroke-width="1.25">
+      <path class="memory first" fill="#dd6953" d="M188 35h13v13h-13z"/>
+      <path class="memory middle" fill="#518791" d="M211 35h15l-15 14Z"/>
+      <path fill="none" stroke-dasharray="2 2" d="M236 34h13v13h-13z"/>
+      <path class="memory last" fill="#f7be49" d="M236 34h13v13h-13z"/>
+    </g>
+    <path d="M20 5H340V216H20Z" fill="url(#paper)"/>
+  </g>
   <g stroke="#292337" stroke-linecap="round" stroke-linejoin="round">
     <!-- A reference print sits on a little folded easel. Its motifs recur on the sorting board. -->
     <path d="m254 77 13-7 32 69-22 8Z" fill="#8e7468" stroke-width="1.8"/>
     <path d="m244 70 62-6 10 69-64 8Z" fill="#bcb1c8" stroke-width="2.1"/>
     <path d="m246 67 58-6 9 67-59 8Z" fill="#ecddbc" stroke-width="1.6"/>
-    <path d="m253 80 13-1 1 11-13 1Z" fill="#b96551" stroke-width="1"/>
-    <path d="m270 79 15-2-12 13Z" fill="#668a8d" stroke-width="1"/>
-    <path d="m289 76 10-1 .9 11-10 1Z" fill="#d9b66d" stroke-width="1"/>
+    <path d="m253 80 13-1 1 11-13 1Z" fill="#dd6953" stroke-width="1"/>
+    <path d="m270 79 15-2-12 13Z" fill="#518791" stroke-width="1"/>
+    <path d="m289 76 10-1 .9 11-10 1Z" fill="#f7be49" stroke-width="1"/>
     <path d="m255 101 14-1 1 11-14 1Z" fill="#b5acbe" stroke-width=".9"/>
     <path d="m273 98 13-1 2 11-14 2Z" fill="#bd6f55" stroke-width=".9"/>
     <path d="M288 109q5-18 15-13l1.5 10Z" fill="#6c8c84" stroke-width=".9"/>

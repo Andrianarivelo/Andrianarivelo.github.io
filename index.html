@@ -16,15 +16,15 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/main.css?v=treat-1">
+  <link rel="stylesheet" href="./css/main.css?v=divide-1">
   <link rel="stylesheet" href="./css/visit.css?v=glass-tip-1">
-  <link rel="stylesheet" href="./css/guide.css?v=dioramas-5">
+  <link rel="stylesheet" href="./css/guide.css?v=windows-1">
   <link rel="stylesheet" href="./css/guide-signals.css?v=dioramas-7">
   <link rel="stylesheet" href="./css/guide-acts.css?v=acts-8">
   <link rel="stylesheet" href="./css/guide-reels.css?v=reels-9"><style>.meet__brain{left:44.708%;top:9.312%;width:42.333%}.meet__focus{left:65.9%;top:45.6%}</style><!--reel-->
   <link rel="stylesheet" href="./css/guide-burden.css?v=burden-people-4"><!--burden-->
   <link rel="stylesheet" href="./css/factors.css?v=autumn-gust-1">
-  <link rel="stylesheet" href="./css/factor-botany.css?v=field-studies-1">
+  <link rel="stylesheet" href="./css/factor-botany.css?v=balance-2">
   <link rel="stylesheet" href="./css/compute.css?v=studio-crt-1">
   <!-- flag JavaScript support before first paint (the page is fully readable without it) -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
@@ -134,21 +134,43 @@
         <ul class="hero__lines mono">
           <li>addiction and schizophrenia, in animal models</li>
           <li>from molecules to circuits to behavior</li>
-          <li class="hero__rider-instruction"><button type="button" data-launch-rider>Send a rider down the hill</button></li>
         </ul>
+        <div class="hero__launch">
+          <button type="button" data-launch-rider>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4 20 12 5 20Z" fill="currentColor"/></svg>
+            Send a rider down the hill
+          </button>
+          <img class="hero__marble" data-rider-colour="sun" src="./assets/hero-riders/sun.webp" alt="" width="128" height="128">
+        </div>
       </div>
 
-      <!-- 3D props rendered in Blender -->
-      <div class="hero__brain" data-depth="0.045">
-        <canvas class="seq" data-seq="brain" data-frames="48" width="720" height="720" role="img" aria-label="A lilac clay brain, turning slowly"></canvas>
-      </div>
-      <figure class="hero__land" data-depth="0.02">
-        <!-- still picture; with animation on, js/hero-scene.js draws the sled riders over the empty island -->
-        <img class="hero__land-still" src="./assets/hero-riders/island-still.webp" width="1022" height="834" alt="Miniature people ride toboggans down a sculpted purple hill that forks into two valleys." fetchpriority="high">
+      <figure class="hero__land" data-depth=".012">
+        <svg class="hero__sky" viewBox="0 -342 1022 1176" aria-hidden="true">
+          <circle cx="552" cy="-108" r="189" fill="#ffce55"/>
+          <circle cx="552" cy="-108" r="204" fill="none" stroke="#fff9df" stroke-width="3"/>
+          <circle cx="552" cy="-108" r="226" fill="none" stroke="#fff9df" stroke-dasharray="3 33.4" stroke-width="24"/>
+          <g fill="#fffbed">
+            <path class="cloud" d="M70-98q8-30 71-32c8-57 96-72 119-13q36-16 60 17 64-5 75 28zM108-81h119l-97 5z"/>
+            <path class="cloud" d="M718-160q8-14 40-15c-1-51 63-75 91-25q43-26 57 16 68 2 77 24zM824-146h99l-22 5z"/>
+            <path d="M221-240q12-19 41-17 20-37 52-5 26-9 43 12l18 10Z"/>
+          </g>
+          <path fill="none" stroke="#27234d" stroke-linecap="round" stroke-width="5" d="M140-48q19-5 28 10 5-18 25-22m-83 44q13-4 20 6 3-11 17-14m747-65q14-5 25 6 6-16 19-17m-11 44q8-4 17 3 3-9 13-11"/>
+        </svg>
+        <div class="hero__brain">
+          <canvas class="seq" data-seq="brain" data-blend data-frames="48" width="480" height="480" role="img" aria-label="A lilac brain above the summit"></canvas>
+        </div>
+        <img class="hero__slope" src="./assets/hero-riders/divide.svg" width="1022" height="1176" alt="From one summit a snowy trail forks into two runs, one green for resilience, one coral for vulnerability." fetchpriority="high">
+        <div class="hero__run" aria-hidden="true">
+          <div class="hero__land-still">
+            <img src="./assets/hero-riders/sun.webp" alt="" width="128" height="128">
+            <img src="./assets/hero-riders/paper.webp" alt="" width="128" height="128">
+            <img src="./assets/hero-riders/jade.webp" alt="" width="128" height="128">
+            <img src="./assets/hero-riders/coral.webp" alt="" width="128" height="128">
+          </div>
+          <span class="trail trail--jade">resilient</span>
+          <span class="trail trail--coral">vulnerable</span>
+        </div>
       </figure>
-      <img class="hero__marble hero__marble--1" data-rider-colour="sun" data-depth="0.09" src="./assets/hero-riders/sun.webp" alt="" width="128" height="128">
-      <img class="hero__marble hero__marble--2" data-rider-colour="paper" data-depth="0.06" src="./assets/hero-riders/paper.webp" alt="" width="128" height="128">
-      <img class="hero__marble hero__marble--3" data-rider-colour="coral" data-depth="0.12" src="./assets/hero-riders/coral.webp" alt="" width="128" height="128">
 
       <p class="hero__hint mono" aria-hidden="true"><i></i>scroll</p>
     </section>
@@ -284,20 +306,60 @@
 
         <div class="film__panel">
           <div class="film__lines"><p class="film__line" data-line="tips">So what tips the <em>balance?</em></p></div>
-          <!-- A suspended mobile. The suspension stays fixed while the arm pivots below it. -->
-          <svg class="film__balance" viewBox="0 0 410 370" aria-hidden="true">
-            <path class="mobile-wire" d="M202 -2 Q205 46 201 95"/>
-            <g class="mobile-arm">
-              <path class="mobile-wire" d="M48 154 Q128 100 201 95 Q274 90 365 71 M57 149 Q58 182 54 212 M312 81 Q314 142 310 176"/>
-              <path fill="#f37156" d="M9 233 Q19 200 56 194 Q94 191 124 220 Q91 262 45 259 Q18 255 9 233Z"/>
-              <path class="mobile-cut" d="M16 236 Q62 222 106 205 M42 229l-7 -14m26 8 16 15"/>
-              <g class="mobile-lower">
-                <path class="mobile-wire" d="M218 210 Q264 176 310 176 T393 180 M239 197l-3 40 M374 177l2 20"/>
-                <path fill="#96d5bb" d="M207 307 Q191 277 236 226 Q268 264 252 299 Q231 333 207 307Z"/>
-                <path class="mobile-cut" d="M213 309 Q238 282 236 238"/>
-                <path fill="#f3e5cd" d="M357 200 Q375 185 393 199 L385 226 Q367 230 351 215Z"/>
+          <!-- Both pans counter-rotate around their own hooks as the beam tips. -->
+          <svg class="film__balance" viewBox="0 0 410 370" role="img" aria-label="Leaves representing protective influences balance against stones representing adverse influences.">
+            <defs>
+              <pattern id="scale-hatch" width="5" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                <path d="M1 0v8" stroke="#382041" stroke-width="2" opacity=".35"/>
+              </pattern>
+              <g id="brass-pan">
+                <path class="mobile-wire" d="M0 0L-64 127M0 0L64 127"/>
+                <path fill="#ef995b" d="M-66 128Q0 198 66 128Z"/>
+                <path fill="#ffd478" d="M-66 128Q-40 161 0 162L-23 129Z"/>
+                <path fill="url(#scale-hatch)" d="M-66 128Q0 198 66 128Z"/>
+                <path fill="none" stroke="#ffdc8d" stroke-linecap="round" stroke-width="7" d="M-69 127H69"/>
+                <path class="mobile-wire" d="M0 0L-6 125"/>
+                <circle cy="1" r="6.5" fill="#171331" stroke="#ffdc8d" stroke-width="3"/>
               </g>
-              <circle fill="#efb058" cx="201" cy="95" r="5"/>
+            </defs>
+            <circle cx="205" cy="176" r="159" fill="#2f2753"/>
+            <circle cx="205" cy="176" r="168" stroke="#b09bcd" stroke-dasharray="2 7" fill="none"/>
+            <path fill="#49406d" d="M51 210l42-51 49 40 33-44 66 77 63-89 54 74Q317 332 205 335 92 333 51 210Z"/>
+            <path fill="#211d41" d="M78 262l61-35 39 27 25-43 51 52 38-41 38 51Q210 403 78 262Z"/>
+            <path fill="#eee2c9" d="M161 57l4-16 4 16 11 3-11 3-4 16-4-16-11-3ZM254 80l2-8 3 8 7 3-7 2-3 9-2-9-8-2ZM115 82l2-7 2 7 8 2-8 2-2 8-2-8-6-2Z"/>
+            <path fill="#d68051" d="M197 110L188 294 152 317H258L221 294 213 110Z"/>
+            <path fill="#ffe19c" d="M197 110L188 294 152 317H180L200 291 205 111Z"/>
+            <path fill="#ffbe63" d="M146 312H264L277 325H133Z"/>
+            <path fill="none" stroke="#fff1bc" stroke-width="3" d="M147 312H263M135 325H275"/>
+            <g class="scale-beam">
+              <path fill="#ee995a" d="M74 113Q140 113 205 98Q270 113 336 113V122Q271 124 205 116Q139 124 74 122Z"/>
+              <path class="mobile-wire" d="M74 113Q140 113 205 98Q270 113 336 113"/>
+              <circle cx="205" cy="111" r="16" fill="#ffd781"/><circle cx="205" cy="111" r="9" fill="#a0524c"/>
+              <g transform="translate(78 118)">
+                <g class="scale-pan">
+                  <path fill="#64bfa0" d="M-5 119Q-60 125-61 66Q-13 69-5 119Z"/>
+                  <path fill="#c1df8b" d="M-4 112Q-38 75 4 34Q39 68-4 112Z"/>
+                  <path fill="#83d7be" d="M-1 116Q16 68 67 83Q52 127-1 116Z"/>
+                  <path class="mobile-cut" d="M-2 127Q-5 77 4 42M-2 96L-14 73M0 81L15 63M-3 122L-55 72M-30 96L-32 81M-25 101L-42 99M-1 121L59 86M21 109L43 110M34 102L38 89"/>
+                  <use href="#brass-pan"/>
+                  <text x="0" y="188" text-anchor="middle" fill="#a8e6bd">protective</text>
+                </g>
+              </g>
+              <g transform="translate(332 118)">
+                <g class="scale-pan">
+                  <path fill="#f5896e" d="M-58 123L-49 90-18 83 7 101 19 124Z"/>
+                  <path fill="#ffbc96" d="M-58 123L-49 90-18 83-23 103Z"/>
+                  <path fill="#bc504d" d="M-58 123L-23 103 7 101 19 124Z"/>
+                  <path fill="#ff734f" d="M-3 124L10 90 40 86 55 105 53 125Z"/>
+                  <path fill="#ffb483" d="M-3 124L10 90 40 86 24 106Z"/>
+                  <path fill="#ad464b" d="M24 106L55 105 53 125H33Z"/>
+                  <path fill="#ffc19b" d="M-29 83L-17 63 12 57 29 78 17 90-5 98Z"/>
+                  <path fill="#e06959" d="M-29 83L6 76 12 57 29 78 17 90-5 98Z"/>
+                  <path fill="url(#scale-hatch)" d="M-29 83L6 76 29 78 17 90-5 98ZM-58 123L-23 103 7 101-3 124Z"/>
+                  <use href="#brass-pan"/>
+                  <text x="0" y="188" text-anchor="middle" fill="#ff9d82">adverse</text>
+                </g>
+              </g>
             </g>
           </svg>
         </div>
@@ -1156,19 +1218,28 @@
         </div>
         <div class="guide__families">
           <figure class="guide__family">
-            <img class="guide__drawing" src="./assets/img/guide-persona-listen.svg" width="360" height="236" loading="lazy" alt="A young listener turns toward a ripple of sound and cups an ear.">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="./assets/img/guide-persona-listen.svg?v=windows-1#still">
+              <img class="guide__drawing" src="./assets/img/guide-persona-listen.svg?v=windows-1" width="360" height="236" loading="lazy" alt="Alone beside a quiet street at night, a listener cups an ear as a voice takes shape.">
+            </picture>
             <figcaption><h4>Positive symptoms</h4>
               <p>A person may hear a voice when nobody is speaking. This is one form of hallucination.</p>
             </figcaption>
           </figure>
           <figure class="guide__family">
-            <img class="guide__drawing" src="./assets/img/guide-persona-garden.svg" width="360" height="236" loading="lazy" alt="A young gardener pauses on a stool, then reaches for a watering can beside a plant.">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="./assets/img/guide-persona-garden.svg?v=windows-1#still">
+              <img class="guide__drawing" src="./assets/img/guide-persona-garden.svg?v=windows-1" width="360" height="236" loading="lazy" alt="A clock ticks as a gardener sits with a watering can, pausing before lifting it to water a flower.">
+            </picture>
             <figcaption><h4>Negative symptoms</h4>
               <p>When motivation diminishes, starting a familiar task can take real effort, even something as ordinary as watering a plant.</p>
             </figcaption>
           </figure>
           <figure class="guide__family">
-            <img class="guide__drawing" src="./assets/img/guide-persona-sort.svg" width="360" height="236" loading="lazy" alt="A young adult looks between a reference card and a sorting board, turning a tile in hand.">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="./assets/img/guide-persona-sort.svg?v=windows-1#still">
+              <img class="guide__drawing" src="./assets/img/guide-persona-sort.svg?v=windows-1" width="360" height="236" loading="lazy" alt="A student looks from a reference card to a sorting board. The last shape in the remembered sequence fades.">
+            </picture>
             <figcaption><h4>Cognitive symptoms</h4>
               <p>Working memory helps us hold a sequence in mind. When it is affected, the order can slip away while choosing the next piece.</p>
             </figcaption>
@@ -2006,16 +2077,16 @@
   <script src="./js/vendor/SplitText.min.js"></script>
   <script src="./js/vendor/DrawSVGPlugin.min.js"></script>
   <script src="./js/vendor/lenis.min.js"></script>
-  <script src="./js/sequence.js?v=paced-frames-1"></script>
+  <script src="./js/sequence.js?v=blend-1"></script>
   <script src="./js/molecules-data.js?v=30"></script>
   <script src="./js/molecule-viewer.js?v=approach-depth-1"></script>
   <script src="./js/hero-data.js?v=30"></script>
-  <script src="./js/hero-scene.js?v=toboggan-1"></script>
+  <script src="./js/hero-scene.js?v=divide-1"></script>
   <script src="./js/river-swimming.js?v=river-bathers-1"></script>
   <script src="./js/toy-model.js?v=moving-fault-1"></script>
-  <script src="./js/factor-scenes.js?v=field-studies-1"></script>
+  <script src="./js/factor-scenes.js?v=balance-2"></script>
   <script src="./js/factors.js?v=autumn-gust-1"></script>
-  <script src="./js/factors-tree.js?v=joined-fork-1"></script>
+  <script src="./js/factors-tree.js?v=balance-2"></script>
   <script src="./js/portrait.js?v=30"></script>
   <script src="./js/behavior-scene.js?v=30"></script>
   <script src="./js/neuron-scene.js?v=field-index-1"></script>
@@ -2025,10 +2096,10 @@
   <script src="./js/guide-dioramas.js?v=dioramas-tongue-2"></script>
   <script src="./js/guide.js?v=dioramas-8"></script>
   <script src="./js/guide-acts.js?v=acts-8"></script>
-  <script src="./js/guide-reels.js?v=reels-9"></script><!--reel-->
+  <script src="./js/guide-reels.js?v=reels-10"></script><!--reel-->
   <script src="./js/guide-burden-data.js?v=burden-people-4"></script><!--burden-->
   <script src="./js/guide-burden.js?v=burden-people-4"></script><!--burden-->
   <script src="./js/visit.js?v=30"></script>
-  <script src="./js/main.js?v=treat-1"></script>
+  <script src="./js/main.js?v=divide-1"></script>
 </body>
 </html>

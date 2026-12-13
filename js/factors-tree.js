@@ -153,19 +153,8 @@
         const kind = Object.keys(SPECIMENS).find((key) => family.classList.contains('family--' + key));
         family.querySelectorAll('.bead').forEach((link, index) => plant(link, kind || 'root', index));
       });
-      // Three broken ink strokes show the same pressure front crossing the canopy.
-      // Keep this layer independent of the wood, which is redrawn on resize.
-      const wind = this.svg('canopy-wind');
-      wind.setAttribute('viewBox', '0 0 800 240');
-      wind.setAttribute('preserveAspectRatio', 'none');
-      wind.innerHTML = `
-        <path pathLength="1" d="M-55 176C45 182 93 98 184 114S332 203 395 140C447 86 378 62 374 108C370 152 465 151 540 94S687 27 853 53"/>
-        <path pathLength="1" d="M-60 191C61 195 104 112 186 125S305 185 360 172Q396 175 437 150C519 151 572 57 672 48S767 49 856 62"/>
-        <path pathLength="1" d="M-45 150C38 150 87 90 154 92S278 136 314 135Q416 154 486 115C568 90 602 25 704 22S793 27 852 32"/>`;
-      tree.prepend(wind);
-      // Draw the wood above the passing wind, behind the botanical links.
       this.wood = this.svg('factors__wood');
-      wind.after(this.wood);
+      tree.prepend(this.wood);
       // one drawing per family for its stem and leaves, inside its list so that it moves with the links
       this.stems = this.families.map((family) => {
         const drawing = this.svg('family__wood');
@@ -173,6 +162,18 @@
         first.insertBefore(drawing, first.firstChild);
         return drawing;
       });
+      // Each selection travels down its own branch to the common trunk.
+      const selectedBranch = () => {
+        this.families.forEach((family, index) => {
+          const picked = Boolean(family.querySelector('.bead.is-current'));
+          family.classList.toggle('has-selection', picked);
+          const vein = this.wood.querySelector(`[data-branch="${index}"]`);
+          if (vein) vein.classList.toggle('has-selection', picked);
+        });
+      };
+      this.syncSelection = selectedBranch;
+      const selection = new MutationObserver(selectedBranch);
+      selection.observe(tree, { attributes: true, subtree: true, attributeFilter: ['aria-current'] });
       this.draw = this.draw.bind(this);
       this.pending = 0;
       const again = () => { cancelAnimationFrame(this.pending); this.pending = requestAnimationFrame(this.draw); };
@@ -257,6 +258,11 @@
 
       // --- roots, trunk and boughs
       const shapes = [];
+      const veins = [];
+      const trace = (curve, index) => {
+        const points = sample(curve).reverse().map(point => point.join(' '));
+        veins.push(`<path class="sap" data-branch="${index}" pathLength="1" d="M${points.join('L')}"/>`);
+      };
       const grain = [];
       const sprays = [];
       // a family right above another one (narrow screens) grows from the tip of that one, not from the trunk
@@ -282,6 +288,7 @@
         const bend = [.47, .77, .48, .81][index];
         const curve = [join, collar, [head.x + side * (index % 2 ? 18 : -10) * sx, head.y + (join[1] - head.y) * bend], end];
         shapes.push(taper(sample(curve), CONFIG.bough.base * sx, CONFIG.bough.tip));
+        trace(curve, index);
         const cut = sample(curve, 32).slice(2, 25).map(([x, y], i) => [x, y + 2.8 * sx * (1 - i / 25)]);
         grain.push(taper(cut, 1.1 * sx, .15, 20 * sx));
         const kind = this.families[index].querySelector('.bead--family').dataset.factor;
@@ -296,9 +303,10 @@
         const rise = tip.y - head.y;
         const curve = [[tip.x, tip.y], [tip.x + 7, tip.y - rise * 0.35], [head.x - 7, head.y + rise * 0.35], [head.x, head.y]];
         shapes.push(taper(sample(curve), CONFIG.limb.base, CONFIG.limb.tip));
+        trace(curve, i);
       });
       this.wood.innerHTML = sprays.join('') + `<path fill="#ebcaa2" d="${shapes.join('')}"/>
-        ${carvedTrunk(foot[0], foot[1], sx, sy)}<path fill="#af7952" d="${grain.join('')}"/>`;
+        ${carvedTrunk(foot[0], foot[1], sx, sy)}<path fill="#af7952" d="${grain.join('')}"/>${veins.join('')}`;
 
       // --- the stem of each family, with its leaves
       this.families.forEach((family, i) => {
@@ -325,9 +333,17 @@
           line = line.concat(k > 1 ? part.slice(1) : part);
         }
         const species = Object.keys(SPECIMENS).find((key) => family.classList.contains('family--' + key));
+        // Short twigs face away from the words, into the column gutter.
+        const fern = nodes.slice(1).map(([x, y], n) => {
+          const size = .29 + .06 * ((i + n) % 3);
+          return `<g transform="translate(${x} ${y - 4}) scale(${-size} ${size}) rotate(-19) translate(-10 -40)" opacity=".78">
+            <path fill="currentColor" d="${SPECIMENS[species].blade}"/>
+            <path fill="none" stroke="#632f2b" stroke-width="1.7" d="${SPECIMENS[species].veins}"/></g>`;
+        }).join('');
         const tip = terminalShoot(nodes[nodes.length - 1], SPECIMENS[species] || SPECIMENS.root, i);
-        this.stems[i].innerHTML = `<path class="wood" d="${taper(line, CONFIG.stem.base, CONFIG.stem.tip)}${twigs.join('')}"/>${tip}`;
+        this.stems[i].innerHTML = `<path class="wood" d="${taper(line, CONFIG.stem.base, CONFIG.stem.tip)}${twigs.join('')}"/>${fern}${tip}`;
       });
+      this.syncSelection();
     }
   }
 

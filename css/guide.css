@@ -268,9 +268,20 @@
 /* ---------- 6. the three families and the numbers --------------------------------------------- */
 .guide__third { display: grid; gap: clamp(2rem, 5vh, 3.4rem); }
 .guide__families { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.4rem, 3vw, 3.5rem); }
-.guide__family { min-width: 0; }
+.guide__family { min-width: 0; --scene-ink: #e3c4ff; }
+.guide__family:nth-child(2) { --scene-ink: #ffc287; }
+.guide__family:nth-child(3) { --scene-ink: #a4e6d5; }
+.guide__family h4 { color: var(--scene-ink); }
+.guide__family figcaption::before {
+  content: ""; display: block; position: absolute; top: -1px; left: 0; width: 3rem;
+  height: 3px; background: var(--scene-ink); transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guide.is-live .guide__family figcaption::before { transform: scaleX(0); transition: transform .75s var(--ease); }
+  .guide.is-live .guide__family.is-in-view figcaption::before { transform: scaleX(1); }
+}
 .guide__drawing { display: block; width: 100%; height: auto; max-width: 33rem; margin-inline: auto; }
-.guide__family figcaption { margin-top: .55rem; padding-top: .8rem; border-top: 1px solid rgba(246,239,226,.32); }
+.guide__family figcaption { position: relative; margin-top: .55rem; padding-top: .8rem; border-top: 1px solid rgba(246,239,226,.32); }
 .guide__family h4 { margin: 0 0 .45rem; font: 560 clamp(1.4rem, 2.2vw, 2.1rem)/1.1 var(--f-display); letter-spacing: -.025em; }
 .guide__family p { max-width: 35ch; font-size: .96em; line-height: 1.4; }
 .guide__numbers { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; }

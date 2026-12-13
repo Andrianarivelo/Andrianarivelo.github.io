@@ -200,12 +200,28 @@
       const pose = { lean: 0, breath: 0, swing: 0 };
       const dark = '#3c232b';
       const cream = '#fff0cf';
-      k.node('path', {
-        d: 'M8 152Q90 148 145 156T314 151M15 155Q81 151 121 155',
-        fill: 'none',
-        stroke: '#eeca99',
-        'stroke-width': 1.1,
-      });
+      // The rope crosses the same ridge as the opening. The figure stays
+      // planted at both feet while the torso and hanging loads counter-rotate.
+      const ridge = k.g();
+      ridge.innerHTML = `
+        <circle cx="158" cy="68" r="61" fill="#ee965f"/>
+        <circle cx="158" cy="68" r="66" fill="none" stroke="#fdd48e" stroke-width=".7" stroke-dasharray="14 3 2 3"/>
+        <path fill="#ffc77d" d="M98 54a61 61 0 0 1 120 4l-45 5 43 2v5H98l44-6-44-3Z"/>
+        <path fill="#ffe5ab" d="M36 29q5-6 15-6 8-15 21-4 12-6 19 5l25 5ZM224 45l16-5q4-9 13-6 9-16 23-5 5-2 12 7l13 6Z"/>
+        <path fill="none" stroke="#3b2330" stroke-linecap="round" stroke-width="1.45" d="M186 29q4-2 7 1 1-4 6-5m-5 16q3-2 6 0 1-3 5-4M108 38q6-1 8 3 2-4 6-4"/>
+        <path fill="#a14e42" d="M22 133l47-43 13 9 23-24 47 43 43-23 23 10 17-17 53 53-136 24Z"/>
+        <path fill="#d87955" d="M22 133l47-43-4 17 15-5 25-27-12 33 17-12 13 18 27 9-24 9-39-17-23 14ZM183 116l12-21 23 10 17-17-9 25 12-6 21 24-37-15-9 5-19-13Z"/>
+        <path fill="#804039" d="M15 141l47-14 17 3 39-22 46 31 39-14 19 6 47-17 36 27-102 21-66 7Z"/>
+        <path fill="#4a2630" d="M0 128l26-4 25 8-9 8-4 16-9 9-29-4ZM320 115l-25 10-18 6 2 7 11 12 3 15 27-5Z"/>
+        <path fill="#c76e4d" d="M0 128l26-4 25 8-23 2-28-3ZM320 115l-25 10-18 6 15 1 28-9Z"/>
+        <g fill="none" stroke="#a6634e" stroke-linecap="round">
+          <path d="M2 142l13-5-7 11m19-8-7 15m10-13-4 9m5-9 3-4m263-4 7 16-2-10 9 9m-21-15 4 7m13-11 10 14"/>
+        </g>
+        <path d="M23 126v-19m-4 19v-12m278 10 2-21m4 20 1-12" fill="none" stroke="#35212a" stroke-width="3"/>
+        <path d="M18 118Q77 148 126 152L194 154Q266 145 304 112" fill="none" stroke="#311f2b" stroke-width="3.3"/>
+        <path d="M18 117Q77 147 126 151L194 153Q266 144 304 111" fill="none" stroke="#ffdfa1" stroke-width="1.55"/>
+        <path d="M18 118Q77 148 126 152L194 154Q266 145 304 112" fill="none" stroke="#b1744f" stroke-dasharray="2 3" stroke-width="1.6"/>
+        <path d="M20 111h6m-7 4h6m270-8h8m-8 4h8" stroke="#e6bf85" stroke-width="1.5"/>`;
       const legs = k.g();
       legs.innerHTML = `
         <path fill="#d99157" d="M143 100l21 3-7 19-17 19-10 9-5-4 16-23z"/>
@@ -229,6 +245,11 @@
         <path fill="${cream}" d="M-13-45l9 6 8-6-3 9-7 2z"/>
         <path fill="none" stroke="${dark}" stroke-linecap="round" stroke-width=".85"
           d="M9-69l2 5-3 1m-21 51 9 8m-11-5 7 7m3-79 7 2m-11 1 5 1"/>`;
+
+      const scarf = k.g(body);
+      scarf.innerHTML = `
+        <path fill="#872f35" d="M-5-50Q-14-50-22-56T-48-62L-43-57-52-54Q-37-57-26-50T-5-47Z"/>
+        <path fill="#fff0cf" d="M-35-62l-2 6 3 1 2-7zm6 2-2 6 2 1 3-6z"/>`;
 
       const hands = { left: k.g(body), right: k.g(body) };
       const weights = { left: [], right: [] };
@@ -266,11 +287,15 @@
           weights[side].push({ pendant, opacity: i < count[side] ? 1 : 0 });
         });
       }
-      k.label(61, 186, 'protective');
-      k.label(255, 186, 'adverse');
+      // The two labels double as targets for the interactive drawing.
+      for (const [x, tint, label] of [[61, '#d3dd9f', 'protective'], [255, '#ffad86', 'adverse']]) {
+        k.node('rect', { x: x-52, y: 170, width: 104, height: 24, rx: 12, fill: tint });
+        k.label(x, 186, label, { fill: dark, 'font-weight': 650 });
+      }
       k.render = () => {
         const angle = pose.lean + pose.breath;
         k.put(body, 155, 110, angle);
+        scarf.setAttribute('transform', `rotate(${-pose.breath * 6} -5 -50)`);
         k.put(hands.left, -84, -48, -angle + pose.swing);
         k.put(hands.right, 84, -52, -angle - pose.swing * 0.82);
         Object.values(weights)
@@ -280,13 +305,13 @@
       const changeWeight = (side) => {
         count[side] = (count[side] + 1) % 5;
         weights[side].forEach((item, i) => k.tween(item, { opacity: i < count[side] ? 1 : 0, duration: 0.32 }));
-        pose.swing = side === 'left' ? -9 : 9;
-        k.tween(pose, { lean: (count.right - count.left) * 2.8, swing: 0, duration: 1.35, ease: 'elastic.out(1,.52)' });
+        pose.swing = side === 'left' ? -6 : 6;
+        k.tween(pose, { lean: (count.right - count.left) * 2.8, swing: 0, duration: .95, ease: 'back.out(1.45)' });
       };
-      k.loop(pose, { breath: 1.2, duration: 3.1 });
+      k.loop(pose, { breath: 1.65, duration: 2.45 });
       k.render();
       return {
-        hint: 'Tap a side to shift the balance.',
+        hint: 'Tap either side to add a weight or reset a full side.',
         points: [
           [64, 106],
           [251, 104],

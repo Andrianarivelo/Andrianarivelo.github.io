@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 -342 1022 1176" width="1022" height="1176">
+  <title>One summit and two valleys</title>
+  <defs>
+    <linearGradient id="ice" x2=".28" y2="1">
+      <stop stop-color="#fff9de"/><stop offset=".48" stop-color="#fbf8ed"/><stop offset="1" stop-color="#b6dde7"/>
+    </linearGradient>
+    <linearGradient id="rock" x2=".1" y2="1">
+      <stop stop-color="#746ab3"/><stop offset=".9" stop-color="#332d65"/>
+    </linearGradient>
+    <linearGradient id="forest" x2=".3" y2="1">
+      <stop stop-color="#4db49a"/><stop offset="1" stop-color="#104561"/>
+    </linearGradient>
+    <pattern id="grain" width="51" height="39" patternUnits="userSpaceOnUse" patternTransform="rotate(-26)">
+      <path d="M1 22h4m18-9h9m8 22h2M27 29h2M15 5h4" stroke="#fff9da" stroke-width="2.5" opacity=".46"/>
+      <path d="M18 29h6M3 9h2m29 12h5m8-16h2" stroke="#252145" stroke-width="1.7" opacity=".24"/>
+    </pattern>
+    <pattern id="cut" width="9" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M2 0v13" stroke="#272348" opacity=".28" stroke-width="3"/>
+    </pattern>
+    <g id="fir">
+      <path fill="#34274e" d="M-5-40 1-140 6-1-5 0Z"/>
+      <path fill="currentColor" d="M0-163Q-9-124-23-108L-12-111Q-20-88-32-82L-18-85Q-21-66-39-54L-22-58Q-29-35-47-21Q-19-20 1-31Q19-17 42-19Q25-39 21-55L35-52Q17-71 16-87L29-81Q15-102 11-113L20-110Z"/>
+      <path fill="#15183e" opacity=".38" d="M0-156L1-31Q19-17 42-19L19-46 12-46 26-40 17-64 31-54 15-91 22-84 6-121 13-118Z"/>
+      <path fill="#fffae9" d="M0-163Q-5-139-20-115L-8-121-6-117 1-134 12-119ZM-13-105L-26-87-16-92-9-90 1-103-12-97ZM-22-74L-37-54-16-63-21-63-9-79ZM-24-45L-40-26-18-33-23-35-9-48Z"/>
+      <path d="M6-106l7 16m-7 11 12 16m-11 8 15 21M-8-59l-5 8" fill="none" stroke="#83cfbc" stroke-width="3"/>
+    </g>
+    <g id="grove" color="#236d75">
+      <use xlink:href="#fir" transform="translate(-60 -8) scale(.57)"/><use xlink:href="#fir" transform="translate(-19 -13) scale(.82)"/>
+      <use xlink:href="#fir" transform="translate(40 -18) scale(.63)"/><use xlink:href="#fir" color="#103953" transform="translate(12 7) scale(1.09)"/>
+      <use xlink:href="#fir" color="#158378" transform="translate(-37 4) scale(.7)"/><use xlink:href="#fir" color="#174b60" transform="translate(64 7) scale(.52)"/>
+    </g>
+    <g id="chalet">
+      <path fill="#b74136" d="M-57-57H33L63-18V13L-18 25-57 9Z"/>
+      <path fill="#fe9c59" d="M-57-20L-37-57-18-21V25L-57 9Z"/>
+      <path fill="#35264e" d="M-73-19L-42-68 44-73 80-24-15-10-39-47-62-14ZM-45 12V-9L-32-5V18Z"/>
+      <path fill="#fcda77" d="M-4-3L11-5V8L-4 10ZM32-8L48-10V3L32 5ZM-43-25L-34-22V-15L-43-17Z"/>
+      <path fill="#fffae8" d="M-76-22L-43-76 44-81 81-30-13-18-42-61-65-22ZM-68 5Q-25 16-9 13L-17 20 80 7Q5 41-57 19Z"/>
+      <path fill="#b6c8ea" d="M-40-72L43-81 80-30-13-18 6-28-25-38 0-40Z"/>
+      <path fill="#93414b" d="M13-59V-93L28-94V-61Z"/><path stroke="#fff8db" stroke-width="7" d="M10-95L32-97"/>
+    </g>
+    <g id="snow">
+      <path fill="#fffbeb" d="M0-14Q1 0 11 0Q1 1 0 14Q-2 0-11 0Q-1-1 0-14Z"/>
+    </g>
+    <path id="base" d="M36 451Q42 297 224 226Q395 155 490 96Q547 66 624 106C730 179 967 166 993 394L1001 559Q1005 657 873 713L799 748L763 776Q660 810 579 775L490 756 393 759Q286 756 185 722L108 684Q28 637 36 451Z"/>
+  </defs>
+
+  <!-- Far ridge. Snow cuts follow the faces of the peaks. -->
+  <path fill="#8f9bd0" d="M34 283L122 134 165 114 299-53 367 21 423 6 507 79 576 55 634 80 706-5 748 5 823-114 943 60 967 69 1021 180 953 368 259 505Z"/>
+  <path fill="#fff9e6" d="M63 238L122 134 165 114 299-53 367 21 423 6 507 79 419 30 380 73 351 58 324 85 289 39 230 117 244 73 164 161 148 145ZM624 95L706-5 748 5 823-114 943 60 967 69 1008 151 955 96 931 103 884 50 872 70 826-8 777 64 789 22 742 75 728 52Z"/>
+  <path fill="#625b99" d="M299-53L387 48 419 30 517 108 455 166 350 121 316 52 362 87 311 15 333 35ZM823-114L943 60 967 69 1008 151 903 118 866 27 908 72 846-48 869-18ZM87 260L213 123 188 187 306 88 235 241Z"/>
+  <path fill="url(#cut)" d="M89 246L287 31 228 154 342 66 297 211ZM650 146L806-40 795 48 860-9 908 170Z"/>
+  <path fill="#c6caef" d="M20 305L143 168 183 192 306 96 447 226 524 215 688 102 762 131 889 64 1006 209 960 382 212 413Z"/>
+  <path fill="#fff8dd" d="M32 291L143 168 183 192 306 96 378 164 306 127 262 179 274 137 186 219 148 192ZM646 136L688 102 762 131 889 64 957 148 890 91 850 122 854 107 771 159Z"/>
+  <path fill="url(#forest)" d="M45 322Q205 147 332 207L455 184 650 137Q808 215 943 165L999 313 926 422 73 403Z"/>
+  <use xlink:href="#grove" transform="translate(156 313) scale(.54)"/>
+  <use xlink:href="#grove" transform="translate(256 264) scale(.57)"/>
+  <use xlink:href="#grove" transform="translate(344 224) scale(.42)"/>
+  <use xlink:href="#grove" transform="translate(825 263) scale(.59)"/>
+  <use xlink:href="#grove" transform="translate(942 277) scale(.67)"/>
+
+  <!-- Exposed rock under the snow shelf. -->
+  <use xlink:href="#base" fill="url(#rock)"/>
+  <path fill="#25214d" d="M89 603L111 680 193 724 169 698 278 742 237 699 391 758 501 751 569 769 509 731 476 693 358 664ZM609 782L767 751 816 689 890 674 927 618 997 580Q984 680 801 749L762 777Q694 805 609 782Z"/>
+  <use xlink:href="#base" fill="url(#grain)"/>
+  <path fill="#8d7cbc" d="M176 688L228 728 254 735 225 713ZM359 725L425 750 484 743ZM566 744L607 781 709 773 651 764ZM822 723L901 686 946 641 892 661Z"/>
+  <path fill="url(#ice)" d="M19 424C55 291 197 241 300 216Q440 172 489 87Q543 32 621 85Q686 139 824 188Q1008 259 998 423L1015 516Q1011 650 795 705L775 733Q665 795 506 717Q448 694 370 721Q234 737 99 645Q20 577 19 424Z"/>
+  <path fill="#8fadd8" d="M23 417Q65 276 298 215Q174 279 230 290L328 275Q53 377 111 478L188 427Q105 526 156 600Q55 559 23 417ZM628 96Q684 133 827 189L950 275 990 387 811 287 704 263 823 312 759 305Q710 230 611 164L645 148Z"/>
+  <path fill="#6c85bd" d="M50 435L187 316 128 392 171 376 49 549ZM792 253L902 277 948 338 855 305 972 410 842 375Z"/>
+  <!-- A single chute splits where the simulated runners diverge. -->
+  <path fill="#c8c9ef" d="M473 105Q547 28 634 112L679 171 616 190 599 220 522 232 456 205 504 193Z"/>
+  <path fill="#fcf8df" d="M482 107Q543 59 624 111L646 143 578 190 557 234 501 235 536 191Z"/>
+  <path fill="#95dacb" d="M561 211C530 285 402 386 366 509S198 682 122 583C52 489 296 359 375 305L520 209Z"/>
+  <path fill="#ffb69e" d="M551 202C689 277 901 478 812 635C764 710 601 674 613 581Q635 425 563 334L534 260Z"/>
+  <path fill="#fffbed" d="M557 221C514 301 377 358 309 491C260 605 116 605 161 518C205 430 363 334 465 272L519 203ZM562 219C645 297 766 384 774 547C778 656 658 689 666 597C683 425 624 368 549 266Z"/>
+  <path fill="#766cae" d="M312 606C420 536 409 362 546 295C600 331 569 487 658 635L579 685Z"/>
+  <path fill="url(#cut)" d="M493 456L546 295Q559 449 611 540L653 643 483 627Z"/>
+  <path fill="#fff9e5" d="M330 576Q377 544 428 407L482 336 546 295 565 327 592 454 555 407 531 358 485 492 481 418 437 521 419 515Z"/>
+  <path fill="#add7e2" d="M546 295L519 371 508 363 449 458 487 367 459 389Z"/>
+  <path fill="#429989" d="M270 609Q415 534 445 467L482 475 534 431 582 502 629 512 671 649 488 637Z"/>
+  <path fill="url(#grain)" d="M76 440L394 263 490 116 625 110 821 238 990 440 910 620 578 648 240 661 86 580Z"/>
+  <g fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 14">
+    <path stroke="#645484" d="M544 107Q592 169 550 213"/>
+    <path stroke="#128977" d="M549 213C522 262 434 275 353 365S181 515 206 550"/>
+    <path stroke="#e65a46" d="M552 213C601 286 722 368 728 527Q731 599 692 622"/>
+  </g>
+  <!-- Starting pennants. -->
+  <g stroke="#312b56" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M467 145L450 37M662 166L671 48"/>
+    <path fill="#f35a3d" d="M454 73L451 37Q411 19 372 42L396 52 375 75Q416 58 454 73Z"/>
+    <path fill="#ffbf3b" d="M668 84L671 48Q716 33 745 62L719 68 736 89Q702 71 668 84Z"/>
+  </g>
+  <path fill="none" stroke="#fff6de" stroke-width="7" d="M437 36L440 65M684 48L682 77"/>
+  <use xlink:href="#grove" transform="translate(96 445) scale(.94)"/>
+  <use xlink:href="#grove" transform="translate(205 368) scale(.65)"/>
+  <use xlink:href="#grove" transform="translate(907 425) scale(1.15)"/>
+  <use xlink:href="#grove" transform="translate(435 550) scale(.69)"/>
+  <use xlink:href="#grove" transform="translate(560 568) scale(.78)"/>
+  <use xlink:href="#chalet" transform="translate(459 570) scale(.9)"/>
+  <path fill="#fff9ea" d="M36 508Q106 577 187 605Q315 611 389 563Q548 534 614 603L558 592 610 660Q493 624 365 666Q195 702 96 607ZM798 661Q884 539 931 495L1004 467Q1029 578 925 634L942 606Z"/>
+  <use xlink:href="#grove" transform="translate(90 619) scale(.85)"/>
+  <use xlink:href="#grove" transform="translate(940 569) scale(.96)"/>
+  <use xlink:href="#grove" transform="translate(563 689) scale(.68)"/>
+  <path fill="#6693c3" d="M112 637Q204 701 380 674L301 698 399 698Q193 733 112 637ZM576 701Q717 744 834 676L783 721Q681 770 576 701Z"/>
+  <path fill="none" stroke="#fffcde" stroke-width="5" stroke-linecap="round" d="M209 632l50 6m14 0h19m95-32 78-14m-7 15 49-5M632 688l26 7m-11 6 73 5m106-43 60-27M223 317l67-26m-26 20 11-5"/>
+  <use xlink:href="#snow" x="195" y="376"/><use xlink:href="#snow" x="843" y="378"/>
+  <use xlink:href="#snow" x="367" y="652"/><use xlink:href="#snow" x="849" y="596"/>
+</svg>

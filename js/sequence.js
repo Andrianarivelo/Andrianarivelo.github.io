@@ -33,6 +33,7 @@
       this.canvas = canvas;
       this.context = canvas.getContext('2d');
       this.name = canvas.dataset.seq;
+      this.blend = canvas.hasAttribute('data-blend');
       this.count = Number(canvas.dataset.frames) || 1;
       this.images = new Array(this.count).fill(null);  // loaded HTMLImageElements
       this.current = -1;                                // index currently painted
@@ -51,7 +52,7 @@
         image.decoding = 'async';
         image.onload = () => {
           this.images[index] = image;
-          this.paint(this.wanted);
+          this.setFrame(this.wanted);
           resolve(true);
         };
         image.onerror = () => resolve(false);
@@ -96,19 +97,41 @@
       const image = this.images[frame];
       if (!image || this.current === frame) return;
       const { canvas, context } = this;
-      if (canvas.width !== image.naturalWidth) {
+      if (!this.blend && canvas.width !== image.naturalWidth) {
         canvas.width = image.naturalWidth;
         canvas.height = image.naturalHeight;
       }
       context.clearRect(0, 0, canvas.width, canvas.height);
-      context.drawImage(image, 0, 0);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
       this.current = frame;
     }
 
     /** Show a frame; any real number is accepted and wrapped into 0..count-1. */
     setFrame(value) {
-      const index = ((Math.round(value) % this.count) + this.count) % this.count;
-      this.wanted = index;
+      const position = ((value % this.count) + this.count) % this.count;
+      const index = Math.round(position) % this.count;
+      this.wanted = position;
+      // Mix premultiplied colours and alpha so the transparent silhouette stays
+      // solid. Only the slow hero turntable needs fractional frames.
+      if (this.blend) {
+        if (position === this.current) return;
+        const lower = Math.floor(position);
+        const first = this.images[lower], second = this.images[(lower + 1) % this.count];
+        if (first && second) {
+          const { canvas, context } = this;
+          const weight = position - lower;
+          context.clearRect(0, 0, canvas.width, canvas.height);
+          context.save();
+          context.globalAlpha = 1 - weight;
+          context.drawImage(first, 0, 0, canvas.width, canvas.height);
+          context.globalCompositeOperation = 'lighter';
+          context.globalAlpha = weight;
+          context.drawImage(second, 0, 0, canvas.width, canvas.height);
+          context.restore();
+          this.current = position;
+          return;
+        }
+      }
       if (index !== this.current) this.paint(index);
     }
 

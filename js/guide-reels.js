@@ -57,7 +57,7 @@
     tallRest: 0.5,            // a screen read by scrolling down rests this long at its bottom before leaving
     swipe: 60,                // a sideways swipe of this many pixels goes to the next or the previous screen
     rebuild: 0.2,             // the reels are built again when a screen grows or shrinks by this share of the window height
-    scrub: 0.6,               // seconds the picture takes to catch up with the scroll
+    scrub: 0.38,               // seconds the picture takes to catch up with the scroll
     screens: 0.85,            // scroll needed for one unit of the timeline, in window widths
     hold: 0.45,               // a screen stays still this long (timeline units) before leaving
     stepHold: 0.8,            // a panel with steps gives each step this much
