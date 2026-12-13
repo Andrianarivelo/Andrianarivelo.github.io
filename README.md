@@ -23,9 +23,10 @@ Open http://localhost:8000/. Any static file server works.
 | `js/factor-scenes.js` | The drawings of that explorer: one small scene to play with per node (tap or drag). Parameters and colours at the top. |
 | `js/guide.js` | The "field guide" chapter: the map of the dopamine pathways drawn on a canvas, the ring of the three stages of the addiction cycle, and the figures that count up. The text of every card is in `index.html`. Parameters at the top. |
 | `js/toy-model.js` | Same rain, different risks. Stress and support shift water levels in three jars and update the count across 100 fictional people. The illustration uses inline SVG and `assets/img/rain-garden.svg`. |
-| `js/guide-acts.js`, `js/guide-seas.js` | Treatment seas, messenger map and circuit. The sailboats sample the wave surface at bow and stern. Signal routes and levels are stored in the markup in `index.html`. |
+| `js/guide-acts.js` | Messenger map and circuit. Signal routes and levels are stored in the markup in `index.html`. |
+| `js/guide-stories.js`, `css/guide-stories.css` | The radio, population scenes and four research panels. Their canvas clocks run only in view. Each illustration pairs printed artwork with a procedural overlay. |
 | `js/guide-portraits.js` | Silent canvas effects over the three illustrated symptom examples. The animation clock runs only for visible scenes when motion is enabled. |
-| `tools/render-guide.py` | Blender source for the boat, branching neurons, signal gauge, shield, sockets, year tiles, stands and figures. The WebP assets are served directly. |
+| `tools/render-guide.py` | Blender source for the TMS coil, boat, branching neurons, signal gauge, shield, sockets, year tiles, stands and figures. The WebP assets are served directly. |
 | `js/hero-scene.js`, `js/hero-data.js` | Sled physics and picking on the opening mountain. The original Blender camera still projects the riders into the 1022 × 834 run. The illustrated `assets/hero-riders/divide.svg` extends 342 units above that crop for the sky. Leave the generated camera data unchanged. |
 | `js/sequence.js` | Plays pre-rendered 3D turntables on a canvas. The brain uses `data-blend` to interpolate adjacent frames, including across the loop boundary. |
 | `assets/img/guide-persona-{listen,garden,sort}.webp` | Three fictional portraits in the schizophrenia chapter. |
@@ -79,4 +80,6 @@ Open `/#schizophrenia-symptoms` to review all seven panels. Use the same hash wi
 
 To re-render the 3D pieces with Blender 4.3, run `blender -b -t 4 -P tools/render-guide.py -- /tmp/pieces` from the repository root. Append a function name such as `neurons` to render just one set. Convert the transparent PNGs to WebP without trimming them. The boat, circuit and cast pieces go in `assets/acts/`. The rest go in `assets/img/burden/`. Join the nine intermediate views with `magick /tmp/pieces/turn-[1-9].png +append -quality 91 assets/img/burden/turn.webp`.
 
-The still sea layers are snapshots of `GuideSeas.water` on a 1600 × 722 transparent canvas with a 1.6 scale transform at time zero. Use rows 0, 1 and 2 for positive, negative and cognitive symptoms. For the three positive courses, set `relief` and `returning` to (1, 0), (0, 0) and (1, 1) respectively. The still outcome images show the default reduced-motion layouts at a width of 960 pixels.
+For the TMS illustration, render the `stimulator` set and encode the entire transparent frame as `assets/img/stories/stimulator.webp`. The radio, population scenes, and research chapter start at `/#schizophrenia-treatment`, `/#schizophrenia-numbers`, and `/#circuit-treatments`.
+
+Each `still-*.webp` in `assets/img/stories/` is the transparent canvas layer at its reduced-motion position. To refresh one, open its panel in reduced motion, wait for the fonts and images to load, and export the corresponding canvas with `canvas.toDataURL('image/webp', 0.92)`. Keep its native dimensions. The outcome stills in `assets/img/burden/` show the default reduced-motion layouts at a width of 960 pixels.

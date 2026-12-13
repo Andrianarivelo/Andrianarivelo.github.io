@@ -1,5 +1,5 @@
 /**
- * guide-burden.js - the drawings about the weight of schizophrenia, its treatments and circuit treatments.
+ * guide-burden.js - the drawings about the benefits and burdens of medicines for schizophrenia.
  *
  * READING GUIDE
  *   In index.html every drawing is a [data-burden="name"] block holding one or two ".bd__stage".
@@ -28,28 +28,14 @@
     seen: 0.35,                 // share of a stage that must be on screen before its story starts
     near: '60% 90%',            // layers are made when a stage comes this close (vertical, horizontal)
     facts: {                    // the same numbers as STATE in tools/build_burden.py
-      years: { lived: 65, onset: 20, total: 80 },
       moves: 25,
       stopped: 74,
       response: { any: [51, 30], good: [23, 14] },
-      ocd: [38, 11],
-      fall: [52.5, 11.1],
       weight: { haloperidol: -0.23, clozapine: 3.01 },
-      effects: [{ value: 0.44, ink: 'sun' }, { value: 0.41, ink: 'sky' }, { value: 0.09, ink: 'rose' }],
     },
-    years: { drop: 0.014, taken: 0.11, wait: 0.5 },          // seconds between two tiles
     scale: { turn: 1.4, auto: 3.8 },
     tremble: { angle: 2, shift: 0.6, beat: 0.24 },            // degrees, pixels, seconds
     leave: { step: .33, turn: .58 },
-    head: {                      // pulses are drawn far slower than real ones
-      auto: 7,
-      voices: { spot: 'side', every: 1.0, burst: 1, gap: 0 },
-      drive: { spot: 'front', every: 1.7, burst: 6, gap: 0.12 },
-      cerebellum: { spot: 'back', every: 1.9, burst: 3, gap: 0.14 },     // short bursts (theta-burst protocols), drawn far slower
-      flight: 0.55,
-    },
-    rail: { roll: 1.5, wait: 0.35 },
-    loop: { travel: 1.5, rest: 2.2, stops: [['measure', 37], ['aim', 70], ['stimulate', 96]] },   // where the marble rests on the ring (places of 72), beside each station
   };
 
   const $ = (selector, scope) => (scope || document).querySelector(selector);
@@ -70,7 +56,7 @@
     return node;
   }
 
-  // The next chapter shares the layout but uses its original clay figures.
+  // Use the untrimmed slate supports and matching dimmed figures.
   function piece(name, parent) {
     const local = (name === 'row' || name === 'person-dim') && parent.closest('#reel-schizophrenia');
     return src(local ? 'guide-' + name : name);
@@ -152,53 +138,6 @@
   // 3. THE DRAWINGS
   // ====================================================================================
   const DRAWINGS = {
-    /** A life as 80 squares: they land, the flag marks the usual age of onset, then the lost years are taken, last first. */
-    years(root) {
-      const scene = art.years;
-      const facts = CONFIG.facts.years;
-      let tiles = [];
-      let flag = null;
-      let story = null;
-      const first = (i) => (i < facts.onset ? 'lilac' : 'sky');
-      const last = (i) => (i < facts.lived ? first(i) : 'rose');
-      return {
-        build() {
-          const box = layers($('.bd__stage', root), 'years');
-          tiles = scene.places.map((place, i) => {
-            const tile = standing(box, scene, motion ? first(i) : last(i), place);
-            if (i === facts.total - 1) tile.classList.add('bd__half-later');
-            return tile;
-          });
-          const shape = scene.flag;
-          const place = scene.places[facts.onset];
-          flag = picture('flag', 'bd__sprite', box);
-          Object.assign(flag.style, {
-            width: `${shape.w}%`, aspectRatio: String(shape.ratio), left: `${place[0] - shape.ax * shape.w}%`,
-            top: `${place[1] - shape.ay * shape.w / shape.ratio * scene.w / scene.h}%`, transformOrigin: `${shape.ax * 100}% ${shape.ay * 100}%`,
-          });
-          if (!motion) tiles[facts.total - 1].classList.add('is-half');
-        },
-        enter() {
-          if (!motion) return;
-          if (story) story.kill();
-          tiles.forEach((tile, i) => { dress(tile, 'year', first(i)); tile.classList.remove('is-half'); });
-          const c = CONFIG.years;
-          story = gsap.timeline();
-          story.fromTo(tiles, { y: -26, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, ease: 'bounce.out', stagger: c.drop });
-          story.fromTo(flag, { y: -60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: 'bounce.out' }, facts.onset * c.drop + 0.2);
-          const taken = tiles.slice(facts.lived).reverse();
-          const start = story.duration() + c.wait;
-          taken.forEach((tile, k) => {
-            const at = start + k * c.taken;
-            story.to(tile, { y: -18, rotation: k % 2 ? 9 : -9, duration: 0.16, ease: 'power2.out' }, at);
-            story.call(() => { dress(tile, 'year', 'rose'); if (k === 0) tile.classList.add('is-half'); }, null, at + 0.16);
-            story.to(tile, { y: 0, rotation: 0, duration: 0.45, ease: 'bounce.out' }, at + 0.17);
-          });
-        },
-        leave() {},
-      };
-    },
-
     /** The weighing scale: its needle swings between two medicines. */
     scale(root) {
       const scene = art.scale;
@@ -318,197 +257,6 @@
       return twoTrays(root, 'sun', (name) => CONFIG.facts.response[name], 'any');
     },
 
-    /** Two trays side by side: responders in the trial of deep stimulation for obsessive-compulsive disorder. */
-    ocd(root) {
-      return twoTrays(root, 'sky', () => CONFIG.facts.ocd, 'ocd');
-    },
-
-    /** Two glass gauges: average fall of a depression score. */
-    fall(root) {
-      const scene = art.gauge;
-      let fills = [];
-      const level = (share) => scene.zero + (scene.full - scene.zero) * share / 100;
-      return {
-        build() {
-          fills = $$('.bd__stage', root).map((stage) => {
-            const box = layers(stage, 'tube');
-            const fill = picture(`fill-${stage.dataset.side === 'on' ? 'sun' : 'dim'}`, 'bd__base bd__fill', box);
-            fill.style.clipPath = `inset(${motion ? scene.zero : level(CONFIG.facts.fall[stage.dataset.side === 'on' ? 0 : 1])}% 0 0 0)`;
-            return { fill, side: stage.dataset.side };
-          });
-        },
-        enter() {
-          fills.forEach(({ fill, side }) => {
-            const share = CONFIG.facts.fall[side === 'on' ? 0 : 1];
-            const number = $(`[data-tally="${side}"]`, root);
-            if (motion) {
-              gsap.fromTo(fill, { clipPath: `inset(${scene.zero}% 0 0 0)` }, { clipPath: `inset(${level(share)}% 0 0 0)`, duration: 1.6, ease: 'power2.inOut' });
-              if (number) number.textContent = '0';
-            }
-            counter(number, share, 1);
-          });
-        },
-        leave() {},
-      };
-    },
-
-    /** The head and the coil: the coil moves to a place, pulses leave it and reach the cortex under it. */
-    head(root) {
-      const scene = art.head;
-      const coils = {};
-      let box = null;
-      let glow = null;
-      let chosen = null;
-      let current = 'voices';
-      let beat = null;
-      let turn = 0;
-      let alive = false;
-      const rings = [];
-      function pulse(spot, k) {
-        if (!rings.length) return;
-        const ring = rings[k % rings.length];
-        gsap.fromTo(ring, { left: `${spot.coil[0]}%`, top: `${spot.coil[1]}%`, scale: 0.35, autoAlpha: 0.95 },
-          { left: `${spot.target[0]}%`, top: `${spot.target[1]}%`, scale: 1.25, autoAlpha: 0, duration: CONFIG.head.flight, ease: 'power1.in' });
-        gsap.fromTo(glow, { scale: 0.7, autoAlpha: 0.95 }, { scale: 1.5, autoAlpha: 0.25, duration: 0.5, delay: CONFIG.head.flight * 0.8 });
-      }
-      function drum() {
-        if (beat) beat.kill();
-        beat = null;
-        if (!motion || !alive || !box) return;
-        const rhythm = CONFIG.head[current];
-        const spot = scene.spots[rhythm.spot];
-        beat = gsap.timeline({ repeat: -1, delay: 0.55 });
-        for (let k = 0; k < rhythm.burst; k += 1) beat.call(() => pulse(spot, k), null, k * rhythm.gap);
-        beat.to({}, { duration: rhythm.every }, (rhythm.burst - 1) * rhythm.gap);
-      }
-      function show(name) {
-        current = name;
-        choose(root, name);
-        if (!box) return;
-        const spot = CONFIG.head[name].spot;
-        const place = scene.spots[spot];
-        Object.entries(coils).forEach(([key, coil]) => {
-          const on = key === spot;
-          if (motion) gsap.to(coil, { autoAlpha: on ? 1 : 0, x: on ? 0 : (key === 'front' ? -22 : 22), y: on ? 0 : -18, duration: 0.55, ease: 'power2.out' });
-          else coil.style.opacity = on ? '1' : '0';
-        });
-        glow.style.left = `${place.target[0]}%`;
-        glow.style.top = `${place.target[1]}%`;
-        drum();
-      }
-      return {
-        build() {
-          box = layers($('.bd__stage', root), 'head');
-          glow = element('span', 'bd__glow', box);
-          Object.keys(scene.spots).forEach((key) => { coils[key] = picture(`coil-${key}`, 'bd__base bd__coil', box); coils[key].style.opacity = '0'; });
-          if (motion) { for (let k = 0; k < 8; k += 1) rings.push(element('span', 'bd__ring', box)); gsap.set([...rings, glow], { xPercent: -50, yPercent: -50 }); gsap.set(rings, { autoAlpha: 0 }); }
-          else glow.style.transform = 'translate(-50%, -50%)';
-          show(chosen || current);
-        },
-        enter() {
-          alive = true;
-          show(chosen || current);
-          if (!chosen && motion) turn = window.setInterval(() => show(current === 'voices' ? 'drive' : 'voices'), CONFIG.head.auto * 1000);
-        },
-        leave() { alive = false; window.clearInterval(turn); if (beat) beat.kill(); if (motion) gsap.set(rings, { autoAlpha: 0 }); },
-        pick(name) { chosen = name; window.clearInterval(turn); show(name); },
-      };
-    },
-
-    /** The ruler of effect sizes: each marble rolls from "same as sham" to its result. */
-    rail(root) {
-      const scene = art.rail;
-      let marbles = [];
-      const [low, high] = scene.values;
-      return {
-        build() {
-          const stage = $('.bd__stage', root);
-          const box = layers(stage, 'rail');
-          marbles = CONFIG.facts.effects.map((fact, i) => {
-            const [start, end] = scene.lanes[i];
-            const x = start[0] + (end[0] - start[0]) * (fact.value - low) / (high - low);
-            const ball = standing(box, scene, fact.ink, [motion ? start[0] : x, start[1]]);
-            const tag = label(box, fact.value.toFixed(2), [x, start[1] - 17], `bd__tag--ball bd__tag--${fact.ink}`);   // above the head of the clay person
-            const anchor = scene.sprites[fact.ink].ax * scene.sprites[fact.ink].w;     // the foot, inside the sprite
-            return { ball, tag, from: `${start[0] - anchor}%`, to: `${x - anchor}%` };
-          });
-          Object.entries(scene.posts).forEach(([value, place]) => label(box, Number(value) === 0 ? '0 = sham' : value, place, 'bd__tag--post'));
-          if (!motion) marbles.forEach((m) => m.tag.classList.add('is-on'));
-        },
-        enter() {
-          if (!motion) return;
-          marbles.forEach((m, i) => {
-            m.tag.classList.remove('is-on');
-            gsap.fromTo(m.ball, { left: m.from }, {
-              left: m.to, duration: CONFIG.rail.roll, delay: i * CONFIG.rail.wait + 0.2, ease: 'back.out(1.3)',
-              onComplete: () => m.tag.classList.add('is-on'),
-            });
-          });
-        },
-        leave() {},
-      };
-    },
-
-    /** The loop: a marble goes round, resting at each station; the station and its sentence light up. */
-    loop(root) {
-      const scene = art.loop;
-      let ball = null;
-      let story = null;
-      const tags = {};
-      const state = { at: CONFIG.loop.stops[0][1] % scene.path.length };
-      const ink = { ax: 0.5, ay: 0.78 };                      // where the marble touches the track, in its picture
-      function put() {
-        const n = scene.path.length;
-        const at = ((state.at % n) + n) % n;
-        const i = Math.floor(at);
-        const f = at - i;
-        const a = scene.path[i];
-        const b = scene.path[(i + 1) % n];
-        ball.style.left = `${a[0] + (b[0] - a[0]) * f - ink.ax * scene.ball.w}%`;
-        ball.style.top = `${a[1] + (b[1] - a[1]) * f - ink.ay * scene.ball.w / scene.ball.ratio * scene.w / scene.h}%`;
-        ball.style.zIndex = '2';
-      }
-      function light(name) {
-        choose(root, name);
-        Object.entries(tags).forEach(([key, tag]) => tag.classList.toggle('is-on', key === name));
-      }
-      function run(from) {
-        if (story) story.kill();
-        const stops = CONFIG.loop.stops;
-        const lap = scene.path.length;
-        const start = stops[from][1];
-        story = gsap.timeline({ repeat: -1 });
-        let place = start;
-        state.at = start;
-        for (let k = 0; k < stops.length; k += 1) {
-          const index = (from + k) % stops.length;
-          const nextIndex = (index + 1) % stops.length;
-          const step = ((stops[nextIndex][1] - stops[index][1]) % lap + lap) % lap;
-          story.call(light, [stops[index][0]]);
-          story.to({}, { duration: CONFIG.loop.rest });
-          story.fromTo(state, { at: place }, { at: place + step, duration: CONFIG.loop.travel, ease: 'power1.inOut', onUpdate: put, immediateRender: false });
-          place += step;
-        }
-      }
-      return {
-        build() {
-          const box = layers($('.bd__stage', root), 'loop');
-          ball = picture('marble-sun', 'bd__sprite', box);       // a marble runs round the loop
-          Object.assign(ball.style, { width: `${scene.ball.w}%`, aspectRatio: String(scene.ball.ratio) });
-          Object.entries(scene.tags).forEach(([name, place], i) => { tags[name] = label(box, `${i + 1} ${name}`, place, 'bd__tag--station'); });
-          put();
-          light('measure');
-        },
-        enter() { if (motion) run(0); },
-        leave() { if (story) story.kill(); },
-        pick(name) {
-          const index = CONFIG.loop.stops.findIndex((s) => s[0] === name);
-          if (index < 0) return;
-          if (motion) run(index);
-          else { state.at = CONFIG.loop.stops[index][1]; if (ball) put(); light(name); }
-        },
-      };
-    },
   };
 
   /** Two trays of a hundred ([data-side="on"] and "off"); picks change the counts. */

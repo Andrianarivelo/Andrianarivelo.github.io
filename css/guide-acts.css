@@ -5,10 +5,6 @@
    and holds animated drawings.
      1. tokens (colours, sizes: change them here)
      2. an act: head, stage, choices, cards
-     3. act one, three seas with animated surfaces (what the medicines change)
-     4. the tally (three counted facts)
-     5. the two margin notes kept from the first version
-     6. small screens
    Without JavaScript every card is shown and the drawings are at rest.
    js/guide-acts.js adds the class "is-live" to .acts and animates them.
    ========================================================================== */
@@ -43,8 +39,8 @@
 .act__lede { max-width: 44em; font-size: clamp(1.05rem, 1.35vw, 1.4rem); line-height: 1.4; text-wrap: pretty; }
 .act__fine { max-width: 62em; font-size: 0.86em; line-height: 1.5; opacity: 0.78; text-transform: none; }
 .act__fine.mono { font-size: var(--fs-small); }
-.act__fine a, .act__card a, .tally__text a, .acts__notes a { text-decoration: underline; text-underline-offset: 3px; }
-.act__fine .mono, .act__card .mono, .tally__text .mono, .acts__notes .mono { text-transform: none; opacity: 0.85; }
+.act__fine a, .act__card a { text-decoration: underline; text-underline-offset: 3px; }
+.act__fine .mono, .act__card .mono { text-transform: none; opacity: 0.85; }
 
 /* the choices: plain text buttons, the chosen one sits in a paper pill */
 .act__picks { display: none; flex-wrap: wrap; gap: 0.5rem 0.6rem; }
@@ -69,65 +65,8 @@
 .acts.is-live .act__card { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0.35s; }
 .acts.is-live .act__card.is-on { opacity: 1; visibility: visible; }
 
-/* ---------- 3. act one: three seas and sailboats ------ */
-/* The canvas and the static WebP layers share the same 1600 x 722 registration. */
-.seas { position: relative; width: 100%; margin-top: 1.2rem; }
-.seas__pan { position: relative; aspect-ratio: var(--seas-ratio); width: 100%; container-type: inline-size; }
-.seas__layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
-.seas__stack { position: absolute; inset: 0; z-index: 0; }   /* z-index: its own stacking context */
-/* the positive sea exists in three versions: one is shown at a time */
-.seas__stack .seas__sea { opacity: 0; visibility: hidden; }
-.seas__stack .seas__sea.is-on { opacity: 1; visibility: visible; }
-
-/* the toys: a capsule and a boat, each anchored on the surface of a sea */
-.seas__toy { position: absolute; height: auto; pointer-events: none; user-select: none; }
-.seas__boat { width: var(--boat); transform: translate(-50%, -66%); }
-.seas__capsule { width: var(--capsule); transform: translate(-50%, -56%); }
-/* the second medicine only belongs to the two resistant courses */
-.seas__capsule--second { visibility: hidden; }
-.seas[data-course="early"] .seas__capsule--second, .seas[data-course="later"] .seas__capsule--second { visibility: visible; }
-/* a ring that opens where a capsule lands (shown by the script only) */
-.seas__splash { position: absolute; width: 9%; aspect-ratio: 2.3; border: 2px solid var(--paper); border-radius: 50%; opacity: 0; transform: translate(-50%, -50%); pointer-events: none; }
-
-/* names of the three seas, printed on their calm left end */
-.seas__label { position: absolute; display: grid; gap: 0.15em; transform: translateY(-58%); color: var(--ink); pointer-events: none; }
-.seas__label b { font: italic 600 clamp(0.8rem, 1.9cqw, 1.8rem)/1 var(--f-display); letter-spacing: -0.02em; white-space: nowrap; }
-.seas__label span { font: 500 clamp(0.5rem, 0.86cqw, 0.82rem)/1.2 var(--f-mono); opacity: 0.78; white-space: nowrap; }
-
-.seas__axis { display: flex; justify-content: space-between; gap: 1rem; opacity: 0.6; text-transform: none; }
-
-
-/* ---------- 4. the tally ------------------------------------------------------------------ */
-.tally { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.4rem, 3.5vw, 4rem); margin-top: clamp(1.6rem, 4vh, 3rem); }
-.tally__item { display: grid; grid-template-columns: clamp(4.2rem, 6vw, 6rem) minmax(0, 1fr); column-gap: 1.1rem; row-gap: 0.8rem; align-items: end; align-content: start; padding-top: 1rem; border-top: 1px solid var(--ink-line); }
-.tally__text { grid-column: 1 / -1; }
-.tally__dots svg { display: block; width: 100%; height: auto; overflow: visible; }
-.tally__dots circle { fill: var(--dot-off); transform-box: fill-box; transform-origin: center; }
-.tally__item--response .is-lit { fill: var(--paper); }
-.tally__item--positive .is-lit { fill: var(--ink-positive); }
-.tally__item--negative .is-lit { fill: var(--ink-negative); }
-.tally__big { font: 560 clamp(1.9rem, 3.4vw, 3.4rem)/0.95 var(--f-display); letter-spacing: -0.03em; white-space: nowrap; }
-.tally__item--positive .tally__big { color: var(--ink-positive); }
-.tally__item--negative .tally__big { color: var(--ink-negative); }
-.tally__text { font-size: 0.92em; line-height: 1.42; text-wrap: pretty; }
-
-/* ---------- 5. the two margin notes --------------------------------------------------------- */
-.acts__notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem clamp(1.4rem, 4vw, 4rem); max-width: 62rem; padding-top: 1.2rem; border-top: 1px solid var(--ink-line); font-size: 0.9em; line-height: 1.45; }
-.acts__notes b { font: 560 1.5em/1 var(--f-display); letter-spacing: -0.02em; margin-right: 0.3em; white-space: nowrap; }
-.acts__notes li > span { opacity: 0.8; }
-
-/* ---------- 6. small screens ---------------------------------------------------------------- */
-@media (max-width: 900px) {
-  .tally { grid-template-columns: minmax(0, 1fr); }
-  .tally__item { grid-template-columns: 5.4rem minmax(0, 1fr); }
-}
 @media (max-width: 640px) {
-  .seas { width: auto; margin: 0 calc(var(--pad) * -0.75); }
-  .seas__pan { aspect-ratio: 1.8; }
-  .seas__axis { font-size: .68rem; }
-  .seas__axis span:last-child { text-align: right; }
   .act__pick { font-size: 0.86rem; padding: 0.6em 0.85em; }
-  .acts__notes { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ==========================================================================
@@ -246,12 +185,8 @@
   .rig__where { display: none; }                 /* shorter tags: the place is in the card */
 }
 
-/* Keep the existing registration for the wave and neuron layers. */
-.seas__depth, .rig--circuit .rig__base {
+.rig--circuit .rig__base {
   background: radial-gradient(ellipse at 50% 54%, #090e29c9, transparent 70%);
-}
-.seas__water, .seas__sea {
-  mask-image: linear-gradient(90deg, transparent 6%, black 9% 91%, transparent 94%);
 }
 /* Center the glass in the space left by the stand. */
 .rig--cast { translate: 0 6%; background: var(--night); }
@@ -269,14 +204,6 @@
               linear-gradient(transparent, black 3% 95%, transparent);
   mask-composite: intersect;
 }
-.seas__pan [hidden] { display: none; }
-.seas__label { color: var(--paper); text-shadow: 0 1px 3px #070921; }
-.seas__label--positive b { color: var(--ink-positive); }
-.seas__label--negative b { color: var(--ink-negative); }
-.seas__label--cognitive b { color: var(--ink-cognitive); }
-.seas__label b { font-size: 2.15cqw; }
-.seas__label span { font-size: 1.09cqw; }
-.seas__boat, .seas__capsule { filter: drop-shadow(0 3px 2px #1a051a88); }
 .rig .rig__name:not(.rig__word) {
   background: #0c1123f5; color: var(--paper); box-shadow: 0 2px 6px #0009;
 }
@@ -294,10 +221,3 @@
   background: var(--tint, var(--paper)); border-color: transparent;
 }
 .acts.is-live .act__blocker-note { opacity: .72; }
-
-@container (max-width: 610px) {
-  .seas__label span { display: none; }
-  .seas__label b { font-size: 3.1cqw; white-space: normal; max-width: 19cqw; }
-  .seas__boat { width: 10.4%; }
-  .seas__capsule { width: 12%; }
-}

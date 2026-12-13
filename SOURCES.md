@@ -76,9 +76,9 @@ Factor cards, in tree order:
 
 The three everyday scenes depict fictional people. OpenAI image generation created the character illustrations and reinterpreted the site's existing renders for the glass mouse brain and the weighing scale. The animated waveform, petals and memory shapes are illustrative. No audio plays.
 
-The treatment, messenger and pathway scenes combine those backgrounds with Blender models and procedural animation. The branching neurons, dial, shield, terminals and boat are built in `tools/render-guide.py`. The schematic routes follow the original site's coordinates. They summarise figures 2 to 4 of Lim DXE et al. (2026). *Neural Regen Res* 21(3):1089-1103. https://doi.org/10.4103/NRR.NRR-D-24-01375. Nothing was traced from that article. Each figure quoted on the page was read in the abstract of its own reference:
+The treatment, messenger and pathway scenes combine those backgrounds with Blender models and procedural animation. The branching neurons, dial, shield, terminals and TMS coil are built in `tools/render-guide.py`. The schematic routes follow the original site's coordinates. They summarise figures 2 to 4 of Lim DXE et al. (2026). *Neural Regen Res* 21(3):1089-1103. https://doi.org/10.4103/NRR.NRR-D-24-01375. Nothing was traced from that article. Each figure quoted on the page was read in the abstract of its own reference:
 
-- The three seas are a schematic of three courses under treatment (responds, resistant from the start, resistant later), not measured data, and the page says so. The review draws negative and cognitive symptoms as flat lines; the page draws them as "barely moving" because the trials below report small effects, not none.
+- Each radio channel represents one symptom family. The signals illustrate three courses under treatment, including resistance from the beginning and resistance that develops later. Their heights are schematic. The review draws negative and cognitive symptoms as flat lines. The illustration allows a little change because the trials below report small effects.
 - 23 % against 14 % with a good response, 51 % against 30 % with at least a minimal response, 167 trials, 28,102 participants: Leucht S et al. (2017). *Am J Psychiatry* 174:927-942. https://doi.org/10.1176/appi.ajp.2017.16121358
 - Twenty years after a first episode, 373 people. Positive symptoms: early continuous remission 50.9 %, stable improvement 18.0 %, intermittent 10.2 %, relapse with moderate symptoms 11.9 %, continuous severe 9.1 % (the page adds the last three: 31 in 100). Negative symptoms: remission 51.0 %, continuous 49.0 %: Starzer M et al. (2023). *World Psychiatry* 22:424-432. https://doi.org/10.1002/wps.21121
 - 168 placebo-controlled trials on negative symptoms, no clinically meaningful improvement: Fusar-Poli P et al. (2015). *Schizophr Bull* 41:892-899. https://doi.org/10.1093/schbul/sbu170
@@ -138,7 +138,11 @@ The treatment, messenger and pathway scenes combine those backgrounds with Blend
 <!-- burden-sources:start -->
 ## The weight of schizophrenia, and circuit treatments
 
-Checked on PubMed on 2026-12-02. The illustrations in `assets/img/burden/` combine Blender models with the generated scale described above. The figures and tiles are animated by `js/guide-burden.js`. The captions give exact values where the number of pieces is rounded.
+Checked on PubMed on 2026-12-02. The illustrations in `assets/img/burden/` combine Blender models with the generated scale described above. The figures are animated by `js/guide-burden.js`. The captions give exact values where the number of pieces is rounded.
+
+OpenAI image generation created the backgrounds in `assets/img/stories/`, including the fictional people and the illustrative brain cutaway. The coil was modelled in Blender. Canvas animations supply the traces, dials, city windows, clock, leaves, globe, stimulation effects and simulated lab display. The effects use a shared linear scale. The trial bars compare only the two arms within each study.
+
+The globe uses simplified coastlines from [Natural Earth, 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) (public domain). Both orbits use 25 million per revolution. The spinning map encodes no geographic distribution.
 
 - 14.5 years of potential life lost (95 % CI 11.2 to 17.8; 11 studies, up to 247,603 patients), average life expectancy 64.7 years: Hjorthøj C et al. (2017). *Lancet Psychiatry* 4:295-301. https://doi.org/10.1016/S2215-0366(17)30078-0
 - 23.6 million people in 2019, 14.2 million in 1990: Solmi M et al. (2023). *Mol Psychiatry* 28:5319-5327. https://doi.org/10.1038/s41380-023-02138-4

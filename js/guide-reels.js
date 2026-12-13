@@ -192,7 +192,7 @@
       const style = getComputedStyle(panels[0]);
       const roomW = size.w - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
       const roomH = size.h - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-      const slack = compact ? 4 : parseFloat(style.paddingBottom);
+      const slack = 1;  // Round-off only. Oversized content must start below the bar.
       panels.forEach((panel) => {
         const box = $('.reel__fit', panel);
         const mine = stops.filter((stop) => stop.panel === panel);
@@ -211,7 +211,7 @@
           const scale = Number(box.style.getPropertyValue('--fit-s') || 1);
           mine[0].over = Math.max(0, Math.round(box.offsetHeight * scale - roomH));
         }
-        // a part may run a little into the empty band at the bottom of the window; beyond that it is "tall":
+        // A part exceeding the available height is tall.
         // it starts at the top of the window and is read by scrolling down inside its screen
         if (mine.some((stop) => stop.over > slack)) panel.classList.add('is-tall');
         else mine.forEach((stop) => { stop.over = 0; });

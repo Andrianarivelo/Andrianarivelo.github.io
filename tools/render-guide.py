@@ -334,6 +334,35 @@ def sockets():
     save('circuit-shield',100,1500,1010,-26.87,(47.48-50)*.6735)
 
 
-for render in (sailboat, gauge, neurons, keepsakes, people, sockets):
+def stimulator():
+    # Cutaway illustration of the opposed windings and common handle.
+    copper = mat('ed6337', .48, .3)
+    white = mat('cad9fa', .23)
+    led = mat('69ffff', .15, .29, 2)
+    for sign in (-1,1):
+        x = sign*6.05
+        hoop(x,0,-.52,4.46,1.76,ink)
+        hoop(x,0,0,4.5,1.74,white)
+        hoop(x,0,1.25,4.54,.9,steel)
+        for j in range(5):
+            hoop(x,0,1.96,3.55+j*.49,.235,copper)
+        for j in range(3):
+            a = j*tau/3 + 1.57
+            plate(x+4.54*cos(a),4.54*sin(a),2.33,2.77,.74,.5,white).rotation_euler.z = a
+            orb(x+4.54*cos(a),4.54*sin(a),2.61,.23,ink,1,.65)
+    plate(0,5.1,.4,3.4,11.4,2.4,ink,1)
+    plate(0,5.7,1.5,2.9,10.4,1.2,white,.58)
+    for j in range(8):
+        plate(0,6.65+.4*j,2.1,2.45,.23,.27,steel,.1)
+    plate(0,4.2,2.1,1.8,2,.4,ink)
+    orb(0,4.2,2.33,.58,led,1,.5)
+    plate(0,.15,1.6,3.1,3.2,1.8,teal,.8)
+    for obj in list(sc.objects):
+        if obj.type in ('MESH','CURVE'):
+            obj.matrix_world = Matrix.Rotation(.69,4,'X') @ obj.matrix_world
+    save('stimulator',26,780,480,0,1.6)
+
+
+for render in (stimulator, sailboat, gauge, neurons, keepsakes, people, sockets):
     if len(sys.argv) == sys.argv.index('--') + 2 or render.__name__ in sys.argv:
         render()

@@ -5,12 +5,7 @@
  *   The block between "acts:start" and "acts:end" in index.html supplies the resting
  *   pictures and paths. This script animates the drawings and updates their controls.
  *
- *     act one   "Three rough seas"   Three procedural wave fields, a
- *                                    capsule, three boats. A GSAP timeline plays the story (the
- *                                    capsule falls, one sea calms) and the boats sail for ever.
- *                                    Three buttons choose the course. It is a schematic, not data.
- *     the tally                      three grids of one hundred dots that light up, with the
- *                                    figure counting up beside each.
+ *     act one is the radio in guide-stories.js.
  *     act two   "A cast of five"     a glass model brain, five places, and the fibres of
  *                                    five chemical messengers; glossy beads travel along them and
  *                                    a button lights one messenger alone.
@@ -25,7 +20,6 @@
  *                   still switch the course at once.
  *   Nothing runs while the block is outside the window.
  *
- *   The water surface and the boat physics live in guide-seas.js.
  */
 (function () {
   'use strict';
@@ -34,14 +28,6 @@
   // 1. PARAMETERS
   // ====================================================================================
   const CONFIG = {
-    seas: {                     // act one
-      order: ['responds', 'early', 'later'],
-      sailSeconds: 30,
-      sailStart: { positive: 0.53, negative: 0.28, cognitive: 0.66 },
-      wipe: 1.3,                // seconds for the waves to settle or return
-      cycleEvery: 9,            // seconds between two courses while nobody has chosen one
-      startRatio: 0.3,          // share of the picture that must be visible to start the story
-    },
     rig: {                      // acts two and three
       speed: 0.104,              // how far a bead travels per second at the usual pace (picture widths)
       spacing: 0.098,           // distance between two beads (picture widths)
@@ -56,11 +42,6 @@
       beat: 0.7,                // seconds of one swell at the usual pace
       startRatio: 0.25,         // share of the picture that must be visible to start the entrance
     },
-    tally: {
-      stagger: 0.022,           // seconds between two dots that light up
-      countUp: 1.3,             // seconds for a figure to count up
-      startRatio: 0.35,
-    },
   };
 
   const $ = (selector, scope) => (scope || document).querySelector(selector);
@@ -71,183 +52,6 @@
   // chapters for its scroll triggers; only the animations wait for the load event.
   const block = $('[data-acts]');
   if (block) block.classList.add('is-live');
-
-  // ====================================================================================
-  // 2. ACT ONE: THREE GLAZED SEAS
-  // ====================================================================================
-
-  /**
-   * Blend between three wave profiles as the capsules land. Without motion the
-   * same profiles are WebP layers and the buttons select them immediately.
-   * @param {HTMLElement} stage   the element [data-seas]
-   * @param {HTMLElement} act     the act around it (buttons and cards)
-   * @param {boolean} moving      false = still picture, buttons switch at once
-   * @returns {object} small API used by the tests (window.__acts.waves)
-   */
-  function initSeas(stage, act, moving) {
-    const S = CONFIG.seas;
-    const gsap = window.gsap;
-    const pan = $('.seas__pan', stage);
-    const seas = {};
-    $$('.seas__stack [data-sea]', stage).forEach((image) => { seas[image.dataset.sea] = image; });
-    const boats = {};
-    $$('[data-boat]', stage).forEach((image) => { boats[image.dataset.boat] = image; });
-    const capsules = { 1: $('[data-capsule="1"]', stage), 2: $('[data-capsule="2"]', stage) };
-    const drops = {};
-    const splash = $('[data-splash]', stage);
-    const picks = $$('[data-course-pick]', act);
-    const cards = $$('[data-course-card]', act);
-    const api = { course: 'responds', shown: 'responds', touched: false, played: false, frames: 0 };
-
-    /** Buttons, card and data-course of one course. */
-    function mark(course) {
-      api.course = course;
-      stage.dataset.course = course;
-      picks.forEach((button) => {
-        const on = button.dataset.coursePick === course;
-        button.classList.toggle('is-on', on);
-        button.setAttribute('aria-pressed', String(on));
-      });
-      cards.forEach((card) => card.classList.toggle('is-on', card.dataset.courseCard === course));
-    }
-
-    /** Show one version of the positive sea at once (no animation). */
-    function showAtOnce(course) {
-      Object.keys(seas).forEach((key) => seas[key].classList.toggle('is-on', key === course));
-      api.shown = course;
-    }
-
-    const water = moving && window.GuideSeas?.create(pan, boats, api, S);
-    if (!water) {
-      // still picture: the WebP layers are already in place; the buttons swap the picture
-      picks.forEach((button) => button.addEventListener('click', () => {
-        mark(button.dataset.coursePick);
-        showAtOnce(button.dataset.coursePick);
-      }));
-      api.setCourse = (course) => { mark(course); showAtOnce(course); };
-      return api;
-    }
-
-    $$('.seas__stack, .seas__sea', pan).forEach(layer => { layer.hidden = true; });
-    api.shown = 'early';
-    function change(course) {
-      water.setCourse(course);
-      api.shown = course;
-    }
-
-    /** A capsule falls on the positive sea, a ring opens, then the capsule bobs. */
-    function drop(number, onLand) {
-      const capsule = capsules[number];
-      drops[number]?.kill();
-      gsap.killTweensOf(capsule);
-      drops[number] = gsap.timeline()
-        .set(capsule, { visibility: 'visible' })
-        .fromTo(capsule, { autoAlpha: 0, yPercent: -188, rotation: -150 },
-          { autoAlpha: 1, yPercent: -56, rotation: 0, duration: 0.95, ease: 'bounce.out' })
-        .add(() => { if (onLand) onLand(); }, 0.34)                     // first contact with the sea
-        .fromTo(splash, { left: capsule.style.left, top: capsule.style.top, scale: 0.2, autoAlpha: 0.9 },
-          { scale: 1.7, autoAlpha: 0, duration: 0.9, ease: 'power2.out' }, 0.34)
-        .to(capsule, { yPercent: -50, rotation: 7, duration: 1.7, ease: 'sine.inOut', yoyo: true, repeat: -1 })
-        .paused(!api.visible);
-    }
-
-    /** Change the course: blend the sea, and give or take the second capsule. */
-    function setCourse(course) {
-      if (!S.order.includes(course)) return;
-      const second = course !== 'responds';
-      mark(course);
-      change(course);
-      if (second) drop(2);
-      else {
-        drops[2]?.kill();
-        delete drops[2];
-        gsap.to(capsules[2], { autoAlpha: 0, duration: .3, overwrite: true });
-      }
-    }
-    api.setCourse = setCourse;
-
-    picks.forEach((button) => button.addEventListener('click', () => {
-      api.touched = true;                     // the reader has chosen: stop the automatic tour
-      setCourse(button.dataset.coursePick);
-    }));
-    // the tour also stops as soon as the reader points at, touches or tabs into the act
-    ['pointerenter', 'touchstart', 'focusin'].forEach((type) => act.addEventListener(type, () => { api.touched = true; }, { passive: true }));
-
-    gsap.set([capsules[1], capsules[2]], { x: 0, y: 0, xPercent: -50, yPercent: -56, autoAlpha: 0 });
-    gsap.set(splash, { x: 0, y: 0, xPercent: -50, yPercent: -50 });
-    gsap.set($$('.seas__label', stage), { x: 0, y: 0, yPercent: -58 });
-    const layers = [$('.seas__depth', stage), water.canvas];
-    const labels = $$('.seas__label', stage);
-    gsap.set(layers, { autoAlpha: 0 });
-    gsap.set([labels, Object.values(boats)], { autoAlpha: 0 });
-
-    /** The story, once: light, seas, names, boats, capsule, calm. */
-    function play() {
-      const story = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => { api.played = true; } });
-      story
-        .fromTo(layers[0], { autoAlpha: 0, yPercent: 10 }, { autoAlpha: 1, yPercent: 0, duration: 0.8 })
-        .fromTo(layers.slice(1), { autoAlpha: 0, yPercent: -16 },
-          { autoAlpha: 1, yPercent: 0, duration: 0.85, stagger: 0.16, ease: 'back.out(1.3)' }, '-=0.4')
-        .fromTo(labels, { autoAlpha: 0, x: -16 }, { autoAlpha: 1, x: 0, duration: 0.5, stagger: 0.09 }, '-=0.45')
-        .to(Object.values(boats), { autoAlpha: 1, duration: .48, stagger: .12 }, '-=0.25')
-        .add(() => { drop(1, () => change(api.course)); }, '-=0.25');
-    }
-
-    // the automatic tour of the three courses, until the reader chooses
-    const tour = gsap.delayedCall(S.cycleEvery, function next() {
-      if (api.played && !api.touched && api.visible) {
-        setCourse(S.order[(S.order.indexOf(api.course) + 1) % S.order.length]);
-      }
-      if (!api.touched) tour.restart(true);
-    });
-
-    let started = false;
-    const watcher = new IntersectionObserver((entries) => {
-      const entry = entries[entries.length - 1];
-      api.visible = entry.isIntersecting;
-      water.visible(api.visible);
-      Object.values(drops).forEach(timeline => timeline.paused(!api.visible));
-      if (api.visible && !started && entry.intersectionRatio >= S.startRatio) { started = true; play(); }
-    }, { threshold: [0, S.startRatio, 0.6] });
-    watcher.observe(pan);
-    api.play = play;
-    return api;
-  }
-
-  // ====================================================================================
-  // 4. THE TALLY
-  // ====================================================================================
-
-  /**
-   * The dots light up one after the other and each figure counts up, once, when the list
-   * enters the window.
-   * @param {HTMLElement} list  the element [data-tally-list]
-   */
-  function initTally(list) {
-    const gsap = window.gsap;
-    const T = CONFIG.tally;
-    const items = $$('.tally__item', list);
-    const tweens = items.map((item, index) => {
-      const lit = $$('.is-lit', item);
-      const figure = $('[data-tally]', item);
-      const target = Number(figure.dataset.tally);
-      const counter = { value: 0 };
-      figure.textContent = '0';
-      gsap.set(lit, { scale: 0 });
-      return gsap.timeline({ paused: true, delay: index * 0.35 })
-        .to(lit, { scale: 1, duration: 0.45, stagger: T.stagger, ease: 'back.out(3)' }, 0)
-        .to(counter, {
-          value: target, duration: T.countUp, ease: 'power2.out',
-          onUpdate: () => { figure.textContent = String(Math.round(counter.value)); },
-        }, 0);
-    });
-    const watcher = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      watcher.disconnect();
-      tweens.forEach((tween) => tween.play());
-    }, { threshold: T.startRatio });
-    watcher.observe(list);
-  }
 
   // ====================================================================================
   // 5. RIGS (acts two and three): Blender layers that GSAP sets in motion
@@ -503,10 +307,6 @@
       && Boolean(window.gsap) && 'IntersectionObserver' in window;
     root.classList.add('is-live');
     const api = { moving, CONFIG };
-    const stage = $('[data-seas]', root);
-    if (stage) api.waves = initSeas(stage, stage.closest('.act'), moving);
-    const list = $('[data-tally-list]', root);
-    if (list && moving) initTally(list);
     api.flows = $$('[data-rig]', root).map((rigStage) => initRig(rigStage, rigStage.closest('.act'), moving));
     window.__acts = api;                      // for the tests
   }

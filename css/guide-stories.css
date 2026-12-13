@@ -1,0 +1,114 @@
+/* Illustrated essays in the field guide. A story keeps its height when readers change the scene. */
+.story {
+  --line: #f6efe23b;
+  display: grid;
+  gap: clamp(1.15rem, 3.2vh, 2.8rem);
+  font-size: clamp(1rem, 1.24vw, 1.36rem);
+  line-height: 1.38;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.story :is(h3,h4,h5,strong) { margin: 0; text-wrap: balance; }
+.story :is(h3,h4,strong) { font: 560 1.38em/1.08 var(--f-display); letter-spacing: -.025em; }
+.story h3 { font-size: clamp(2.15rem, 3.8vw, 4.65rem); line-height: 1; }
+.story h3 em { color: #ffc531; }
+.story header, .story-copy { display: grid; gap: .75em; align-content: center; }
+.story header p { max-width: 68em; }
+.story .mono { opacity: .7; }
+.story a { text-underline-offset: .17em; }
+.story-ref, .story .print-caption { font-size: max(.79em, .82rem); color: #d3cadf; }
+.story-ref { font-family: var(--f-mono); }
+.print + .print-caption { margin-top: .65em; text-align: center; }
+.story .qualifier { padding-top: .85em; border-top: 1px solid var(--line); font-size: .94em; }
+.spread { display: grid; gap: clamp(1rem, 4vw, 5rem); grid-template-columns: 1.15fr 1fr; align-items: center; }
+.spread > * { min-width: 0; }
+.print { position: relative; border-radius: .82rem; overflow: hidden; aspect-ratio: 1.5; }
+.print img, .print canvas { width: 100%; height: 100%; position: absolute; inset: 0; }
+.print--head img { mask-image: radial-gradient(ellipse 62% 66% at 50% 45%, black 70%, transparent 98%); }
+.story-choices { display: none; gap: .4em; flex-wrap: wrap; margin-top: .3em; }
+.interactive .story-choices { display: flex; }
+.story-choices button {
+  padding: .56em .9em; border: 1px solid #f6efe277; border-radius: 2rem;
+  font-size: max(.88rem, .85em); line-height: 1.2; font-weight: 600;
+}
+.story-choices button:hover { border-color: var(--paper); }
+.story-choices [aria-pressed=true] { color: var(--night); background: var(--paper); }
+.story-notes { display: grid; gap: .8em; font-size: .96em; }
+.interactive .story-notes p { grid-area: 1 / 1; visibility: hidden; }
+.interactive .story-notes .active { visibility: visible; }
+.story-grid { display: grid; gap: clamp(1rem, 2.5vw, 3rem); grid-template-columns: repeat(3,minmax(0,1fr)); }
+.tone-sun { --tone: #ffc531; }
+.tone-sky { --tone: #8fd0ff; }
+.tone-mint { --tone: #88e9c2; }
+.tone-rose { --tone: #ff9ec4; }
+.story-grid p { font-size: max(.96rem, .95em); }
+.story strong { display: block; color: var(--tone); font-size: clamp(1.9rem, 2.9vw, 4rem); }
+.almanac { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.8vw; }
+.almanac h4 { margin: .62em 0 .45em; font-size: 1.12em; }
+.almanac strong { margin-bottom: .28em; }
+.story--radio .spread { grid-template-columns: 1fr 1fr; gap: 4vw; }
+.story--radio h3 { font-size: clamp(2rem, 3.36vw, 4rem); }
+.story--radio .spread > :last-child { width: min(100%, 70vh); justify-self: center; }
+.measures li, .effects li { border-top: 1px solid var(--line); padding-top: .8em; }
+.meter { display: flex; align-items: center; gap: .85em; margin-bottom: .6em; }
+.meter canvas { width: 28%; }
+.story h5 { font: 600 .95em/1.18 var(--f-body); }
+.meter strong { margin-top: .1em; }
+.measures p { font-size: max(.93rem, .91em); }
+.trial { display: grid; grid-template-columns: 36% 1fr; gap: 1em; align-items: center; }
+.trial-print { width: 100%; aspect-ratio: 506/830; }
+.trial h4 { font-size: 1.31em; margin-bottom: .4em; overflow-wrap: anywhere; }
+.trials h5 { margin: 1.3em 0 .75em; color: var(--tone); }
+.trials li { display: grid; grid-template-rows: 1fr auto auto auto auto; }
+.benchmark { display: grid; grid-template-columns: 1fr auto; align-items: baseline; font-size: .92em; }
+.benchmark b { font: 560 1.45em/1 var(--f-display); color: var(--tone); }
+.benchmark i { margin: .42em 0 .85em; height: .71em; grid-column: 1/-1; background: #ffffff19; border-radius: .2em; overflow: hidden; }
+.benchmark i::before {
+  content: ''; display: block; width: var(--level); height: 100%; transform-origin: left;
+  background: repeating-linear-gradient(120deg, transparent 0 4px, #15102e42 4px 5px), var(--tone);
+  box-shadow: inset 0 2px #ffffff66, inset 0 -2px #16123060;
+}
+.benchmark + .benchmark { --tone: #d3cadf; }
+@media (prefers-reduced-motion: no-preference) {
+  .motion .benchmark i::before { transform: scaleX(0); transition: transform 1.6s cubic-bezier(.15,.55,.3,1); }
+  .motion .benchmark + .benchmark i::before { transition-delay: .32s; }
+  .motion .benchmark.revealed i::before { transform: scaleX(1); }
+}
+.effects { display: grid; gap: 1.15em; }
+.effects li { display: grid; grid-template-columns: 1fr 1.25fr 4em; align-items: center; gap: 2em; }
+.effects canvas { width: 100%; }
+.effects h4 { margin-bottom: .28em; }
+.effects p { font-size: .9em; }
+.effects strong { justify-self: end; }
+.no-js .story canvas { display: none; }
+.no-js .story noscript { display: contents; }
+.no-js .meter .still-overlay { width: 28%; }
+.no-js .effects .still-overlay { width: 100%; }
+@media (max-width: 1100px) {
+  .almanac { grid-template-columns: 1fr 1fr; gap: 2rem 1.4rem; }
+  .almanac li { display: grid; grid-template-columns: 42% 1fr; gap: .6em 1em; }
+  .almanac .print { align-self: center; }
+  .almanac h4 { align-self: center; }
+  .almanac p { grid-column: 1/-1; }
+  .trial { display: flex; flex-direction: column; align-items: flex-start; }
+  .trial-print { aspect-ratio: 1.7; }
+  .trial-print :is(img,canvas) { object-fit: cover; object-position: 50% 38%; }
+  .effects li { gap: 1em; }
+}
+@media (max-width: 899px) {
+  .spread, .story--radio .spread { grid-template-columns: minmax(0,1fr); gap: 1.25rem; }
+  .story--radio .story-copy, .story--head .story-copy, .story--lab .story-copy { display: contents; }
+  .story--radio .spread > :last-child, .story--head > div:first-child, .story--lab > div:first-child { grid-row: 4; width: min(100%, 33rem); justify-self: center; }
+  .story--head > div:first-child { grid-row: 5; }
+  .story-grid { gap: 2.4em; grid-template-columns: minmax(0,1fr); }
+  .story-grid > li { width: min(100%, 36rem); justify-self: center; }
+  .almanac li { display: block; }
+  .meter canvas { width: min(35%,9rem); }
+  .trial { display: grid; grid-template-columns: 35% 1fr; align-items: center; }
+  .trial-print { aspect-ratio: 506/830; }
+  .story strong { font-size: 2.3rem; }
+  .story { gap: 1.5em; }
+  .effects li { grid-template-columns: 1fr auto; }
+  .effects :is(canvas, .still-overlay) { grid-column: 1/-1; grid-row: 2; }
+  .effects strong { font-size: 1.9rem; }
+}
