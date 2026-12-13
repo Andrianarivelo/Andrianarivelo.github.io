@@ -15,15 +15,14 @@
     <path class="c" d="M58 14C37 31 57 58 86 55c19-2 24-13 24-22l2 2c1 12-8 22-25 24-28 4-53-22-34-43z"/>
   </symbol>
   <symbol id="model" viewBox="0 0 120 80">
-    <title>The edge gives way</title>
-    <path class="o edge" d="m7 39 15-3 12 1 19-5 16 1 8 6-8 7-9 0-5 6-12 3-5 7-8 1-11 9-1-8 3-6-7 2 3-10-6 2z"/>
-    <path class="i" d="m8 39 26-2 19-4 15 1 7 5-11-2-20 4-17 0-16 3zm6 10 37-8-13 6-22 6zm8 7 30-10-9 6-24 9zm3 8 16-9-7 7z"/>
-    <path class="j" d="M53 68q17-7 30-4 13 3 29-1-7 5-19 7-17-2-35 2l9-4z"/>
-    <path class="i" d="m46 31 4-8-2-5 4-5 5 2-1 6 5 9-3 1-5-6-2 8z"/><circle class="o edge" cx="54" cy="10" r="3.3"/>
-    <path class="c edge" d="m70 30 3-6 6-2 3 4-3 4 4 4-2 2-7-5-3 3-3-1z"/><circle class="l edge" cx="81" cy="19" r="3.1"/>
-    <path class="h" d="m79 37 6 5m-8-1 3 3m10 4 2 3"/>
-    <path class="i" d="m88 55 4-5 5 1 4 5 5 2-1 2-7-2-4-3-3 5-4-1z"/><circle class="o edge" cx="97" cy="48" r="3"/>
-    <path class="h" d="m62 72 8-1m6 2 12-1m10-10 6-1"/>
+    <title>Same rain, different risks</title>
+    <circle class="o edge" cx="92" cy="17" r="13"/>
+    <path class="l edge" d="M19 23Q12 11 31 13Q36 3 48 9Q63-6 74 9Q88 5 88 16Q105 11 101 23Z"/>
+    <path class="h" d="M27 27l-2 5m10-6-1 3m18-2-2 4m15-5-2 6m14-5-1 3m12-4-2 6"/>
+    <path class="j edge" d="M18 61h21v11H18zM50 54h21v18H50z"/>
+    <path class="c edge" d="M82 42h21v30H82z"/>
+    <path class="h" d="M18 72V36h21v36M50 72V36h21v36M82 72V36h21v36M10 73h100"/>
+    <path class="h" stroke-dasharray="3 4" d="M8 49H112"/>
   </symbol>
   <symbol id="factors" viewBox="0 0 120 80">
     <title>Leaves with different origins</title>

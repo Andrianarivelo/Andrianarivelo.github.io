@@ -236,7 +236,7 @@
       const tagged = event.target.closest('[data-cursor]');
       const clickable = event.target.closest('a, button, input');
       // over a canvas the visitor plays with (board, portrait is separate), the decorative dot would trail behind the object in hand
-      const playing = event.target.closest('canvas[data-board], [data-live-canvas], .hero, [data-factors], [data-factors-stage], .guide__families, .reel__dots');
+      const playing = event.target.closest('canvas[data-board], [data-live-canvas], .hero, .model, [data-factors], [data-factors-stage], .guide__families, .reel__dots');
       if (tagged) {
         label.textContent = tagged.dataset.cursor;
         gsap.to(cursor, { scale: 1, duration: 0.45, ease: 'back.out(2)', overwrite: 'auto' });
@@ -589,9 +589,8 @@
     tl.to({}, { duration: .5 });
   }
 
-  // ---- 02 model: reveal the illustration and its accompanying text ------------------------------------------
+  // ---- 02 model: preload the next chapter ------------------------------------------
   function sceneModel() {
-    reveals($('.model'));
     // the molecule of the next chapter: fetch its turntable frames one chapter ahead
     if (sequences.dopamine) ScrollTrigger.create({ trigger: '.model', start: 'top bottom', once: true, onEnter: () => sequences.dopamine.loadRest() });
   }
