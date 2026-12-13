@@ -196,8 +196,6 @@
 .rig__name--foot { transform: translate(-50%, 0); }
 .rig__name--left { transform: translate(-100%, -50%); }
 .rig__name--right { transform: translate(0, -50%); }
-/* name tags lie on a cream slab or on a pale brain: a thin dark edge keeps them apart from it */
-.rig .rig__name:not(.rig__word) { box-shadow: 0 0 0 1px rgba(21, 16, 46, 0.3), 0 0.1em 0.5em rgba(21, 16, 46, 0.28); }
 .rig__name.is-dim { opacity: 0.28 !important; }      /* wins over the opacity GSAP leaves inline after the entrance */
 
 /* where a hypothesis slips: a dashed ring that turns, and a few words */
@@ -248,16 +246,29 @@
   .rig__where { display: none; }                 /* shorter tags: the place is in the card */
 }
 
-/* The instrument edges fade into the field guide's night background. */
-.rig__base, .seas__plinth, [data-burden="scale"] .bd__base {
-  mask-image: linear-gradient(90deg, transparent, black 2% 98%, transparent),
-              linear-gradient(transparent, black 8% 93%, transparent);
+/* Keep the existing registration for the wave and neuron layers. */
+.seas__depth, .rig--circuit .rig__base {
+  background: radial-gradient(ellipse at 50% 54%, #090e29c9, transparent 70%);
+}
+.seas__water, .seas__sea {
+  mask-image: linear-gradient(90deg, transparent 6%, black 9% 91%, transparent 94%);
+}
+/* Center the glass in the space left by the stand. */
+.rig--cast { translate: 0 6%; background: var(--night); }
+.rig--cast .rig__base, [data-burden="scale"] .bd__base { mix-blend-mode: lighten; }
+/* Follow the lower silhouette of the glass so the original stand stays out of view. */
+.rig--cast .rig__base {
+  clip-path: polygon(0 0, 100% 0, 100% 64%, 96.5% 64.5%, 95% 66%, 92.4% 67.5%, 90% 68.6%,
+    87% 69.5%, 82% 70.5%, 73% 71%, 64% 70.8%, 59% 70.2%, 55% 68.3%,
+    53% 66%, 48% 66.8%, 42% 66.7%, 37% 65.7%, 29% 64.5%, 0 64.5%);
+}
+[data-burden="scale"] .bd__layers { background: var(--night, #1b1333); }
+[data-burden="scale"] .bd__base {
+  filter: grayscale(.95) sepia(.18) hue-rotate(172deg) saturate(1.7);
+  mask-image: linear-gradient(90deg, transparent, black 4% 96%, transparent),
+              linear-gradient(transparent, black 3% 95%, transparent);
   mask-composite: intersect;
 }
-.rig--circuit .rig__base { mask-image: linear-gradient(transparent 8%, black 21% 87%, transparent 98%),
-  linear-gradient(90deg, transparent, black 2% 98%, transparent); }
-.rig--cast .rig__base { mask-image: linear-gradient(transparent, black 16% 86%, transparent 98%),
-  linear-gradient(90deg, transparent, black 2% 98%, transparent); }
 .seas__pan [hidden] { display: none; }
 .seas__label { color: var(--paper); text-shadow: 0 1px 3px #070921; }
 .seas__label--positive b { color: var(--ink-positive); }
@@ -267,11 +278,11 @@
 .seas__label span { font-size: 1.09cqw; }
 .seas__boat, .seas__capsule { filter: drop-shadow(0 3px 2px #1a051a88); }
 .rig .rig__name:not(.rig__word) {
-  background: #0c1123f5; color: #fff3d4; box-shadow: 0 0 0 1px #eebe73ad, 0 2px 6px #0009;
+  background: #0c1123f5; color: var(--paper); box-shadow: 0 2px 6px #0009;
 }
 .rig .rig__name.is-dim { opacity: .56 !important; }
-.rig__name.rig__word { color: #10152a; background: #ffe4a8; }
-.rig__slip { border-color: #ffba51; box-shadow: 0 0 .75em #ff9600; }
+.rig__name.rig__word { color: #10152a; background: var(--paper); }
+.rig__slip { border-color: var(--paper); box-shadow: 0 0 .75em #ae91ff; }
 .rig__bead {
   background: radial-gradient(circle, #fff 23%, var(--tint) 62%, transparent 73%);
   box-shadow: 0 0 .45cqw white, 0 0 1.1cqw .38cqw var(--tint);

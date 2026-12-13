@@ -5,7 +5,7 @@
  *   The block between "acts:start" and "acts:end" in index.html supplies the resting
  *   pictures and paths. This script animates the drawings and updates their controls.
  *
- *     act one   "Three rough seas"   Three procedural wave fields, a brass instrument, a
+ *     act one   "Three rough seas"   Three procedural wave fields, a
  *                                    capsule, three boats. A GSAP timeline plays the story (the
  *                                    capsule falls, one sea calms) and the boats sail for ever.
  *                                    Three buttons choose the course. It is a schematic, not data.
@@ -176,12 +176,12 @@
     gsap.set([capsules[1], capsules[2]], { x: 0, y: 0, xPercent: -50, yPercent: -56, autoAlpha: 0 });
     gsap.set(splash, { x: 0, y: 0, xPercent: -50, yPercent: -50 });
     gsap.set($$('.seas__label', stage), { x: 0, y: 0, yPercent: -58 });
-    const layers = [$('.seas__plinth', stage), water.canvas];
+    const layers = [$('.seas__depth', stage), water.canvas];
     const labels = $$('.seas__label', stage);
     gsap.set(layers, { autoAlpha: 0 });
     gsap.set([labels, Object.values(boats)], { autoAlpha: 0 });
 
-    /** The story, once: plinth, seas, names, boats, capsule, calm. */
+    /** The story, once: light, seas, names, boats, capsule, calm. */
     function play() {
       const story = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => { api.played = true; } });
       story

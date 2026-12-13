@@ -24,7 +24,7 @@
   // ====================================================================================
   const CONFIG = {
     root: './assets/img/burden/',
-    version: 'scenes-1',
+    version: 'frameless-1',
     seen: 0.35,                 // share of a stage that must be on screen before its story starts
     near: '60% 90%',            // layers are made when a stage comes this close (vertical, horizontal)
     facts: {                    // the same numbers as STATE in tools/build_burden.py

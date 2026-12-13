@@ -57,6 +57,7 @@ def mat(code, metal=0, rough=.32, glow=0):
 
 
 gold = mat('e69a36', .87,.23)
+steel = mat('46678e', .58,.28)
 edge = mat('ffcd6a', .75,.21,.14)
 ink = mat('091635', .42)
 wood = mat('6b3020', .25)
@@ -197,7 +198,7 @@ def neurons():
                 for j in range(7):
                     branch(-.23,5+1.5*j,rnd(.25,1.3) if j%2 else rnd(1.9,2.9),rnd(2,4),.28,m,2)
         orb(0,0,.1,scale,m,1.35 if name=='P' else 1,.73)
-        hoop(0,0,scale*.65,scale*.63,.115,edge)
+        hoop(0,0,scale*.65,scale*.63,.115,m)
         orb(0,0,scale*.58,scale*.58,lit)
         for i in range(12):
             a = i*tau/12
@@ -208,8 +209,8 @@ def neurons():
 def gauge():
     x,y = -41.84,(17.13-50)*.6735
     orb(0,0,0,5.79,ink,1,.22)
-    hoop(0,0,.65,5.43,.47,gold)
-    hoop(0,0,1,5.18,.09,edge)
+    hoop(0,0,.65,5.43,.47,steel)
+    hoop(0,0,1,5.18,.09,ivory)
     for j in range(-10,11):
         a = j*.14
         tube([(sin(a)*r,cos(a)*r,1.4) for r in (3.1 if j%5==0 else 3.65,4.4)],.12,fire if j>=5 else ivory)
@@ -289,7 +290,7 @@ def people():
 def keepsakes():
     for key,code in dict(lilac='9f72ff',sky='32aaff',rose='ff4384').items():
         enamel = mat(code,.28,.21,.23)
-        plate(0,0,0,6.54,5.55,1.4,gold,.5)
+        plate(0,0,0,6.54,5.55,1.4,enamel,.5)
         plate(0,.22,.46,6.23,5.15,1.23,enamel,.45)
         for i in range(4):
             a = i*tau/4
@@ -300,14 +301,8 @@ def keepsakes():
         save('year-'+key,10.45,220,210,.08,-.28)
     for name,height,y in [('row',20.65,-4.8),('bench',32.94,-7.2),('years',69.32,0)]:
         h = height*.31 if name!='years' else 62
-        for z,add,m in [(0,2,ink),(1,1.18,gold),(2,.6,ink),(3,0,edge),(4,-.23,ink)]:
-            plate(0,y,z,92+add,h+add,1.1,m,.51)
-        for side in (-1,1):
-            for sign in (-1,1):
-                orb(side*44.6,y+sign*(h/2-1.23),4.61,.71,gold)
-                orb(side*44.6,y+sign*(h/2-1.23),5.03,.44,teal)
-        for j in range(-39,40):
-            plate(j,y-h/2+.63,4.55,.09,.75 if j%5==0 else .44,.05,gold,.01)
+        # Low, untrimmed slate supports keep the feet and tiles grounded.
+        plate(0,y,0,92,h,1.1,ink,.51)
         save(name,100,1400,round(height*14))
 
 
@@ -319,15 +314,15 @@ def sockets():
                   (83.77,63.94,2.34),(56.16,36.64,2.18)):
         x,y = u-50,(50-v)*.6335
         orb(x,y,0,r,ink,1,.43)
-        hoop(x,y,.34,r,.24,gold)
-        hoop(x,y,.88,.79*r,.085,edge)
+        hoop(x,y,.34,r,.24,steel)
+        hoop(x,y,.88,.79*r,.085,ivory)
         orb(x,y,.53,r*.72,crystal)
         for i in range(12):
             a = i*tau/12
-            orb(x+r*cos(a),y+r*sin(a),.58,.141,edge if i%3 else ivory)
+            orb(x+r*cos(a),y+r*sin(a),.58,.141,steel if i%3 else ivory)
         orb(x,y,.74*r+.51,r*.22,glint)
     save('cast-top',100,1600,1014)
-    for z,scale,m in [(0,1.12,gold),(.17,.95,teal),(.32,.68,ink)]:
+    for z,scale,m in [(0,1.12,steel),(.17,.95,teal),(.32,.68,ink)]:
         pts = [(0,1.6),(2.3,1.02),(1.82,-.89),(0,-2.62),(-1.82,-.89),(-2.3,1.02)]
         mesh = bpy.data.meshes.new('shield')
         mesh.from_pydata([(x*scale,y*scale,z) for x,y in pts],[],[list(range(5,-1,-1))])

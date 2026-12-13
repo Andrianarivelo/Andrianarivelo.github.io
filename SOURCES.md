@@ -74,7 +74,7 @@ Factor cards, in tree order:
 <!-- acts-sources:start -->
 ### Schizophrenia: treatments, messengers, proposed pathways
 
-The three everyday scenes depict fictional people. OpenAI image generation created the character illustrations and reinterpreted the site's existing renders for the glass mouse brain, the instrument frames and the weighing scale. The animated waveform, petals and memory shapes are illustrative. No audio plays.
+The three everyday scenes depict fictional people. OpenAI image generation created the character illustrations and reinterpreted the site's existing renders for the glass mouse brain and the weighing scale. The animated waveform, petals and memory shapes are illustrative. No audio plays.
 
 The treatment, messenger and pathway scenes combine those backgrounds with Blender models and procedural animation. The branching neurons, dial, shield, terminals and boat are built in `tools/render-guide.py`. The schematic routes follow the original site's coordinates. They summarise figures 2 to 4 of Lim DXE et al. (2026). *Neural Regen Res* 21(3):1089-1103. https://doi.org/10.4103/NRR.NRR-D-24-01375. Nothing was traced from that article. Each figure quoted on the page was read in the abstract of its own reference:
 

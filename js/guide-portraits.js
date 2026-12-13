@@ -6,78 +6,96 @@
   const tau = PI * 2;
   const clamp = x => Math.min(1, Math.max(0, x));
 
-  function halo(ctx, x, y, radius, color) {
-    const g = ctx.createRadialGradient(x, y, 0, x, y, radius);
-    g.addColorStop(0, color);
-    g.addColorStop(1, color.slice(0, 7) + '00');
-    ctx.fillStyle = g;
-    ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
-  }
+  const ink = '#191936';
 
   function listen(ctx, t) {
-    ctx.strokeStyle = '#b6deff52';
-    for (let i = 1; i < 145; ++i) {
-      const z = i / 145;
-      const y = ((i * 197 + t * (316 + z * 385)) % 440) - 30;
-      const x = (73 * i) % 625 - y * .065;
-      ctx.lineWidth = .4 + z;
+    // Match the narrow, slanted marks in the sky and the pen loops on the river.
+    for (let i = 1; i < 96; ++i) {
+      const z = i / 96;
+      const y = (i * 197 + t * (224 + z * 245)) % 440 - 30;
+      const x = (73 * i) % 648 - y * .11;
+      ctx.strokeStyle = i % 4 ? '#b1c9ee79' : '#ffe7bba3';
+      ctx.lineWidth = .4 + z * .85;
       ctx.beginPath();
       ctx.moveTo(x, y);
-      ctx.lineTo(x - z, y + z * 22);
+      ctx.lineTo(x - z * 2.4, y + z * 21);
       ctx.stroke();
     }
-    // A phrase forms, travels toward the listener, and goes quiet.
-    const beat = .38 + .62 * Math.pow(sin(1.48 * t), 2);
-    ctx.globalCompositeOperation = 'lighter';
-    halo(ctx, 367, 132, 74, '#ff961432');
-    halo(ctx, 486, 106, 90, '#ff982124');
-    for (let j = 0; j < 6; ++j) {
+    for (let i = 0; i < 9; i++) {
+      const age = (i * .73 + t * .85) % 1;
+      const y = 282 + i * 12;
+      const x = 395 + i * 17 + (i * 43) % (169 - i * 17);
+      ctx.globalAlpha = .67 * sin(age * PI);
+      ctx.strokeStyle = '#ffdfab';
+      ctx.lineWidth = .95;
       ctx.beginPath();
-      for (let i = 0; i <= 192; ++i) {
-        const u = i / 192;
-        const phase = u * 29 + t * 5 + j * .34;
-        const envelope = sin(PI * u) ** 2 * (1 + .68 * cos(u * 18 + t * 3));
-        ctx.lineTo(392 + i, 108 + (sin(phase) * 28 + sin(phase * 2.4) * 7) * envelope * beat);
-      }
-      ctx.lineWidth = j === 0 ? 2.7 : 1.4;
-      ctx.strokeStyle = j === 0 ? '#ffc968' : '#ffae4a68';
+      ctx.ellipse(x, y, 2 + age * 22, .5 + age * 3, 0, i, i + 5.6);
       ctx.stroke();
     }
-    for (let i = 0; i < 36; ++i) {
-      const u = (i / 36 + t * .18) % 1;
-      halo(ctx, 584 - u * 192, 108 + sin(i * 83 + t) * 40 * sin(u * PI), 1 + i % 4, '#ffd386');
+    ctx.globalAlpha = 1;
+
+    // Two strokes of a travelling phrase, slightly out of register.
+    const beat = .36 + .64 * sin(1.48 * t) ** 2;
+    for (let j = 0; j < 2; j++) {
+      ctx.strokeStyle = j ? '#ffbd27' : '#ffe5ae';
+      ctx.lineWidth = j ? 3.2 : 1.15;
+      ctx.beginPath();
+      for (let i = 0; i <= 105; i++) {
+        const u = i / 105;
+        const phase = u * 31 + t * 5 + j * .46;
+        const envelope = sin(PI * u) * (1 + .58 * cos(u * 18 + t * 3));
+        const wave = (sin(phase) * 23 + sin(phase * 2.1) * 6) * envelope * beat;
+        ctx.lineTo(361 + 2 * i, 103 + wave + j * 2.8 + .6 * sin(i * 19));
+      }
+      ctx.stroke();
     }
   }
 
   function garden(ctx, t) {
-    halo(ctx, 423, 16, 230, '#ffbd4e' + Math.round(30 + 14 * sin(t)).toString(16));
-    for (let i = 0; i < 48; ++i) {
-      const x = (i * 79) % 600 + 14 * sin(i + t * .65);
+    ctx.fillStyle = '#fff2bdc9';
+    for (let i = 0; i < 22; i++) {
+      const x = 310 + (i * 79) % 285 + 11 * sin(i + t * .65);
       const y = 400 - (i * 57 + t * (6 + i % 9)) % 400;
-      halo(ctx, x, y, 2 + i % 5, '#fff39cbe');
+      ctx.fillRect(x, y, 2, 1 + i % 3);
     }
-    // Tumble a curved petal around its local axis while air resistance
-    // limits the descent. The can stays still as time passes.
+    // A petal rolls in the breeze, exposing the darker ink on its reverse.
     for (let i = 0; i < 8; ++i) {
       const a = i * 41 + t * (1.45 + .12 * i);
       const y = (t * (29 + 2 * i) + i * 181) % 452 - 26;
       const x = (i % 3 ? 430 + i * 20 : 100) - .24 * y + sin(a) * 40;
+      const tilt = cos(a * 1.23);
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(.58 * sin(a) + a * .4);
-      ctx.scale(.48 + i * .12, cos(a * 1.23));
-      const g = ctx.createLinearGradient(-7, -4, 9, 6);
-      g.addColorStop(0, '#ffe4be');
-      g.addColorStop(.4, '#ff92ac');
-      g.addColorStop(1, '#b32b52');
-      ctx.fillStyle = g;
+      ctx.scale(.6 + i * .09, tilt);
+      ctx.fillStyle = tilt > 0 ? '#ff806b' : '#db5351';
+      ctx.strokeStyle = '#552837';
+      ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(-10, 0);
-      ctx.bezierCurveTo(-3, -11, 11, -9, 9, -1);
-      ctx.bezierCurveTo(13, 6, 0, 9, -10, 0);
+      ctx.moveTo(-11, 1);
+      ctx.bezierCurveTo(-3, -9, 10, -8, 8, -1);
+      ctx.bezierCurveTo(13, 4, 1, 10, -11, 1);
       ctx.fill();
+      ctx.quadraticCurveTo(-4, 0, 3, 2);
+      ctx.stroke();
       ctx.restore();
     }
+  }
+
+  // Clip diagonal pen marks to the shadow side of each solid.
+  function hatch(ctx, start) {
+    ctx.save();
+    ctx.clip();
+    ctx.strokeStyle = ink;
+    for (let x = start; x < 75; x += 5) {
+      ctx.lineWidth = 1.1 + .4 * sin(x);
+      // Preserve the current outline for the stroke after clipping.
+      const mark = new Path2D();
+      mark.moveTo(x - 35, 40);
+      mark.lineTo(x + 35 + sin(x), -40);
+      ctx.stroke(mark);
+    }
+    ctx.restore();
   }
 
   // Orthographic projection of a triangular prism and a cube.
@@ -92,55 +110,49 @@
       }
     }
     const front = Array.from({length: sides}, (_, i) => i);
-    const faces = [front, ...front.map(i => {
+    const faces = [{ points: front }, ...front.map(i => {
       const j = (i + 1) % sides;
-      return [i, j, j + sides, i + sides];
-    }), front.map(i => i + sides)];
-    const depth = f => f.reduce((n, i) => n + vertices[i][2], 0) / f.length;
-    ctx.strokeStyle = '#fff2d6';
-    ctx.lineWidth = 1.8;
-    faces.sort((a,b) => depth(a) - depth(b)).forEach(face => {
+      const top = sides === 4 && (i === 0 || i === 2);
+      return { points: [i, j, j + sides, i + sides], shade: top ? 'light' : 'hatch' };
+    }), { points: front.map(i => i + sides) }];
+    const depth = ({points}) => points.reduce((n, i) => n + vertices[i][2], 0) / points.length;
+    ctx.lineWidth = 1.9;
+    ctx.strokeStyle = ink;
+    faces.sort((a,b) => depth(a) - depth(b)).forEach(({points, shade}) => {
       ctx.fillStyle = color;
       ctx.beginPath();
-      face.forEach(i => ctx.lineTo(vertices[i][0], vertices[i][1]));
+      points.forEach(i => ctx.lineTo(vertices[i][0], vertices[i][1]));
       ctx.closePath();
       ctx.fill();
-      ctx.fillStyle = face[0] >= sides ? '#ffffff27' : '#15083655';
-      ctx.fill();
+      if (shade === 'light') {
+        ctx.fillStyle = '#ffeac259';
+        ctx.fill();
+      } else if (shade === 'hatch') hatch(ctx, -60);
       ctx.stroke();
     });
   }
 
   function sort(ctx, t) {
-    halo(ctx, 33, 215, 105, '#ffab3a36');
+    ctx.lineJoin = 'round';
     for (let i = 0; i < 3; ++i) {
-      const color = ['#ffb124', '#ff5381', '#22bfff'][i];
-      const fade = i === 2 ? clamp(1.8 - cos(t * 1.16 + PI) * 2.2) : 1;
-      const x = 62 + 79 * i, y = 83 + 4 * sin(t * 1.6 + i);
       ctx.save();
-      ctx.translate(x, y);
-      ctx.globalAlpha = fade;
-      halo(ctx, 0, 0, 62, color + '63');
-      if (i !== 2) block(ctx, 3 + i, .43 * sin(t + i), color);
-      else {
-        const g = ctx.createRadialGradient(-10, -14, 1, 0, 0, 28);
-        g.addColorStop(0, '#eeffff');
-        g.addColorStop(.35, color);
-        g.addColorStop(.9, '#2455a0');
-        g.addColorStop(1, '#91ebff');
-        ctx.fillStyle = g;
+      ctx.translate(58 + 76 * i, 89 + 3 * sin(t * 1.6 + i));
+      ctx.rotate(.045 * sin(t * .93 + i));
+      if (i !== 2) {
+        block(ctx, 3 + i, -.39 + .15 * sin(t + i), i ? '#ff7862' : '#ffbd23');
+      } else {
+        const fade = clamp(1.8 + cos(t * 1.16) * 2.2);
         ctx.beginPath();
-        ctx.arc(0, 0, 28, 0, tau);
+        ctx.ellipse(0, 0, 27, 26, -.21, 0, tau);
+        ctx.globalAlpha = fade;
+        ctx.fillStyle = '#90b8e4';
         ctx.fill();
+        hatch(ctx, 12);
         ctx.globalAlpha = 1 - fade;
-        ctx.setLineDash([4, 6]);
-        ctx.strokeStyle = '#a4e7ff';
-        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 5, 4, 4]);
+        ctx.strokeStyle = '#accbf0';
+        ctx.lineWidth = 2.3;
         ctx.stroke();
-        for (let k = 0; k < 26; ++k) {
-          const r = 28 + (t * 21 + k * 31) % 32;
-          halo(ctx, r * cos(k * 7), r * sin(k * 7), 3, '#90daff');
-        }
       }
       ctx.restore();
     }
