@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" stroke-linecap="round" stroke-linejoin="round">
+  <title>Four channels on a record player</title>
+  <defs>
+    <path id="burst" fill="#ffca59" d="M0-28Q3-4 23 0Q3 3 0 28Q-3 3-23 0Q-3-4 0-28Z"/>
+    <g id="runner">
+      <path d="M0 0v134" stroke="#18162e" stroke-width="10"/>
+      <path d="M13 0h8M13 17h4M13 34h8M13 51h4M13 68h8M13 85h4M13 102h8M13 119h4M13 134h8" stroke="#f8c99e" stroke-width="3"/>
+    </g>
+    <g id="knob" stroke="#18162e" stroke-width="4">
+      <circle r="21" fill="#201e37"/><circle cy="-4" r="20" fill="#fbe8c8"/>
+      <path d="M0-24v15" stroke-width="5"/>
+    </g>
+    <g id="note" fill="#201a39">
+      <ellipse rx="11" ry="8" transform="rotate(-20)"/>
+      <path d="M7 0v-36l31-7v35h-5v-23l-21 4V0Z"/>
+      <ellipse cx="27" cy="-7" rx="11" ry="8" transform="rotate(-14 27 -7)"/>
+    </g>
+  </defs>
+  <g id="deck">
+    <g stroke="#19162e" stroke-width="5" fill="#ec6c54">
+      <path d="M62 134L130 50H634L708 138L723 424Q722 471 677 477H78Q35 475 35 432Z" fill="#9e4251"/>
+      <rect x="76" y="458" width="72" height="32" rx="8" fill="#1e1a34"/>
+      <rect x="610" y="458" width="72" height="32" rx="8" fill="#1e1a34"/>
+      <rect x="34" y="81" width="690" height="368" rx="32"/>
+      <rect x="45" y="91" width="668" height="347" rx="23" fill="#ffab70" stroke-width="3"/>
+      <path d="M41 453h95m23 0h13m454 0h78" fill="none" stroke="#ffac74"/>
+      <path d="M509 109h170q17 0 17 18v276q0 17-17 17H509q-17 0-17-17V127q0-18 17-18Z" fill="#3c365c"/>
+      <path d="M501 175h185m-185 174h185" stroke-width="3"/>
+      <rect x="517" y="127" width="153" height="31" rx="8" fill="#19162e" stroke-width="4"/>
+      <path d="M528 139h60m14 0h9m8 0h16m10 0h13" stroke="#fa7954" stroke-width="6"/>
+      <path d="M528 148h24m8 0h12m10 0h32" stroke="#86d8bc" stroke-width="5"/>
+      <use href="#runner" x="526" y="194"/><use href="#runner" x="568" y="194"/>
+      <use href="#runner" x="610" y="194"/><use href="#runner" x="652" y="194"/>
+      <use href="#knob" transform="translate(537 386) rotate(-30)"/>
+      <use href="#knob" transform="translate(593 386) rotate(31)"/>
+      <use href="#knob" transform="translate(649 386) rotate(67)"/>
+      <circle cx="247" cy="254" r="198" fill="#8b4050" stroke-width="6"/>
+      <circle cx="247" cy="243" r="198" fill="#fff1d2" stroke-width="6"/>
+      <circle cx="247" cy="243" r="187" fill="#1b1935"/>
+      <g transform="translate(247 243)">
+        <g fill="none" stroke="#494267" stroke-width="3">
+          <circle r="174"/><circle r="164"/><circle r="156"/><circle r="136"/><circle r="128"/><circle r="117"/><circle r="98"/><circle r="91"/>
+        </g>
+        <g fill="#a69adb" opacity=".37" stroke="none">
+          <path d="M-83-157Q-143-128-167-58L-84-30Q-73-58-45-77Z"/>
+          <path d="M-67-167l28 88 17-7-17-89zM40 171Q110 156 152 94L74 46Q61 66 21 84Z"/>
+        </g>
+        <circle r="78" fill="#52bfa7" stroke="#ffcc72" stroke-width="6"/>
+        <path d="M0 52C-19 35-68 1-51-28Q-29-58 0-27Q29-58 51-28C68 1 19 35 0 52Z" fill="#ff634a"/>
+        <path d="M-40-18q3-11 13-11" stroke="#ffc99f" fill="none" stroke-width="6"/>
+        <circle r="8" fill="#ffedc8"/>
+      </g>
+      <path d="M460 117v129q1 23-22 40l-73 52" stroke-width="20" fill="none"/>
+      <path d="M460 117v129q1 23-22 40l-73 52" stroke-width="11" stroke="#f9e3bc" fill="none"/>
+      <circle cx="460" cy="121" r="27" fill="#56af9f"/>
+      <circle cx="460" cy="121" r="13" fill="#ffe4ba"/>
+      <path d="M344 337l47-33 20 28-46 33z" fill="#ffc85b"/>
+      <path d="M352 349l-8 6m35-34 9 13" stroke-width="7"/>
+      <circle cx="450" cy="395" r="18" fill="#ee6255"/>
+      <path d="M445 390l9 9" stroke="#762f45" stroke-width="6"/>
+    </g>
+    <use href="#burst" x="83" y="66" stroke="#19162e" stroke-width="3"/>
+    <use href="#burst" x="698" y="77" stroke="#19162e" stroke-width="3"/>
+    <use href="#note" transform="translate(441 63) rotate(-14)"/>
+    <use href="#note" transform="translate(567 56) scale(.8) rotate(26)"/>
+  </g>
+</svg>

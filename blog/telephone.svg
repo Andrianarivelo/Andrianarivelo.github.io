@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" stroke="#18162e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="phone">
+      <path d="M69 331l57-82h130l56 82v66H69Z" fill="#191631"/>
+      <path d="M109 242q6-23 33-22h95q29-1 35 24l48 114H58Z" fill="currentColor"/>
+      <rect x="54" y="346" width="271" height="44" rx="11" fill="currentColor"/>
+      <path d="M68 361h239M122 235h50" stroke="#fff1c8" stroke-width="7"/>
+      <ellipse cx="189" cy="295" rx="77" ry="45" fill="#ffdfaa"/>
+      <ellipse cx="189" cy="295" rx="36" ry="22" fill="currentColor"/>
+      <ellipse cx="189" cy="295" rx="57" ry="34" stroke-dasharray="2 23.9" fill="none" stroke-width="12"/>
+      <path d="M85 241Q62 226 64 191Q76 140 186 140Q309 140 316 200Q315 233 292 241L237 226L227 191Q189 181 151 191L144 226Z" fill="currentColor"/>
+      <path d="M102 176Q134 151 205 156m16 2h10" stroke="#fff1c8" stroke-width="8" fill="none"/>
+      <path d="M78 232l70-19 6 22-70 18zm155-18 70 17-6 22-70-17z" fill="#ffcf70"/>
+      <path d="M31 202l-17-8m28-16-25-24m45 6-7-24" stroke-width="8"/>
+    </g>
+  </defs>
+  <path d="M55 410Q374 378 709 410Q391 444 55 410" fill="#bd837b" stroke="none" opacity=".4"/>
+  <path d="M89 220C-48 293 58 463 246 454C447 446 546 73 440 65Q393 63 380 123Q367 63 320 65C214 73 313 446 514 454C702 463 808 293 671 220" fill="none" stroke="#af3542" stroke-width="13"/>
+  <use href="#phone" color="#62bda6" transform="rotate(-6 180 354)"/>
+  <use href="#phone" color="#fc7357" transform="translate(760 0) scale(-1 1) rotate(-6 180 354)"/>
+  <path d="M380 146l10 32 21 8-21 9-10 34-10-34-21-9 21-8z" fill="#ffce53" stroke-width="4"/>
+</svg>
