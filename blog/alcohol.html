@@ -10,8 +10,8 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/main.css?v=empathy-1">
   <link rel="stylesheet" href="story.css?v=harbour-1">
-  <link rel="stylesheet" href="alcohol.css">
-  <script src="alcohol.js" defer></script>
+  <link rel="stylesheet" href="alcohol.css?v=notebook-1">
+  <script src="alcohol.js?v=notebook-1" defer></script>
 </head>
 <body class="alcohol">
   <a class="skip" href="#entry">Skip to story</a>
@@ -290,11 +290,126 @@
           <div class="metabolism">
             <h3>Could you walk a straight line?</h3>
             <p>Remember the treeshrew’s steady feet? In humans, the cerebellum helps us keep our balance and time our movements. Experiments on cerebellar tissue show that ethanol can alter the firing of local neurons and increase GABA release. These changes could contribute to the familiar stumble. Why some species stay so steady on a branch is an entirely different puzzle. <a href="#a10">[10]</a></p>
+            <figure class="inset footsteps" data-animate id="balance" data-mode="steady">
+              <svg viewBox="0 0 640 436" role="img" aria-label="The cerebellum at the back and base of the brain, a magnified inhibitory connection and two possible trails of shoe prints.">
+                <defs>
+                  <clipPath id="park"><rect x="4" y="4" width="632" height="428" rx="38"/></clipPath>
+                  <g id="sole" stroke-width="3">
+                    <path d="M-9-13Q5-20 23-14C44-7 32 19 14 16L-7 11Z" fill="#36294e"/>
+                    <path d="M-14-12L-16 11Q-36 13-34-2Q-34-15-14-12Z" fill="#36294e"/>
+                    <path d="M2-8L9-1L3 7M14-8L21 0L15 9M-25-6L-25 5" stroke="#ffe0ad" fill="none"/>
+                  </g>
+                </defs>
+                <g clip-path="url(#park)">
+                  <path fill="#252041" d="M0 0H640V436H0Z"/>
+                  <use href="orchard.svg#star" x="48" y="52"/>
+                  <use href="orchard.svg#star" x="301" y="76"/>
+                  <g transform="translate(40 14) scale(.92)">
+                    <g id="brain-profile">
+                      <path d="M127 139Q149 153 161 222L196 222L180 140Z" fill="#dda3a4"/>
+                      <path d="M126 152C169 197 244 187 263 134Q288 85 239 70L170 93Z" fill="#ffb452"/>
+                      <path d="M170 149Q231 168 253 124M178 138Q228 151 252 107M213 161Q236 157 248 145" fill="none" stroke="#994537" stroke-width="4"/>
+                      <path d="M10 109Q-3 74 28 56Q26 29 62 30Q77 3 112 14Q146-2 173 18Q210 8 226 38Q252 37 258 66Q292 103 256 120Q218 109 173 128Q155 157 106 164Q74 166 75 134Q22 153 10 109Z" fill="#f3a78d"/>
+                      <path d="M73 135Q89 114 87 90Q97 73 123 75Q156 73 162 95M88 89Q65 70 42 100M173 18Q145 33 155 52M116 15Q128 39 114 50M62 30Q74 33 77 57M29 56Q43 48 52 62M172 128Q191 92 218 91M221 38Q193 47 200 70M258 66Q241 59 234 75M100 135Q125 109 141 117" fill="none" stroke="#944657"/>
+                    </g>
+                  </g>
+                  <path d="M117 195H160L226 157M256 155L353 117" stroke="#fff1bc" stroke-width="3" fill="none"/>
+                  <circle cx="226" cy="157" r="7" fill="#fff1bc" stroke="none"/>
+                  <circle cx="454" cy="123" r="107" fill="#fff0d3"/>
+                  <path d="M414 29V53C355 90 391 106 424 103H491C546 103 529 65 493 53V28" fill="#bfabe2"/>
+                  <g fill="#8554a2" stroke-width="3">
+                    <circle cx="439" cy="75" r="7"/><circle cx="455" cy="54" r="7"/><circle cx="477" cy="81" r="7"/>
+                    <circle class="release" cx="452" cy="125" r="7"/>
+                    <g class="more-gaba"><circle class="release" cx="420" cy="118" r="7"/><circle class="release" cx="487" cy="130" r="7"/></g>
+                  </g>
+                  <path d="M371 191Q401 145 452 157Q496 143 538 189Q459 272 371 191Z" fill="#77c4a4"/>
+                  <path d="M403 163v-16l12 9 10-11v16m46-4v-14l12 9 10-9v17" fill="#399c8b"/>
+                  <path d="M466 124H565" stroke="#211934" stroke-width="3"/>
+                  <g class="draw-type" fill="#fff0d3">
+                    <text x="108" y="224">Cerebellum</text>
+                    <text x="593" y="132">GABA</text>
+                  </g>
+                  <path fill="#68ad8e" d="M0 241Q142 218 320 246T650 231V450H0Z"/>
+                  <path d="M0 264Q146 245 338 262T646 250V409Q465 394 272 409T0 398Z" fill="#fce2ae"/>
+                  <path d="M15 334H625" stroke="#a75046" stroke-dasharray="14 14" stroke-width="4"/>
+                  <g id="shoeprints">
+                    <g transform="translate(55 307)"><use href="#sole"/></g><g transform="translate(128 361)"><use href="#sole"/></g>
+                    <g transform="translate(203 307)"><use href="#sole"/></g><g transform="translate(278 361)"><use href="#sole"/></g>
+                    <g transform="translate(353 307)"><use href="#sole"/></g><g transform="translate(428 361)"><use href="#sole"/></g>
+                    <g transform="translate(503 307)"><use href="#sole"/></g><g transform="translate(578 361)"><use href="#sole"/></g>
+                  </g>
+                  <path d="M56 417l-13-15m14 14 6-14m340 14-10-11m11 10 11-11M200 247l-6-11m7 11 8-11m361 11-6-9m6 9 10-14" stroke="#295b52" stroke-width="4"/>
+                </g>
+                <rect x="4" y="4" width="632" height="428" rx="38" fill="none"/>
+              </svg>
+              <figcaption>
+                <div class="choices gait" role="group" aria-label="Compare illustrative gait patterns" hidden>
+                  <button data-mode="steady" aria-pressed="true">Steady steps</button>
+                  <button data-mode="uneven" aria-pressed="false">Uneven steps</button>
+                </div>
+                <div class="finding-copy" aria-live="polite">
+                  <p>Follow the heels. The steps alternate at regular distances on either side of the line. Above, a nerve ending releases GABA onto a cerebellar granule cell.</p>
+                  <p>Watch the gaps between heels change. In some animal tissue experiments, ethanol increased GABA release, strengthening inhibition of granule cells. How much does that contribute to an uneven stride?</p>
+                </div>
+                <p class="small">The footprints are fictional. The dots show one possible mechanism. <a href="#a10">[10]</a></p>
+              </figcaption>
+            </figure>
             <h3>Meanwhile, in the liver</h3>
-            <div class="chain" aria-label="Ethanol becomes acetaldehyde, then acetate">
-              <span>Ethanol</span><b>→</b><span>Acetaldehyde</span><b>→</b><span>Acetate</span>
-            </div>
-            <p>In the liver, alcohol dehydrogenase converts ethanol into acetaldehyde, which can damage DNA. Aldehyde dehydrogenase then converts acetaldehyde into acetate. Genetic variations that slow the second step can cause acetaldehyde to accumulate, producing facial flushing and increasing the risk of certain cancers in people who drink. <a href="#a9">[9]</a></p>
+            <p>In the liver, alcohol dehydrogenase (ADH) converts ethanol into acetaldehyde, which can damage DNA. Aldehyde dehydrogenase then converts acetaldehyde into acetate. Genetic variations that slow the second step can cause acetaldehyde to accumulate, producing facial flushing and increasing the risk of certain cancers in people who drink. <a href="#a9">[9]</a></p>
+            <figure id="liver" class="inset conversion" data-animate data-mode="usual">
+              <svg viewBox="0 0 640 390" role="img" aria-label="A liver cell. ADH changes ethanol to acetaldehyde in the cytosol. ALDH2 converts acetaldehyde to acetate in a mitochondrion.">
+                <defs>
+                  <circle id="substrate" r="14" fill="#fff5c3"/>
+                  <path id="intermediate" d="M0-17L17 0 0 17-17 0Z" fill="#fa6648"/>
+                  <path id="product" d="M-15 0L-8-14H8L15 0 8 14H-8Z" fill="#51c5aa"/>
+                </defs>
+                <rect x="4" y="4" width="632" height="382" rx="38" fill="#fae7c7"/>
+                <path d="M133 71L239 36M171 99L201 110" stroke-dasharray="6 9" stroke-width="3"/>
+                <g transform="translate(13 23) scale(.85)">
+                  <path d="M106 118C139 130 140 169 111 164Q91 153 106 118Z" fill="#659779"/>
+                  <path d="M33 53Q97-1 178 31L241 35Q262 56 230 75Q203 105 145 103Q121 104 90 130Q39 177 24 141Q1 103 33 53Z" fill="#ae4751"/>
+                  <path d="M161 29Q139 51 149 102M51 61Q72 44 108 41" fill="none" stroke="#fb9372" stroke-width="8"/>
+                </g>
+                <path d="M228 73C238 15 347 12 429 20Q590 3 605 116C633 229 578 267 471 269H92C16 269 11 183 84 179Q150 185 183 123Q220 104 228 73Z" fill="#f6af87" stroke="#a9544d"/>
+                <path d="M365 129C385 52 572 44 582 148Q601 270 472 256Q340 253 365 129Z" fill="#b9a2d8"/>
+                <path d="M387 134Q399 95 423 116T458 110T495 112T530 116T560 139" fill="none" stroke="#775399" stroke-width="8"/>
+                <path d="M43 213H581" fill="none" stroke="#994650" stroke-width="4" stroke-dasharray="5 9"/>
+                <path d="M571 202L585 213L571 224" fill="none"/>
+                <g fill="#ffe59e">
+                  <path d="M175 178V252H209V230L194 213L209 196V178Z"/>
+                  <path d="M441 178V252H475V230L460 213L475 196V178Z"/>
+                </g>
+                <g class="draw-type" fill="#211935">
+                  <text x="301" y="95">Cytosol</text>
+                  <text x="460" y="52">Mitochondrion</text>
+                  <text x="187" y="168">ADH</text><text x="457" y="171">ALDH2</text>
+                  <text x="98" y="350">Ethanol</text><text x="312" y="350">Acetaldehyde</text><text x="535" y="350">Acetate</text>
+                </g>
+                <g stroke-width="4">
+                  <use href="#substrate" x="98" y="306"/><use href="#intermediate" x="312" y="306"/><use href="#product" x="535" y="306"/>
+                  <path d="M149 306H254l-10-9m10 9-10 9M365 306H483l-10-9m10 9-10 9" fill="none"/>
+                  <g class="metabolites">
+                    <use href="#substrate" x="103" y="213"/><use href="#intermediate" x="292" y="213"/><use href="#product" x="541" y="213"/>
+                  </g>
+                </g>
+              </svg>
+              <figcaption>
+                <div class="timeline" hidden>
+                  <button id="run-liver">Pause</button>
+                  <input id="elapsed" aria-label="Move through one batch of ethanol" type="range" min="0" max="100" step="0.1" value="50">
+                </div>
+                <output id="converted" for="elapsed" aria-live="off"></output>
+                <div class="choices clearance" role="group" aria-label="Compare ALDH2 activity" hidden>
+                  <button data-mode="usual" aria-pressed="true">Usual ALDH2</button>
+                  <button data-mode="slow" aria-pressed="false">Slower ALDH2</button>
+                </div>
+                <div class="finding-copy" aria-live="polite">
+                  <p>Follow a circle. The first enzyme turns it into a red diamond. Inside a mitochondrion, a second enzyme, ALDH2, converts the diamond to a green hexagon.</p>
+                  <p>Same input, slower second step. The red diamonds accumulate as acetaldehyde forms faster than ALDH2 clears it. Some inherited variants of ALDH2 have this effect.</p>
+                </div>
+                <p class="small">Each shape stands for a molecule in a model liver cell. The timing and amounts are invented. <a href="#a9">[9]</a></p>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -329,26 +444,34 @@
                   <path d="M23 70Q55 0 97 70ZM455 70Q493 0 531 70Z" fill="#ffc352"/>
                   <path d="M188 278Q188 178 269 174Q375 168 379 277Z" fill="#efb548"/>
                   <g class="guest" transform="translate(279 121)">
-                    <path d="M-69 42Q-105-48-53-66Q-49-103 6-84Q57-98 66-50Q98-40 71 52Z" fill="#24203c"/>
-                    <path d="M-50-14Q-21-26-10-49Q19-24 51-33L56 2Q72-11 71 8Q69 23 54 24Q43 66 3 66Q-37 66-49 26Q-75 21-69 3Q-65-5-51 3Z" fill="#d58a67"/>
-                    <path d="M-50 24Q-36 56-3 63L-17 91-50 62ZM50 24Q38 56-3 63L18 91 50 62Z" fill="#ffebbc"/>
+                    <g id="jules-face">
+                      <path d="M-69 42Q-105-48-53-66Q-49-103 6-84Q57-98 66-50Q98-40 71 52Z" fill="#24203c"/>
+                      <path d="M-50-14Q-21-26-10-49Q19-24 51-33L56 2Q72-11 71 8Q69 23 54 24Q43 66 3 66Q-37 66-49 26Q-75 21-69 3Q-65-5-51 3Z" fill="#d58a67"/>
+                      <path d="M-50 24Q-36 56-3 63L-17 91-50 62ZM50 24Q38 56-3 63L18 91 50 62Z" fill="#ffebbc"/>
+                    </g>
                     <use href="#face-signals"/>
                   </g>
                   <path d="M-14 340Q-8 238 101 232Q185 231 200 347Z" fill="#6fb69c"/>
                   <g class="guest" transform="translate(112 177) rotate(9)">
-                    <path d="M-66 16Q-88-76-18-71Q46-83 60-27L48 25Z" fill="#e96a4b"/>
-                    <path d="M-48-11Q-14-5 10-45Q24-28 55-26L58-3Q79-8 72 9Q67 27 53 24Q37 66 4 66Q-41 64-50 26Q-71 21-70 2Q-64-8-50 0Z" fill="#f9bd8f"/>
-                    <path d="M-54-4Q-91-8-94 32Q-95 62-69 65Q-100 91-70 110Q-49 117-43 95Q-21 75-48 59Q-27 39-54-4Z" fill="#de6745"/>
+                    <g id="noor-face">
+                      <path d="M-66 16Q-88-76-18-71Q46-83 60-27L48 25Z" fill="#e96a4b"/>
+                      <path d="M-48-11Q-14-5 10-45Q24-28 55-26L58-3Q79-8 72 9Q67 27 53 24Q37 66 4 66Q-41 64-50 26Q-71 21-70 2Q-64-8-50 0Z" fill="#f9bd8f"/>
+                      <path d="M-54-4Q-91-8-94 32Q-95 62-69 65Q-100 91-70 110Q-49 117-43 95Q-21 75-48 59Q-27 39-54-4Z" fill="#de6745"/>
+                    </g>
                     <use href="#face-signals"/>
                     <path d="M-33 10h1m8 6h1m53-5h1m-8 6h1" stroke="#b75b4b" stroke-width="5"/>
                   </g>
                   <path d="M349 355Q369 229 455 235Q548 227 576 358Z" fill="#ea7865"/>
                   <g class="guest" transform="translate(449 178) rotate(-8)">
-                    <path d="M-53-35Q-92-64-59-75Q-56-108-26-92Q-3-112 13-94Q44-113 50-79Q91-86 73-43Q95-29 65 5L-50 33Z" fill="#211e34"/>
-                    <path d="M-56-23Q-32-66-9-44Q14-62 30-45Q46-55 54-22V-2Q73-10 71 12Q69 24 56 24Q41 65 2 65Q-41 66-51 27Q-74 25-73 1Q-66-11-55-1Z" fill="#ac6451"/>
+                    <g id="cam-face">
+                      <path d="M-53-35Q-92-64-59-75Q-56-108-26-92Q-3-112 13-94Q44-113 50-79Q91-86 73-43Q95-29 65 5L-50 33Z" fill="#211e34"/>
+                      <path d="M-56-23Q-32-66-9-44Q14-62 30-45Q46-55 54-22V-2Q73-10 71 12Q69 24 56 24Q41 65 2 65Q-41 66-51 27Q-74 25-73 1Q-66-11-55-1Z" fill="#ac6451"/>
+                    </g>
                     <use href="#face-signals"/>
-                    <circle cx="-24" cy="-2" r="20" fill="none"/><circle cx="24" cy="-2" r="20" fill="none"/>
-                    <path d="M-3-5H3" fill="none"/>
+                    <g id="cam-glasses">
+                      <circle cx="-24" cy="-2" r="20" fill="none"/><circle cx="24" cy="-2" r="20" fill="none"/>
+                      <path d="M-3-5H3" fill="none"/>
+                    </g>
                   </g>
                   <ellipse cx="273" cy="372" rx="306" ry="107" fill="#f7c388"/>
                   <path d="M60 350Q252 240 506 350" stroke="#c27b58" fill="none" stroke-width="3"/>
@@ -386,8 +509,110 @@
           </div>
           <div class="prose after-table">
             <h3>Did the room feel safer?</h3>
-            <p>In a separate brain-imaging study, 12 social drinkers saw neutral and fearful faces. Alcohol increased activity in the ventral striatum, a region involved in reward. The right amygdala distinguished fear from neutral expressions more clearly under placebo, but the direct test of that change fell short of conventional statistical significance (p = .08). <a href="#a13">[13]</a></p>
+            <p>In a separate experiment, 12 social drinkers looked at neutral and fearful faces during functional MRI scans. Each person took part under both alcohol and placebo. Which differences could the researchers detect? <a href="#a13">[13]</a></p>
+            <figure id="faces-study" class="inset scans" data-mode="reward" data-animate>
+              <svg viewBox="0 0 640 329" role="img" aria-label="An illustrated face and a side projection of the brain. The nucleus accumbens is forward of the amygdala. Select a region to read the study result.">
+                <rect x="4" y="4" width="632" height="321" rx="38" fill="#282044"/>
+                <rect x="30" y="34" width="199" height="216" rx="28" fill="#a9d8c6"/>
+                <g transform="translate(130 142) scale(1.11)">
+                  <use href="#jules-face"/>
+                  <path d="M1 0l-6 14 9 2" fill="none" stroke-width="4"/>
+                  <g class="calm-face">
+                    <path d="M-23-4v7M23-4v7" stroke-width="8"/>
+                    <path d="M-33-16q12-4 20 0m26 0q11-4 21 0M-12 34H12" fill="none"/>
+                  </g>
+                  <g class="fear-face">
+                    <path d="M-34-17l19-9M34-17l-19-9" fill="none"/>
+                    <g fill="#fff7df" stroke-width="3">
+                      <ellipse cx="-23" cy="-2" rx="12" ry="11"/><ellipse cx="23" cy="-2" rx="12" ry="11"/>
+                    </g>
+                    <circle cx="-22" cy="-3" r="4"/><circle cx="22" cy="-3" r="4"/>
+                    <ellipse cy="34" rx="12" ry="8" fill="#894253"/>
+                  </g>
+                </g>
+                <g transform="translate(284 16) scale(1.04)">
+                  <use href="#brain-profile"/>
+                  <path d="M62 88Q67 54 129 61T199 120Q145 106 137 138Q114 153 94 142Z" stroke="none" fill="#713955" opacity=".54"/>
+                  <path d="M86 89Q98 67 132 81Q116 92 126 116Q82 127 86 89Z" fill="#934b77" stroke="none"/>
+                  <ellipse cx="106" cy="111" rx="11" ry="8" fill="#ffe080" stroke-width="3"/>
+                  <ellipse cx="139" cy="128" rx="12" ry="8" fill="#9adace" stroke-width="3" transform="rotate(-21 139 128)"/>
+                  <g class="scan-focus">
+                    <circle class="scan-ring" r="19" cx="106" cy="111" stroke="#fff9d8" stroke-width="3" fill="none"/>
+                    <path d="M106 131V192L86 212" stroke="#fff9d8" fill="none" stroke-width="3"/>
+                  </g>
+                </g>
+                <g class="draw-type" fill="#fff2d6">
+                  <g class="calm-face"><text x="129" y="291">Neutral</text><text x="434" y="291">Nucleus accumbens</text></g>
+                  <g class="fear-face"><text x="129" y="291">Fearful</text><text x="434" y="291">Right amygdala</text></g>
+                </g>
+              </svg>
+              <figcaption>
+                <div class="choices contrasts" role="group" aria-label="Inspect a brain imaging result" hidden>
+                  <button data-mode="reward" aria-pressed="true">Reward region</button>
+                  <button data-mode="fear" aria-pressed="false">Fearful faces</button>
+                </div>
+                <div class="finding-copy" aria-live="polite">
+                  <p><strong>Alcohol versus placebo.</strong> When people saw neutral faces, alcohol increased the scan signal in the left nucleus accumbens, part of the ventral striatum. With fearful faces, the team found no clear difference there.</p>
+                  <p><strong>Fearful versus neutral.</strong> The right amygdala responded more to fearful faces under placebo. The contrast was less clear with alcohol. The direct test of whether alcohol changed that contrast was inconclusive (p = .08).</p>
+                </div>
+                <p class="small">The ring locates a region, with both hemispheres projected onto one side view. It doesn’t show the strength of the signal. <a href="#a13">[13]</a></p>
+              </figcaption>
+            </figure>
             <p>It’s tempting to say that fear faded and friendship took its place. The scan didn’t measure friendship. Another possibility, called <strong>alcohol myopia</strong>, is that the most noticeable cue takes up more of our limited attention. A welcoming grin might dominate one evening. A perceived insult might dominate the next. <a href="#a14">[14]</a></p>
+            <figure id="attention" class="inset room" data-mode="wide" data-animate>
+              <svg viewBox="0 0 640 370" role="img" aria-label="You arrive at a table with two friends and a clock. One smiles and one frowns. The words are the same in each view.">
+                <defs>
+                  <clipPath id="window-frame"><rect x="4" y="4" width="632" height="362" rx="38"/></clipPath>
+                  <mask id="attention-mask">
+                    <rect width="640" height="370" fill="white"/>
+                    <circle class="pool" cx="320" cy="210" r="141" fill="black" stroke="none"/>
+                  </mask>
+                </defs>
+                <g clip-path="url(#window-frame)">
+                  <rect width="640" height="370" fill="#6c6196"/>
+                  <path d="M0 70Q110 119 213 54T640 89" fill="none"/>
+                  <path d="M0 70Q110 119 213 54T640 89" stroke="#ffe991" stroke-dasharray="1 36" stroke-width="14" fill="none"/>
+                  <path d="M0 238H640V370H0Z" fill="#b4535d"/>
+                  <g transform="translate(319 209)">
+                    <circle r="61" fill="#ffbf61"/><circle r="49" fill="#fff1d2"/>
+                    <path d="M0-39v7M0 40v-7M-39 0h7M39 0h-7"/>
+                    <path d="M-21-19L0 0L32-15" fill="none" stroke-width="7"/>
+                    <g class="tick"><path d="M0 5V-39" stroke="#bc4843" stroke-width="3"/><circle r="5" fill="#bc4843" stroke="none"/></g>
+                  </g>
+                  <path d="M-5 376Q24 251 144 255Q260 260 271 377Z" fill="#7bcaa9"/>
+                  <g transform="translate(150 197) rotate(9) scale(1.35)">
+                    <use href="#noor-face"/>
+                    <use href="#face-signals"/>
+                    <path d="M-33 10h1m8 6h1m53-5h1m-8 6h1" stroke="#b75b4b" stroke-width="5"/>
+                  </g>
+                  <path d="M365 375Q370 252 489 256T654 377Z" fill="#f58968"/>
+                  <g transform="translate(491 206) rotate(-6) scale(1.31)">
+                    <use href="#cam-face"/>
+                    <path d="M-24-2v5M24-2v5" stroke-width="8"/>
+                    <path d="M-37-26l22 10m53-10-23 10M1 1l-6 13 9 2M-17 36q15-13 30-1" fill="none"/>
+                    <use href="#cam-glasses"/>
+                  </g>
+                  <path d="M-15 351Q295 296 655 352V379H-15Z" fill="#f8c283"/>
+                  <rect class="dim-room" mask="url(#attention-mask)" fill="#211935" stroke="none" width="640" height="370"/>
+                  <path d="M208 22H432C505 22 507 94 445 94H340L321 119L300 94H208C141 91 143 25 208 22Z" fill="#ffefd7"/>
+                  <text x="320" y="70" class="remark" stroke="none" text-anchor="middle" fill="#211935">“You’re early.”</text>
+                </g>
+                <rect x="4" y="4" width="632" height="362" rx="38" fill="none"/>
+              </svg>
+              <figcaption>
+                <div class="choices focus-cues" role="group" aria-label="Change the focus of attention" hidden>
+                  <button data-mode="grin" aria-pressed="false">The smile</button>
+                  <button data-mode="wide" aria-pressed="true">Whole room</button>
+                  <button data-mode="frown" aria-pressed="false">The frown</button>
+                </div>
+                <div class="finding-copy" aria-live="polite">
+                  <p>“Good, they’re glad I came.” If the smile grabs you, it’s easy to miss the other face.</p>
+                  <p>Is that a welcome or a complaint? Give one expression your full attention. Do the words sound different now?</p>
+                  <p>“I’ve interrupted something.” A frown can feel like a rebuke. Perhaps your friend is just worrying about the time.</p>
+                </div>
+                <p class="small">The spotlight illustrates a theory about attention. It doesn’t simulate eyesight or reproduce the brain scan. <a href="#a14">[14]</a></p>
+              </figcaption>
+            </figure>
             <p>Then there’s the person across the table. If my first smile makes you smile back, your response changes the evening for both of us. How much of what I attribute to the molecule came from you?</p>
           </div>
         </div>
@@ -464,7 +689,7 @@
               <div>
                 <h3>A cue makes a promise</h3>
                 <p>Over repeated evenings, the striped awning, the sound of glasses or a familiar taste could come to predict a reward. A cue can stir up <strong>wanting</strong> before a person has felt any intoxicating effect.</p>
-                <p>In a PET study of 49 men, tasting beer increased the desire to drink compared with tasting a sports drink. The researchers also saw a signal consistent with dopamine release in the ventral striatum. The amount of beer was too small to cause meaningful intoxication. <a href="#a16">[16]</a></p>
+                <p>Would flavour alone be enough? Researchers compared two tastes while volunteers lay in a scanner. <a class="taste-link" href="#taste">Explore the PET study ↓</a></p>
                 <p>How far does the learning travel? Would the same taste have the same pull somewhere new?</p>
               </div>
               <div>
@@ -475,7 +700,100 @@
               </div>
             </div>
           </div>
-          <p class="coda"><strong>One surprising result complicates a simple story of pleasure giving way to relief.</strong> In a Chicago study that began with 190 young adult drinkers, greater initial stimulation, liking and wanting predicted later alcohol use disorder. In those who developed more symptoms, stimulation and wanting could grow over the decade. Pleasure and distress can coexist. <a href="#a18">[18]</a></p>
+          <div class="duet tasting" id="taste">
+            <figure id="tracer" class="inset binding" data-mode="sports" data-animate>
+              <svg viewBox="0 0 640 410" role="img" aria-label="A simplified view of dopamine and a PET tracer competing for binding sites in the right ventral striatum.">
+                <defs>
+                  <path id="radiotracer" fill="#fc8859" d="M0-19L6-8L20-6L11 5L13 19L0 12L-13 19L-11 5L-20-6L-6-8Z"/>
+                  <circle id="messenger" r="16" fill="#ffda59"/>
+                  <g id="binding-site">
+                    <path d="M-34-18Q-25-38-17-12C-15 9 15 9 17-12Q27-38 34-18L26 42Q22 57 8 49L0 38L-8 49Q-23 56-26 42Z" fill="#ba93d9"/>
+                  </g>
+                </defs>
+                <rect x="4" y="4" width="632" height="402" rx="40" fill="#fce4c5"/>
+                <rect x="20" y="21" width="600" height="292" rx="32" fill="#51456e"/>
+                <path d="M211 23V45Q45 57 99 97Q162 132 324 122T554 84Q552 51 428 47V23Z" fill="#ed967a"/>
+                <g stroke-width="4">
+                  <use href="#messenger" x="170" y="82"/><use href="#messenger" x="283" y="65"/>
+                  <use href="#messenger" x="392" y="91"/><use href="#messenger" x="483" y="74"/>
+                  <path d="M55 309V238Q185 251 321 238T585 235V309Z" fill="#75baae"/>
+                  <path d="M55 257Q185 270 321 257T585 254" fill="none"/>
+                  <use href="#binding-site" x="139" y="243"/><use href="#binding-site" x="261" y="243"/>
+                  <use href="#binding-site" x="382" y="233"/><use href="#binding-site" x="503" y="233"/>
+                  <use href="#radiotracer" x="139" y="225"/>
+                  <use href="#messenger" x="261" y="225"/>
+                  <use href="#radiotracer" x="503" y="215"/>
+                  <g class="drift-dots">
+                    <use href="#messenger" x="80" y="147"/><use href="#radiotracer" x="212" y="174"/>
+                    <use href="#messenger" x="573" y="161"/>
+                  </g>
+                  <g class="exchange-da"><use href="#messenger" x="311" y="148"/></g>
+                  <g class="exchange-tracer"><use href="#radiotracer" x="382" y="215"/></g>
+                  <use href="#messenger" x="66" y="361"/><use href="#radiotracer" x="352" y="361"/>
+                </g>
+                <g class="draw-type" fill="#201936"><text x="187" y="370">Dopamine</text><text x="478" y="370">PET tracer</text></g>
+              </svg>
+              <figcaption>
+                <div class="choices flavour" role="group" aria-label="Compare PET study conditions" hidden>
+                  <button data-mode="sports" aria-pressed="true">Sports drink</button>
+                  <button data-mode="beer" aria-pressed="false">Beer flavour</button>
+                </div>
+                <div class="finding-copy" aria-live="polite">
+                  <p>Look at the third receptor from the left. With the sports drink, a star sits in it. What happens when you switch flavours?</p>
+                  <p>A yellow circle occupies the third receptor. Tracer binding potential averaged <strong>3% lower</strong> in the right ventral striatum with beer flavour. The left side showed no clear effect.</p>
+                </div>
+                <p class="small">One binding site changes hands to illustrate competition. The shapes and their counts don’t represent the effect size. <a href="#a16">[16]</a></p>
+              </figcaption>
+            </figure>
+            <div>
+              <h3>Can you see wanting on a scan?</h3>
+              <p>In a PET study of 49 men, tasting beer increased the desire for beer compared with tasting a sports drink. The amount of beer was too small to cause meaningful intoxication. <a href="#a16">[16]</a></p>
+              <p>Positron emission tomography (PET) followed a radioactive tracer called raclopride. It competes with dopamine for the same receptors. Less tracer binding is consistent with more dopamine reaching those sites.</p>
+              <p>Here’s the puzzle. The researchers couldn’t establish that the men with the biggest scan changes also reported the most desire. What could a scan miss about the pull of a familiar taste?</p>
+            </div>
+          </div>
+          <figure class="inset decade" id="chicago" data-animate data-mode="start">
+            <h3>What changed over ten years?</h3>
+            <p>Pleasure and distress can coexist. In one long study, the people who developed the most symptoms could find alcohol <em>more</em> stimulating as time went on. Follow the boat through three visits. <a href="#a18">[18]</a></p>
+            <svg viewBox="0 0 640 248" role="img" aria-label="A boat crosses Chicago’s waterfront, marking three visits in the Chicago Social Drinking Project.">
+              <defs>
+                <clipPath id="horizon"><rect x="3" y="3" width="634" height="242" rx="32"/></clipPath>
+                <pattern id="office" width="17" height="20" patternUnits="userSpaceOnUse">
+                  <rect width="17" height="20" fill="#645380" stroke="none"/><rect width="7" height="10" x="3" y="3" fill="#ffd38d" stroke="none"/>
+                </pattern>
+              </defs>
+              <g clip-path="url(#horizon)">
+                <rect class="sunset" width="640" height="245" fill="#fac495"/>
+                <circle class="evening-sun" cx="313" cy="118" r="65" fill="#fff1bc" stroke="none"/>
+                <path d="M0 143V77H41V114H65V65H105V80H146V50H179V96H228V123H257V82H278V114H322V96H361V123H438V78H517V49H551V92H596V70H642V158H0Z" fill="#9a738a" stroke="none"/>
+                <path d="M-5 154V100H59V134H91V78H110V46H151V94H167V155M180 151V113H201V89H239V151M405 151L421 50H451L466 151M510 154V102H566V64H610V119H648V156" fill="url(#office)"/>
+                <path d="M116 46V18M144 46V18M426 50V26M446 50V26M417 71L456 112L407 148M453 71L413 112L460 148" fill="none"/>
+                <path d="M0 149H640V248H0Z" fill="#4a8f93"/>
+                <path d="M47 206H82M197 171H243M387 214H431M511 178H568M118 228H145M273 223H358M553 233H593" stroke="#95ddc7"/>
+                <g class="boat-position">
+                  <g class="ferry">
+                    <path d="M-43 176L-36 143H29L38 176Z" fill="#fff0cb"/>
+                    <path d="M-63 172H64L42 201H-42Z" fill="#ef775b"/>
+                    <path d="M-21 156H12M0 140V117L28 126H0" fill="#ffdd80"/>
+                    <path d="M-76 205Q-55 192-35 205T5 205T45 205T85 205" stroke="#fff2cb" fill="none"/>
+                  </g>
+                </g>
+              </g>
+            </svg>
+            <figcaption>
+              <div class="choices years" role="group" aria-label="Follow the Chicago study" hidden>
+                <button data-mode="start" aria-pressed="true">First visit</button>
+                <button data-mode="middle" aria-pressed="false">Year 5</button>
+                <button data-mode="end" aria-pressed="false">Year 10</button>
+              </div>
+              <div class="finding-copy" aria-live="polite">
+                <p>In Chicago, 190 young adults who drank alcohol joined a study. Researchers compared responses to alcohol and placebo. How stimulating was the experience? Did people like it? Did they want more?</p>
+                <p>Five years later, the team repeated the experiment with returning participants. Testing the same people again let the researchers ask whether pleasure faded as problems grew.</p>
+                <p>At ten years, 21% of participants met criteria for alcohol use disorder in the past year. Greater stimulation, liking and wanting at the first visit had predicted later disorder. Among those with the most symptoms, stimulation and wanting grew over time.</p>
+              </div>
+              <p class="small">The boat marks visits. The study can’t predict one person’s future. <a href="#a18">[18]</a></p>
+            </figcaption>
+          </figure>
         </div>
       </section>
       <section id="addiction" class="chapter cream">
@@ -483,6 +801,70 @@
           <div class="mono">06 &nbsp;/&nbsp; Vulnerability</div>
           <h2>When does a choice <em>get harder?</em></h2>
           <p>The important change can be easy to miss. Jules wants to get up early to see a friend. He also wants to stay for another round. Which future feels more real at the moment he decides?</p>
+          <figure id="futures" class="inset futures" data-animate>
+            <svg viewBox="0 0 640 416" role="img" aria-label="A balance holds two imagined futures, a late night with friends and an early breakfast.">
+              <defs>
+                <clipPath id="tonight"><circle r="97"/></clipPath>
+              </defs>
+              <path d="M92 359Q291 326 563 355Q604 368 556 379Q303 401 80 377Q14 369 92 359Z" fill="#decce9" stroke="none"/>
+              <path d="M292 353L312 109L329 109L349 353" fill="#428a7d"/>
+              <path d="M208 368L229 343Q319 324 411 343L431 368Z" fill="#ed9364"/>
+              <g id="weigh">
+                <path d="M115 113L319 82L525 113V130L319 111L115 130Z" fill="#ffb452"/>
+                <g transform="translate(144 115)">
+                  <g class="pan">
+                    <path d="M0 0L-118 188H118Z" fill="none"/>
+                    <g transform="translate(0 90)" clip-path="url(#tonight)">
+                      <circle r="97" fill="#373158"/>
+                      <circle cx="31" cy="-47" r="32" fill="#ffdda0" stroke="none"/>
+                      <use href="orchard.svg#star" x="-29" y="-55"/>
+                      <use href="orchard.svg#star" x="65" y="-17"/>
+                      <path d="M-104 17Q-36-14 102 5V99H-104Z" fill="#9e5456"/>
+                      <path d="M-101 63Q0 24 99 68V104H-101Z" fill="#f3b982"/>
+                      <g class="clink">
+                        <use href="#glass" transform="translate(-36 -4) rotate(-17) scale(1.43)"/>
+                        <use href="#glass" transform="translate(35 -4) rotate(17) scale(1.43)"/>
+                      </g>
+                      <path d="M0-29V-17M-17-23l5 8M18-23l-5 8" stroke="#ffe199"/>
+                    </g>
+                    <circle cy="90" r="97" fill="none"/>
+                    <path d="M-123 186H123Q110 214 0 214T-123 186" fill="#a88ad1"/>
+                    <circle r="10" fill="#ffbf52"/>
+                  </g>
+                </g>
+                <g transform="translate(496 115)">
+                  <g class="pan">
+                    <path d="M0 0L-118 188H118Z" fill="none"/>
+                    <g transform="translate(0 90)" clip-path="url(#tonight)">
+                      <circle r="97" fill="#99d7c3"/>
+                      <circle cx="-19" cy="-25" r="47" fill="#ffe071" stroke="none"/>
+                      <path d="M-100-12Q-44-30 20-7T107-12V100H-105Z" fill="#60987b"/>
+                      <path d="M15-54q9-9 16 1 11-11 20-2M39-71q8-11 15-3 6-10 15-4" fill="none" stroke-width="4"/>
+                      <path d="M-105 33Q4 19 105 36V111H-105Z" fill="#ffd3a0"/>
+                      <use href="#mug" transform="translate(-39 46) scale(-.61 .61)" color="#f08468"/>
+                      <use href="#mug" transform="translate(36 57) scale(.61)" color="#fff4cc"/>
+                      <path class="aroma" d="M-43-5q10-11 1-23t5-21M30 4q10-10 3-18t4-18" fill="none" stroke="#fff9db"/>
+                    </g>
+                    <circle cy="90" r="97" fill="none"/>
+                    <path d="M-123 186H123Q110 214 0 214T-123 186" fill="#78baa3"/>
+                    <circle r="10" fill="#ffbf52"/>
+                  </g>
+                </g>
+              </g>
+              <circle cx="320" cy="99" r="27" fill="#f07e59"/>
+              <circle cx="320" cy="99" r="10" fill="#ffce74"/>
+              <path d="M320 58V31M293 65L272 44M347 65L368 44" fill="none"/>
+            </svg>
+            <figcaption>
+              <div class="priority" hidden>
+                <label for="weight">Which moment is on Jules’s mind?</label>
+                <input type="range" min="-50" max="50" value="0" id="weight">
+                <div class="ends"><span>Tonight</span><span>Tomorrow</span></div>
+                <output id="outlook" for="weight">“I want to stay. I want to be there in the morning, too.”</output>
+              </div>
+              <p class="small">The balance represents competing rewards. The tilt doesn’t measure dependence.</p>
+            </figcaption>
+          </figure>
           <p>Alcohol use disorder can involve repeatedly drinking more than intended, struggling to cut down and continuing despite harm. Genes, stress, access to alcohol, other available rewards and a person’s history all shape vulnerability. <a href="#a10">[10]</a> <a href="#a17">[17]</a> <a href="#a20">[20]</a></p>
           <p>Repeated heavy exposure can change how neurons respond. Some effects weaken with repetition, a process called <strong>tolerance</strong>. As the brain adapts, suddenly removing alcohol can leave it dangerously overactive. Meanwhile, familiar cues and habits can favour repeating a choice even when its consequences have changed. Prefrontal networks that help weigh longer-term goals are also involved. There’s no single moment when one circuit takes control. <a href="#a10">[10]</a> <a href="#a17">[17]</a></p>
           <aside class="rat-study">
@@ -521,6 +903,77 @@
           </aside>
           <h3>Learning can change again</h3>
           <p>People recover through many routes. Psychological care, social support and medications can help. A review of clinical trials supports oral naltrexone and acamprosate alongside psychosocial care. Which option makes sense depends on a person’s health, goals and circumstances. <a href="#a20">[20]</a></p>
+          <figure class="inset journal" id="recovery" data-animate data-mode="friend">
+            <svg viewBox="0 0 640 386" role="img" aria-label="Jules’s notebook opens to three possibilities for support. A friend at breakfast, a plan for a familiar cue and a conversation about medication.">
+              <path d="M37 48Q194 9 319 67Q442 5 606 47L628 335Q456 305 323 369Q167 307 12 337Z" fill="#326e68"/>
+              <path d="M34 311Q162 289 320 344Q441 288 608 312L612 325Q458 305 321 357Q169 310 30 326Z" fill="#f3bc75"/>
+              <path d="M50 30Q168 4 320 54Q457 7 592 32L607 311Q471 280 320 345Q157 286 33 310Z" fill="#fff5d8"/>
+              <path d="M320 54V344M310 59V331M332 59V330" stroke="#d7a47e" fill="none" stroke-width="3"/>
+              <path d="M119 25L118 79L140 62L161 81L162 20Z" fill="#ef7158"/>
+              <circle cx="182" cy="177" r="101" fill="#f8bb81" stroke="none"/>
+              <path d="M82 251Q91 209 171 208Q253 203 275 254L269 282Q171 258 77 275Z" fill="#edb44e"/>
+              <g transform="translate(176 155) scale(.93)">
+                <use href="#jules-face"/>
+                <path d="M-25-3v6m48-6v6" stroke-width="8"/>
+                <path d="M0 0l-5 13 9 2M-18 29q18 17 36 0" fill="none"/>
+              </g>
+              <path d="M242 94l12-21m4 34 22-10" stroke="#b04044"/>
+              <g class="page-art friend-page">
+                <path d="M373 184Q433 113 534 165L552 215Q478 241 384 228Z" fill="#8bc7ad"/>
+                <g transform="translate(456 127) scale(.78)">
+                  <use href="#noor-face"/><use href="#face-signals"/>
+                </g>
+                <ellipse cx="469" cy="218" rx="105" ry="31" fill="#efb776"/>
+                <use href="#mug" transform="translate(431 226) scale(-.58 .58)" color="#f07e59"/>
+                <use href="#mug" transform="translate(501 230) scale(.56)" color="#af98de"/>
+                <path class="aroma" d="M422 172q12-9 2-17t3-19M511 178q12-10 3-19t4-20" stroke="#47375a" fill="none" stroke-width="4"/>
+              </g>
+              <g class="page-art plan-page">
+                <path d="M379 91H485V138H379Z" fill="#569887"/>
+                <path d="M382 60H480L500 95H362Z" fill="#ffb766"/>
+                <path d="M399 60H416L414 95H390ZM447 60H465L479 95H455Z" fill="#f3785d"/>
+                <path class="route-ink" d="M433 142C421 181 359 136 372 207Q392 246 485 184" stroke="#9e4251" stroke-dasharray="7 12" fill="none"/>
+                <g transform="translate(524 184) rotate(12)">
+                  <rect x="-40" y="-70" width="80" height="140" rx="14" fill="#4a4368"/>
+                  <rect x="-32" y="-56" width="64" height="104" rx="5" fill="#9dd7b8"/>
+                  <path d="M-17 1Q-32-12-17-23Q-6-29 0-17Q10-29 18-21Q30-9 15 3L0 19Z" fill="#f38269"/>
+                  <path d="M-8 59H8" stroke="#fbdfbd"/>
+                </g>
+              </g>
+              <g class="page-art clinic-page">
+                <path d="M370 222Q402 155 476 174Q556 144 571 233Z" fill="#8bc7ad"/>
+                <path d="M392 230V177L439 157L473 222L509 151L556 172L563 234Z" fill="#fffefd"/>
+                <path d="M411 198V126Q489 128 525 173Q546 217 517 229" fill="none"/>
+                <circle cx="516" cy="222" r="12" fill="#5a90a1"/>
+                <g transform="translate(472 114)">
+                  <path d="M-61 13Q-84-50-41-54Q-12-84 34-60Q74-48 54 11Z" fill="#34304b"/>
+                  <path d="M-51-13Q-24-21-19-40Q13-18 50-23V12Q26 65-10 55Q-46 52-51 9Z" fill="#aa624e"/>
+                  <path d="M-22 0v5M22 0v5" stroke-width="8"/>
+                  <path d="M0 5l-4 12 8 1M-12 30q12 7 24 0" fill="none"/>
+                </g>
+                <g transform="translate(398 202) rotate(-17)">
+                  <rect x="-32" y="-27" width="64" height="73" rx="13" fill="#f8af59"/>
+                  <rect x="-34" y="-41" width="68" height="21" rx="6" fill="#fff3cd"/>
+                  <rect x="-31" y="-4" width="62" height="33" fill="#fff3cd"/>
+                  <path d="M-15 12H14" stroke-width="4"/>
+                </g>
+              </g>
+              <path d="M100 291L206 295M374 293L452 276M473 272L534 266" stroke="#b5927e" fill="none" stroke-width="4"/>
+            </svg>
+            <figcaption>
+              <div class="choices care" role="group" aria-label="Explore support for recovery" hidden>
+                <button data-mode="friend" aria-pressed="true">A friend</button>
+                <button data-mode="plan" aria-pressed="false">Therapy</button>
+                <button data-mode="clinic" aria-pressed="false">Medication</button>
+              </div>
+              <div class="finding-copy" aria-live="polite">
+                <p><strong>“Same café, different hour?”</strong> Noor suggests breakfast. One possible way to keep the friendship is to give the familiar striped awning a second meaning.</p>
+                <p><strong>“What happens just before I go in?”</strong> With a therapist, Jules identifies a cue and rehearses another response. When the awning comes into view after a difficult shift, he could call a friend.</p>
+                <p><strong>“What could medication help with?”</strong> Jules and a clinician discuss his goals. In trials, acamprosate helped some people avoid a return to drinking. Oral naltrexone also reduced the chance of returning to heavy drinking. <a href="#a20">[20]</a></p>
+              </div>
+              <p class="small">These fictional conversations can overlap. Recovery looks different for each person.</p>
+            </figcaption>
+          </figure>
           <aside class="support">
             <strong>When to get help</strong>
             <p>If you may be physically dependent on alcohol, seek medical advice before stopping suddenly. Withdrawal can be life-threatening. If someone is unconscious, breathing abnormally or having a seizure, call emergency services immediately (112 in the EU). In France, <a href="https://www.alcool-info-service.fr/">Alcool Info Service</a> offers confidential support. <a href="#a20">[20]</a></p>
