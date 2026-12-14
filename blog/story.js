@@ -247,3 +247,21 @@ choose(tests, showStudy);
 showStudy(0);
 studies.classList.add('single');
 tests.hidden = false;
+
+// A feeling has a first-person witness. Checking a guess requires the other person.
+const inlet = document.querySelector('.inlet');
+const lenses = document.querySelector('.beacon-controls');
+const lightNotes = document.querySelectorAll('.light-notes p');
+const lightDescriptions = [
+  document.querySelector('#bay-desc').textContent,
+  'A paper boat carries a heart between Jules and Léa.',
+  'Léa signals rain from her lighthouse. Across the water, Jules imagines sunshine.'
+];
+function showLight(index) {
+  inlet.dataset.light = lenses.children[index].dataset.light;
+  document.querySelector('#bay-desc').textContent = lightDescriptions[index];
+  lightNotes.forEach((note,i) => { note.hidden = i !== index; });
+}
+choose(lenses,showLight);
+showLight(0);
+lenses.hidden = false;

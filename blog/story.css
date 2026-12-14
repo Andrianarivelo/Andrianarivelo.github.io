@@ -109,7 +109,6 @@ fieldset { margin:1.45rem 0 1.15rem; }
 .finding { margin-top:1.2rem; min-height:3em; }
 .fine { font-size:.78em; color:#d5c6e8; line-height:1.4; margin-top:1rem; }
 .limits { font-size:.87em; border-top:1px solid #ffdfca66; padding-top:1.4rem; color:#efdded; }
-.postmark { width:9rem; margin-bottom:1.2rem; }
 blockquote { margin:.6em 0; font-size:clamp(2rem,4vw,4rem); font-weight:520; color:var(--rose); font-style:italic; line-height:1.15; }
 .sources { margin-top:4rem; border-top:1px solid #15102e42; padding-top:2rem; font-size:.86em; }
 .sources h3 { margin:0; font-size:1.22em; }
@@ -235,4 +234,108 @@ html:not(.motion) #entry :is(#serotonin,#social,#meaning,#story) { scroll-margin
     45% { transform:translateX(-110px); }
     70%,86% { transform:translateX(43px); }
   }
+}
+
+/* The harbour reuses the stars from Léa and Jules's night sky. */
+html:not(.motion) #entry :is(#empathogens,#everyday,#reply) { scroll-margin-block-start:0; }
+.harbour { background:#e4def8; padding-block:clamp(3rem,6vw,6.6rem); }
+.harbour .spread {
+  max-width:76rem; display:grid; grid-template-columns:1fr 1.15fr;
+  grid-template-areas:"copy bay" "copy test" "link link"; gap:1.2rem 5%; align-items:center;
+}
+.harbour-copy { grid-area:copy; }
+.harbour h2, .everyday h2 { margin-top:.26em; }
+.harbour-copy p + p { margin-top:1em; }
+.inlet { grid-area:bay; }
+.inlet svg { width:100%; }
+.light-test { grid-area:test; }
+.beacon-controls { justify-content:center; }
+.light-notes { text-align:center; font-size:.96em; line-height:1.42; text-wrap:pretty; }
+.light-notes strong { display:block; font:italic 560 1.32em/1.3 var(--f-display); margin:.7em 0 .24em; }
+.beacon-controls:not([hidden]) + .light-notes { min-height:6.25em; }
+.harbour-link { grid-area:link; border-top:1px solid #15102e42; padding-top:1.1em; margin-top:.7em; max-width:100%; }
+.harbour a, .everyday a, .closing .prose p a { font:650 .75em var(--f-mono); color:#82243c; text-underline-offset:.2em; }
+.inlet:not([data-light=care]) .care-sign, .inlet:not([data-light=read]) .read-sign,
+.inlet:not([data-light=close]) .close-sign { display:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .beam { animation:sweep 5.3s ease-in-out infinite alternate; }
+  .beam.other { animation-delay:-2.7s; }
+  .beating { animation:beat 3s ease-in-out infinite; }
+  .tide { animation:tide 4s ease-in-out infinite alternate; }
+  .backwash { animation-direction:alternate-reverse; animation-duration:5.7s; }
+  .paper-boat { animation:bob 3s ease-in-out infinite; }
+  [data-light=care] .paper-boat { animation:crossing 5s ease-in-out infinite alternate; }
+  @keyframes sweep { from { transform:rotate(-5deg); } to { transform:rotate(8deg); } }
+  @keyframes beat { 12%,30% { transform:scale(1.09); } 0%,21%,45%,100% { transform:scale(1); } }
+  @keyframes tide { to { transform:translateX(-22px); } }
+  @keyframes bob { 0%,100% {transform:rotate(-4deg)} 50% {transform:translateY(-7px) rotate(4deg)} }
+  @keyframes crossing {
+    0% { transform:translate(93px,0) rotate(4deg); }
+    32% { transform:translate(37px,-5px) rotate(-5deg); }
+    66% { transform:translate(-45px,0) rotate(3deg); }
+    100% { transform:translate(-95px,-6px) rotate(-4deg); }
+  }
+}
+@media (max-width:900px) {
+  .harbour .spread { grid-template-columns:minmax(0,1fr); grid-template-areas:"copy" "bay" "test" "link"; width:min(90%,33rem); }
+}
+@media (max-width:420px) {
+  .beacon-controls { gap:.32rem; }
+  .beacon-controls button { font-size:.88rem; padding-inline:.65rem; }
+}
+@media (max-width:355px) {
+  .beacon-controls button { font-size:.82rem; padding-inline:.48rem; }
+}
+
+/* Each window tells one part of the trip. */
+.everyday { padding-block:clamp(3.2rem,6.8vw,7.2rem); background:#211b41; color:var(--paper); }
+.everyday .spread { max-width:76rem; }
+.everyday h2 em, .everyday a { color:#ffbd93; }
+.car-intro { max-width:37em; margin:auto; text-align:center; text-wrap:pretty; }
+.car-intro p + p { margin-top:.85em; }
+.carriage { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.5rem 3.2%; margin-top:clamp(2rem,4vw,4rem); }
+.carriage svg { width:100%; }
+.carriage figcaption { margin-top:1.2em; font-size:.93em; line-height:1.5; }
+.carriage .mono { color:#ffbd93; }
+.carriage h3 { font:560 clamp(1.7rem,2.38vw,2.5rem)/1.12 var(--f-display); letter-spacing:-.03em; margin:.3em 0; }
+@media (max-width:900px) {
+  .everyday .spread { width:min(90%,31rem); }
+  .car-intro { text-align:left; }
+  .carriage { grid-template-columns:1fr; }
+  .carriage svg { max-width:25rem; margin:auto; }
+}
+.return-call { width:min(100%,29rem); margin:0 auto 2rem; }
+.call-back summary { cursor:pointer; padding:.78rem 1.4rem; width:fit-content; background:var(--ink); color:var(--paper); border-radius:3rem; font-size:1.02rem; font-weight:700; }
+.call-back summary:hover { background:var(--rose); }
+.call-back p { margin-top:1.3em; padding:.9em 1.2em; background:#fff3dc; border-radius:1.2em 1.2em 1.2em .2em; max-width:89%; }
+.call-back b { color:#16655c; margin-right:.4em; }
+.call-back p:nth-of-type(even) { margin-left:auto; background:#ffce84; border-radius:1.2em 1.2em .2em 1.2em; }
+.call-back p:nth-of-type(even) b { color:#87273b; }
+#reply:not(:has(details[open])) .answering, #reply:has(details[open]) .incoming { display:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .hop { animation:hop 1s ease-in-out infinite; }
+  .wingbeat { animation:flap 1s ease-in-out infinite; }
+  .melody { animation:sing 2s ease-out infinite; }
+  .melody.echo { animation-delay:-1s; }
+  .breach { transform-origin:218px 206px; animation:breach 4.8s ease-in-out infinite; }
+  .spout { transform-origin:184px 92px; animation:spray 4.8s ease-out infinite; }
+  .balance-arm { animation:even-out 5s ease-in-out infinite; }
+  .balance-pan { animation:even-out 5s ease-in-out infinite; --tilt:9deg; }
+  .gift { animation:donate 5s ease-in infinite; }
+  .transmit { animation:transmit 3s linear infinite; }
+  #reply:has(details[open]) .transmit { animation-direction:reverse; }
+  @keyframes hop { 0%,50%,100% { transform:translateY(0); } 25% { transform:translateY(-13px); } 75% { transform:translateY(-8px); } }
+  @keyframes flap { 25%,75% { transform:rotate(22deg); } 0%,50%,100% { transform:rotate(-8deg); } }
+  @keyframes sing { from { opacity:0; transform:translateY(12px); } 38%,72% { opacity:1; } to { opacity:0; transform:translateY(-27px); } }
+  @keyframes breach { 0%,100% { transform:translateY(12px) rotate(-5deg); } 43%,56% { transform:translateY(-5px) rotate(4deg); } }
+  @keyframes spray { 0%,32%,78%,100% { opacity:0; transform:scale(.3); } 48%,62% { opacity:1; transform:scale(1); } }
+  @keyframes even-out { 0%,30%,100% { transform:rotate(var(--tilt,-9deg)); } 42%,85% { transform:rotate(0); } }
+  @keyframes donate {
+    0%,14% { transform:translateY(-115px); opacity:0; }
+    19% { opacity:1; }
+    30%,38%,85% { transform:translateY(0); opacity:1; }
+    34% { transform:translateY(-7px); }
+    94%,100% { transform:translateY(0); opacity:0; }
+  }
+  @keyframes transmit { to { stroke-dashoffset:524; } }
 }
