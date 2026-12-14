@@ -10,8 +10,9 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/main.css?v=empathy-1">
   <link rel="stylesheet" href="story.css?v=harbour-1">
-  <link rel="stylesheet" href="alcohol.css?v=circuit-1">
+  <link rel="stylesheet" href="alcohol.css?v=rat-1">
   <script src="alcohol.js?v=circuit-1" defer></script>
+  <script src="rat.js?v=1" defer></script>
 </head>
 <body class="alcohol">
   <a class="skip" href="#entry">Skip to story</a>
@@ -1118,37 +1119,117 @@
           </figure>
           <p>Alcohol use disorder can involve repeatedly drinking more than intended, struggling to cut down and continuing despite harm. Genes, stress, access to alcohol, other available rewards and a person’s history all shape vulnerability. <a href="#a10">[10]</a> <a href="#a17">[17]</a> <a href="#a20">[20]</a></p>
           <p>Repeated heavy exposure can change how neurons respond. Some effects weaken with repetition, a process called <strong>tolerance</strong>. As the brain adapts, suddenly removing alcohol can leave it dangerously overactive. Meanwhile, familiar cues and habits can favour repeating a choice even when its consequences have changed. Prefrontal networks that help weigh longer-term goals are also involved. There’s no single moment when one circuit takes control. <a href="#a10">[10]</a> <a href="#a17">[17]</a></p>
-          <aside class="rat-study">
-            <svg viewBox="0 0 610 240" data-animate role="img" aria-label="A rat considers two possible rewards, a sweet solution and alcohol.">
-              <g class="rewards" fill="#fff3d4">
-                <path d="M22 64Q16 17 70 11L176 10Q230 13 223 62Q220 104 172 106L145 106L166 132L121 106H72Q24 108 22 64Z"/>
-                <path d="M436 41Q435 12 478 12H544Q593 13 590 61Q586 105 552 106H513L487 136L491 106H479Q433 104 436 41Z"/>
-                <path d="M121 22Q95 45 121 51Q144 50 121 22Z" fill="#8bc9af" stroke-width="3"/>
-                <path d="M512 22Q486 45 512 51Q535 50 512 22Z" fill="#ccacd8" stroke-width="3"/>
-                <g stroke="none" fill="#191631" class="svg-label" text-anchor="middle">
-                  <text x="123" y="84">Sweet solution</text><text x="511" y="84">Alcohol</text>
-                </g>
-              </g>
-              <path d="M22 222H583" fill="none"/>
-              <path d="M232 201C118 238 28 207 72 165Q97 147 115 165" stroke-width="14" fill="none"/>
-              <path d="M232 201C118 238 28 207 72 165Q97 147 115 165" stroke-width="6" stroke="#ef9a90" fill="none"/>
-              <path d="M240 212Q181 220 188 164C199 74 308 61 368 118L373 167Q344 221 240 212Z" fill="#fdf1d5"/>
-              <path d="M233 206Q189 192 219 147Q241 117 277 152Q301 176 271 203" fill="#d2c8e5" stroke="none"/>
-              <path d="M236 206Q231 189 269 198L307 214Q310 223 245 220Z" fill="#f39882"/>
-              <path d="M337 150Q326 182 352 199L393 211Q400 227 342 215L308 192" fill="#ffefdb"/>
-              <path d="M352 199L393 211Q400 227 342 215Z" fill="#f39882"/>
-              <g class="whiskers">
-                <path d="M340 101Q331 48 370 47Q412 43 401 94" fill="#ee9c98"/>
-                <path d="M322 99Q356 63 394 87L460 141Q455 170 379 176Q349 181 329 156" fill="#fff6e2"/>
-                <path d="M325 126C274 137 263 70 300 60Q342 50 347 104" fill="#fff6e2"/>
-                <path d="M316 108Q276 94 303 79Q322 73 329 98" fill="#f29e91" stroke-width="3"/>
-                <circle cx="389" cy="117" r="13" fill="#211935"/>
-                <circle cx="394" cy="113" r="5" stroke="none" fill="white"/>
-                <path d="M426 143l55-16m-58 24 65 6m-65 0 45 21" fill="none" stroke-width="3"/>
-                <ellipse cx="457" cy="141" rx="11" ry="8" fill="#f58d84"/>
-              </g>
-            </svg>
+          <aside class="rat-study" id="rat">
             <h3>What does a rat turn down?</h3>
+            <figure class="rat-film">
+              <svg viewBox="0 0 720 409" role="img" aria-label="A rat between two dishes. Sweet solution is on the left and alcohol on the right.">
+                <defs>
+                  <path id="rat-tail" d="M334 276C264 330 172 288 207 243Q229 220 243 248"/>
+                  <g id="rat-ear">
+                    <path d="M-21 25C-67-11-25-61 8-36Q35-14 17 20Z" fill="#fff5da"/>
+                    <path d="M-17 10C-43-10-23-40-5-27Q9-19 6-2" fill="#f69789" stroke-width="3.5"/>
+                  </g>
+                  <g id="rat-eye">
+                    <ellipse rx="12" ry="15" fill="#211935" stroke-width="2"/>
+                    <circle cx="4" cy="-6" r="5" fill="#fff" stroke="none"/>
+                    <circle cx="-5" cy="6" r="2" fill="#fcd9b4" stroke="none"/>
+                  </g>
+                  <g id="rat-foot" fill="#fcab92" stroke-width="4">
+                    <path d="M-16-2Q-22-17-7-17Q10-18 25-7Q33 2 19 2H-9Z"/>
+                    <path d="M8-7L13 1M-1-6L3 1" stroke-width="3"/>
+                  </g>
+                  <g id="rat-bowl">
+                    <ellipse cy="64" rx="83" ry="10" stroke="none" fill="#bd645b" opacity=".36"/>
+                    <path d="M-77 0Q-72 47-42 61Q0 74 42 61Q72 47 77 0Z" fill="#fff3d4"/>
+                    <ellipse rx="77" ry="22" fill="#fff8e8"/>
+                  </g>
+                  <g id="rat-gleam" stroke="#fff9df" fill="none">
+                    <path d="M-54 15l6 12m6 7 3 3" stroke-width="6"/>
+                    <path d="M-44 1q8-5 23-5" stroke-width="4"/>
+                  </g>
+                </defs>
+                <rect x="3" y="3" width="714" height="403" rx="40" fill="#fff1d2"/>
+                <path d="M6 235Q349 186 714 235V364Q714 403 675 403H45Q6 403 6 364Z" stroke="none" fill="#f5bf95"/>
+                <path d="M6 235Q349 186 714 235" stroke-width="3.5" fill="none"/>
+                <path d="M40 265h120m16-2h27m322 7h27m16-4h110M224 348h89m9 0h19m109-4h41" fill="none" stroke="#bd645b" opacity=".46" stroke-width="3"/>
+                <g id="rat-sweet" transform="translate(105 265)" color="#69c3a6">
+                  <use href="#rat-bowl"/>
+                  <g class="rat-liquid">
+                    <path fill="currentColor" d="M-69 6Q-60 45-36 53Q0 64 36 53Q60 45 69 6Z" stroke="none"/>
+                    <ellipse cy="6" rx="69" ry="16" fill="#9fe7c7" stroke-width="3.5"/>
+                    <ellipse class="rat-wave" cy="6" rx="25" ry="7" stroke="#27695e" fill="none" stroke-width="3" opacity="0"/>
+                    <use href="#rat-gleam"/>
+                  </g>
+                </g>
+                <g id="rat-alcohol" transform="translate(615 265)" color="#ac8bcf">
+                  <use href="#rat-bowl"/>
+                  <g class="rat-liquid">
+                    <path fill="currentColor" d="M-69 6Q-60 45-36 53Q0 64 36 53Q60 45 69 6Z" stroke="none"/>
+                    <ellipse cy="6" rx="69" ry="16" fill="#d6bfe9" stroke-width="3.5"/>
+                    <ellipse class="rat-wave" cy="6" rx="25" ry="7" stroke="#76508d" fill="none" stroke-width="3" opacity="0"/>
+                    <use href="#rat-gleam"/>
+                  </g>
+                </g>
+                <g id="rat-actor">
+                  <ellipse id="rat-shadow" cx="360" cy="307" rx="109" ry="16" stroke="none" fill="#bd645b" opacity=".38"/>
+                  <g fill="none">
+                    <use href="#rat-tail" stroke-width="17"/>
+                    <use href="#rat-tail" stroke-width="8" stroke="#f59789"/>
+                  </g>
+                  <g fill="#fff5dc">
+                    <use id="rat-back-far" href="#rat-foot" transform="translate(431 302)"/>
+                    <path id="rat-body" d="M276 274C251 199 320 145 360 141Q455 147 445 275Q441 302 365 302Q284 306 276 274Z"/>
+                    <path id="rat-patch" fill="#cec2df" stroke="none" d="M289 271Q274 226 310 213Q345 213 333 258Q307 300 289 271"/>
+                    <path id="rat-haunch" fill="#fff5dc" d="M289 292Q272 252 300 236" opacity="0"/>
+                    <use id="rat-back-near" href="#rat-foot" transform="translate(287 305) scale(-1 1)"/>
+                    <path id="rat-leg-far" d="M378 239q-2 34 7 58h20q5-28 5-58"/>
+                    <use id="rat-front-far" href="#rat-foot" transform="translate(394 306) scale(1 1)"/>
+                    <path id="rat-leg-near" d="M313 246q-2 34 7 58h20q5-28 5-58"/>
+                    <use id="rat-front-near" href="#rat-foot" transform="translate(329 313) scale(-1 1)"/>
+                  </g>
+                  <g id="rat-head" transform="translate(360 146)">
+                    <use id="rat-ear-far" href="#rat-ear" transform="translate(57 -34) scale(-1 1)"/>
+                    <use id="rat-ear-near" href="#rat-ear" transform="translate(-57 -34)"/>
+                    <path id="rat-face" d="M-75 0C-75-84 75-84 75 0C75 30 24 72 0 72C-24 72-75 30-75 0Z" fill="#fff5dc"/>
+                    <path id="rat-blaze" d="M-56-26Q-24-70 2-52Q23-30-19-16Q-63-4-56-26Z" fill="#cec2df" stroke="none"/>
+                    <g id="rat-cheek" fill="#ffb098" stroke="none" transform="translate(-41 22)">
+                      <ellipse rx="15" ry="7"/>
+                      <path d="M-5-3l-3 6M4-3L1 3" stroke="#c96460" stroke-width="2.5"/>
+                    </g>
+                    <g id="rat-blink">
+                      <use id="rat-eye-near" href="#rat-eye" x="-35"/>
+                      <use id="rat-eye-far" href="#rat-eye" x="35"/>
+                    </g>
+                    <g id="rat-muzzle" transform="translate(0 53)">
+                      <path id="rat-tongue" d="M-13 12Q-10 14-1 12" fill="#ee746d" stroke-width="3" opacity="0"/>
+                      <path id="rat-mouth" d="M-14 9Q-7 17 0 7Q7 17 14 9M0 7V0" fill="none" stroke-width="3.5"/>
+                      <g fill="none" stroke-width="3.5">
+                        <path id="rat-whisker-near" d="M-18-6L-95-26M-20 1L-101 0M-17 8L-84 28"/>
+                        <path id="rat-whisker-far" d="M18-6L95-26M20 1L101 0M17 8L84 28"/>
+                      </g>
+                      <path d="M-13-3C-11-14 13-13 13-3Q12 4 0 8Q-12 5-13-3Z" fill="#f28b84" stroke-width="4"/>
+                      <path d="M-6-5l4-1" stroke="#ffede0" stroke-width="3"/>
+                    </g>
+                  </g>
+                  <path id="rat-drop" d="M0-9Q-14 8 0 9Q14 8 0-9Z" stroke-width="3" opacity="0"/>
+                  <path id="rat-sniff" d="M0-12L15-20M3 0L23 0M0 12L15 20" fill="none" stroke="#a63b44" opacity="0"/>
+                </g>
+                <g class="draw-type" fill="#191631" style="font-size:30px">
+                  <text x="134" y="378">Sweet solution</text><text x="610" y="378">Alcohol</text>
+                </g>
+              </svg>
+              <figcaption>
+                <div class="rat-controls" hidden>
+                  <div class="timeline">
+                    <button id="rat-play">Play</button>
+                    <input type="range" id="rat-time" min="0" max="10" step=".01" value="0" aria-label="Move through the rat’s choice">
+                    <button id="rat-switch">Other ending</button>
+                  </div>
+                  <p id="rat-status" aria-live="polite"></p>
+                </div>
+                <p class="small">The dishes and hesitation are imagined. We exaggerated the drop in liquid level to make each sip visible.</p>
+              </figcaption>
+            </figure>
             <p>In one study, most rats preferred a sweet solution when given a choice between it and alcohol. About 15% chose alcohol. In those rats, the amygdala had less of a transporter called GAT-3, which helps clear GABA from the space around neurons. Reducing the transporter experimentally could shift the preference of rats that had favoured the sweet reward. <a href="#a19">[19]</a></p>
             <p>Researchers also found lower GAT-3 expression in postmortem tissue from the central amygdala of people who had alcohol dependence. Did the difference precede heavy drinking, follow it, or both? The rat experiment can test causality in rats. The human tissue cannot tell us the order of events.</p>
           </aside>
