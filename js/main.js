@@ -138,6 +138,11 @@
       indexButton.focus({ preventScroll: true });
     }
   }
+  // The standalone blog links back to the open chapter index.
+  if (location.hash === '#index') {
+    setIndexOpen(true);
+    history.replaceState(history.state, '', location.pathname + location.search);
+  }
   indexButton.addEventListener('click', () => setIndexOpen(!indexOpen));
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && indexOpen) setIndexOpen(false);
@@ -176,6 +181,7 @@
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
+    if (indexOpen) lenis.stop();
     window.__lenis = lenis;   // used by the screenshot harness in tools/
   }
   // top bar: hidden while reading downwards (see the scroll scenes), shown again on demand

@@ -188,3 +188,10 @@ The globe uses simplified coastlines from [Natural Earth, 1:110m land](https://w
 ## Privacy
 
 No cookies, no analytics, no third-party request. GitHub Pages may keep technical access logs.
+
+## Blog 01 · Can a drug turn up empathy?
+
+- The conversation and train scene are fictional. The questions illustrate two parts of the Multifaceted Empathy Test. The drawings are original SVG illustrations. They do not reproduce the test photographs or measure a reader’s empathy.
+- Hysek et al. (2014), [MDMA enhances emotional empathy and prosocial behavior](https://pmc.ncbi.nlm.nih.gov/articles/PMC4221206/). Subjective closeness, emotional empathy ratings and cognitive empathy scores are distinct outcomes. The expression selector follows the dynamic face task results for happiness, fear and anger. These are group comparisons that varied by sex and stimulus.
+- Pokorny et al. (2017), [Effect of Psilocybin on Empathy and Moral Decision-Making](https://pmc.ncbi.nlm.nih.gov/articles/PMC5581487/). Figure 2 reports the empathy test for 32 participants.
+- [Rudnick and Wall (1992)](https://doi.org/10.1073/pnas.89.5.1817) on serotonin transport. NIDA on [MDMA](https://nida.nih.gov/research-topics/mdma-ecstasy-molly) and [psilocybin](https://nida.nih.gov/research-topics/psilocybin-magic-mushrooms) for pharmacology and risks.

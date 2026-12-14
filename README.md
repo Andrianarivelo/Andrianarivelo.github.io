@@ -2,7 +2,7 @@
 
 Personal academic website: https://andrianarivelo.github.io/
 
-A scroll-driven, animated single page. Static HTML, CSS and JavaScript, no build step. GitHub Pages serves the `main` branch at `/ (root)` with Jekyll disabled by `.nojekyll`.
+A scroll-driven homepage and a standalone illustrated blog. Static HTML, CSS and JavaScript, no build step. GitHub Pages serves the `main` branch at `/ (root)` with Jekyll disabled by `.nojekyll`.
 
 ## Preview locally
 
@@ -16,7 +16,8 @@ Open http://localhost:8000/. Any static file server works.
 
 | File | Role |
 | --- | --- |
-| `index.html` | All the content: hero, the question, toy model, where I look (three scales and computation), path, papers, tools, about, come visit, contact. Edit text and publications here. |
+| `blog/` | The chapter index links to the current post in `blog/index.html`. The drawings, styles and interactions are independent of the homepage scroll. |
+| `index.html` | Homepage content: hero, the question, toy model, where I look (three scales and computation), path, papers, tools, about, come visit, contact. Edit text and publications here. |
 | `css/main.css` | Styles. Design tokens (colours, type, spacing) are at the top. |
 | `js/main.js` | Animations (GSAP, ScrollTrigger, SplitText, Lenis). Every tunable value is in the `CONFIG` object at the top. |
 | `js/factors.js` | The "vulnerability factors" explorer: a tree of four families (its wood is drawn by `js/factors-tree.js`); every node (root, families, factors) has a card and a drawing. The text of the cards is in `index.html`. |

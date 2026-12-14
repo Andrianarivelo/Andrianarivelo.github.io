@@ -122,4 +122,15 @@
     <path class="p edge" d="m67 53 24-6 10 17-27 8z"/><path class="h" d="m68 54 16 6 6-12m-15 21 5-9m16 3-9-5"/><circle class="c" cx="85" cy="59" r="2.3"/>
     <path class="h" d="m10 51 9-2m-2 11 10-4m-1 9 12-5"/>
   </symbol>
+  <symbol id="blog" viewBox="0 0 120 80">
+    <title>A heart on a tin-can telephone</title>
+    <path d="M30 46C34 58 51 60 60 52C104 19 63 8 60 31C56 10 18 23 60 52Q84 68 93 47" fill="none" stroke="#af3542" stroke-width="2.8"/>
+    <path class="j edge" d="M6 38l18-1 12 16L22 68z"/>
+    <ellipse class="p edge" cx="14" cy="53" rx="6" ry="17" transform="rotate(-28 14 53)"/>
+    <path class="o edge" d="M113 38H95L84 54l15 13z"/>
+    <ellipse class="p edge" cx="106" cy="53" rx="6" ry="17" transform="rotate(26 106 53)"/>
+    <path class="h" d="M18 28l-5-7m13 5-1-11m9 10 4-6m61 9 6-7m-14 5 1-11m-9 10-4-6"/>
+    <path class="s" d="M23 41l6 9m68-8-6 10"/>
+    <path class="i" d="M60 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+  </symbol>
 </svg>

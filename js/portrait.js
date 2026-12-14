@@ -285,12 +285,6 @@
       this.touch = window.matchMedia('(hover: none)').matches;
       this.tick = this.tick.bind(this);
 
-      const start = () => { this.build(); this.ready = true; this.sync(); this.draw(); };
-      // the <img> is lazy: force it, then sample it as soon as it is decoded
-      this.image.loading = 'eager';
-      if (this.image.complete && this.image.naturalWidth) start();
-      else this.image.addEventListener('load', start, { once: true });
-
       // ---- interactions on the portrait itself ----
       element.classList.add('is-puzzle');
       element.setAttribute('role', 'button');
@@ -316,6 +310,13 @@
       this.lookButtons = Array.from(this.wrap.querySelectorAll('[data-look]'));
       if (this.solveButton) this.solveButton.addEventListener('click', () => this.solve());
       this.lookButtons.forEach((button) => button.addEventListener('click', () => this.choose(button.dataset.look)));
+
+      const start = () => { this.build(); this.ready = true; this.sync(); this.draw(); };
+      // A cached image can call sync immediately, so initialize controls first.
+      // The <img> is lazy: force it, then sample it as soon as it is decoded
+      this.image.loading = 'eager';
+      if (this.image.complete && this.image.naturalWidth) start();
+      else this.image.addEventListener('load', start, { once: true });
 
       let resizeTimer = 0;
       window.addEventListener('resize', () => {

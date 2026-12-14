@@ -210,6 +210,7 @@ html:not(.motion) .bar__index[aria-expanded="true"] { background: var(--coral); 
   overflow-y: auto; overscroll-behavior: contain;
 }
 .index[hidden] { display: none; }
+.no-js #index:target { display: block; }
 .index > * { width: min(100%, 78rem); margin-inline: auto; }
 .index__heading {
   margin-bottom: .65rem; font: 520 clamp(1.7rem, 3.8vh, 3rem)/1.1 var(--f-display);
@@ -241,8 +242,16 @@ html:not(.motion) .bar__index[aria-expanded="true"] { background: var(--coral); 
 .index__list li:first-child a { justify-content: flex-end; }
 .index__list li:first-child .index__art { position: absolute; inset: 8% 2% auto auto; width: 48%; height: 84%; }
 .index__list li:first-child .index__title { width: 50%; font-size: clamp(1.5rem, 2.45vw, 2.65rem); }
-/* the last tile closes the grid: with 12 tiles it is alone on its row at 4, 3 and 2 columns, so it takes the row */
-.index__list li:last-child { grid-column: 1 / -1; }
+/* Blog and contact share the last row. */
+.index__list .index__blog, .index__list li:last-child { grid-column: span 2; }
+.index__list li.index__blog { --sheet: #ffc9cb; }
+.index__list .index__blog .index__art { position: absolute; inset: 9% 1% auto auto; width: 46%; height: 82%; }
+.index__blog .index__summary { width: 55%; }
+.index__blog .index__title { font-size: clamp(1.6rem, 2.45vw, 2.65rem); }
+@media (561px <= width <= 820px) {
+  .index__list li:last-child { grid-column: span 1; }
+  .index__list li:last-child a .index__art { position: static; width: 100%; height: auto; }
+}
 .index__list li:last-child .index__art { position: absolute; inset: 8% 3% auto auto; width: 34%; height: 84%; }
 .index__summary { width: 49%; margin-top: .5em; font: 500 clamp(.82rem, 1.05vw, 1rem)/1.25 var(--f-body); }
 .index__foot { display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; margin-top: 1rem; color: #d3cad6; overflow-wrap: anywhere; }
