@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can drugs make you smarter? | Andry Andrianarivelo · Blog</title>
+  <meta name="description" content="A field test, an exam and a job interview put claims about caffeine and study drugs to the test. Explore how the brain learns and what really helps memory.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffdf8a">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/main.css?v=empathy-1">
+  <link rel="stylesheet" href="story.css?v=harbour-1">
+  <link rel="stylesheet" href="smarter.css">
+  <script src="smarter.js" defer></script>
+</head>
+<body class="smarter">
+  <a class="skip" href="#entry">Skip to story</a>
+  <header class="mast">
+    <a class="brand" href="../"><img src="../assets/img/marble-coral.webp" alt="" width="34" height="34"> A. Andrianarivelo</a>
+    <nav aria-label="Story navigation">
+      <button id="pause" aria-label="Pause animation" hidden>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/><path d="M6 3l15 9-15 9z"/></svg>
+      </button>
+      <a class="back" href="./"><span aria-hidden="true">←</span> Blog</a>
+    </nav>
+  </header>
+  <main>
+    <article id="entry">
+      <header class="opening spread">
+        <div class="headline">
+          <div class="mono">Blog &nbsp;/&nbsp; 03 &nbsp;·&nbsp; Cognition</div>
+          <h1>Can drugs <br>make you <br><em>smarter?</em></h1>
+          <p>Mina wants a summer job counting puffins. Between her and the island stand a packing test, a written exam and an interview. A classmate offers her a “study pill”.</p>
+          <p><strong>Which part would it help with?</strong></p>
+          <a class="read" href="#effort">See what the trials found <span>↓</span></a>
+        </div>
+        <figure class="game" data-animate>
+          <svg class="rucksack" viewBox="0 0 760 520" role="img" aria-label="A puffin rides on Mina’s field pack. The front pocket displays your chosen items.">
+            <defs>
+              <g id="camera">
+                <path d="M-25-13h12l4-7H8l5 7h12v31h-50Z" fill="#ffb962"/>
+                <circle r="13" cy="2" fill="#4a405e"/><circle cy="2" r="8" fill="#86c8bc"/>
+                <path d="M-19-7h4" stroke="#fef0c1"/>
+              </g>
+              <g id="radio">
+                <path d="M-12-10v-16M3-15v-5" stroke-width="5"/>
+                <rect x="-17" y="-16" width="34" height="41" rx="6" fill="#fd7756"/>
+                <rect x="-11" y="-10" width="22" height="13" rx="2" fill="#ffe1a6"/>
+                <path d="M-7 11H7m-14 6H7"/>
+              </g>
+              <g id="torch" transform="rotate(39)">
+                <path d="M-16-22h32v11l-8 9v26H-8V-2l-8-9z" fill="#b9a2ff"/>
+                <path d="M-15-16h30m-15 20v5"/>
+              </g>
+              <g id="map">
+                <path d="M-24-14l16-6L8-14l16-6v35L8 21l-16-6-16 6Z" fill="#fff2c6"/>
+                <path d="M-8-18v32M8-13v31" stroke="#d2944d" stroke-width="2"/>
+                <path d="M-20 8q18-20 23-8t16-8" stroke="#118375" fill="none" stroke-dasharray="4 5"/>
+              </g>
+              <g id="flask">
+                <path d="M-9-24H9v10h-18Z" fill="#f1b259"/>
+                <rect x="-13" y="-15" width="26" height="40" rx="7" fill="#77c8b3"/>
+                <path d="M-7-8v22" stroke="#f6f1c5"/>
+              </g>
+            </defs>
+            <use href="field-kit.svg#pack"/>
+            <g transform="translate(359 101) scale(.57)"><use class="perch" href="field-kit.svg#bird"/></g>
+            <g class="pocket" transform="translate(383 403) rotate(-2)"></g>
+          </svg>
+          <figcaption class="puzzle" hidden>
+            <p><strong>Pack for the island.</strong> Score as many points as you can within 7 kg.</p>
+            <div class="gear" role="group" aria-label="Choose equipment. Select again to remove an item.">
+              <button data-kg="5" data-points="8" aria-pressed="false"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#camera"/></svg>Camera<small>5 kg · 8 pts</small></button>
+              <button data-kg="4" data-points="7" aria-pressed="false"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#radio"/></svg>Radio<small>4 kg · 7 pts</small></button>
+              <button data-kg="3" data-points="6" aria-pressed="false"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#torch"/></svg>Torch<small>3 kg · 6 pts</small></button>
+              <button data-kg="2" data-points="3" aria-pressed="false"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#map"/></svg>Map<small>2 kg · 3 pts</small></button>
+              <button data-kg="1" data-points="2" aria-pressed="false"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#flask"/></svg>Flask<small>1 kg · 2 pts</small></button>
+            </div>
+            <div class="status">
+              <output id="score">0 / 7 kg · 0 points · 0 moves</output>
+              <button id="empty">Reset</button>
+            </div>
+            <p id="feedback" aria-live="polite">Tap an item to pack it. Tap again to take it out.</p>
+          </figcaption>
+        </figure>
+      </header>
+      <nav class="sections" aria-label="In this article">
+        <a href="#effort">The puzzle</a><a href="#use">Who uses what?</a><a href="#exam">Test scores</a><a href="#interview">The interview</a><a href="#brain">Brain mechanisms</a><a href="#risks">Harms</a><a href="#practice">Learning</a><a href="#sources">Sources</a>
+      </nav>
+      <section id="effort" class="page">
+        <div class="prose">
+          <p class="mono">01 &nbsp;/&nbsp; The field test</p>
+          <h2>More moves, <em>better answer?</em></h2>
+          <p>The camera is worth the most points on its own. Pack it first and you’ve made a perfectly sensible choice. You’ve also ruled out the best answer.</p>
+          <details class="solution">
+            <summary>Open Mina’s pack</summary>
+            <p>A radio and a torch weigh exactly 7 kg and score <strong>13 points</strong>. A camera and a map also weigh 7 kg but score only 11. Finding the right combination takes more than spotting the most valuable item.</p>
+          </details>
+          <p>In a real experiment, 40 adults tackled a much harder version of this puzzle on four visits. In a random order, each person got placebo, methylphenidate, dextroamphetamine and modafinil. Neither the volunteers nor the researchers knew which was which during testing. <a href="#s1">[1]</a></p>
+          <p>On the drugs, people spent longer and made more moves. Yet on average, <strong>the contents of their bags were worth less</strong>. The chance of hitting the exact best solution didn’t change significantly. You can miss the target by one point or by ten. A simple pass or fail hides that difference.</p>
+          <p>That’s the puzzle behind “smart drugs”. Some can help people stay alert or recall more on a particular test. The evidence in healthy adults gives us little reason to expect a general increase in intelligence. <a href="#s2">[2]</a></p>
+          <p class="aside-note">Mina, the island job and the equipment scores are fictional. Your moves illustrate the task. They can’t measure your intelligence or predict a drug effect.</p>
+        </div>
+      </section>
+      <section id="use" class="band">
+        <div class="spread">
+          <p class="mono">02 &nbsp;/&nbsp; Before the exam</p>
+          <h2>What’s on the <em>library desk?</em></h2>
+          <p class="intro">Coffee led the list in one large survey. In 2012–13, 6,275 students at three Swiss universities answered a survey about substances they’d used to help their performance. The researchers counted attempts to concentrate, stay awake, sleep or settle nerves. <a href="#s3">[3]</a></p>
+          <div class="columns survey">
+            <div>
+              <h3 id="period-title">In the month before an exam</h3>
+              <div class="choices periods" role="group" aria-label="Survey time period" hidden>
+                <button aria-pressed="true">Exam month</button><button aria-pressed="false">Ever used</button>
+              </div>
+              <table class="poll">
+                <caption class="visually-hidden">Share of respondents using selected substances for performance, by time period</caption>
+                <thead><tr><th scope="col">Substance</th><th scope="col">Exam month</th><th scope="col">Ever</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Coffee</th><td>49.1%</td><td>53.2%</td></tr>
+                  <tr><th scope="row">Energy drinks</th><td>29.7%</td><td>35.9%</td></tr>
+                  <tr><th scope="row">Alcohol</th><td>5.1%</td><td>5.6%</td></tr>
+                  <tr><th scope="row">Caffeine tablets</th><td>2.6%</td><td>4.4%</td></tr>
+                  <tr><th scope="row">Methylphenidate</th><td>2.6%</td><td>4.1%</td></tr>
+                  <tr><th scope="row">Sedatives</th><td>2.1%</td><td>2.7%</td></tr>
+                  <tr><th scope="row">Cannabis</th><td>1.8%</td><td>2.5%</td></tr>
+                  <tr><th scope="row">Beta blockers</th><td>0.7%</td><td>1.2%</td></tr>
+                  <tr><th scope="row">Amphetamines</th><td>0.3%</td><td>0.4%</td></tr>
+                  <tr><th scope="row">Modafinil</th><td>0.2%</td><td>0.3%</td></tr>
+                </tbody>
+              </table>
+              <p class="aside-note">Selected responses from Table 3. People could report multiple substances. The percentages refer to all 6,275 respondents. Only about one in five invited students replied.</p>
+            </div>
+            <div>
+              <svg viewBox="0 0 480 236" aria-hidden="true" stroke="#1b1733" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" data-animate>
+                <ellipse cx="237" cy="210" rx="209" ry="15" fill="#87c2a9" stroke="none"/>
+                <path d="M65 159H330Q310 186 330 210H65Q20 184 65 159Z" fill="#fff1cd"/>
+                <path d="M64 159H222Q202 184 222 210H64Q19 184 64 159Z" fill="#9390cf"/>
+                <path d="M230 173h75m-63 13h68" stroke="#b58563" stroke-width="3"/>
+                <path d="M88 115H357V158H88Q59 138 88 115Z" fill="#fa8151"/>
+                <path d="M241 116l116-1-8 10v23l8 9H241Q222 138 241 116Z" fill="#ffebba"/>
+                <path d="M260 133h71m-55 13h48" stroke="#a37358" stroke-width="3"/>
+                <use href="field-kit.svg#bird" transform="translate(162 114) scale(.66)"/>
+                <path d="M384 129Q456 112 444 162Q438 191 389 180V167Q428 169 426 147Q424 137 390 146Z" fill="#ff9e65"/>
+                <path d="M289 121Q281 210 345 211Q408 214 404 121" fill="#ffb153"/>
+                <ellipse cx="346" cy="120" rx="58" ry="12" fill="#fff3cd"/>
+                <ellipse cx="346" cy="123" rx="46" ry="8" fill="#633446" stroke="none"/>
+                <path d="M347 189Q306 157 329 152Q341 149 347 161Q362 139 371 159Q375 168 347 189Z" fill="#eb624d"/>
+                <path class="steam" d="M322 100Q296 78 322 57Q343 41 328 24M353 93Q341 78 356 63Q366 54 361 41M380 95Q369 80 385 65" fill="none" stroke="#fff8d9" stroke-width="9"/>
+              </svg>
+              <h3>Why is alcohol here?</h3>
+              <p>The survey asked about the <em>reason</em> for using something. Someone who drank to quiet racing thoughts before bed could count alongside a student trying to stay awake.</p>
+              <p>Among prescription medicines used for this purpose, <strong>methylphenidate</strong> was the most frequently reported. Across prescription and recreational drugs combined, the lifetime estimate fell from <strong>13.8% to 5.9%</strong> when the researchers narrowed the list to exclude sedatives, alcohol and cannabis. Both estimates exclude coffee. <a href="#s3">[3]</a></p>
+
+            </div>
+          </div>
+          <details class="other-campus">
+            <summary>Would the same drugs top the list on another campus?</summary>
+            <p>In 2021, researchers at the University of Mainz in Germany asked about using prescription or illicit drugs without a medical need to improve thinking or cope with studying. Among 1,232 respondents to this question, 5.4% reported cannabis, 1.4% methylphenidate and 0.2% modafinil in the past year. The list, timeframe and population differ from the Swiss survey. These percentages can’t establish a trend between countries. <a href="#s3">[3]</a></p>
+          </details>
+        </div>
+      </section>
+      <section id="exam" class="page">
+        <div class="spread">
+          <p class="mono">03 &nbsp;/&nbsp; The written test</p>
+          <h2>Does a sharper hour <em>buy a better grade?</em></h2>
+          <p class="intro">Mina has to learn a field manual today and explain it tomorrow. Three kinds of evidence give her three different answers.</p>
+          <div class="choices reports" role="group" aria-label="Compare evidence from different tests" hidden>
+            <button aria-pressed="true">Lab tasks</button><button aria-pressed="false">Mock exam</button><button aria-pressed="false">College grades</button>
+          </div>
+          <div class="results" aria-live="polite">
+            <div class="columns">
+              <figure class="sheet">
+                <figcaption>Average advantage over placebo</figcaption>
+                <div class="measure"><span>Methylphenidate</span><strong>+0.21</strong><i style="--value:70%"></i></div>
+                <div class="measure"><span>Modafinil</span><strong>+0.12</strong><i style="--value:40%"></i></div>
+                <p>Dextroamphetamine <strong>· No clear effect</strong></p>
+                <p class="aside-note">The scale runs from 0 to 0.30. A standardised mean difference of 0.21 means about a fifth of a standard deviation. It doesn’t mean a 21% improvement. <a href="#s2">[2]</a></p>
+              </figure>
+              <div>
+                <h3>A small average gain</h3>
+                <p>In a review of 47 studies in healthy adults who weren’t sleep deprived, <strong>methylphenidate</strong> improved recall, sustained attention and the ability to stop an automatic response. <strong>Modafinil</strong> helped people update information held briefly in mind. The review found no reliable benefit for <strong>dextroamphetamine</strong>. The drugs were each compared with placebo in different sets of studies. <a href="#s2">[2]</a></p>
+                <p>And coffee? <strong>Caffeine</strong> can help with vigilance and reaction speed. Results for memory and judgement are less consistent. <a href="#s4">[4]</a></p>
+              </div>
+            </div>
+            <div class="columns">
+              <figure class="sheet">
+                <figcaption>Mean exam score out of 72</figcaption>
+                <div class="measure"><span>Placebo both days</span><strong>37.8</strong><i style="--value:52.5%"></i></div>
+                <div class="measure"><span>Study day group</span><strong>39.4</strong><i style="--value:54.72%"></i></div>
+                <div class="measure"><span>Exam day group</span><strong>40.9</strong><i style="--value:56.81%"></i></div>
+                <p class="aside-note">25, 24 and 26 students, respectively. The differences in total scores weren’t statistically significant (p &gt; 0.10). <a href="#s5">[5]</a></p>
+              </figure>
+              <div>
+                <h3>Three groups, one exam</h3>
+                <p>Researchers randomly assigned 75 healthy undergraduates to placebo, methylphenidate on the study day, or methylphenidate on the exam day. The test asked for facts and inferences, including written answers. <a href="#s5">[5]</a></p>
+                <p>The exam day group had the highest average. But the differences were small relative to how much scores varied within each group. The study found <strong>no clear advantage</strong> on any question type, overall grade or pass rate. A smaller effect remains possible.</p>
+              </div>
+            </div>
+            <div class="columns">
+              <figure class="sheet">
+                <figcaption>Two years of college records</figcaption>
+                <strong class="big">898</strong>
+                <p>Undergraduates without an ADHD diagnosis, grouped by whether they reported nonmedical prescription stimulant use in their second and third years. <a href="#s6">[6]</a></p>
+              </figure>
+              <div>
+                <h3>Grades in the real world</h3>
+                <p>Students who started, continued or stopped using stimulants without medical direction showed no detectable advantage in grade changes over those who used none. <a href="#s6">[6]</a></p>
+                <p>Students choose whether to use these drugs. Someone already struggling might be more likely to try them. That makes it hard to separate the drug’s effect from the reason for taking it.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="interview" class="lab">
+        <div class="spread">
+          <p class="mono">04 &nbsp;/&nbsp; The interview</p>
+          <h2>Steady hands, <em>missing words?</em></h2>
+          <div class="columns">
+            <div>
+              <p>Mina knows the answer. Her pulse races anyway. Would calming her body make it easier to find the right words?</p>
+              <p>In a placebo-controlled experiment, volunteers gave a short speech on camera. Observers judged how nervous they looked. The researchers also gave them a word-recall test with first-letter clues. <a href="#s7">[7]</a></p>
+              <p><strong>What happened to the anxious speakers who received propranolol, a beta blocker?</strong></p>
+              <div class="choices guesses" role="group" aria-label="Predict the result for anxious speakers" hidden>
+                <button aria-pressed="false">Looked calmer, recalled more</button>
+                <button aria-pressed="false">Looked calmer, recalled less</button>
+                <button aria-pressed="false">Neither changed</button>
+              </div>
+            </div>
+            <figure class="sound" data-animate>
+              <svg viewBox="0 0 580 392" role="img" aria-label="A pulse trace travels across a speech bubble above a studio microphone.">
+                <defs>
+                  <clipPath id="pulse-window"><rect x="61" y="61" width="270" height="96" rx="8"/></clipPath>
+                  <path id="wave-unit" d="M0 50h20l9-10 10 10h10l10 14 12-55 12 78 9-37h9q14-24 28 0h21"/>
+                </defs>
+                <g stroke="#19162e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+                  <ellipse cx="314" cy="362" rx="207" ry="17" fill="#48395f" stroke="none"/>
+                  <path d="M66 33H316Q362 33 362 80V144Q362 191 313 191H243L182 235L187 191H66Q32 191 32 148V77Q32 33 66 33Z" fill="#b9acf0"/>
+                  <rect x="55" y="55" width="282" height="108" rx="13" fill="#26223f"/>
+                  <path d="M88 60v98m44-98v98m44-98v98m44-98v98m44-98v98m44-98v98M61 84h270M61 109h270M61 134h270" stroke="#584773" stroke-width="2"/>
+                  <g clip-path="url(#pulse-window)" fill="none" stroke="#8ee7bd">
+                    <g class="trace">
+                      <use href="#wave-unit" x="61" y="60"/><use href="#wave-unit" x="211" y="60"/><use href="#wave-unit" x="361" y="60"/>
+                    </g>
+                  </g>
+                  <path d="M417 212Q322 220 306 307T201 357" fill="none" stroke="#f8a84f" stroke-width="9"/>
+                  <path d="M414 247H441V342H414Z" fill="#9d96c4"/>
+                  <path d="M357 359Q356 326 427 326Q499 326 501 359Z" fill="#ef8666"/>
+                  <path d="M337 163V187C337 294 517 294 517 187V163H499V187C499 268 355 268 355 187V163Z" fill="#ffe1a4"/>
+                  <rect x="361" y="66" width="132" height="165" rx="63" fill="#f57b56"/>
+                  <rect x="377" y="78" width="100" height="137" rx="47" fill="#ffb060"/>
+                  <path d="M413 98h29m-46 17h62m-67 18h72m-72 18h72m-68 18h64m-50 17h36" stroke-width="8"/>
+                  <path d="M427 91v110" stroke="#ffb060" stroke-width="16"/>
+                  <circle cx="349" cy="173" r="13" fill="#8bd3b6"/><circle cx="507" cy="173" r="13" fill="#8bd3b6"/>
+                  <path class="speaking" d="M499 76l26-22m-10 51 35-5m-78-47 8-29" stroke="#ffcc78"/>
+                  <use href="field-kit.svg#bird" transform="translate(163 356) scale(.8)"/>
+                </g>
+              </svg>
+              <figcaption class="fine">Two outcomes in one experiment. The pulse is an illustration.</figcaption>
+            </figure>
+          </div>
+          <div id="answer" aria-live="polite">
+            <p><strong></strong>On propranolol, the anxious speakers looked calmer but recalled fewer difficult words than on placebo. Propranolol blocks beta receptors and can quiet some physical signs of anxiety, including a fast pulse and shaking. Finding a word is a different task. This older study measured both, and it can’t tell us who would get hired. <a href="#s7">[7]</a></p>
+          </div>
+          <p class="limits">How often do people do this? Among 885 medical and dental students surveyed in Riyadh, 198 reported beta blocker use during college. Asked when they used them most, 108 named a clinical skills exam and 51 named an oral or poster presentation. A job interview has similar pressures, but these data can’t tell us how often applicants take a drug before one. <a href="#s8">[8]</a></p>
+        </div>
+      </section>
+      <section id="brain" class="band">
+        <div class="spread">
+          <p class="mono">05 &nbsp;/&nbsp; Inside the brain</p>
+          <h2>How much signal <em>is enough?</em></h2>
+          <p class="intro">Imagine trying to hold the position of one puffin in mind while you reach for your notebook. Circuits in the <strong>prefrontal cortex</strong>, just behind your forehead, help keep that location available when you look away.</p>
+          <div class="columns">
+            <figure class="scope" data-animate>
+              <svg viewBox="0 0 560 438" role="img" aria-label="A field telescope shows the remembered position of one bird. Below it, an inverted U illustrates weaker working memory at either extreme of signalling.">
+                <defs>
+                  <clipPath id="lens"><rect x="34" y="27" width="492" height="245" rx="79"/></clipPath>
+                  <path id="hill" d="M64 404Q280 230 496 404"/>
+                </defs>
+                <g stroke="#1b1733" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="20" y="13" width="520" height="273" rx="88" fill="#534573"/>
+                  <g clip-path="url(#lens)">
+                    <rect x="34" y="27" width="492" height="245" fill="#a5dccc"/>
+                    <circle cx="415" cy="101" r="48" stroke="none" fill="#ffe196"/>
+                    <path d="M21 164L104 133L153 148L232 121L331 164L404 139L544 153V310H20Z" fill="#689b96" stroke="none"/>
+                    <path d="M18 157H536V284H18Z" fill="#467591" stroke="none"/>
+                    <path class="sea" d="M25 181h115m22 13h68m90-15h84m18 18h108M18 229h74m12-16h82m209 21h115m-69-17h92" fill="none" stroke="#92cdc0"/>
+                    <path d="M3 296L78 246L154 254L215 206L320 208L361 236L417 243L541 300Z" fill="#635674"/>
+                    <path d="M175 239L208 203L313 198L366 238L307 221L264 237L248 218Z" fill="#86b378"/>
+                    <g class="echoes" opacity="0">
+                      <use href="field-kit.svg#bird" transform="translate(185 201) scale(.77)"/>
+                      <use href="field-kit.svg#bird" transform="translate(363 196) scale(.77)"/>
+                    </g>
+                    <use class="subject" href="field-kit.svg#bird" transform="translate(272 201) scale(.87)"/>
+                    <path d="M80 100V74H112m330 0h32v26M80 202v26h32m330 0h32v-26M280 36v13m0 201v13" stroke="#fffae8" fill="none"/>
+                  </g>
+                  <rect x="34" y="27" width="492" height="245" rx="79" fill="none"/>
+                  <path d="M64 405H496" stroke-width="2" opacity=".55"/>
+                  <use href="#hill" fill="none"/>
+                  <circle id="pin" cx="280" cy="317" r="13" fill="#fe7949"/>
+                </g>
+              </svg>
+              <div class="dial" hidden>
+                <label for="signal">Change the strength of signalling</label>
+                <input type="range" id="signal" min="0" max="100" value="50" aria-describedby="dial-note">
+                <div class="ticks" aria-hidden="true"><span>Weak</span><span>Moderate</span><span>Strong</span></div>
+                <output id="dial-result" for="signal">The location stands out from background activity.</output>
+              </div>
+              <figcaption id="dial-note">Height represents how well the location is held in mind. This simplified model has no dose scale. The fading birds represent uncertainty in memory. <a href="#s9">[9]</a></figcaption>
+            </figure>
+            <div>
+              <h3>A memory can fade at either extreme</h3>
+              <p>At moderate levels, noradrenaline acting at <strong>α2A receptors</strong> helps groups of cells keep each other active. Dopamine acting at <strong>D1 receptors</strong> helps quiet competing locations. One position stands out.</p>
+              <p>With too little support, the pattern is hard to sustain. With very strong signalling, as can happen under intense stress, even the useful activity can fade. Excess D1 stimulation can open ion channels that weaken connections in this circuit. <a href="#s9">[9]</a></p>
+              <p>Neuroscientists call this an <strong>inverted U</strong>. Much of the cellular evidence comes from animal studies of spatial memory. Each messenger has its own curve. This model helps explain why starting state matters, but it can’t predict an individual’s test score.</p>
+            </div>
+          </div>
+          <div class="prose mechanisms">
+            <h3>Where do the drugs come in?</h3>
+            <p><strong>Methylphenidate</strong> blocks transporters that normally take dopamine and noradrenaline back into nerve cells. <strong>Amphetamine</strong> can also push messengers out through transporters. Both change how long or how strongly these signals act. <a href="#s10">[10]</a></p>
+            <p><strong>Modafinil</strong> promotes wakefulness. A small brain-imaging study in men found that it occupied dopamine transporters and increased dopamine in the striatum. <strong>Caffeine</strong> takes another route. It blocks receptors for adenosine, one of the chemical signals of mounting sleep pressure. The need for sleep can keep growing even while you feel alert. <a href="#s10">[10]</a> <a href="#s4">[4]</a></p>
+            <h3>Why keep rearranging the bag?</h3>
+            <p>There’s another decision before every move. Is it worth trying again? In a human experiment, methylphenidate made a demanding mental task more attractive, especially in people whose <strong>striatum</strong>, a brain region involved in choosing actions, had a lower capacity to make dopamine. The potential payoff seemed to weigh more heavily against the effort. <a href="#s11">[11]</a></p>
+            <p>That could help explain the persistence in the packing study. Whether it also explains the poorer solutions is an open question. The researchers saw signs that people’s strategies became more random. <a href="#s1">[1]</a></p>
+          </div>
+        </div>
+      </section>
+      <section id="risks" class="page">
+        <div class="prose">
+          <p class="mono">06 &nbsp;/&nbsp; Costs</p>
+          <h2>Which drugs do the <em>most harm?</em></h2>
+          <p>A memory gap, a sleepless night and an emergency admission are very different risks. The studies don’t give us a single ranking for permanent brain injury. A worse test score during intoxication also can’t establish lasting damage.</p>
+          <div class="open-questions">
+            <details open>
+              <summary>For forming memories</summary>
+              <p><strong>Alcohol and benzodiazepine sedatives</strong> can leave gaps in memory. In an alcohol blackout, a person may still be talking while the hippocampus and related circuits fail to store new experiences. Benzodiazepines strengthen inhibitory GABA signalling, which can slow responses and impair new learning. Recent cannabis use can also impair attention and memory. <a href="#s12">[12]</a></p>
+              <p>Combining alcohol with benzodiazepines can dangerously slow breathing. Regular benzodiazepine use can cause physical dependence. Stopping suddenly can be dangerous, so seek medical guidance. <a href="#s13">[13]</a></p>
+            </details>
+            <details>
+              <summary>For sleep and tomorrow’s attention</summary>
+              <p>Across 24 studies, <strong>caffeine</strong> shortened sleep by an average of 45 minutes. Individual effects varied with timing and amount. A separate review found that going without sleep hit sustained alertness especially hard. These findings don’t tell us how many marks a particular cup will cost. <a href="#s14">[14]</a></p>
+              <p><strong>Modafinil</strong> can also cause insomnia and, rarely, serious skin reactions. <strong>Propranolol</strong> can cause dizziness and fatigue and may be unsuitable for people with asthma. <a href="#s15">[15]</a></p>
+            </details>
+            <details>
+              <summary>For addiction, overdose and psychosis</summary>
+              <p>The FDA warns that misuse of <strong>prescription stimulants</strong> can lead to addiction, overdose and death. Don’t take someone else’s prescription. Treatment for a diagnosed condition such as ADHD is a separate medical decision. <a href="#s16">[16]</a></p>
+              <p>One comparison is possible for a specific outcome. Among 221,846 matched patients aged 13–25 starting prescribed ADHD treatment, a new psychosis diagnosis followed by an antipsychotic prescription occurred in <strong>0.21% starting amphetamines</strong> and <strong>0.10% starting methylphenidate</strong>. This observational study can’t establish cause or estimate the risk for a healthy student borrowing a pill. <a href="#s17">[17]</a></p>
+            </details>
+            <details>
+              <summary>For lasting cognitive harm</summary>
+              <p><strong>Prolonged heavy drinking</strong> is a well-documented cause of persistent memory and planning problems. Alcohol’s toxic effects and a shortage of vitamin B1 (thiamine) can both contribute. This differs from a temporary lapse during intoxication. <a href="#s12">[12]</a></p>
+              <p>Recovery is possible. A review of studies following adults with alcohol use disorder found that many abilities recovered over six to twelve months of abstinence. Recovery of reasoning was less consistent. These studies didn’t compare all the drugs on Mina’s list. <a href="#s12">[12]</a></p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="practice" class="everyday" aria-labelledby="practice-title">
+        <div class="spread">
+          <div class="car-intro">
+            <p class="mono">07 &nbsp;/&nbsp; Training without drugs</p>
+            <h2 id="practice-title">What can make you <em>smarter?</em></h2>
+            <p>Start with a tiny experiment. Without scrolling back, which two items made the best seven-kilo pack? Say your answer before you check.</p>
+            <details class="check">
+              <summary>Check your memory</summary>
+              <p>The radio and the torch. If you remembered the camera, you may have remembered a striking detail perfectly while losing the relationship between the items. Try explaining why the radio wins.</p>
+            </details>
+          </div>
+          <div class="carriage practice">
+            <figure data-animate>
+              <svg viewBox="0 0 400 285" role="img" aria-label="A puffin rises from an open field manual.">
+                <rect x="5" y="5" width="390" height="275" rx="38" fill="#ffbe92"/>
+                <circle cx="200" cy="127" r="104" fill="#ffe195" stroke="none"/>
+                <path d="M37 154L199 181L366 154V237L215 258H181L37 237Z" fill="#388879"/>
+                <path d="M52 136Q136 108 200 163Q261 118 347 134V224Q277 202 201 247Q116 205 52 224Z" fill="#fff3d3"/>
+                <path d="M201 169v75M72 164q40-9 90 12m-90 9q44-6 79 9m80-12q55-26 91-21m-75 34q42-18 76-13" fill="none" stroke="#ab7e65"/>
+                <path d="M255 146Q279 135 291 136V209L272 195L255 213Z" fill="#fa664a"/>
+                <g class="recall-bird"><use href="field-kit.svg#bird" transform="translate(192 155) scale(.8)"/></g>
+                <path d="M86 109L58 94m43-10L85 55m214 43 23-19m-38-4 9-27" fill="none"/>
+              </svg>
+              <figcaption>
+                <p class="mono">01 &nbsp;·&nbsp; Retrieval</p>
+                <h3>Close the manual</h3>
+                <p>Read a page, shut it and explain it aloud. Check what you missed. In experiments with short passages, rereading helped on an immediate test. Trying to recall the material helped more after two days or a week. <a href="#s18">[18]</a></p>
+              </figcaption>
+            </figure>
+            <figure data-animate>
+              <svg viewBox="0 0 400 285" role="img" aria-label="The sun and moon travel around a calendar above a headland.">
+                <rect x="5" y="5" width="390" height="275" rx="38" fill="#b9a7ee"/>
+                <g class="orbit">
+                  <circle cx="73" cy="142" r="29" fill="#ffd24f"/>
+                  <path d="M73 105V88M73 178v16M38 142H24m98 0h-13m-62-26-12-12m52 69 11 13m-51-17-10 9m60-64 9-11" fill="none"/>
+                  <path d="M326 109Q292 113 294 147Q303 193 355 167Q305 153 326 109Z" fill="#fff1cd"/>
+                </g>
+                <rect x="131" y="68" width="138" height="140" rx="14" fill="#fff1cd"/>
+                <path d="M132 106V81Q132 68 146 68H254Q268 68 268 81V106Z" fill="#f66b4b"/>
+                <path d="M165 57v22m69-22v22M160 136h1m36 0h1m39 0h1m-78 36h1m36 0h1m39 0h1" stroke-width="12"/>
+                <g stroke="#de533b" fill="none"><circle cx="160" cy="136" r="16"/><circle cx="236" cy="172" r="16"/></g>
+                <path d="M6 240Q57 194 147 232T394 224V242Q394 280 354 280H44Q6 280 6 240Z" fill="#599f8d"/>
+              </svg>
+              <figcaption>
+                <p class="mono">02 &nbsp;·&nbsp; Spacing</p>
+                <h3>Come back later</h3>
+                <p>Try the same explanation tomorrow, then a few days later. The best gap depends on how long you want the memory to last. Protect your sleep between sessions. A tired brain is prone to lapses of attention. <a href="#s19">[19]</a> <a href="#s14">[14]</a></p>
+              </figcaption>
+            </figure>
+            <figure data-animate>
+              <svg viewBox="0 0 400 285" role="img" aria-label="A trail winds from the shore to a lighthouse on the island.">
+                <rect x="5" y="5" width="390" height="275" rx="38" fill="#91d3c4"/>
+                <circle cx="108" cy="89" r="47" fill="#ffe093"/>
+                <path d="M9 199Q46 146 105 145L201 183L390 129V242Q390 280 353 280H47Q9 280 9 242Z" fill="#4d8191"/>
+                <path d="M222 152L235 70H271L289 154Z" fill="#fff0d4"/>
+                <path d="M228 115H281L285 136H225ZM233 85H275L271 69H235Z" fill="#f56949"/>
+                <path d="M229 69V43H276V69ZM219 43L253 17L288 43Z" fill="#f99559"/>
+                <path d="M16 264Q91 243 115 189Q142 130 271 142Q372 150 394 194V240Q394 280 354 280H46Q26 280 16 264Z" fill="#88b56c"/>
+                <path d="M60 266C135 203 312 247 225 199S243 175 252 144" stroke="#ffe0a2" stroke-width="23" fill="none"/>
+                <path class="footsteps" d="M60 266C135 203 312 247 225 199S243 175 252 144" stroke-dasharray="4 15" fill="none"/>
+                <path d="M120 59q14-5 23 10 5-16 21-16M166 90q14-4 20 8 6-14 16-14" fill="none"/>
+                <use href="field-kit.svg#bird" transform="translate(331 233) scale(-.42 .42)"/>
+              </svg>
+              <figcaption>
+                <p class="mono">03 &nbsp;·&nbsp; Movement</p>
+                <h3>Take the long way</h3>
+                <p>Find a way to move regularly that you enjoy. A large review of exercise trials found average improvements in memory and executive functions, such as planning and self-control. Gains varied with age and population. A single walk won’t guarantee a better mark. <a href="#s20">[20]</a></p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <footer class="closing">
+        <div class="prose">
+          <h2>And over <em>years?</em></h2>
+          <p>Some of the strongest evidence for changing intelligence-test scores comes from education itself. Researchers used differences in school-entry dates and changes in compulsory schooling laws, among other approaches, to separate the effect of school from who stays longer.</p>
+          <p>Across 42 datasets with more than 600,000 people, estimates ranged from about <strong>one to five IQ points per additional year of education</strong>. These are population estimates. They can’t predict your individual score or the value of a particular course. <a href="#s21">[21]</a></p>
+          <div class="last-call" data-animate>
+            <svg viewBox="0 0 540 190" aria-hidden="true">
+              <g stroke="#1b1733" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 163q36 24 72 0t72 0 72 0 72 0 72 0 72 0 72 0" fill="none"/>
+                <g class="ferry">
+                  <path d="M124 111H415L379 156H160Z" fill="#f57b56"/>
+                  <path d="M169 112V55H267V112Z" fill="#fff2cb"/>
+                  <path d="M155 53H278M219 52V17" fill="none"/>
+                  <path d="M221 16l52 11-52 10Z" fill="#f56445"/>
+                  <path d="M187 75h25v19h-25zm40 0h24v19h-24z" fill="#629691"/>
+                  <path d="M168 134h116" stroke="#ffe9bc"/>
+                  <use href="field-kit.svg#bird" transform="translate(331 111) scale(.59)"/>
+                </g>
+              </g>
+            </svg>
+            <h3>One last interview question</h3>
+            <blockquote>“What did you leave behind?”</blockquote>
+            <details class="call-back">
+              <summary>Read Mina’s answer</summary>
+              <p><b>Mina</b> “The camera. My first three tries were all about what I could fit around it.”</p>
+              <p><b>Interviewer</b> “What changed?”</p>
+              <p><b>Mina</b> “I emptied the bag.”</p>
+            </details>
+          </div>
+          <section class="sources" id="sources">
+            <h3>Studies &amp; further reading</h3>
+            <ol>
+              <li id="s1">Bowman et al. (2023), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10266726/">effort and solution quality on a knapsack task</a>.</li>
+              <li id="s2">Roberts et al. (2020), <a href="https://pubmed.ncbi.nlm.nih.gov/32709551/">three meta-analyses of cognitive enhancement in healthy adults</a>.</li>
+              <li id="s3">Maier et al. (2013), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3827185/">Swiss university survey</a>, Tables 3 and 6. See also the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8987232/">Mainz surveys</a>, Table 3.</li>
+              <li id="s4">McLellan et al. (2016), <a href="https://pubmed.ncbi.nlm.nih.gov/27612937/">caffeine and cognitive performance</a>.</li>
+              <li id="s5">Sambeth et al., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12979259/">experimental exam study</a>, Table 1 and results.</li>
+              <li id="s6">Arria et al., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5140739/">nonmedical stimulant use and changes in college grades</a>.</li>
+              <li id="s7">Hartley et al. (1983), <a href="https://pubmed.ncbi.nlm.nih.gov/6871565/">propranolol, public speaking and word recall</a>. See also the <a href="https://www.nhs.uk/medicines/propranolol/about-propranolol/">NHS guide to propranolol</a>.</li>
+              <li id="s8">Abukhalaf et al. (2020), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7586521/">survey of beta blocker use at King Saud University</a>.</li>
+              <li id="s9">Arnsten (2009), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2907136/">stress and signalling in the prefrontal cortex</a>, especially Figure 2.</li>
+              <li id="s10">Quintero et al. (2022), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9588136/">stimulants and neurotransmitter transporters</a>. Volkow et al. (2009), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2696807/">brain imaging with modafinil</a>.</li>
+              <li id="s11">Westbrook et al. (2020), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7430502/">dopamine and the costs and benefits of mental effort</a>.</li>
+              <li id="s12">Reviews of <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4844761/">alcohol blackouts</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3580328/">persistent impairment</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10760842/">cognitive recovery</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1076447/">benzodiazepines and cognition</a>. CDC on <a href="https://www.cdc.gov/cannabis/health-effects/brain-health.html">cannabis and the brain</a>.</li>
+              <li id="s13">FDA <a href="https://www.fda.gov/drugs/drug-safety-and-availability/fda-requiring-boxed-warning-updated-improve-safe-use-benzodiazepine-drug-class">safety warnings for benzodiazepines</a>.</li>
+              <li id="s14">Gardiner et al. (2023), <a href="https://pubmed.ncbi.nlm.nih.gov/36870101/">caffeine and subsequent sleep</a>. Lim &amp; Dinges (2010), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3290659/">sleep deprivation and cognition</a>.</li>
+              <li id="s15">MedlinePlus on <a href="https://medlineplus.gov/druginfo/meds/a602016.html">modafinil</a>. NHS on <a href="https://www.nhs.uk/medicines/propranolol/who-can-and-cannot-take-propranolol/">who can take propranolol</a> and <a href="https://www.nhs.uk/medicines/propranolol/side-effects-of-propranolol/">side effects</a>.</li>
+              <li id="s16">FDA <a href="https://www.fda.gov/drugs/drug-safety-communications/fda-updating-warnings-improve-safe-use-prescription-stimulants-used-treat-adhd-and-other-conditions">warnings about prescription stimulant misuse</a>.</li>
+              <li id="s17">Moran et al. (2019), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6543546/">psychosis in young people starting ADHD treatment</a>.</li>
+              <li id="s18">Roediger &amp; Karpicke (2006), <a href="https://pubmed.ncbi.nlm.nih.gov/16507066/">retrieval practice and delayed recall</a>.</li>
+              <li id="s19">Cepeda et al. (2006), <a href="https://pubmed.ncbi.nlm.nih.gov/16719566/">spacing practice across time</a>.</li>
+              <li id="s20">Singh et al. (2025), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12229068/">review of exercise trials and cognitive outcomes</a>.</li>
+              <li id="s21">Ritchie &amp; Tucker-Drob (2018), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6088505/">education and intelligence-test scores</a>.</li>
+            </ol>
+          </section>
+        </div>
+      </footer>
+    </article>
+  </main>
+  <footer class="end">
+    <a class="read" href="#entry">Back to top ↑</a>
+    <a href="./" class="back">← All articles</a>
+  </footer>
+</body>
+</html>

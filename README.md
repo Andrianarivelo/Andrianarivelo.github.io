@@ -16,7 +16,7 @@ Open http://localhost:8000/. Any static file server works.
 
 | File | Role |
 | --- | --- |
-| `blog/` | The chapter index links to the story collection at `blog/index.html`. Standalone articles live in `blog/empathy.html` and `blog/desire.html`. Preserve the original empathy section links when editing the collection. |
+| `blog/` | The chapter index links to the story collection at `blog/index.html`. Standalone articles live in `blog/empathy.html`, `blog/desire.html` and `blog/smarter.html`. Preserve the original empathy section links when editing the collection. |
 | `index.html` | Homepage content: hero, the question, toy model, where I look (three scales and computation), path, papers, tools, about, come visit, contact. Edit text and publications here. |
 | `css/main.css` | Styles. Design tokens (colours, type, spacing) are at the top. |
 | `js/main.js` | Animations (GSAP, ScrollTrigger, SplitText, Lenis). Every tunable value is in the `CONFIG` object at the top. |
