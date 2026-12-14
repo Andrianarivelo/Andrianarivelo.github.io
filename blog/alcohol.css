@@ -229,3 +229,87 @@ h3 { font:560 clamp(1.88rem,3vw,3.05rem)/1.08 var(--f-display); letter-spacing:-
   .scan-ring { transform-origin:106px 111px; animation:locate 1.8s ease-in-out infinite alternate; }
   @keyframes locate { to { transform:scale(1.16); } }
 }
+
+/* Two neurons with opposing firing patterns. */
+.circuit, #again { margin-bottom:0; }
+#brakes { --brake-period:1.15s; --target-period:4.6s; }
+#brakes[data-mode="quiet"] { --brake-period:4.6s; --target-period:1.15s; }
+.brake-cell { --period:var(--brake-period); }
+.next-cell { --period:var(--target-period); }
+.aura { opacity:.28; }
+[data-mode="active"] .less-firing, [data-mode="quiet"] :is(.more-firing,.extra-gaba),
+[data-mode="quiet"] .brake-cell .aura, [data-mode="active"] .next-cell .aura { opacity:0; }
+.recollection, .warmth { border-top:1px solid #15102e42; padding-top:2em; margin-top:2em; }
+.warmth { border-color:#ffdfca66; }
+.recollection h3, .warmth h3 { margin-top:0; }
+.recollection .inset, .warmth .inset { margin:0; }
+
+/* An immediate reply and two possible mornings. */
+#blackout:not([data-mode="evening"]) .last-night,
+#blackout:not([data-mode="recall"]) .remembered,
+#blackout:not([data-mode="gap"]) .missing,
+#blackout[data-mode="evening"] .daylight,
+#blackout[data-mode="gap"] .jules-smile { opacity:0; }
+#blackout:not([data-mode="evening"]) .jules-position { transform:translateX(-395px); }
+#blackout[data-mode="evening"] .daylight { transform:translateY(-28px); }
+#blackout:not([data-mode="recall"]) .railcar { transform:translateX(-42px); }
+
+/* Repetition in Jules’s calendar, then two views of reward. */
+.meet-again, .drink-again { transform-box:fill-box; transform-origin:50% 50%; }
+[data-mode="friends"] .drink-again, [data-mode="drinks"] .meet-again { opacity:0; transform:scale(.62) rotate(-8deg); }
+#reward[data-mode="dopamine"] .opioid-view,
+#reward[data-mode="opioids"] .dopamine-view { opacity:0; }
+#reward[data-mode="opioids"] .accumbens { fill:#75debc; }
+.local-ring { transform-box:fill-box; transform-origin:center; }
+@media (max-width:370px) {
+  #again .choices button { font-size:.8rem; padding-inline:.48em; }
+}
+@media (max-width:900px) {
+  .warmth > div { grid-row:1; }
+  .recollection, .warmth { gap:1.15em; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  body:not(.paused) :is(.less-firing,.more-firing,.extra-gaba,.aura,.opioid-view,.dopamine-view,.accumbens) {
+    transition:opacity .32s, fill .32s;
+  }
+  .impulse { animation:spike-pass var(--period) linear infinite; }
+  .transmitter { animation:release-gaba var(--brake-period) linear infinite; }
+  .extra-gaba .transmitter:last-child { animation-delay:-.1s; }
+  @keyframes spike-pass {
+    0% { opacity:0; transform:translateX(-31px); }
+    5%,52% { opacity:1; }
+    59%,100% { opacity:0; transform:translateX(96px); }
+  }
+  @keyframes release-gaba {
+    0%,48% { transform:translateX(-21px); opacity:0; }
+    60%,83% { opacity:1; }
+    100% { transform:translateX(19px); opacity:0; }
+  }
+  /* A longer interval between spikes leaves conduction time unchanged. */
+  [data-mode="quiet"] .brake-cell .impulse, [data-mode="active"] .next-cell .impulse { animation-name:rare-spike; }
+  [data-mode="quiet"] .transmitter { animation-name:rare-release; }
+  [data-mode="quiet"] .extra-gaba { opacity:1; }
+  @keyframes rare-spike {
+    0% { opacity:0; transform:translateX(-31px); }
+    1.25%,13% { opacity:1; }
+    14.75%,100% { opacity:0; transform:translateX(96px); }
+  }
+  @keyframes rare-release {
+    0%,12% { transform:translateX(-21px); opacity:0; }
+    15%,20.75% { opacity:1; }
+    25%,100% { transform:translateX(19px); opacity:0; }
+  }
+  body:not(.paused) #blackout :is(.daylight,.last-night,.remembered,.missing,.jules-smile) { transition:opacity .32s,transform .52s var(--ease); }
+  body:not(.paused) .jules-position { transition:transform .65s var(--ease); }
+  body:not(.paused) .railcar { transition:transform .83s var(--ease); }
+  .laughter { animation:chuckle 3.2s ease-in-out infinite; }
+  @keyframes chuckle {
+    14%,33% { transform:translateY(-6px); }
+    24%,43%,100% { transform:translateY(0); }
+  }
+  body:not(.paused) :is(.meet-again,.drink-again) { transition:opacity .28s,transform .46s var(--ease); }
+  .projection { animation:vta-signal .7s linear infinite; }
+  @keyframes vta-signal { to { stroke-dashoffset:-12px; } }
+  .local-ring { animation:region 2.3s ease-in-out infinite alternate; }
+  @keyframes region { to { transform:scale(1.33); opacity:.5; } }
+}

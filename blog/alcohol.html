@@ -10,8 +10,8 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/main.css?v=empathy-1">
   <link rel="stylesheet" href="story.css?v=harbour-1">
-  <link rel="stylesheet" href="alcohol.css?v=notebook-1">
-  <script src="alcohol.js?v=notebook-1" defer></script>
+  <link rel="stylesheet" href="alcohol.css?v=circuit-1">
+  <script src="alcohol.js?v=circuit-1" defer></script>
 </head>
 <body class="alcohol">
   <a class="skip" href="#entry">Skip to story</a>
@@ -283,9 +283,150 @@
             <div>
               <h3>What if you silence the brakes?</h3>
               <p>GABA is a messenger that usually makes a neuron less likely to fire. Ethanol can amplify this effect at certain GABA-A receptors. It can also increase GABA release at some connections.</p>
-              <p>Now imagine the cell being quieted usually holds another cell back. Reduce its activity, and the next cell may become <strong>more</strong> active. That’s disinhibition. This simple circuit explains how local inhibition can have a surprising result. But how do we get from two neurons to a joke told to strangers? <a href="#a10">[10]</a></p>
-              <p>Ethanol can also dampen NMDA receptors, which respond to glutamate and help connections change with experience. Disruption of the hippocampus and related circuits helps explain a disturbing paradox. During an alcohol blackout a person can talk and respond while failing to store new memories of the conversation. <a href="#a11">[11]</a></p>
+              <p>Now imagine the cell being quieted usually holds another cell back. What happens to that second cell when you quiet the first?</p>
+              <figure id="brakes" class="inset circuit" data-animate data-mode="active">
+                <svg viewBox="0 0 640 370" role="img" aria-label="A purple inhibitory neuron releases GABA onto a green neuron. When the purple neuron fires less, the green neuron can fire more.">
+                  <defs>
+                    <g id="branching-cell">
+                      <g fill="none" stroke-width="8">
+                        <path d="M-21-19L-45-55L-80-60M-45-55L-42-82M-38-4L-74 11L-95-1M-74 11L-84 30M-24 18L-50 47L-80 51M-50 47L-41 73M5 31L3 68L23 80M3 68L-11 88M23 13L46 47L78 62M46 47L49 76M22-15L53-54L84-49M53-54L52-78M4-24L-1-63L18-83M-1-63L-14-75"/>
+                      </g>
+                      <path d="M-22-21L-38-45Q-13-21-3-34L1-56Q7-19 24-28L42-41Q21-9 48-5L59 3Q19 3 35 33Q10 10 7 39L3 53Q-6 15-37 34Q-15 6-54 4Q-14-4-22-21Z" fill="currentColor"/>
+                      <circle r="13" fill="#fff4d5"/>
+                    </g>
+                    <path id="many-spikes" d="M0 0h12l6-34 7 43 7-9h29l6-34 7 43 7-9h29l6-34 7 43 7-9h29l6-34 7 43 7-9h20" fill="none" stroke-width="4"/>
+                  </defs>
+                  <rect x="4" y="4" width="632" height="362" rx="40" fill="#292143"/>
+                  <g class="draw-type" fill="#fff1d2">
+                    <text x="140" y="46">Inhibitory cell</text>
+                    <text x="460" y="46">Target cell</text>
+                  </g>
+                  <path d="M143 155H301M445 155H601" stroke-width="18"/>
+                  <path d="M143 155H301" stroke="#c6a9ef" stroke-width="10"/>
+                  <path d="M445 155H601" stroke="#82ddbc" stroke-width="10"/>
+                  <g class="brake-cell">
+                    <circle class="aura" cx="139" cy="155" r="52" stroke="none" fill="#cfadff"/>
+                    <g transform="translate(139 155)" color="#c6a9ef"><use href="#branching-cell" stroke="#bea3eb"/></g>
+                    <path d="M280 149Q301 148 311 125Q327 112 327 155Q327 200 311 185Q300 163 280 161" fill="#c6a9ef"/>
+                    <circle class="impulse" cx="188" cy="155" r="9" stroke-width="3" fill="#ffef95"/>
+                    <g fill="#ccafff" stroke-width="2">
+                      <circle class="transmitter" cx="344" cy="148" r="7"/>
+                      <g class="extra-gaba"><circle class="transmitter" cx="353" cy="166" r="7"/><circle class="transmitter" cx="333" cy="172" r="7"/></g>
+                    </g>
+                  </g>
+                  <g class="next-cell">
+                    <circle class="aura" cx="459" cy="155" r="52" stroke="none" fill="#60ffbf"/>
+                    <g transform="translate(459 155)" color="#84ddbe"><use href="#branching-cell" stroke="#84ddbe"/></g>
+                    <circle class="impulse" cx="506" cy="155" r="9" stroke-width="3" fill="#ffef95"/>
+                  </g>
+                  <path d="M335 187L310 213" stroke="#dcc9fa" stroke-width="3"/>
+                  <text x="292" y="239" class="draw-type" fill="#dcc9fa">GABA</text>
+                  <g transform="translate(34 264)">
+                    <rect width="228" height="74" rx="16" fill="#49396a" stroke="none"/>
+                    <g stroke="#dec6ff" class="more-firing"><use href="#many-spikes" x="14" y="48"/></g>
+                    <path class="less-firing" d="M14 48H101l6-34 7 43 7-9H213" fill="none" stroke="#dec6ff" stroke-width="4"/>
+                  </g>
+                  <g transform="translate(347 264)">
+                    <rect width="228" height="74" rx="16" fill="#264950" stroke="none"/>
+                    <g stroke="#a2f5ce" class="less-firing"><use href="#many-spikes" x="14" y="48"/></g>
+                    <path class="more-firing" d="M14 48H101l6-34 7 43 7-9H213" fill="none" stroke="#a2f5ce" stroke-width="4"/>
+                  </g>
+                </svg>
+                <figcaption>
+                  <div class="choices" role="group" aria-label="Change the inhibitory cell’s activity" hidden>
+                    <button data-mode="active" aria-pressed="true">Brake active</button>
+                    <button data-mode="quiet" aria-pressed="false">Quiet the brake</button>
+                  </div>
+                  <div class="finding-copy" aria-live="polite">
+                    <p>Each yellow pulse marks a cell firing. When the purple cell fires, it can release GABA. That holds the green cell back even as other signals urge it to fire.</p>
+                    <p>Less GABA reaches the green cell. With the same incoming excitation, it can now fire more often. This is <strong>disinhibition</strong>.</p>
+                  </div>
+                  <p class="small">Each peak represents one spike. The firing patterns in this example are invented. <a href="#a10">[10]</a></p>
+                </figcaption>
+              </figure>
             </div>
+          </div>
+          <div class="duet recollection">
+            <div>
+              <h3>How can you answer and still forget?</h3>
+              <p>At the café, Noor tells Jules when her train leaves. He repeats the time back to her. What does that tell us about what he’ll remember in the morning?</p>
+              <p>Holding a detail in mind for a few seconds and forming a lasting memory of an event are different jobs. The <strong>hippocampus</strong> helps bind the people, places and details of an experience into a memory.</p>
+              <p>Ethanol can dampen NMDA receptors, which respond to glutamate and help connections change with experience. This can interfere with learning in the hippocampus. Several mechanisms may contribute to an alcohol blackout. <a href="#a10">[10]</a> <a href="#a11">[11]</a></p>
+            </div>
+            <figure class="inset" id="blackout" data-mode="evening" data-animate>
+              <svg viewBox="0 0 640 422" role="img" aria-label="Jules repeats Noor’s train time. Two possible mornings show the same exchange with and without a lasting memory.">
+                <defs>
+                  <clipPath id="platform"><rect x="4" y="4" width="632" height="414" rx="39"/></clipPath>
+                  <g id="express">
+                    <path d="M-118 19V-24Q-118-46-93-46H58Q99-46 121 13Q124 32 103 32H-118Z" fill="#f46b51"/>
+                    <path d="M-118 7H118V21H-118" fill="#ffe5ae" stroke="none"/>
+                    <path d="M-96-31H-60V-6H-96ZM-42-31H-6V-6H-42ZM13-31H46V-6H13ZM63-31H77Q90-24 98-6H65Z" fill="#d0eae5" stroke-width="4"/>
+                    <path d="M-89 38H-60M41 38H72" stroke-width="11"/>
+                  </g>
+                </defs>
+                <g clip-path="url(#platform)">
+                  <rect width="640" height="422" fill="#65558b"/>
+                  <g class="daylight">
+                    <rect width="640" height="422" fill="#aedacb"/>
+                    <circle cx="542" cy="76" r="53" fill="#ffda8a" stroke="none"/>
+                    <path d="M0 255V160L79 112L142 154V100L188 77L211 103V228L409 210V170H500V141L578 96L640 148V276Z" fill="#62958a"/>
+                  </g>
+                  <g class="last-night">
+                    <path d="M0 35Q220 137 410 55T650 51" fill="none"/>
+                    <path d="M0 35Q220 137 410 55T650 51" fill="none" stroke="#ffdb7a" stroke-dasharray="1 31" stroke-width="14"/>
+                    <path d="M0 235V167H640V302H0Z" fill="#a24e5e"/>
+                    <path d="M-9 310Q47 205 136 220Q212 222 246 310Z" fill="#76b799"/>
+                    <g transform="translate(128 165) rotate(7) scale(1.13)"><use href="#noor-face"/><use href="#face-signals"/></g>
+                  </g>
+                  <g class="jules-position">
+                    <path d="M390 302Q412 211 508 219Q594 214 638 310Z" fill="#f2bc4d"/>
+                    <g transform="translate(508 156) rotate(-6) scale(1.12)">
+                      <use href="#jules-face"/>
+                      <path d="M-22-4v7m44-7v7" stroke-width="8"/>
+                      <path d="M0 0l-5 12 9 2" fill="none" stroke-width="4"/>
+                      <path class="jules-smile" d="M-18 25Q0 41 18 25" fill="none"/>
+                      <path class="missing" d="M-12 30Q0 23 12 30M-29-21l14 5M14-15l13-8" fill="none"/>
+                    </g>
+                  </g>
+                  <path d="M0 260Q300 221 640 260V309H0Z" fill="#edac7a"/>
+                  <g class="last-night">
+                    <path d="M224 41H414Q451 41 451 80Q451 118 417 118H255L207 149L221 116Q176 106 183 74Q187 42 224 41Z" fill="#ffefce"/>
+                    <path d="M301 157H373L414 138L405 161Q427 175 412 201Q405 219 380 219H289Q256 219 256 187Q257 157 301 157Z" fill="#fff5df"/>
+                    <g class="draw-type" fill="#211935"><text x="318" y="88">“My train’s at six.”</text><text x="337" y="198">“Six. Got it.”</text></g>
+                  </g>
+                  <g class="daylight">
+                    <path d="M219 44H488Q540 40 540 94V130Q540 177 494 177H253L198 202L212 168Q178 155 178 122V93Q178 49 219 44Z" fill="#fff4da"/>
+                    <g class="remembered">
+                      <path d="M224 148H481"/>
+                      <g class="railcar"><use href="#express" transform="translate(306 117) scale(.66)"/></g>
+                      <text class="draw-type" fill="#211935" x="437" y="105">6:00</text>
+                    </g>
+                    <text class="missing" x="335" y="139" stroke="none" font-size="94" fill="#864065" font-weight="800">?</text>
+                  </g>
+                  <path d="M0 284H640V423H0Z" fill="#241f3e"/>
+                  <path d="M20 299H620M20 403H620" stroke-width="10" stroke="#ffe8b6" stroke-dasharray="8 21"/>
+                  <g class="draw-type" fill="#ffefcd">
+                    <text class="last-night" x="320" y="360">Tonight · An immediate reply</text>
+                    <text class="remembered" x="320" y="360">Morning · A memory</text>
+                    <text class="missing" x="320" y="360">Morning · A gap</text>
+                  </g>
+                </g>
+                <rect x="4" y="4" width="632" height="414" rx="39" fill="none"/>
+              </svg>
+              <figcaption>
+                <div class="choices" role="group" aria-label="Compare two outcomes after one exchange" hidden>
+                  <button data-mode="evening" aria-pressed="true">Tonight</button>
+                  <button data-mode="recall" aria-pressed="false">Recall</button>
+                  <button data-mode="gap" aria-pressed="false">Blackout</button>
+                </div>
+                <div class="finding-copy" aria-live="polite">
+                  <p>Jules can hold “six” in mind long enough to reply. Try both versions of the next morning.</p>
+                  <p>“Noor said six.” He remembers who spoke, where they were and what she said. The exchange became a lasting memory.</p>
+                  <p>“We talked about a train?” Jules was awake and replied, yet the exchange left no lasting memory he can recall. A blackout is different from losing consciousness.</p>
+                </div>
+                <p class="small">This fictional example shows a complete gap for one episode. Blackouts can also be fragmentary, with some details coming back after a reminder. <a href="#a11">[11]</a></p>
+              </figcaption>
+            </figure>
           </div>
           <div class="metabolism">
             <h3>Could you walk a straight line?</h3>
@@ -682,9 +823,67 @@
             <div class="stories" aria-live="polite">
               <div>
                 <h3>Something pleasant arrives</h3>
-                <p>Jules feels a rush of warmth as the table erupts in laughter. If the experience makes him more likely to drink again, that’s <strong>positive reinforcement</strong>. His brain has several possible explanations for that warmth.</p>
-                <p>In animal studies, ethanol can increase the firing of dopamine cells in the ventral tegmental area, which sends signals to the nucleus accumbens. This pathway helps motivate future action. In humans, positron emission tomography (PET) scans suggest that drinking triggers the release of the brain’s own opioids in the nucleus accumbens and orbitofrontal cortex, areas involved in valuing rewards. <a href="#a10">[10]</a> <a href="#a15">[15]</a></p>
-                <p>Which part would Jules go back for if the same friends met for breakfast?</p>
+                <p>Jules feels a rush of warmth as the table erupts in laughter. If the experience makes him more likely to drink again, that’s <strong>positive reinforcement</strong>. Look at what happens on the next three Saturdays.</p>
+                <figure id="again" class="inset" data-animate data-mode="friends">
+                  <svg viewBox="0 0 640 462" role="img" aria-label="Friends laughing at the café above a calendar. Each tick records meeting friends or drinking on one Saturday, before or after their night out.">
+                    <defs>
+                      <clipPath id="calendar-edge"><rect x="5" y="5" width="630" height="452" rx="38"/></clipPath>
+                      <g id="date-boxes" fill="#eedec6" stroke="#ad9377" stroke-width="3">
+                        <rect x="218" width="50" height="50" rx="11"/><rect x="280" width="50" height="50" rx="11"/>
+                        <rect x="342" width="50" height="50" rx="11"/><rect x="432" width="50" height="50" rx="11"/>
+                        <rect x="494" width="50" height="50" rx="11"/><rect x="556" width="50" height="50" rx="11"/>
+                      </g>
+                      <g id="date-tick">
+                        <rect width="50" height="50" rx="11" fill="currentColor" stroke-width="4"/>
+                        <path d="M11 23L22 35L40 13" fill="none" stroke-width="7"/>
+                      </g>
+                    </defs>
+                    <g clip-path="url(#calendar-edge)">
+                      <rect width="640" height="462" fill="#ffefcf"/>
+                      <path d="M0 0H640V212H0Z" fill="#69558b"/>
+                      <path d="M-12 26Q123 89 265 31T657 47" fill="none"/>
+                      <path d="M-12 26Q123 89 265 31T657 47" fill="none" stroke="#ffda79" stroke-dasharray="1 26" stroke-width="12"/>
+                      <path d="M28 211Q110 121 219 193Q314 115 412 187Q477 139 610 211Z" fill="#e99f57"/>
+                      <g class="laughter">
+                        <g transform="translate(137 138) rotate(13) scale(.93)"><use href="#noor-face"/><use href="#face-signals"/></g>
+                        <g transform="translate(319 112) rotate(-8)"><use href="#jules-face"/><use href="#face-signals"/></g>
+                        <g transform="translate(496 138) rotate(-13) scale(.92)"><use href="#cam-face"/><use href="#face-signals"/><use href="#cam-glasses"/></g>
+                        <path d="M206 106l22-8m-19 31 16 6M403 80l11-17m-3 32 19-9" stroke="#ffdc8a"/>
+                      </g>
+                      <path d="M0 208H640V242H0Z" fill="#fa906c"/>
+                      <path d="M48 193V227M101 193V227M154 193V227M207 193V227M260 193V227M313 193V227M366 193V227M419 193V227M472 193V227M525 193V227M578 193V227" stroke-width="12"/>
+                      <g class="draw-type" fill="#231c36">
+                        <text x="305" y="283">Before</text><text x="519" y="283">After</text>
+                        <text x="108" y="333">Met friends</text><text x="108" y="410">Had alcohol</text>
+                      </g>
+                      <path d="M412 258V430" stroke="#a48774" stroke-dasharray="3 10" stroke-width="3"/>
+                      <g transform="translate(0 300)" color="#6bc6a0">
+                        <use href="#date-boxes"/>
+                        <use href="#date-tick" x="280"/><use href="#date-tick" x="432"/>
+                        <g class="meet-again"><use href="#date-tick" x="494"/><use href="#date-tick" x="556"/></g>
+                      </g>
+                      <g transform="translate(0 377)" color="#fa9166">
+                        <use href="#date-boxes"/>
+                        <use href="#date-tick" x="280"/><use href="#date-tick" x="432"/>
+                        <g class="drink-again"><use href="#date-tick" x="494"/><use href="#date-tick" x="556"/></g>
+                      </g>
+                    </g>
+                    <rect x="5" y="5" width="630" height="452" rx="38" fill="none"/>
+                  </svg>
+                  <figcaption>
+                    <div class="choices" role="group" aria-label="Imagine which behaviour becomes more frequent" hidden>
+                      <button data-mode="friends" aria-pressed="true">More meetups</button>
+                      <button data-mode="drinks" aria-pressed="false">More drinking</button>
+                      <button data-mode="both" aria-pressed="false">Both</button>
+                    </div>
+                    <div class="finding-copy" aria-live="polite">
+                      <p>Jules sees his friends on all three Saturdays after that night. He still drinks on just one. Could the laughter have reinforced meeting up?</p>
+                      <p>Jules drinks on all three Saturdays but meets the group only once. If that first evening made drinking more likely, the pleasant experience reinforced drinking.</p>
+                      <p>Both become more frequent. What would happen if the friends met for breakfast instead? That might help separate the pull of the company from the pull of the drink.</p>
+                    </div>
+                    <p class="small">Each column is a Saturday. These fictional calendars show what changed. On their own they can’t tell us why.</p>
+                  </figcaption>
+                </figure>
               </div>
               <div>
                 <h3>A cue makes a promise</h3>
@@ -698,6 +897,58 @@
                 <p>With dependence, some of the distress may come from withdrawal itself. Research implicates stress circuits in the <strong>extended amygdala</strong>, including signalling by corticotropin-releasing factor. Much of the evidence for how those signals sustain drinking comes from animal studies. <a href="#a17">[17]</a></p>
                 <p>How could we tell whether the worry began with a difficult day or with early withdrawal?</p>
               </div>
+            </div>
+          </div>
+          <div class="duet warmth">
+            <figure id="reward" class="inset" data-mode="dopamine" data-animate>
+              <svg viewBox="0 0 640 437" role="img" aria-label="A projection of reward-related regions in a human brain facing left. Dopamine neurons in the ventral tegmental area project to the nucleus accumbens. A second view locates opioid release in the nucleus accumbens and orbitofrontal cortex.">
+                <rect x="4" y="4" width="632" height="429" rx="42" fill="#51456e"/>
+                <g transform="translate(108 59) scale(1.54)">
+                  <use href="#brain-profile"/>
+                  <path d="M76 90Q87 44 156 66Q194 75 188 118Q155 104 154 151L133 155Q104 127 76 90Z" fill="#7a415b" opacity=".63" stroke="none"/>
+                  <path d="M102 97Q101 76 136 81Q116 92 126 116Q109 137 95 114Z" fill="#794876" stroke="none"/>
+                  <path d="M134 130Q157 122 173 132L163 148Q147 145 134 130Z" fill="#ad6b75" stroke-width="2"/>
+                  <g class="dopamine-view">
+                    <path d="M154 140Q155 91 106 111" stroke-width="6" fill="none"/>
+                    <path class="projection" d="M154 140Q155 91 106 111" stroke-width="3" stroke="#ffde6e" stroke-dasharray="6 6" fill="none"/>
+                    <path d="M121 98L109 110L126 113" stroke="#fff1bc" stroke-width="3" fill="none"/>
+                    <ellipse cx="154" cy="140" rx="10" ry="7" stroke-width="3" fill="#ffda59"/>
+                  </g>
+                  <g class="opioid-view">
+                    <path d="M20 115Q32 125 73 118L76 132Q30 149 20 115Z" fill="#75debc" stroke-width="3"/>
+                    <circle class="local-ring" cx="52" cy="126" r="20" fill="none" stroke-width="2" stroke="#efffc6"/>
+                  </g>
+                  <ellipse class="accumbens" cx="106" cy="111" rx="11" ry="9" stroke-width="3" fill="#ffda59"/>
+                  <circle class="local-ring" cx="106" cy="111" r="16" stroke="#fff6d8" stroke-width="2" fill="none"/>
+                </g>
+                <path d="M271 203V70L232 58" stroke="#fff8d8" stroke-width="4" fill="none"/>
+                <text x="232" y="42" class="draw-type" fill="#fff5d8">Nucleus accumbens</text>
+                <g class="dopamine-view">
+                  <path d="M330 285L244 351H189" stroke="#fff8d8" stroke-width="4" fill="none"/>
+                  <text x="187" y="396" class="draw-type" fill="#fff5d8">Ventral tegmental area</text>
+                </g>
+                <g class="opioid-view">
+                  <path d="M179 275L122 347H95" stroke="#fff8d8" stroke-width="4" fill="none"/>
+                  <text x="190" y="393" class="draw-type" fill="#fff5d8">Orbitofrontal cortex</text>
+                </g>
+              </svg>
+              <figcaption>
+                <div class="choices" role="group" aria-label="Compare evidence for two reward signals" hidden>
+                  <button data-mode="dopamine" aria-pressed="true">Dopamine</button>
+                  <button data-mode="opioids" aria-pressed="false">Natural opioids</button>
+                </div>
+                <div class="finding-copy" aria-live="polite">
+                  <p><strong>Animal studies.</strong> Follow the yellow path. Ethanol can increase firing in dopamine neurons in the ventral tegmental area. Some project to the nucleus accumbens. <a href="#a10">[10]</a></p>
+                  <p><strong>Human PET scans.</strong> After drinking, less tracer bound to opioid receptors in the two highlighted regions. This suggests release of the brain’s own opioids in both places. <a href="#a15">[15]</a></p>
+                </div>
+                <p class="small">The side view shows approximate locations. Rings mark regions of interest. Their size and rhythm carry no data.</p>
+              </figcaption>
+            </figure>
+            <div>
+              <h3>Where does the warmth come from?</h3>
+              <p>Think of two moments. First, the pleasure of laughing with friends. Then, a week later, the urge to go back. How closely are those experiences linked?</p>
+              <p>Dopamine signals can help motivate future action. The brain’s own opioids also help shape how rewarding an experience feels. Look for the region that appears in both views.</p>
+              <p>The <strong>nucleus accumbens</strong> is involved in both processes. Finding activity there can’t tell us whether Jules enjoyed the drink, the company or the surprise of a really good joke. <a href="#a10">[10]</a> <a href="#a15">[15]</a> <a href="#a17">[17]</a></p>
             </div>
           </div>
           <div class="duet tasting" id="taste">
