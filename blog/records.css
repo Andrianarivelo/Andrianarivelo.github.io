@@ -138,3 +138,34 @@
 }
 body:not(.ready) .layer ~ .layer { display:none; }
 body:not(.ready) .bars button { pointer-events:none; }
+
+/* The B-side. Opening the study slides its record out of the sleeve. */
+.albums svg { stroke:#19162e; stroke-width:3.7; stroke-linecap:round; stroke-linejoin:round; }
+.albums h3 { font-size:clamp(1.7rem,2.38vw,2.5rem); margin:.32em 0; }
+.albums details { margin-top:.75em; }
+.albums summary { cursor:pointer; padding:.55em 0; min-height:44px; font-weight:700; color:#ffbd93; }
+.albums summary:hover { text-decoration:underline; text-underline-offset:.18em; }
+.albums details p { padding:.85em 0; border-top:1px solid #ffbd9366; color:#eee5ff; }
+.albums figure:has(details[open]) .lp { transform:translateX(42px); }
+.album-note { font-size:.88em; margin:2em auto 0; padding-top:1.6em; border-top:1px solid #fff4; color:#eee5ff; }
+@media (prefers-reduced-motion:no-preference) {
+  body:not(.paused) .lp { transition:transform .68s var(--ease); }
+  .night-lights { animation:twinkle 2.4s ease-in-out infinite alternate; }
+  .cat-nap { transform-origin:180px 230px; animation:purr 4.3s ease-in-out infinite; }
+  .coffee-steam { transform-origin:160px 148px; animation:waft 4s ease-in-out infinite alternate; }
+  .bloom { transform-origin:188px 126px; animation:listen 2.1s ease-in-out infinite; }
+  .kitchen-song { animation:sing 3.2s ease-out infinite; }
+  @keyframes purr { 50% { transform:scale(1.02,1.08); } }
+  @keyframes waft { from { transform:skewX(-4deg) scaleY(.95); } to { transform:skewX(4deg) scaleY(1.08); } }
+  @keyframes listen { 25%,75% { transform:rotate(5deg); } 50% { transform:rotate(-3deg); } }
+}
+.albums figure { position:relative; }
+.albums summary::after { content:""; position:absolute; inset:0 0 auto; aspect-ratio:420/310; max-width:25rem; margin-inline:auto; }
+@media (min-width:901px) {
+  .albums summary::after { max-width:none; }
+  @supports (grid-template-rows:subgrid) {
+    .albums figure, .albums figcaption { display:grid; grid-template-rows:subgrid; row-gap:0; }
+    .albums figure { grid-row:span 5; }
+    .albums figcaption { grid-row:span 4; }
+  }
+}
