@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The mysteries of alcohol | Andry Andrianarivelo · Blog</title>
+  <meta name="description" content="A journey through fermented fruit, social bonding, the neuroscience of reinforcement and the unanswered questions of alcohol addiction.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#b9e3ce">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/main.css?v=empathy-1">
+  <link rel="stylesheet" href="story.css?v=harbour-1">
+  <link rel="stylesheet" href="alcohol.css">
+  <script src="alcohol.js" defer></script>
+</head>
+<body class="alcohol">
+  <a class="skip" href="#entry">Skip to story</a>
+  <header class="mast">
+    <a class="brand" href="../"><img src="../assets/img/marble-coral.webp" alt="" width="34" height="34"> A. Andrianarivelo</a>
+    <nav aria-label="Story navigation">
+      <button id="pause" aria-label="Pause animation" hidden>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/><path d="M6 3l15 9-15 9z"/></svg>
+      </button>
+      <a class="back" href="./"><span aria-hidden="true">←</span> Blog</a>
+    </nav>
+  </header>
+  <main>
+    <article id="entry">
+      <header class="opening spread">
+        <div class="headline">
+          <div class="mono">Blog &nbsp;/&nbsp; 04 &nbsp;·&nbsp; Addiction</div>
+          <h1>The <br>mysteries <br>of <em>alcohol</em></h1>
+          <p>In a moonlit forest, a tiny mammal follows its nose to a flower. In a city far away, three strangers lean across a table and laugh at exactly the same instant.</p>
+          <p><strong>One molecule turns up in both stories. What is it doing there?</strong></p>
+          <a class="read" href="#wild">Follow the evidence <span>↓</span></a>
+        </div>
+        <figure class="orchard" data-animate>
+          <svg viewBox="0 0 760 520" role="img" aria-label="A pen-tailed treeshrew, a fruit fly and an open fig. Use the buttons to inspect the scene.">
+            <defs>
+              <g id="orchard">
+                <use href="orchard.svg#scene"/>
+                <g class="dart"><use href="orchard.svg#fly" transform="translate(472 168) rotate(-13) scale(.72)"/></g>
+              </g>
+              <clipPath id="loupe-glass"><circle r="88"/></clipPath>
+            </defs>
+            <use href="#orchard"/>
+            <g fill="#fff5a7" class="motes">
+              <circle cx="185" cy="111" r="4"/><circle cx="91" cy="298" r="5"/><circle cx="577" cy="197" r="4"/><circle cx="663" cy="257" r="5"/>
+            </g>
+            <g id="loupe" transform="translate(541 331)" stroke="#191631" stroke-width="6" stroke-linecap="round">
+              <path d="M66 68l90 95" stroke-width="31"/>
+              <path d="M66 68l90 95" stroke="#fd855d" stroke-width="19"/>
+              <path d="M67 68l21 22" stroke="#e6b452" stroke-width="20"/>
+              <circle r="96" fill="#ffb951"/>
+              <g clip-path="url(#loupe-glass)">
+                <circle r="89" fill="#b9e3ce"/>
+                <use id="detail" href="#orchard" transform="scale(1.65) translate(-541 -331)"/>
+              </g>
+              <circle r="87" fill="none" stroke-width="4"/>
+              <path d="M-70-24Q-61-54-36-63M-19-71l7-1" fill="none" stroke="#fff" stroke-width="8" opacity=".8"/>
+            </g>
+          </svg>
+          <figcaption>
+            <div class="choices clues" role="group" aria-label="Inspect a clue" hidden>
+              <button data-x="541" data-y="331" aria-pressed="true">The fruit</button>
+              <button data-x="472" data-y="159" aria-pressed="false">The fly</button>
+              <button data-x="397" data-y="283" aria-pressed="false">The visitor</button>
+            </div>
+            <div class="clue-copy" aria-live="polite">
+              <p>Yeasts turn sugars into ethanol and carbon dioxide. A ripe fruit can hold both dinner and a drug.</p>
+              <p>The fly can choose between foods. What would it take to show that ethanol itself matters?</p>
+              <p>This pen-tailed treeshrew has an appointment with a palm flower. The nectar has already begun to ferment.</p>
+            </div>
+          </figcaption>
+        </figure>
+      </header>
+      <nav class="sections" aria-label="In this article">
+        <a href="#wild">Animal clues</a><a href="#numbers">Human use</a><a href="#brain">The brain</a><a href="#social">Social signals</a><a href="#learning">Reinforcement</a><a href="#addiction">Addiction</a><a href="#unknown">Open questions</a><a href="#sources">Sources</a>
+      </nav>
+      <section id="wild" class="chapter night">
+        <div class="spread">
+          <div class="mono">01 &nbsp;/&nbsp; After dark</div>
+          <h2>Who else finds <em>alcohol?</em></h2>
+          <p class="lead">Long before humans brewed anything, yeast was at work in nectar, sap and fruit. Many animals encounter ethanol this way. Some eat it, some avoid it and most species have barely been studied. What would convince you that an animal actually <em>wants</em> it? <a href="#a1">[1]</a></p>
+          <div class="choices species" role="group" aria-label="Choose a field observation" hidden>
+            <button aria-pressed="true">Treeshrew</button><button aria-pressed="false">Chimpanzee</button><button aria-pressed="false">Hummingbird</button><button aria-pressed="false">Fruit fly</button>
+          </div>
+          <div class="plates" aria-live="polite">
+            <figure class="duet" data-animate>
+              <svg viewBox="0 0 500 355" role="img" aria-label="A treeshrew bends towards a cluster of bertam palm flowers.">
+                <rect x="4" y="4" width="492" height="347" rx="46" fill="#746799"/>
+                <circle cx="240" cy="165" r="143" fill="#f3c395" stroke="none"/>
+                <path d="M7 302Q143 225 271 270Q384 302 494 214L495 248Q396 341 263 309T25 337Z" fill="#a96b57"/>
+                <use href="orchard.svg#leaf" transform="translate(115 253) rotate(-17) scale(.99)" color="#399780"/>
+                <use href="orchard.svg#leaf" transform="translate(403 222) rotate(60) scale(1.34)" color="#449b7a"/>
+                <g transform="translate(250 220) rotate(6) scale(.94)">
+                  <g class="sniff"><use href="orchard.svg#shrew"/></g>
+                </g>
+                <path d="M471 332L410 250" stroke="#1b1733" stroke-width="16"/>
+                <path d="M471 332L410 250" stroke="#65a782" stroke-width="8"/>
+                <g fill="#ffc951">
+                  <ellipse cx="437" cy="226" rx="16" ry="27" transform="rotate(33 437 226)"/>
+                  <ellipse cx="444" cy="257" rx="26" ry="16"/>
+                  <ellipse cx="403" cy="260" rx="15" ry="26" transform="rotate(30 403 260)"/>
+                  <circle cx="417" cy="242" r="14" fill="#fc7850"/>
+                </g>
+                <use href="orchard.svg#leaf" transform="translate(228 322) rotate(-51) scale(.87)" color="#6eb790"/>
+              </svg>
+              <figcaption>
+                <div class="mono">01 &nbsp;/&nbsp; A nightly meal</div>
+                <h3>Can you spot a wobble?</h3>
+                <p>In a Malaysian rainforest, researchers watched seven mammal species visit a palm with fermented nectar. The pen-tailed treeshrew kept coming back. A chemical trace of ethanol called ethyl glucuronide turned up in its hair. The animals showed no obvious signs of intoxication. <a href="#a2">[2]</a></p>
+                <p>Could they clear ethanol unusually well? Or would a test of balance reveal a change too small to see from the forest floor?</p>
+              </figcaption>
+            </figure>
+            <figure class="duet" data-animate>
+              <svg viewBox="0 0 500 355" role="img" aria-label="A chimpanzee reaches for a ripe fruit in the canopy.">
+                <rect x="4" y="4" width="492" height="347" rx="46" fill="#8bc7a3"/>
+                <circle cx="250" cy="171" r="145" fill="#ffdf91" stroke="none"/>
+                <use href="orchard.svg#leaf" transform="translate(386 148) rotate(60) scale(1.05)" color="#397e68"/>
+                <path d="M56 344Q75 250 152 232Q88 131 160 71Q255 6 331 91Q369 136 337 212L375 337Z" fill="#312942"/>
+                <path d="M133 143Q83 95 85 156Q86 199 141 193M337 137Q389 93 375 166Q368 198 331 190" fill="#b77c65"/>
+                <path d="M130 178Q111 149 130 118Q171 77 219 117Q268 82 304 114Q326 133 304 174Q359 235 278 270Q192 306 157 226Z" fill="#e1a476"/>
+                <path d="M168 151q22-23 45 4m34-4q21-24 44-1" fill="none" stroke-width="10"/>
+                <g class="look"><circle cx="194" cy="159" r="9" fill="#201831"/><circle cx="270" cy="156" r="9" fill="#201831"/></g>
+                <path d="M223 195q3-8 9 2m12-2q3-8 10-1m-51 38q42 14 82-6" fill="none"/>
+                <g class="offering">
+                  <use href="orchard.svg#fig" transform="translate(375 228) rotate(24) scale(.63)"/>
+                  <path d="M272 338Q296 290 332 272Q319 241 342 241L375 267Q412 261 422 227Q448 202 447 241L427 292L380 339" fill="#5c4854"/>
+                  <path d="M377 289q43-10 56-46M388 306q18-1 35-27" fill="none"/>
+                </g>
+                <use href="orchard.svg#leaf" transform="translate(121 336) rotate(-25)" color="#509c7f"/>
+              </svg>
+              <figcaption>
+                <div class="mono">02 &nbsp;/&nbsp; A chemical trace</div>
+                <h3>From fruit to a fingerprint</h3>
+                <p>In Côte d’Ivoire and Uganda, researchers measured ethanol in 20 species of fruit eaten by chimpanzees. Weighting each fruit by feeding time gave an average of roughly 0.3% ethanol by mass at each site. <a href="#a3">[3]</a></p>
+                <p>A later study detected ethyl glucuronide, a product of ethanol metabolism, in 17 of 20 urine samples from 19 wild chimpanzees. That puts the molecule inside the animal. Was ethanol part of the attraction, or did it simply come with the sugar? <a href="#a3">[3]</a></p>
+              </figcaption>
+            </figure>
+            <figure class="duet" data-animate>
+              <svg viewBox="0 0 500 355" role="img" aria-label="A hummingbird hovers in front of two nectar feeders.">
+                <rect x="4" y="4" width="492" height="347" rx="46" fill="#ed9e8a"/>
+                <circle cx="235" cy="172" r="145" fill="#ffdcaa" stroke="none"/>
+                <g class="hovering">
+                  <path d="M163 207L77 304L151 272L188 219Z" fill="#453854"/>
+                  <path d="M175 209C215 176 219 55 158 43Q137 139 175 209Z" fill="#316e68"/>
+                  <path d="M127 245Q134 201 201 148C190 83 263 75 279 125L360 120L280 139C259 202 232 240 127 245Z" fill="#419e83"/>
+                  <path d="M159 237Q218 205 232 161L265 169Q236 238 159 237Z" fill="#fff1d2" stroke="none"/>
+                  <path d="M273 139L254 191L222 149Z" fill="#b63862"/>
+                  <circle cx="251" cy="121" r="9"/><circle cx="254" cy="118" r="4" stroke="none" fill="#ffe6cb"/>
+                  <g class="rapid-wing">
+                    <path d="M196 198Q87 182 47 53Q156 80 196 198Z" fill="#247468"/>
+                    <path d="M174 176L84 86M144 161L79 105M141 131L111 95" stroke="#96c8a9" stroke-width="4"/>
+                  </g>
+                </g>
+                <g id="feeder">
+                  <rect x="340" y="65" width="118" height="53" rx="18" fill="#ff7252"/>
+                  <rect x="363" y="22" width="72" height="47" rx="9" fill="#fbe8c6"/>
+                  <path d="M380 35H417" stroke="#e59065"/>
+                  <circle cx="361" cy="119" r="16" fill="#ffce46"/>
+                </g>
+                <use href="#feeder" transform="translate(0 164)"/>
+              </svg>
+              <figcaption>
+                <div class="mono">03 &nbsp;/&nbsp; A choice of nectar</div>
+                <h3>What would the bird pick?</h3>
+                <p>Three male Anna’s hummingbirds had a choice of sugar solutions in a lab. The birds showed no clear preference between 0% and 1% ethanol. They drank less of the 2% solution. <a href="#a4">[4]</a></p>
+                <p>That’s a small experiment with a useful warning. An animal can consume ethanol willingly and still prefer to avoid it at higher concentrations. What would a bird do among real flowers?</p>
+              </figcaption>
+            </figure>
+            <figure class="duet" data-animate>
+              <svg viewBox="0 0 500 355" role="img" aria-label="A fruit fly circles two pieces of fruit.">
+                <rect x="4" y="4" width="492" height="347" rx="46" fill="#ad9bd5"/>
+                <circle cx="250" cy="175" r="146" fill="#f8d59b" stroke="none"/>
+                <path d="M130 247C-28 132 112 39 159 115Q182 176 118 160Q74 130 131 91Q222 27 301 104" fill="none" stroke-dasharray="4 14"/>
+                <use href="orchard.svg#fig" transform="translate(155 250) rotate(-33) scale(.86)"/>
+                <use href="orchard.svg#fig" transform="translate(333 251) rotate(47) scale(.82)"/>
+                <g class="buzz"><use href="orchard.svg#fly" transform="translate(302 125) rotate(18) scale(1.42)"/></g>
+              </svg>
+              <figcaption>
+                <div class="mono">04 &nbsp;/&nbsp; A change of appetite</div>
+                <h3>It depends on yesterday</h3>
+                <p>Male fruit flies deprived of mating opportunities showed greater preference for food containing ethanol than males that had mated. Changing activity in neurons that signal with neuropeptide F also changed that preference. <a href="#a5">[5]</a></p>
+                <p>Here, past experience could alter a later choice. A fly can teach us about reward. We still don’t know what, if anything, that experience feels like to the fly.</p>
+              </figcaption>
+            </figure>
+          </div>
+          <p class="coda"><strong>Our own family tree holds another clue.</strong> Scientists reconstructed ancestral versions of a digestive enzyme. Around ten million years ago, one version in our ape lineage became much better at breaking down ethanol. The idea that fallen fruit drove that change is an evolutionary hypothesis. An enzyme can’t tell us what our ancestors liked. <a href="#a6">[6]</a></p>
+        </div>
+      </section>
+      <section id="numbers" class="chapter cream">
+        <div class="spread duet">
+          <div>
+            <div class="mono">02 &nbsp;/&nbsp; Counting people</div>
+            <h2>How many of us <em>drink?</em></h2>
+            <p>Imagine a street with a hundred windows, each standing for one adult. How many light up if we ask who drinks every day? How many if we ask who drank at all last year?</p>
+            <p>In mainland France, a 2021 survey of people aged 18–75 found that <strong>85%</strong> drank in the past year, <strong>39%</strong> at least weekly and <strong>8%</strong> daily. Daily drinking had fallen from 23.9% in 1992. These groups overlap. <a href="#a7">[7]</a></p>
+            <p>In 2019 the World Health Organization estimated worldwide consumption at <strong>5.5 litres of pure alcohol per person aged 15 or older</strong>, including people who never drank. That average hides enormous differences. Among current drinkers, 38% had consumed at least 60 grams of pure alcohol on a single occasion in the past month.</p>
+            <p>That year, an estimated 209 million people lived with alcohol dependence worldwide. Alcohol contributed to 2.6 million deaths. <a href="#a8">[8]</a></p>
+          </div>
+          <figure class="town" hidden>
+            <div class="windows" aria-hidden="true">
+              <svg viewBox="0 0 500 120">
+                <circle cx="373" cy="62" r="42" fill="#ffe4a8"/>
+                <path d="M5 108L5 85L62 38L84 55V31H109V71L134 85V113M140 112V77L161 36H186V12H207V36H253L276 77V114M281 111V60H342V86H369V112M376 112V84L436 38L495 85V112" fill="#736499"/>
+                <path d="M22 97L62 67L100 97M161 76H257M407 96L438 68L473 96" fill="none" stroke="#ffb589"/>
+                <use href="orchard.svg#star" x="294" y="39"/>
+              </svg>
+              <div class="panes"></div>
+            </div>
+            <figcaption>
+              <output id="share">85 in 100 · Past year</output>
+              <div class="choices periods" role="group" aria-label="Frequency of drinking in mainland France in 2021">
+                <button data-count="85" aria-pressed="true">Past year</button>
+                <button data-count="39" aria-pressed="false">At least weekly</button>
+                <button data-count="8" aria-pressed="false">Daily</button>
+              </div>
+              <p class="small">Each lit window represents 1% of adults aged 18–75 in mainland France. The positions are illustrative.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="brain" class="chapter lilac">
+        <div class="spread">
+          <div class="mono">03 &nbsp;/&nbsp; A molecule with many targets</div>
+          <h2>Why can a depressant <em>liven up a room?</em></h2>
+          <p class="lead">Ethanol is small enough to travel from the gut into the bloodstream and across the blood–brain barrier. It can change the way many proteins work. Which ones matter most depends on the circuit, the concentration and the moment you look. <a href="#a9">[9]</a> <a href="#a10">[10]</a></p>
+          <div class="duet gates" data-animate>
+            <figure class="channels" data-state="ethanol">
+              <svg viewBox="0 0 540 350" role="img" aria-label="Two illustrative receptor channels in different synapses. Ethanol can strengthen inhibition through GABA-A and weaken excitation through NMDA.">
+                <defs>
+                  <g id="mem">
+                    <path d="M8 273V173Q63 161 129 171T254 175V274Z" fill="#92d1b3" stroke="none"/>
+                    <path d="M9 174Q63 161 129 171T253 175M9 199Q63 186 129 196T253 200" stroke-width="4" fill="none"/>
+                    <path d="M24 176v12m15-14v12m15-12v11m16-12v12m134-1v13m14-13v13m14-13v12" stroke="#367164" stroke-width="3"/>
+                    <path d="M34 92Q46 56 122 58Q211 49 231 102Q135 126 34 92Z" fill="#f1b18f"/>
+                    <path d="M69 81q11-10 33-10m50-2 28 5" stroke="#fff1d2" fill="none"/>
+                  </g>
+                  <path id="subunit" d="M-25 34Q-37 14-30-13Q-52-54-29-64Q-19-63-8-50Q0-60 12-55Q28-38 13-16L20 27Q17 50-5 41Z"/>
+                </defs>
+                <rect x="4" y="4" width="532" height="342" rx="26" fill="#fff1d4"/>
+                <g transform="translate(9 0)">
+                  <use href="#mem"/>
+                  <g fill="#8554a2"><circle cx="73" cy="111" r="7"/><circle cx="124" cy="92" r="7"/><circle cx="191" cy="117" r="7"/></g>
+                  <g class="inhibition" fill="#b994d9" transform="translate(130 188)">
+                    <g class="left-half"><use href="#subunit" x="-26"/></g>
+                    <g class="right-half"><use href="#subunit" transform="scale(-1 1)" x="-26"/></g>
+                  </g>
+                  <g class="g-ions" fill="#76549f" stroke-width="2.5">
+                    <circle class="ion" cx="130" cy="183" r="6"/><circle class="ion extra" cx="130" cy="148" r="6"/><circle class="ion extra" cx="130" cy="222" r="6"/>
+                  </g>
+                </g>
+                <g transform="translate(278 0)">
+                  <use href="#mem"/>
+                  <path d="M58 115l7-12 8 12zm79-18 7-12 8 12zm50 27 7-12 8 12z" fill="#f88457"/>
+                  <g class="excitation" fill="#ff9867" transform="translate(130 188)">
+                    <g class="left-half"><use href="#subunit" x="-26"/></g>
+                    <g class="right-half"><use href="#subunit" transform="scale(-1 1)" x="-26"/></g>
+                  </g>
+                  <g class="n-ions" fill="#e97049" stroke-width="2.5">
+                    <circle class="ion" cx="130" cy="183" r="6"/><circle class="ion extra" cx="130" cy="148" r="6"/><circle class="ion extra" cx="130" cy="222" r="6"/>
+                  </g>
+                </g>
+                <path d="M270 25V327" stroke-dasharray="4 10" stroke-width="2"/>
+                <g stroke="none" fill="#191631" text-anchor="middle" class="svg-label">
+                  <text x="139" y="42">GABA-A</text><text x="408" y="42">NMDA</text>
+                  <text x="139" y="315">Inhibition</text><text x="408" y="315">Excitation</text>
+                </g>
+              </svg>
+              <figcaption>
+                <div class="choices compare" role="group" aria-label="Compare two examples of synaptic signalling" hidden>
+                  <button data-state="baseline" aria-pressed="false">Baseline</button>
+                  <button data-state="ethanol" aria-pressed="true">With ethanol</button>
+                </div>
+                <div class="channel-text" aria-live="polite">
+                  <p>GABA usually reduces the chance that the next neuron fires. Glutamate acting at NMDA receptors can help it fire and change the strength of a connection.</p>
+                  <p>At some synapses, ethanol strengthens inhibition and reduces NMDA currents. The same incoming message can have a different impact.</p>
+                </div>
+                <p class="small">Two example synapses. Moving dots represent ions. The timing and channel shapes are schematic. <a href="#a10">[10]</a></p>
+              </figcaption>
+            </figure>
+            <div>
+              <h3>What if you silence the brakes?</h3>
+              <p>GABA is a messenger that usually makes a neuron less likely to fire. Ethanol can amplify this effect at certain GABA-A receptors. It can also increase GABA release at some connections.</p>
+              <p>Now imagine the cell being quieted usually holds another cell back. Reduce its activity, and the next cell may become <strong>more</strong> active. That’s disinhibition. This simple circuit explains how local inhibition can have a surprising result. But how do we get from two neurons to a joke told to strangers? <a href="#a10">[10]</a></p>
+              <p>Ethanol can also dampen NMDA receptors, which respond to glutamate and help connections change with experience. Disruption of the hippocampus and related circuits helps explain a disturbing paradox. During an alcohol blackout a person can talk and respond while failing to store new memories of the conversation. <a href="#a11">[11]</a></p>
+            </div>
+          </div>
+          <div class="metabolism">
+            <h3>Could you walk a straight line?</h3>
+            <p>Remember the treeshrew’s steady feet? In humans, the cerebellum helps us keep our balance and time our movements. Experiments on cerebellar tissue show that ethanol can alter the firing of local neurons and increase GABA release. These changes could contribute to the familiar stumble. Why some species stay so steady on a branch is an entirely different puzzle. <a href="#a10">[10]</a></p>
+            <h3>Meanwhile, in the liver</h3>
+            <div class="chain" aria-label="Ethanol becomes acetaldehyde, then acetate">
+              <span>Ethanol</span><b>→</b><span>Acetaldehyde</span><b>→</b><span>Acetate</span>
+            </div>
+            <p>In the liver, alcohol dehydrogenase converts ethanol into acetaldehyde, which can damage DNA. Aldehyde dehydrogenase then converts acetaldehyde into acetate. Genetic variations that slow the second step can cause acetaldehyde to accumulate, producing facial flushing and increasing the risk of certain cancers in people who drink. <a href="#a9">[9]</a></p>
+          </div>
+        </div>
+      </section>
+      <section id="social" class="chapter peach">
+        <div class="spread">
+          <div class="mono">04 &nbsp;/&nbsp; The social brain</div>
+          <h2>Can three smiles <em>make a bond?</em></h2>
+          <p class="lead">Back at the table, a stranger has just delivered the punchline. You have three cameras and a question. Who smiled at the same time? Move through the scene and watch the eyes as well as the mouths.</p>
+          <div class="duet">
+            <figure class="table-scene" data-animate>
+              <svg viewBox="0 0 560 381" role="img" aria-label="Three strangers around a café table. Their smiles overlap briefly in the middle of the scene.">
+                <defs>
+                  <g id="face-signals" fill="none">
+                    <path class="eyes-open" d="M-22-5v7m44-7v7" stroke-width="9"/>
+                    <path class="eyes-closed" d="M-34-1q10-14 21-1M13-2q11-13 21 1" stroke-width="6"/>
+                    <path d="M1 1l-6 13 9 2" stroke-width="3.5"/>
+                    <path class="quiet" d="M-13 31q13 4 26 0"/>
+                    <path class="grin" d="M-24 25Q0 38 24 25Q1 66-24 25Z" fill="#fff4dd"/>
+                  </g>
+                  <clipPath id="cafe-room"><rect x="6" y="6" width="548" height="368" rx="62"/></clipPath>
+                  <g id="glass">
+                    <path d="M-20 0L-14 44H14L20 0Z" fill="#fff4d6"/>
+                    <path d="M-15 17H16L12 42H-12Z" stroke="none" fill="#f39c52"/>
+                    <path d="M-10 8l2 18" stroke="white" stroke-width="3"/>
+                  </g>
+                </defs>
+                <g clip-path="url(#cafe-room)">
+                  <rect width="560" height="380" fill="#8876af"/>
+                  <path d="M0 228V53Q154 140 270 57T560 79V299Z" fill="#554478"/>
+                  <path d="M0 186H560V367H0Z" fill="#aa4a56"/>
+                  <path d="M58 0V37m435-37v39"/>
+                  <path d="M23 70Q55 0 97 70ZM455 70Q493 0 531 70Z" fill="#ffc352"/>
+                  <path d="M188 278Q188 178 269 174Q375 168 379 277Z" fill="#efb548"/>
+                  <g class="guest" transform="translate(279 121)">
+                    <path d="M-69 42Q-105-48-53-66Q-49-103 6-84Q57-98 66-50Q98-40 71 52Z" fill="#24203c"/>
+                    <path d="M-50-14Q-21-26-10-49Q19-24 51-33L56 2Q72-11 71 8Q69 23 54 24Q43 66 3 66Q-37 66-49 26Q-75 21-69 3Q-65-5-51 3Z" fill="#d58a67"/>
+                    <path d="M-50 24Q-36 56-3 63L-17 91-50 62ZM50 24Q38 56-3 63L18 91 50 62Z" fill="#ffebbc"/>
+                    <use href="#face-signals"/>
+                  </g>
+                  <path d="M-14 340Q-8 238 101 232Q185 231 200 347Z" fill="#6fb69c"/>
+                  <g class="guest" transform="translate(112 177) rotate(9)">
+                    <path d="M-66 16Q-88-76-18-71Q46-83 60-27L48 25Z" fill="#e96a4b"/>
+                    <path d="M-48-11Q-14-5 10-45Q24-28 55-26L58-3Q79-8 72 9Q67 27 53 24Q37 66 4 66Q-41 64-50 26Q-71 21-70 2Q-64-8-50 0Z" fill="#f9bd8f"/>
+                    <path d="M-54-4Q-91-8-94 32Q-95 62-69 65Q-100 91-70 110Q-49 117-43 95Q-21 75-48 59Q-27 39-54-4Z" fill="#de6745"/>
+                    <use href="#face-signals"/>
+                    <path d="M-33 10h1m8 6h1m53-5h1m-8 6h1" stroke="#b75b4b" stroke-width="5"/>
+                  </g>
+                  <path d="M349 355Q369 229 455 235Q548 227 576 358Z" fill="#ea7865"/>
+                  <g class="guest" transform="translate(449 178) rotate(-8)">
+                    <path d="M-53-35Q-92-64-59-75Q-56-108-26-92Q-3-112 13-94Q44-113 50-79Q91-86 73-43Q95-29 65 5L-50 33Z" fill="#211e34"/>
+                    <path d="M-56-23Q-32-66-9-44Q14-62 30-45Q46-55 54-22V-2Q73-10 71 12Q69 24 56 24Q41 65 2 65Q-41 66-51 27Q-74 25-73 1Q-66-11-55-1Z" fill="#ac6451"/>
+                    <use href="#face-signals"/>
+                    <circle cx="-24" cy="-2" r="20" fill="none"/><circle cx="24" cy="-2" r="20" fill="none"/>
+                    <path d="M-3-5H3" fill="none"/>
+                  </g>
+                  <ellipse cx="273" cy="372" rx="306" ry="107" fill="#f7c388"/>
+                  <path d="M60 350Q252 240 506 350" stroke="#c27b58" fill="none" stroke-width="3"/>
+                  <use href="#glass" x="146" y="279"/><use href="#glass" x="285" y="240"/><use href="#glass" x="421" y="281"/>
+                  <ellipse cx="281" cy="328" rx="66" ry="15" fill="#fff1cc"/>
+                  <path d="M232 327Q225 308 244 308Q251 297 271 312Q288 296 302 314Q321 302 330 325Z" fill="#dc8060"/>
+                </g>
+                <rect x="6" y="6" width="548" height="368" rx="62" fill="none"/>
+              </svg>
+              <figcaption>
+                <div class="film" hidden>
+                  <label for="frame">Scrub through the conversation</label>
+                  <input id="frame" type="range" min="0" max="100" value="50">
+                  <div class="strips" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+                  <output for="frame" id="smiles">Three people smiling together</output>
+                </div>
+                <p class="small">A fictional replay. Each line marks one person’s smile. This scene illustrates the coding task and uses invented timings.</p>
+              </figcaption>
+            </figure>
+            <div>
+              <h3>What the cameras caught</h3>
+              <p>Michael Sayette and colleagues brought <strong>720 people</strong> together in groups of three strangers. Each group was randomly assigned alcohol, a placebo that seemed alcoholic, or a drink they knew was alcohol-free. Trained observers coded the videos. <a href="#a12">[12]</a></p>
+              <p>Compared with the two nonalcoholic conditions combined, the alcohol groups spent <strong>1.81 times as long</strong> smiling together with both the cheeks and corners of the mouth raised. They also had more sequences where all three people spoke in turn.</p>
+              <p>But how close did they <em>feel</em>? Choose the comparison group.</p>
+              <div class="choices matches" role="group" aria-label="Compare mean group bonding scores" hidden>
+                <button aria-pressed="true">Placebo</button>
+                <button aria-pressed="false">Known alcohol-free</button>
+              </div>
+              <div class="comparison" aria-live="polite">
+                <p><strong>7.22 vs 6.74</strong> · The alcohol group rated its bond higher than the placebo group did. The difference was statistically significant (p &lt; .001).</p>
+                <p><strong>7.22 vs 7.07</strong> · The alcohol group and the knowingly alcohol-free group gave similar ratings. The study found no clear difference here (p = .27).</p>
+              </div>
+              <p class="small">Group bonding scores as reported by the authors. <a href="#a12">[12]</a></p>
+            </div>
+          </div>
+          <div class="prose after-table">
+            <h3>Did the room feel safer?</h3>
+            <p>In a separate brain-imaging study, 12 social drinkers saw neutral and fearful faces. Alcohol increased activity in the ventral striatum, a region involved in reward. The right amygdala distinguished fear from neutral expressions more clearly under placebo, but the direct test of that change fell short of conventional statistical significance (p = .08). <a href="#a13">[13]</a></p>
+            <p>It’s tempting to say that fear faded and friendship took its place. The scan didn’t measure friendship. Another possibility, called <strong>alcohol myopia</strong>, is that the most noticeable cue takes up more of our limited attention. A welcoming grin might dominate one evening. A perceived insult might dominate the next. <a href="#a14">[14]</a></p>
+            <p>Then there’s the person across the table. If my first smile makes you smile back, your response changes the evening for both of us. How much of what I attribute to the molecule came from you?</p>
+          </div>
+        </div>
+      </section>
+      <section id="learning" class="chapter night">
+        <div class="spread">
+          <div class="mono">05 &nbsp;/&nbsp; Reinforcement</div>
+          <h2>Who gets credit <em>for a good night?</em></h2>
+          <p class="lead">Imagine Jules, one of the three strangers. A week later, he walks past the same café. The chairs are stacked outside. Nobody he knows is there. He wants to go in anyway.</p>
+          <p class="lead">A consequence that makes a behaviour more likely to recur is a <strong>reinforcer</strong>. A pleasant feeling can do that. So can the disappearance of an unpleasant one. Revisit the café to see how its meaning might change.</p>
+          <div class="choices moments" role="group" aria-label="Explore three kinds of learning" hidden>
+            <button data-time="party" aria-pressed="true">A good night</button>
+            <button data-time="street" aria-pressed="false">A familiar street</button>
+            <button data-time="relief" aria-pressed="false">A hard day</button>
+          </div>
+          <div class="duet learning" data-animate data-time="party">
+            <figure>
+              <svg viewBox="0 0 540 430" role="img" aria-label="The same café during a joyful evening, a quiet afternoon and a rainy night.">
+                <defs>
+                  <clipPath id="city"><rect x="5" y="5" width="530" height="420" rx="43"/></clipPath>
+                  <g id="chair">
+                    <path d="M-25 0l11 101M26 0L12 101M-19 64H20M-21 45L21 43" fill="none" stroke="#1b1733" stroke-width="8"/>
+                    <rect x="-29" y="-2" width="59" height="27" rx="6" fill="#fd926e"/>
+                    <rect x="-26" y="43" width="54" height="11" rx="4" fill="#ec864d"/>
+                  </g>
+                  <path id="lights" d="M5 63Q137 139 264 60T544 49" stroke-width="12" stroke-dasharray="1 30" fill="none"/>
+                  <path id="rain" d="M0 0l-30 70m90-36-30 70m90-119-30 70m90-23-30 70m90-54-30 70m90-105-30 70m90-83-30 70m90-56-30 70m90-48-30 70m90-73-30 70" stroke="#dad8ff" fill="none" stroke-width="3"/>
+                </defs>
+                <g clip-path="url(#city)">
+                  <rect class="sky" width="540" height="430" fill="#675889"/>
+                  <circle cx="428" cy="69" r="44" fill="#ffdf92" stroke="none"/>
+                  <path d="M0 180L47 121L113 170L160 65L219 135L312 104L416 191L475 134L540 158V410H0Z" fill="#44405e"/>
+                  <path d="M4 344H538V436H5Z" fill="#aa91ab"/>
+                  <path d="M4 369H540" stroke="#eac29e"/>
+                  <rect x="59" y="106" width="416" height="244" fill="#44756b"/>
+                  <rect x="77" y="111" width="380" height="55" rx="13" fill="#204b45"/>
+                  <text x="267" y="148" text-anchor="middle" fill="#ffdfa1" stroke="none" class="sign">Café du soir</text>
+                  <rect x="83" y="201" width="230" height="122" fill="#332949"/>
+                  <rect class="inside" x="96" y="209" width="207" height="104" fill="#ffcc72"/>
+                  <rect x="339" y="194" width="115" height="153" fill="#352944"/>
+                  <rect class="inside" x="352" y="208" width="88" height="92" fill="#ffcc72"/>
+                  <circle cx="363" cy="319" r="6" fill="#ffda91"/>
+                  <g class="guests" fill="#6c4059">
+                    <path d="M104 311Q114 264 163 291Q171 269 219 281Q256 268 295 311Z"/>
+                    <circle cx="143" cy="267" r="19"/><circle cx="196" cy="252" r="23"/><circle cx="258" cy="260" r="19"/>
+                    <path d="M154 293Q198 324 238 284M235 233l9-10m-75 13-12-10" fill="none" stroke-width="6"/>
+                  </g>
+                  <path d="M61 164H476L503 204H37Z" fill="#ffe2af"/>
+                  <path d="M87 164H130L117 204H70ZM172 164H211L207 204H164ZM251 164H291L293 204H249ZM332 164H372L380 204H337ZM414 164H451L473 204H428Z" fill="#ff7054"/>
+                  <path d="M37 205H503Q493 238 462 216Q438 240 405 217Q374 240 342 217Q308 240 274 217Q243 240 209 217Q176 240 144 217Q113 240 91 217Q52 239 37 205Z" fill="#ef745c"/>
+                  <use href="#chair" transform="translate(95 286) rotate(-8)"/>
+                  <use href="#chair" transform="translate(182 285) rotate(7)"/>
+                  <g class="stack">
+                    <use href="#chair" transform="translate(95 262) rotate(-8)"/>
+                    <use href="#chair" transform="translate(182 261) rotate(7)"/>
+                  </g>
+                  <path d="M5 63Q137 139 264 60T544 49" fill="none"/>
+                  <use class="lamps" href="#lights" stroke="#ffdb7a"/>
+                  <g class="downpour" opacity=".6">
+                    <use href="#rain" y="-85"/><use href="#rain" y="32"/><use href="#rain" y="149"/><use href="#rain" y="266"/><use href="#rain" y="383"/>
+                  </g>
+                </g>
+                <rect x="5" y="5" width="530" height="420" rx="43" fill="none"/>
+              </svg>
+              <figcaption class="small">Three possibilities in a fictional story. They can overlap or occur independently.</figcaption>
+            </figure>
+            <div class="stories" aria-live="polite">
+              <div>
+                <h3>Something pleasant arrives</h3>
+                <p>Jules feels a rush of warmth as the table erupts in laughter. If the experience makes him more likely to drink again, that’s <strong>positive reinforcement</strong>. His brain has several possible explanations for that warmth.</p>
+                <p>In animal studies, ethanol can increase the firing of dopamine cells in the ventral tegmental area, which sends signals to the nucleus accumbens. This pathway helps motivate future action. In humans, positron emission tomography (PET) scans suggest that drinking triggers the release of the brain’s own opioids in the nucleus accumbens and orbitofrontal cortex, areas involved in valuing rewards. <a href="#a10">[10]</a> <a href="#a15">[15]</a></p>
+                <p>Which part would Jules go back for if the same friends met for breakfast?</p>
+              </div>
+              <div>
+                <h3>A cue makes a promise</h3>
+                <p>Over repeated evenings, the striped awning, the sound of glasses or a familiar taste could come to predict a reward. A cue can stir up <strong>wanting</strong> before a person has felt any intoxicating effect.</p>
+                <p>In a PET study of 49 men, tasting beer increased the desire to drink compared with tasting a sports drink. The researchers also saw a signal consistent with dopamine release in the ventral striatum. The amount of beer was too small to cause meaningful intoxication. <a href="#a16">[16]</a></p>
+                <p>How far does the learning travel? Would the same taste have the same pull somewhere new?</p>
+              </div>
+              <div>
+                <h3>Something unpleasant recedes</h3>
+                <p>Jules arrives tense. A worry grows quieter for a while. If that relief makes him more likely to drink the next time he feels tense, that’s <strong>negative reinforcement</strong>. Here, “negative” means something was taken away.</p>
+                <p>With dependence, some of the distress may come from withdrawal itself. Research implicates stress circuits in the <strong>extended amygdala</strong>, including signalling by corticotropin-releasing factor. Much of the evidence for how those signals sustain drinking comes from animal studies. <a href="#a17">[17]</a></p>
+                <p>How could we tell whether the worry began with a difficult day or with early withdrawal?</p>
+              </div>
+            </div>
+          </div>
+          <p class="coda"><strong>One surprising result complicates a simple story of pleasure giving way to relief.</strong> In a Chicago study that began with 190 young adult drinkers, greater initial stimulation, liking and wanting predicted later alcohol use disorder. In those who developed more symptoms, stimulation and wanting could grow over the decade. Pleasure and distress can coexist. <a href="#a18">[18]</a></p>
+        </div>
+      </section>
+      <section id="addiction" class="chapter cream">
+        <div class="prose">
+          <div class="mono">06 &nbsp;/&nbsp; Vulnerability</div>
+          <h2>When does a choice <em>get harder?</em></h2>
+          <p>The important change can be easy to miss. Jules wants to get up early to see a friend. He also wants to stay for another round. Which future feels more real at the moment he decides?</p>
+          <p>Alcohol use disorder can involve repeatedly drinking more than intended, struggling to cut down and continuing despite harm. Genes, stress, access to alcohol, other available rewards and a person’s history all shape vulnerability. <a href="#a10">[10]</a> <a href="#a17">[17]</a> <a href="#a20">[20]</a></p>
+          <p>Repeated heavy exposure can change how neurons respond. Some effects weaken with repetition, a process called <strong>tolerance</strong>. As the brain adapts, suddenly removing alcohol can leave it dangerously overactive. Meanwhile, familiar cues and habits can favour repeating a choice even when its consequences have changed. Prefrontal networks that help weigh longer-term goals are also involved. There’s no single moment when one circuit takes control. <a href="#a10">[10]</a> <a href="#a17">[17]</a></p>
+          <aside class="rat-study">
+            <svg viewBox="0 0 610 240" data-animate role="img" aria-label="A rat considers two possible rewards, a sweet solution and alcohol.">
+              <g class="rewards" fill="#fff3d4">
+                <path d="M22 64Q16 17 70 11L176 10Q230 13 223 62Q220 104 172 106L145 106L166 132L121 106H72Q24 108 22 64Z"/>
+                <path d="M436 41Q435 12 478 12H544Q593 13 590 61Q586 105 552 106H513L487 136L491 106H479Q433 104 436 41Z"/>
+                <path d="M121 22Q95 45 121 51Q144 50 121 22Z" fill="#8bc9af" stroke-width="3"/>
+                <path d="M512 22Q486 45 512 51Q535 50 512 22Z" fill="#ccacd8" stroke-width="3"/>
+                <g stroke="none" fill="#191631" class="svg-label" text-anchor="middle">
+                  <text x="123" y="84">Sweet solution</text><text x="511" y="84">Alcohol</text>
+                </g>
+              </g>
+              <path d="M22 222H583" fill="none"/>
+              <path d="M232 201C118 238 28 207 72 165Q97 147 115 165" stroke-width="14" fill="none"/>
+              <path d="M232 201C118 238 28 207 72 165Q97 147 115 165" stroke-width="6" stroke="#ef9a90" fill="none"/>
+              <path d="M240 212Q181 220 188 164C199 74 308 61 368 118L373 167Q344 221 240 212Z" fill="#fdf1d5"/>
+              <path d="M233 206Q189 192 219 147Q241 117 277 152Q301 176 271 203" fill="#d2c8e5" stroke="none"/>
+              <path d="M236 206Q231 189 269 198L307 214Q310 223 245 220Z" fill="#f39882"/>
+              <path d="M337 150Q326 182 352 199L393 211Q400 227 342 215L308 192" fill="#ffefdb"/>
+              <path d="M352 199L393 211Q400 227 342 215Z" fill="#f39882"/>
+              <g class="whiskers">
+                <path d="M340 101Q331 48 370 47Q412 43 401 94" fill="#ee9c98"/>
+                <path d="M322 99Q356 63 394 87L460 141Q455 170 379 176Q349 181 329 156" fill="#fff6e2"/>
+                <path d="M325 126C274 137 263 70 300 60Q342 50 347 104" fill="#fff6e2"/>
+                <path d="M316 108Q276 94 303 79Q322 73 329 98" fill="#f29e91" stroke-width="3"/>
+                <circle cx="389" cy="117" r="13" fill="#211935"/>
+                <circle cx="394" cy="113" r="5" stroke="none" fill="white"/>
+                <path d="M426 143l55-16m-58 24 65 6m-65 0 45 21" fill="none" stroke-width="3"/>
+                <ellipse cx="457" cy="141" rx="11" ry="8" fill="#f58d84"/>
+              </g>
+            </svg>
+            <h3>What does a rat turn down?</h3>
+            <p>In one study, most rats preferred a sweet solution when given a choice between it and alcohol. About 15% chose alcohol. In those rats, the amygdala had less of a transporter called GAT-3, which helps clear GABA from the space around neurons. Reducing the transporter experimentally could shift the preference of rats that had favoured the sweet reward. <a href="#a19">[19]</a></p>
+            <p>Researchers also found lower GAT-3 expression in postmortem tissue from the central amygdala of people who had alcohol dependence. Did the difference precede heavy drinking, follow it, or both? The rat experiment can test causality in rats. The human tissue cannot tell us the order of events.</p>
+          </aside>
+          <h3>Learning can change again</h3>
+          <p>People recover through many routes. Psychological care, social support and medications can help. A review of clinical trials supports oral naltrexone and acamprosate alongside psychosocial care. Which option makes sense depends on a person’s health, goals and circumstances. <a href="#a20">[20]</a></p>
+          <aside class="support">
+            <strong>When to get help</strong>
+            <p>If you may be physically dependent on alcohol, seek medical advice before stopping suddenly. Withdrawal can be life-threatening. If someone is unconscious, breathing abnormally or having a seizure, call emergency services immediately (112 in the EU). In France, <a href="https://www.alcool-info-service.fr/">Alcool Info Service</a> offers confidential support. <a href="#a20">[20]</a></p>
+          </aside>
+        </div>
+      </section>
+      <footer id="unknown" class="chapter mint">
+        <div class="prose">
+          <div class="mono">07 &nbsp;/&nbsp; The next experiment</div>
+          <h2>What would you <em>investigate?</em></h2>
+          <p>Suppose you could follow one clue from tonight. Would you go back to the orchard, watch the café footage again or follow Jules for a year? Pick a question to sketch the next study.</p>
+          <div class="open-questions">
+            <details open>
+              <summary>Is ethanol a sign of food or a reward in itself?</summary>
+              <p>In the wild, ripe fruit changes in smell, sweetness and texture all at once. Observing which fruits animals choose when those features vary independently could help distinguish the pull of ethanol from the pull of calories. Following the same animals across seasons would reveal whether scarcity changes the answer.</p>
+            </details>
+            <details>
+              <summary>Which molecular change matters for a laugh?</summary>
+              <p>One study can measure changes in a receptor. Another can count smiles. The missing link is a prediction that carries from a particular circuit to the timing of a real conversation. Would reduced threat sensitivity predict who starts a smile, who returns it, or neither?</p>
+            </details>
+            <details>
+              <summary>How much of my response comes from you?</summary>
+              <p>In the three-person study, everyone at the table was in the same condition. We need to separate how a person responds to alcohol from how they respond to a partner who has become more expressive. What if different participants all heard the same joke and saw the very same smile on a video call?</p>
+            </details>
+            <details>
+              <summary>Is the bond still there next week?</summary>
+              <p>Smiles last seconds. Friendships last longer. Ask the same strangers later, while sober, what they remember about each other. Give them the option to meet again. Which predicts a second meeting better, the smiles on camera or the closeness they reported?</p>
+            </details>
+            <details>
+              <summary>Can wanting and liking move in opposite directions?</summary>
+              <p>Follow people across ordinary evenings. Ask how much they want a drink before going out, how pleasant it feels afterwards and whether tension changes. Does the gap between anticipation and enjoyment predict problems better than either measure alone?</p>
+            </details>
+            <details>
+              <summary>What changes first in the people most at risk?</summary>
+              <p>Brain differences measured after years of heavy drinking have many possible origins. Long-term studies beginning before drinking starts, including siblings with different experiences, could help separate inherited vulnerability, shared environments and consequences of exposure.</p>
+            </details>
+            <details>
+              <summary>Can a place learn a new meaning?</summary>
+              <p>If a favourite café comes to predict a drink, can repeated, rewarding alcohol-free experiences change that expectation? Would a change carry over to another café, or disappear on a difficult day? Recovery researchers need outcomes that matter to people, including the friendships and routines they want to keep.</p>
+            </details>
+          </div>
+          <div class="last-scene" data-animate>
+            <svg viewBox="0 0 590 236" role="img" aria-label="The sun rises behind three breakfast cups. A fly passes by.">
+              <path d="M185 140a117 117 0 0 1 234 0v67H185Z" fill="#ffc15d" stroke="none"/>
+              <path d="M44 210Q148 102 241 166T545 192V215H44Z" fill="#5c9484"/>
+              <path d="M35 221H555" fill="none"/>
+              <defs><g id="mug" fill="currentColor">
+                <path d="M43-58Q97-68 81-31Q74-15 44-16L42-30Q74-34 66-44H43Z"/>
+                <path d="M-54-66Q-55 1 1-1Q56 0 54-66Z"/>
+                <ellipse cy="-66" rx="54" ry="12" fill="#fff1d2"/>
+                <ellipse cy="-64" rx="42" ry="7" stroke="none" fill="#633948"/>
+              </g></defs>
+              <use href="#mug" transform="translate(141 220) scale(-1 1)" color="#f07e59"/>
+              <use href="#mug" x="288" y="220" color="#f9de97"/>
+              <use href="#mug" x="445" y="220" color="#ad99d9"/>
+              <path d="M29 115C73 23 190 58 147 90S78 58 166 57Q248 58 280 86" stroke-dasharray="3 12" fill="none"/>
+              <g class="buzz"><use href="orchard.svg#fly" transform="translate(309 89) rotate(11) scale(.8)"/></g>
+            </svg>
+            <h3>The morning after</h3>
+            <p>Jules gets a message in the group chat.</p>
+            <blockquote>“Breakfast? Same table?”</blockquote>
+            <details class="call-back">
+              <summary>Read the replies</summary>
+              <p><b>Jules</b> “I thought you’d never ask.”</p>
+              <p><b>Noor</b> “I’ve already got us the table.”</p>
+              <p><b>Cam</b> “Did anyone remember the punchline?”</p>
+            </details>
+            <p class="small">The orchard brings together observations from different habitats. The café and its guests are fictional.</p>
+          </div>
+          <section class="sources" id="sources">
+            <h3>Studies &amp; further reading</h3>
+            <ol>
+              <li id="a1">Bowland et al. (2024), <a href="https://pubmed.ncbi.nlm.nih.gov/39482197/">the evolutionary ecology of ethanol</a>.</li>
+              <li id="a2">Wiens et al. (2008), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2492458/">wild treeshrews and fermented nectar</a>.</li>
+              <li id="a3">Maro et al. on <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12442844/">ethanol in chimpanzee foods</a> (2025) and <a href="https://pubmed.ncbi.nlm.nih.gov/41759196/">a urinary marker of exposure</a> (2026).</li>
+              <li id="a4">Choi et al. (2023), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10282586/">three hummingbirds choosing between artificial nectars</a>.</li>
+              <li id="a5">Shohat-Ophir et al. (2012), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3909676/">experience and ethanol preference in flies</a>.</li>
+              <li id="a6">Carrigan et al., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4299227/">reconstructing alcohol metabolism in ancestral apes</a>.</li>
+              <li id="a7">Santé publique France, <a href="https://beh.santepubliquefrance.fr/beh/2024/2/2024_2_1.html">2021 Health Barometer and long-term trends</a>, published in 2024.</li>
+              <li id="a8">WHO via PAHO, <a href="https://www.paho.org/en/news/25-6-2024-over-3-million-annual-deaths-due-alcohol-and-drug-use-majority-among-men">2024 global status report findings</a> for 2019.</li>
+              <li id="a9">Cederbaum, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3484320/">alcohol metabolism</a>. US National Cancer Institute on <a href="https://www.cancer.gov/about-cancer/causes-prevention/risk/alcohol/alcohol-fact-sheet">alcohol and cancer risk</a>.</li>
+              <li id="a10">Abrahao, Salinas &amp; Lovinger (2017), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6566861/">ethanol’s molecular targets, synapses and circuits</a>.</li>
+              <li id="a11">Wetherill &amp; Fromme (2016), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4844761/">alcohol-induced blackouts</a>.</li>
+              <li id="a12">Sayette et al. (2012), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5462438/">alcohol and group formation</a>, especially Table 3 and the follow-up comparisons of bonding ratings.</li>
+              <li id="a13">Gilman et al. (2008), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2730732/">brain responses to neutral and fearful faces</a>.</li>
+              <li id="a14">Steele &amp; Josephs (1990), <a href="https://pubmed.ncbi.nlm.nih.gov/2221564/">the alcohol myopia hypothesis</a>.</li>
+              <li id="a15">Mitchell et al. (2012), <a href="https://pubmed.ncbi.nlm.nih.gov/22238334/">endogenous opioid release after alcohol consumption</a>.</li>
+              <li id="a16">Oberlin et al. (2013), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3717546/">beer flavour and dopamine release in the ventral striatum</a>.</li>
+              <li id="a17">Koob &amp; Volkow (2016), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6135092/">reward, stress, executive function and addiction</a>.</li>
+              <li id="a18">King et al. (2021), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8222099/">ten years of the Chicago Social Drinking Project</a>.</li>
+              <li id="a19">Augier et al. (2018), <a href="https://pubmed.ncbi.nlm.nih.gov/29930131/">GAT-3 and choice of alcohol over another reward</a>.</li>
+              <li id="a20">McPheeters et al. (2023), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10630900/">medications for alcohol use disorder</a>. NHS guidance on <a href="https://www.nhs.uk/conditions/alcohol-use-disorder/">dependence and withdrawal</a> and <a href="https://www.nhs.uk/conditions/alcohol-poisoning/">alcohol poisoning</a>. <a href="https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/index_en.htm">EU emergency contacts</a>.</li>
+            </ol>
+          </section>
+        </div>
+      </footer>
+    </article>
+  </main>
+  <footer class="end">
+    <a class="read" href="#entry">Back to top ↑</a>
+    <a href="./" class="back">← All articles</a>
+  </footer>
+</body>
+</html>

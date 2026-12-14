@@ -1,0 +1,144 @@
+body.alcohol { --rose:#882b41; --mint:#b9e3ce; background:var(--mint); }
+.opening { padding-block:clamp(1.7rem,3vw,3rem) clamp(2rem,4vw,4rem); }
+.headline p + p { margin-top:.8em; }
+.orchard { text-align:center; }
+.orchard svg { width:100%; max-height:63vh; stroke-linejoin:round; stroke-linecap:round; }
+.inspect { cursor:zoom-in; -webkit-tap-highlight-color:transparent; }
+.clues, .periods, .compare { justify-content:center; }
+.clue-copy { margin:.74em auto 0; min-height:4.2em; max-width:49ch; font-size:clamp(1rem,1.3vw,1.22rem); line-height:1.4; text-wrap:pretty; }
+.alcohol .chapter { padding-block:clamp(3.2rem,6.65vw,7.2rem); }
+.night { background:var(--ink); color:var(--paper); }
+.night h2 em { color:#ffcb86; }
+.cream { background:var(--paper); }
+.lilac { background:#dbd0ee; }
+.mint { background:var(--mint); }
+.chapter .spread { max-width:75rem; }
+.chapter svg { width:100%; stroke:#191631; stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
+.chapter h2 { margin-top:.26em; }
+h3 { font:560 clamp(1.88rem,3vw,3.05rem)/1.08 var(--f-display); letter-spacing:-.04em; margin:.42em 0; text-wrap:balance; }
+.lead { max-width:68ch; }
+.chapter p + p { margin-top:1em; }
+.alcohol p a { color:var(--rose); font:650 .75em var(--f-mono); text-underline-offset:.2em; }
+.alcohol .night p a { color:#ffcb86; }
+.duet { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6%; align-items:center; }
+.chapter .small { font-size:.84em; line-height:1.42; margin-top:.95rem; }
+.night .small { color:#ded4ed; }
+.night .choices { margin:1.8rem 0 1.2rem; }
+.night .choices button { font-size:clamp(1rem,1.35vw,1.23rem); padding:.56em 1.15em; }
+.night .choices button[aria-pressed=true] { color:var(--ink); background:#ffcb86; border-color:#ffcb86; }
+.alcohol button:focus-visible { outline-color:var(--rose); }
+.night button:focus-visible { outline-color:#ffcb86; }
+.coda { border-top:1px solid #ffdfca66; margin-top:2rem; padding-top:1.55rem; max-width:82ch; }
+.plates .duet { margin:2em auto; }
+.plates .mono { color:var(--mint); }
+
+/* The 100-window street */
+.duet:has(.town[hidden]) { display:block; max-width:37em; }
+.town { width:min(100%,29rem); text-align:center; margin:auto; }
+.windows { border-radius:48% 48% 5% 5% / 24% 24% 5% 5%; overflow:hidden; background:#39355e; }
+.panes { position:relative; margin-top:-3.2%; display:grid; grid-template-columns:repeat(10,1fr); gap:.55em 4%; padding:4% 5%; background:var(--ink); }
+.panes span { aspect-ratio:1.1; background:#4d4666; border-radius:18% 18% 4% 4%; }
+.panes .lit { background:#ffda8b; box-shadow:inset 0 -.15em #ffa066; }
+#share { display:block; font:580 clamp(1.5rem,2.4vw,2.3rem)/1.12 var(--f-display); letter-spacing:-.035em; margin:.57em 0; }
+
+/* Two synapses, showing relative ion flow with illustrative timing */
+.gates, #social .duet { margin-top:2em; }
+.svg-label { font:700 24px var(--f-body); }
+.channels { text-align:center; }
+.channel-text { margin-top:1rem; min-height:4.5em; }
+[data-state="baseline"] .g-ions .extra, [data-state="ethanol"] .n-ions .extra { opacity:0; }
+[data-state="ethanol"] .inhibition .left-half, [data-state="baseline"] .excitation .left-half { transform:translateX(-7px); }
+[data-state="ethanol"] .inhibition .right-half, [data-state="baseline"] .excitation .right-half { transform:translateX(7px); }
+.metabolism, .after-table { width:min(100%,37em); margin:clamp(2rem,4vw,4rem) auto 0; padding-top:1.2em; border-top:1px solid #15102e42; }
+.metabolism p + h3 { margin-top:1.1em; }
+.chain { display:flex; align-items:center; justify-content:space-between; margin:1.22em 0; }
+.chain span { font-weight:700; padding:.45em 1em; border:2px solid; border-radius:3em; background:#fff1d4; }
+.chain span:nth-child(3) { background:#ffad83; }
+.chain b { font-size:1.45em; }
+
+/* Three faces share a drawing, each has its own expression. */
+.eyes-open, .quiet { opacity:var(--neutral,0); }
+.eyes-closed, .grin { opacity:var(--happy,1); }
+.guest.still { --neutral:1; --happy:0; }
+.table-scene { text-align:center; }
+.film { margin-top:.75em; font-weight:700; }
+#frame { display:block; width:100%; height:40px; margin:0; accent-color:var(--rose); cursor:grab; }
+#frame:active { cursor:grabbing; }
+.strips { position:relative; display:grid; gap:5px; margin:0 8px .35em; }
+.strips i { display:block; position:relative; height:8px; border-radius:1em; background:#377462; }
+.strips i:nth-child(2) { background:#a64c34; }
+.strips i:nth-child(3) { background:#614881; }
+.strips b { position:absolute; inset:-4px auto -4px 50%; width:3px; margin-left:-1.5px; background:var(--ink); }
+#smiles { color:var(--rose); font-size:.94em; }
+.matches { margin-top:1em; }
+.comparison { margin-top:.85em; min-height:4.5em; }
+
+/* Revisit the café */
+.learning figure { text-align:center; }
+.sign { font:italic 600 39px var(--f-display); }
+.learning:not([data-time="party"]) .guests, .learning:not([data-time="street"]) .stack, .learning:not([data-time="relief"]) .downpour { display:none; }
+[data-time="street"] .sky { fill:#96cebf; }
+[data-time="street"] .inside { fill:#676081; }
+[data-time="street"] .lamps { opacity:.2; }
+[data-time="relief"] .sky { fill:#39355d; }
+.stories > div + div { margin-top:1.8em; }
+.moments:not([hidden]) + .learning .stories > div { margin:0; }
+.rat-study, .support { margin:2em auto; padding:clamp(1.2rem,3vw,2.25rem); background:#ffdfca; border-radius:.4em 2em .4em .4em; }
+.rat-study svg { max-width:27em; margin:0 auto 1em; }
+.support { background:#dcd4ed; font-size:.92em; margin-bottom:0; }
+.support strong { display:block; margin-bottom:.4em; }
+.alcohol .support a[href^="https"] { font:inherit; font-weight:700; }
+.open-questions { margin-top:1.3em; }
+.last-scene svg { margin:2em auto 0; max-width:28em; }
+.sources { overflow-wrap:anywhere; }
+.sources h3 { font-size:1.8em; }
+@media (max-width:900px) {
+  .duet { grid-template-columns:100%; gap:1.55em; }
+  .chapter .spread, .chapter .prose { width:min(90%,33rem); }
+  .chapter .after-table { width:100%; }
+  .night .choices button { padding:.44em .85em; }
+  .channel-text, .comparison { min-height:0; }
+}
+@media (max-width:780px) {
+  .orchard svg { max-height:none; }
+  .clue-copy { min-height:0; }
+}
+@media (max-width:510px) {
+  .night .choices { display:grid; grid-template-columns:repeat(2,1fr); }
+  .night .moments { grid-template-columns:1fr; }
+  .choices.periods button { font-size:clamp(.8rem,3.8vw,1rem); padding:.42rem .66rem; }
+  .chain { font-size:clamp(.8rem,3.5vw,1rem); }
+  .chain span { padding:.5em .6em; }
+  .chain b { font-size:1.13em; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  body:not(.paused) .panes span { transition:background-color .24s var(--delay),box-shadow .24s var(--delay); }
+  body:not(.paused) :is(.left-half,.right-half,.extra,.sky,.inside,.lamps) { transition:transform .32s,opacity .32s,fill .32s; }
+  .dart { animation:dart 4.8s ease-in-out infinite; }
+  .motes { animation:float 3s ease-in-out infinite alternate; }
+  .motes circle { animation:twinkle 1.8s ease-in-out infinite alternate; }
+  .motes circle:nth-child(even) { animation-delay:-2.1s; }
+  .sniff { transform-origin:0 40px; animation:sniff 5s ease-in-out infinite; }
+  .look { animation:glance 4.7s ease-in-out infinite; }
+  .offering { transform-origin:390px 320px; animation:tilt 3s ease-in-out infinite alternate; }
+  .hovering { animation:float 1.2s ease-in-out infinite alternate; }
+  .rapid-wing { transform-origin:196px 198px; animation:beat .16s ease-in-out infinite alternate; }
+  .buzz { animation:buzz 4.3s ease-in-out infinite; }
+  .ion { animation:current 1.8s linear infinite; }
+  .ion:nth-child(2) { animation-delay:-1.2s; }
+  .ion:nth-child(3) { animation-delay:-.6s; }
+  .downpour { animation:rain .55s linear infinite; }
+  .whiskers { transform-origin:340px 139px; animation:ponder 4.5s ease-in-out infinite; }
+  @keyframes ponder { 27%,46% { transform:rotate(-8deg); } 36% { transform:rotate(-5deg); } }
+  .guests { animation:chat 2s ease-in-out infinite alternate; }
+  @keyframes dart { 24% { transform:translate(7px,-9px); } 57% { transform:translate(-12px,-3px); } 75% { transform:translate(-4px,6px); } }
+  @keyframes float { to { transform:translate(6px,-10px); } }
+  @keyframes sniff { 30%,55% { transform:rotate(5deg); } 42% { transform:rotate(2deg); } }
+  @keyframes glance { 37%,74% { transform:translate(9px,5px); } }
+  @keyframes tilt { to { transform:rotate(-5deg); } }
+  @keyframes beat { to { transform:rotate(17deg) scaleY(.81); } }
+  @keyframes buzz { 30% { transform:translate(20px,-12px); } 68% { transform:translate(-9px,8px); } }
+  @keyframes current { from { cy:126px; } to { cy:256px; } }
+  @keyframes rain { from { transform:translateY(-80px); } to { transform:translateY(37px); } }
+  @keyframes chat { to { transform:translateY(-4px); } }
+}

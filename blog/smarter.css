@@ -138,3 +138,6 @@
   @keyframes afloat { from { transform:rotate(-2deg); } to { transform:translateY(-8px) rotate(2deg); } }
   @keyframes stretch { from { transform:scaleX(0); } }
 }
+
+#unknown { background:#ffdfca; }
+#unknown .open-questions { margin-top:1.2em; }
