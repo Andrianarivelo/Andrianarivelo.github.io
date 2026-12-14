@@ -1,6 +1,6 @@
 # Andry Andrianarivelo | Neuroscience of vulnerability
 
-Personal academic website: https://andrianarivelo.github.io/
+Personal academic website: https://andrianarivelo.com/
 
 A scroll-driven homepage and a standalone illustrated blog. Static HTML, CSS and JavaScript, no build step. GitHub Pages serves the `main` branch at `/ (root)` with Jekyll disabled by `.nojekyll`.
 
