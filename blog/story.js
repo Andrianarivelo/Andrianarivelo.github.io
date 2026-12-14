@@ -130,3 +130,120 @@ choose(results, (index, label) => {
   document.getElementById('expression-title').textContent = 'Illustration of ' + label.toLowerCase();
   results.querySelector('.finding').textContent = findings[index];
 });
+
+// A single phase controls all molecules. The range input also works without autoplay.
+const synapse = document.querySelector('.synapse');
+const modes = document.querySelector('.modes');
+const scrub = document.querySelector('.scrub');
+const dial = scrub.querySelector('input');
+const play = scrub.querySelector('button');
+const flash = synapse.querySelector('.activation');
+const descriptions = {
+  normal: 'Serotonin is released from a nerve ending. SERT transports serotonin back into the cell.',
+  mdma: document.querySelector('#syn-desc').textContent,
+  psilocybin: 'Psilocin binds to a serotonin receptor on the lower cell. SERT still takes up serotonin.',
+  mmc: '4-MMC enters via SERT. Serotonin can exit through SERT and reach nearby receptors.'
+};
+const markers = Array.from(synapse.querySelectorAll('[data-track]'), node => {
+  const name = node.dataset.track;
+  const path = document.getElementById(name);
+  return {node, name, path, length:path.getTotalLength()};
+});
+let phase = .3;
+let autoplay = true;
+let inView = false;
+let lastFrame;
+let runner;
+
+const trackTiming = {
+  inward: [0,.86,1],
+  entry: [0,.38,.45],
+  outward: [.42,.87,1],
+  release: [.06,.65,1],
+  bind: [.03,.48,1]
+};
+const frameCaption = synapse.querySelector('.frame-caption');
+function describePhase(mode, arrival) {
+  if (phase >= arrival) {
+    return mode === 'psilocybin' ? 'Psilocin activates the receptor.' : 'Serotonin activates the receptor.';
+  }
+  if (mode === 'psilocybin') return 'Psilocin approaches the receptor.';
+  if (mode === 'normal') return 'SERT brings serotonin back in.';
+  if (phase < .42) return 'SERT carries ' + (mode === 'mdma' ? 'MDMA' : '4-MMC') + ' into the cell.';
+  if (phase < .67) return 'Serotonin travels out through SERT.';
+  return 'Serotonin crosses the gap.';
+}
+function drawSynapse() {
+  const mode = synapse.dataset.mode;
+  const reversing = mode === 'mdma' || mode === 'mmc';
+  for (const {node,name,path,length} of markers) {
+    const [start,arrive,end] = trackTiming[name === 'inward' && reversing ? 'entry' : name];
+    const fraction = Math.max(0, Math.min(1, (phase-start)/(arrive-start)));
+    const pos = path.getPointAtLength(length * fraction);
+    node.setAttribute('transform','translate(' + pos.x + ' ' + pos.y + ')');
+    const progress = Math.max(0, Math.min(1, (phase-start)*30, (end-phase)*30));
+    node.style.opacity = (phase === 1 && arrive >= .48) || (phase === 0 && !start) ? 1 : progress;
+  }
+  const destination = reversing ? 'outward' : mode === 'normal' ? 'release' : 'bind';
+  const arrival = trackTiming[destination][1];
+  const message = describePhase(mode, arrival);
+  if (frameCaption.textContent !== message) frameCaption.textContent = message;
+  flash.style.opacity = phase >= arrival && phase < .98 ? 1 : 0;
+  dial.value = Math.round(phase*1000);
+  const value = Math.round(phase*100) + '%. ' + message;
+  if (dial.getAttribute('aria-valuetext') !== value) dial.setAttribute('aria-valuetext', value);
+}
+function animateSynapse(now) {
+  if (lastFrame != null) phase = (phase + Math.min(now - lastFrame, 100)/5400) % 1;
+  lastFrame = now;
+  drawSynapse();
+  runner = requestAnimationFrame(animateSynapse);
+}
+function syncPlayback() {
+  cancelAnimationFrame(runner);
+  lastFrame = null;
+  const stopped = !autoplay || quiet();
+  scrub.classList.toggle('stopped', stopped);
+  play.hidden = quiet();
+  play.setAttribute('aria-label', stopped ? 'Play synapse animation' : 'Pause synapse animation');
+  drawSynapse();
+  if (inView && !document.hidden && !stopped) runner = requestAnimationFrame(animateSynapse);
+}
+function setMode(mode) {
+  synapse.dataset.mode = mode;
+  for (const panel of synapse.querySelectorAll('[data-copy]')) panel.hidden = panel.dataset.copy !== mode;
+  document.querySelector('#syn-desc').textContent = descriptions[mode];
+  phase = mode === 'psilocybin' ? .61 : mode === 'normal' ? .47 : .23;
+  syncPlayback();
+}
+choose(modes, index => setMode(modes.children[index].dataset.mode));
+play.addEventListener('click', () => {
+  autoplay = !autoplay;
+  syncPlayback();
+});
+dial.addEventListener('input', () => {
+  autoplay = false;
+  phase = dial.valueAsNumber/1000;
+  syncPlayback();
+});
+pause.addEventListener('click', syncPlayback);
+motion.addEventListener('change', syncPlayback);
+document.addEventListener('visibilitychange', syncPlayback);
+new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting;
+  syncPlayback();
+}).observe(synapse.querySelector('.cutaway'));
+synapse.classList.add('single');
+synapse.querySelector('.explain').classList.add('single');
+frameCaption.hidden = scrub.hidden = modes.hidden = false;
+setMode('mdma');
+
+const tests = document.querySelector('.tests');
+const studies = document.querySelector('.observations');
+function showStudy(index) {
+  Array.from(studies.children).forEach((study, i) => { study.hidden = i !== index; });
+}
+choose(tests, showStudy);
+showStudy(0);
+studies.classList.add('single');
+tests.hidden = false;
