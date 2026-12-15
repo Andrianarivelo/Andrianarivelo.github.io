@@ -316,3 +316,83 @@ h3 { font:560 clamp(1.88rem,3vw,3.05rem)/1.08 var(--f-display); letter-spacing:-
   .local-ring { animation:region 2.3s ease-in-out infinite alternate; }
   @keyframes region { to { transform:scale(1.33); opacity:.5; } }
 }
+
+/* The gut community and the two visits in the Belgian study */
+.gut-row { margin-top:2em; }
+.gut-row + .gut-row { border-top:1px solid #15102e42; padding-top:2em; }
+.gut-row .inset, .gut-row h3 { margin-block:0; }
+.gut-row h3 { margin-bottom:.5em; }
+.gut-row .draw-type { font-size:30px; }
+.gut-row .inset svg { display:block; }
+#gut-tour svg { border:3px solid var(--ink); border-radius:1.35em; box-shadow:0 .2em var(--ink); }
+#gut-tour .choices { display:grid; grid-template-columns:repeat(4,1fr); gap:.32rem; }
+#gut-tour .gut-hint { grid-column:1/-1; margin-bottom:.2em; font-size:.8em; }
+#gut-tour .choices button { padding-inline:.25em; }
+#gut-tour .gut-bacteria, #gut-tour .gut-fungi { opacity:.42; }
+#gut-tour[data-mode="bacteria"] .gut-bacteria, #gut-tour[data-mode="fungi"] .gut-fungi { opacity:1; }
+#gut-tour:not([data-mode="bacteria"]) text.gut-bacteria,
+#gut-tour:not([data-mode="fungi"]) text.gut-fungi,
+#gut-tour:not([data-mode="wall"],[data-mode="liver"]) .gut-crossing,
+#gut-tour:not([data-mode="wall"]) .gut-wall-label,
+#gut-tour:not([data-mode="liver"]) :is(.gut-liver-label,.gut-arrival),
+#gut-notes[data-mode="group"] .gut-pair,
+#gut-notes:not([data-mode="group"]) .gut-group,
+#gut-notes:not([data-mode="early"]) .gut-early,
+#gut-notes:not([data-mode="late"]) .gut-late { display:none; }
+#gut-tour:is([data-mode="wall"],[data-mode="liver"]), #gut-notes[data-mode="early"] { --space:19px; }
+.gut-left { transform:translateX(calc(-1 * var(--space,0px))); }
+.gut-right { transform:translateX(var(--space,0px)); }
+.gut-track { stroke:#7b3b39; }
+#gut-tour svg.explore { cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.gut-flow use:nth-child(1) { transform:translate(24px,459px) rotate(-12deg); }
+.gut-flow use:nth-child(2) { transform:translate(142px,450px) rotate(7deg); }
+.gut-flow use:nth-child(3) { transform:translate(254px,458px) rotate(-6deg); }
+.gut-flow use:nth-child(4) { transform:translate(335px,466px) rotate(9deg); }
+.gut-arrival circle { transform-origin:505px 463px; }
+@media (min-width:901px) {
+  #gut-study > div { grid-column:2; grid-row:1; }
+}
+@media (max-width:510px) {
+  .gut-row .choices button { padding:.42em .68em; font-size:clamp(.8rem,3.8vw,1.02rem); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  body:not(.paused) :is(.gut-left,.gut-right,.gut-bacteria,.gut-fungi) { transition:transform .55s var(--ease),opacity .35s; }
+  .gut-drift { animation:gut-drift 3.1s ease-in-out infinite alternate; }
+  .gut-fungi .gut-drift { animation-delay:-2.1s; }
+  .gut-flow use { animation:gut-stream 6s linear infinite; }
+  .gut-flow use:nth-child(2) { animation-delay:-1.5s; }
+  .gut-flow use:nth-child(3) { animation-delay:-3s; }
+  .gut-flow use:nth-child(4) { animation-delay:-4.5s; }
+  .gut-speck { animation:gut-pass 3.8s linear infinite; }
+  #gut-tour[data-mode="liver"] .gut-speck { animation-name:gut-carry; }
+  .gut-arrival circle { animation:gut-glow 3.8s ease-in-out infinite; }
+  .gut-group > g { animation:gut-reveal .55s var(--ease); }
+  .gut-group > g + g { animation-delay:.18s; animation-fill-mode:backwards; }
+  .gut-early,.gut-late { animation:gut-reveal .44s var(--ease); }
+  @keyframes gut-drift { to { transform:translate(-9px,12px) rotate(8deg); } }
+  @keyframes gut-stream {
+    0% { transform:translate(-40px,465px) rotate(-12deg); }
+    42% { transform:translate(140px,451px) rotate(9deg); }
+    78% { transform:translate(295px,464px) rotate(-5deg); opacity:1; }
+    92%,100% { transform:translate(355px,467px) rotate(12deg); opacity:0; }
+  }
+  @keyframes gut-pass {
+    0% { transform:translateY(-135px); opacity:0; }
+    15%,78% { opacity:1; }
+    100% { transform:translateY(112px); opacity:0; }
+  }
+  @keyframes gut-carry {
+    0% { transform:translateY(-135px); opacity:0; }
+    10% { opacity:1; }
+    58% { transform:translateY(141px); }
+    65% { transform:translate(15px,162px); }
+    88% { opacity:1; transform:translate(145px,164px); }
+    95%,100% { opacity:0; transform:translate(185px,162px); }
+  }
+  @keyframes gut-glow {
+    0%,85% { opacity:.28; transform:scale(.85); }
+    95% { opacity:1; transform:scale(1.16); }
+    100% { opacity:.28; transform:scale(1.24); }
+  }
+  @keyframes gut-reveal { from { transform:translateY(10px); opacity:0; } }
+}

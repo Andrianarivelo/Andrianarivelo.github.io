@@ -123,6 +123,15 @@ for (const inset of document.querySelectorAll('.inset[data-mode]')) {
   });
 }
 
+// The illustration mirrors the four accessible buttons, including after resizing.
+const gutTour = document.querySelector('#gut-tour svg');
+gutTour.classList.add('explore');
+gutTour.addEventListener('click', event => {
+  const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(gutTour.getScreenCTM().inverse());
+  const mode = point.y >= 400 ? 'liver' : point.y >= 188 ? 'wall' : point.x >= 410 ? 'fungi' : 'bacteria';
+  document.querySelector('#gut-tour button[data-mode="' + mode + '"]').click();
+});
+
 // Compare the same finite batch at the same instant. Times and spacing are
 // illustrative. The second gate can process only one molecule at a time.
 const liver = document.querySelector('#liver');
