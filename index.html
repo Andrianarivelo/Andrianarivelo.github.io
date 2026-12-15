@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="./css/valley.css?v=substances-1">
   <link rel="stylesheet" href="./css/compute.css?v=studio-crt-1">
   <link rel="stylesheet" href="./css/journey.css?v=1">
-  <link rel="stylesheet" href="./css/night-line.css?v=1">
+  <link rel="stylesheet" href="./css/night-line.css?v=2">
   <!-- flag JavaScript support before first paint (the page is fully readable without it) -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
@@ -1082,64 +1082,86 @@
 
       </div></div><!--reel-->
       <div class="reel__panel" data-panel="circuit" data-leave="return" data-return-from=".guide__brain"><div class="reel__fit"><!--reel-->
-      <!-- ---------- two: where dopamine goes ---------- -->
-      <div class="guide__scene">
+      <section class="guide__scene nl-atlas" id="brain-circuits" aria-labelledby="circuit-heading">
+        <h3 class="guide__name" id="circuit-heading">Where the signals go</h3>
+        <div class="nl-systems" role="group" aria-label="Choose a signalling system">
+          <button type="button" data-pick="vta" aria-pressed="true">Dopamine</button>
+          <button type="button" data-pick="raphe" aria-pressed="false">Serotonin</button>
+          <button type="button" data-pick="lc" aria-pressed="false">Noradrenaline</button>
+        </div>
         <div class="guide__picture guide__map" data-guide-map>
           <div class="guide__float">
-            <img class="guide__brain" src="./assets/img/night-brain.svg" width="800" height="510" alt="Side view of a mouse brain, with the olfactory bulb at the right and cerebellum at the left.">
+            <img class="guide__brain" src="./assets/img/night-brain.svg" width="800" height="510" alt="Mouse brain from the side. The nose points right. Lines show selected projections schematically.">
             <svg class="nl-routes" viewBox="0 0 800 510" aria-hidden="true"></svg>
           </div>
         </div>
-        <div class="guide__side">
-          <p class="guide__num mono">two</p>
-          <h3 class="guide__name">Where the signals go</h3>
-          <p class="guide__picks" data-guide-places>
-            <button type="button" class="guide__pick" data-pick="vta" aria-pressed="false"><i style="background:#ffc531"></i>Midbrain</button>
-            <button type="button" class="guide__pick" data-pick="nac" aria-pressed="false"><i style="background:#ff5436"></i>NAc</button>
-            <button type="button" class="guide__pick" data-pick="mpfc" aria-pressed="false"><i style="background:#12a58c"></i>mPFC</button>
-            <button type="button" class="guide__pick" data-pick="striatum" aria-pressed="false"><i style="background:#4a5cf0"></i>Dorsal striatum</button>
-            <button type="button" class="guide__pick" data-pick="raphe" aria-pressed="false"><i style="background:#ffa4bc"></i>Serotonin</button>
-            <button type="button" class="guide__pick" data-pick="lc" aria-pressed="false"><i style="background:#83ead4"></i>Noradrenaline</button>
-          </p>
-          <div class="guide__cards">
-            <div class="guide__card" data-place="all">
-              <b>A mouse brain, from the side.</b>
-              <p>Start with dopamine. Trace the lines from the midbrain to three destinations, then switch to serotonin or noradrenaline. These are selected routes in a schematic side view.</p>
-            </div>
-            <div class="guide__card" data-place="vta">
-              <b>Midbrain dopamine neurons</b>
-              <p>The ventral tegmental area sends dopamine to the accumbens and prefrontal cortex. The substantia nigra supplies much of the dorsal striatum. Many midbrain dopamine cells briefly fire faster when a reward exceeds expectations.</p>
-              <p class="guide__ref mono"><a href="https://doi.org/10.1126/science.275.5306.1593" target="_blank" rel="noopener">Schultz et al., 1997</a> &middot; <a href="https://doi.org/10.7554/eLife.10032" target="_blank" rel="noopener">Menegas et al., 2015</a></p>
-            </div>
-            <div class="guide__card" data-place="nac">
-              <b>Nucleus accumbens</b>
-              <p>In freely moving rats, several drugs, including nicotine and cocaine, raised extracellular dopamine more here than in the dorsal caudate.</p>
-              <p class="guide__ref mono"><a href="https://doi.org/10.1073/pnas.85.14.5274" target="_blank" rel="noopener">Di Chiara &amp; Imperato, 1988</a></p>
-            </div>
-            <div class="guide__card" data-place="mpfc">
-              <b>Medial prefrontal cortex</b>
-              <p>The prefrontal cortex helps regulate attention and behavior. Addiction can disrupt its capacity to control drug seeking.</p>
-              <p class="guide__ref mono"><a href="https://doi.org/10.1016/S2215-0366(16)00104-8" target="_blank" rel="noopener">Koob &amp; Volkow, 2016</a></p>
-            </div>
-            <div class="guide__card" data-place="striatum">
-              <b>Dorsal striatum</b>
-              <p>Dopamine from the substantia nigra helps shape action and habit learning here. In humans, one hypothesis links psychosis to increased striatal dopamine synthesis and release.</p>
-              <p class="guide__ref mono"><a href="https://doi.org/10.1093/schbul/sbp006" target="_blank" rel="noopener">Howes &amp; Kapur, 2009</a></p>
-            </div>
-            <div class="guide__card" data-place="raphe">
-              <b>From the dorsal raphe</b>
-              <p>Some serotonin neurons project to cortex, others to deeper targets. Tracing these cells in mice revealed groups with different connections and responses to aversive events.</p>
-              <p class="guide__ref mono"><a href="https://doi.org/10.1016/j.cell.2018.07.043">Ren et al., 2018</a></p>
-            </div>
-            <div class="guide__card" data-place="lc">
-              <b>From the locus coeruleus</b>
-              <p>This small nucleus in the pons sends noradrenaline, also called norepinephrine, widely across the brain. Individual neurons can reach several targets. What happens when something new appears on the platform?</p>
-              <p class="guide__ref mono"><a href="https://doi.org/10.1038/nature14600">Schwarz et al., 2015</a></p>
-            </div>
+        <div class="nl-destinations">
+          <p class="nl-hint">Trace a projection in the mouse brain</p>
+          <div class="guide__picks" data-guide-places role="group" aria-label="Highlight a destination"></div>
+        </div>
+        <div class="guide__cards" aria-live="polite">
+          <div class="guide__card" data-place="vta">
+            <b>Two starting points in the midbrain</b>
+            <p>Dopamine neurons in the ventral tegmental area (VTA) reach the accumbens and prefrontal cortex. Many that reach the dorsal striatum start in the substantia nigra (SN).</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.7554/eLife.10032">Menegas et al., 2015</a></p>
+          </div>
+          <div class="guide__card" data-place="nac">
+            <b>VTA to nucleus accumbens</b>
+            <p>In freely moving rats, several drugs, including nicotine and cocaine, raised extracellular dopamine more here than in the dorsal caudate.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1073/pnas.85.14.5274">Di Chiara &amp; Imperato, 1988</a></p>
+          </div>
+          <div class="guide__card" data-place="mpfc">
+            <b>VTA to medial prefrontal cortex</b>
+            <p>Dopamine reaches a region that helps regulate attention and behaviour. Addiction can disrupt prefrontal control over drug seeking.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1016/S2215-0366(16)00104-8">Koob &amp; Volkow, 2016</a></p>
+          </div>
+          <div class="guide__card" data-place="striatum">
+            <b>Substantia nigra to dorsal striatum</b>
+            <p>Dopamine helps shape action and habit learning here. In humans, one hypothesis links psychosis to increased striatal dopamine synthesis and release.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1093/schbul/sbp006">Howes &amp; Kapur, 2009</a></p>
+          </div>
+          <div class="guide__card" data-place="raphe">
+            <b>One nucleus, different messages</b>
+            <p>Follow serotonin out of the dorsal raphe. In mice, two groups of neurons here responded in opposite ways to the same unpleasant event. Where did their axons go?</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1016/j.cell.2018.07.043">Ren et al., 2018</a></p>
+          </div>
+          <div class="guide__card" data-place="ofc">
+            <b>Dorsal raphe to orbitofrontal cortex</b>
+            <p>In mice, serotonin neurons projecting here quieted during a foot shock. Experiments implicated this group in active coping. Compare the route to the amygdala.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1016/j.cell.2018.07.043">Ren et al., 2018</a></p>
+          </div>
+          <div class="guide__card" data-place="cea">
+            <b>Dorsal raphe to central amygdala</b>
+            <p>These serotonin neurons became more active during a foot shock. Changing their activity also changed anxiety-like behaviour in mice.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1016/j.cell.2018.07.043">Ren et al., 2018</a></p>
+          </div>
+          <div class="guide__card" data-place="social">
+            <b>Dorsal raphe to nucleus accumbens</b>
+            <p>The accumbens also receives serotonin. In one mouse study, increasing release here encouraged social interaction. Reducing release had the opposite effect.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1038/s41586-018-0416-4">Walsh et al., 2018</a></p>
+          </div>
+          <div class="guide__card" data-place="lc">
+            <b>A small nucleus with a long reach</b>
+            <p>Noradrenaline travels from the locus coeruleus (LC) in the pons. Some neurons send branches to several regions. Which might help our mouse notice a new visitor?</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1038/nature14600">Schwarz et al., 2015</a></p>
+          </div>
+          <div class="guide__card" data-place="attention">
+            <b>LC to medial prefrontal cortex</b>
+            <p>In mice, activating LC fibres in the dorsomedial prefrontal cortex helped the animals stay focused on a task in the presence of distractions.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1073/pnas.2015635117">Bari et al., 2020</a></p>
+          </div>
+          <div class="guide__card" data-place="memory">
+            <b>LC to hippocampus</b>
+            <p>A new experience helped mice remember an earlier event. Activating LC neurons mimicked this effect. A twist in the hippocampus implicated dopamine receptors too.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1038/nature19325">Takeuchi et al., 2016</a></p>
+          </div>
+          <div class="guide__card" data-place="sound">
+            <b>LC to auditory cortex</b>
+            <p>Researchers traced LC axons to a region that processes sound in mice. What would these fibres do the first time our mouse hears the bell? What about the tenth?</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1038/nature14600">Schwarz et al., 2015</a></p>
           </div>
         </div>
-      </div>
-
+      </section>
       </div></div><!--reel-->
       <!-- signals:start  The model traces are calculated by js/guide-signals.js. -->
       <div class="reel__panel" data-panel="dopamine" data-leave="jump"><div class="reel__fit"><!--reel-->
@@ -1159,12 +1181,12 @@
             <p data-say="surprise"><b>Better than expected.</b> Juice arrives without warning. Watch the neurons burst when the drop lands.</p>
             <p data-say="early" class="signal__say--live"><b>The bell means nothing yet.</b> The drop is still a surprise, so the burst comes at the drop. Ring again.</p>
             <p data-say="moving" class="signal__say--live"><b>The burst is moving.</b> A burst grows at the bell and fades at the drop. Pair them again.</p>
-            <p data-say="learned"><b>As expected.</b> Once the bell reliably announces the drop, the burst comes at the bell. The drop itself changes nothing: it was predicted.</p>
+            <p data-say="learned"><b>As expected.</b> Once the bell reliably announces the drop, the burst comes at the bell. He still enjoys the juice. The model registers no new surprise at the drop.</p>
             <p data-say="omission"><b>Worse than expected.</b> At the moment the juice was due, the model firing rate dips below the dashed resting line.</p>
-            <p data-say="nothing" class="signal__say--live"><b>Nothing was expected.</b> No drop, but the bell had promised none yet. Nothing to report.</p>
+            <p data-say="nothing" class="signal__say--live"><b>Nothing was expected.</b> He misses the juice. In this model, the bell hasn’t predicted enough juice to produce a clear dip.</p>
             <p data-say="forgot" class="signal__say--live"><b>A fresh start.</b> The bell means nothing again. Try pairing it with juice.</p>
           </div>
-          <p class="guide__ref mono">Reward prediction error &middot; <a href="https://doi.org/10.1126/science.275.5306.1593" target="_blank" rel="noopener">Schultz, Dayan &amp; Montague, 1997</a> &middot; twelve neurons simulated with the learning rule of that article; the band above the raster is their histogram.</p>
+          <p class="guide__ref mono">Reward prediction error &middot; <a href="https://doi.org/10.1126/science.275.5306.1593" target="_blank" rel="noopener">Schultz, Dayan &amp; Montague, 1997</a> &middot; The histogram sums simulated spikes from twelve neurons. His expressions are part of the story.</p>
         </div>
         <figure class="signal__stage">
           <img class="signal__still" src="./assets/img/rail-rpe.webp" alt="The black mouse at the station bell. A histogram and twelve rows of simulated spikes follow the trial.">
@@ -1175,7 +1197,7 @@
       <!-- ---------- four: what serotonin says ---------- -->
       </div></div><!--reel-->
       <div class="reel__panel" data-panel="serotonin" data-leave="jump"><div class="reel__fit"><!--reel-->
-      <section class="signal signal--flip" id="serotonin-signal" data-signal="value" aria-labelledby="value-heading">
+      <section class="signal" id="serotonin-signal" data-signal="value" aria-labelledby="value-heading">
         <div class="signal__words">
           <p class="guide__num mono">four</p>
           <h3 class="guide__name" id="value-heading">What serotonin says</h3>
@@ -1311,7 +1333,7 @@
         <div class="guide__side">
           <p class="guide__num mono">seven</p>
           <h3 class="guide__name">The addiction cycle</h3>
-          <p class="guide__intro">Three stages can overlap. A fourth stop shows how use can resume. <span class="guide__select-step">Choose a station, or follow the branch line.</span></p>
+          <p class="guide__intro">Three stages can overlap. A fourth stop shows how use can resume. <span class="guide__select-step">Pick a station to stay there.</span></p>
           <div class="nl-choices">
             <button type="button" class="guide__pick nl-loop-toggle">Stop the train</button>
             <button type="button" class="guide__pick nl-branch" aria-pressed="false">Take the branch line</button>
@@ -2276,13 +2298,14 @@
   <script src="./js/neuron-scene.js?v=field-index-1"></script>
   <script src="./js/compute-scene.js?v=held-out-scale-1"></script>
   <script src="./js/guide-signals.js?v=night-1"></script>
-  <script src="./js/guide-night.js?v=1"></script>
-  <script src="./js/guide-dioramas.js?v=night-1"></script>
-  <script src="./js/guide.js?v=night-1"></script>
+  <script src="./js/guide-night.js?v=2"></script>
+  <script src="./js/guide-mouse.js?v=1"></script>
+  <script src="./js/guide-dioramas.js?v=night-2"></script>
+  <script src="./js/guide.js?v=night-2"></script>
   <script src="./js/guide-portraits.js?v=ink-1"></script>
   <script src="./js/guide-stories.js?v=signal-1"></script>
   <script src="./js/guide-acts.js?v=signal-1"></script>
-  <script src="./js/guide-reels.js?v=night-1"></script><!--reel-->
+  <script src="./js/guide-reels.js?v=night-2"></script><!--reel-->
   <script src="./js/guide-burden-data.js?v=burden-people-4"></script><!--burden-->
   <script src="./js/guide-burden.js?v=signal-1"></script><!--burden-->
   <script src="./js/visit.js?v=journey-1"></script>

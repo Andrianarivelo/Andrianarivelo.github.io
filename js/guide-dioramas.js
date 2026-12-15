@@ -34,6 +34,7 @@
     paint(art,474,station('meet'));
     figure.prepend(art);
     visible(root);
+    const mouse=window.NightMouse.mount($('.nl-actor',art));
     const button=$('.nl-listen',root);
     button.onclick=()=>{
       root.classList.remove('nl-call');
@@ -41,6 +42,17 @@
       root.classList.add('nl-call');
       button.textContent='Ring again';
       if(still) root.classList.toggle('nl-still-bell');
+      else {
+        const {rest,pulse}=window.NightMouse;
+        gsap.fromTo(mouse,{t:0},{t:1,duration:1.04,ease:'none',overwrite:true,onUpdate(){
+          const t=mouse.t;
+          const hear=pulse(t,.05,.41,1);
+          const spring=pulse(t,.25,.47,.68);
+          const crouch=pulse(t,0,.22,.33)+pulse(t,.62,.7,.92);
+          mouse.pose({...rest,ear:23*hear,tilt:-12*hear,paw:-24*hear,
+            tail:14*hear,bob:23*spring,stretch:.05*spring-.12*crouch,look:4*hear});
+        }});
+      }
     };
   }
   function cabinet(root){
@@ -137,67 +149,91 @@
   function experiment(root,still){
     const kind=root.dataset.signal, svg=$('[data-signal-svg]',root);
     const random=M.randomFrom(S.rpe.seed);
+    const {mount,blend,reaction,up,pulse}=window.NightMouse;
     let learner=M.createLearner(),tween,started=false;
     paint(svg,746,station(kind)+group('nl-paper',''));
     const part=key=>$('.nl-'+key,svg);
-    function play(id,immediate=false) {
+    const actor=mount(part('actor'),kind==='lc');
+    const bird=kind==='lc';
+    const motes=$$('.nl-mote',svg);
+    const layers=Object.fromEntries(['bell','ringing','drop','missing','air','visitor','wing','moon','feast','shadow'].map(n=>[n,part(n)]));
+    function play(id,preview=false) {
       tween?.kill();
       if(id==='forget')learner=M.createLearner();
       const p=plot(kind,id,learner,random);
       part('paper').innerHTML=p.svg;
+      const cursor=part('cursor'), graph=part('plot');
+      const from=actor.current;
       say(root,p.text,id);
-      const layers=Object.fromEntries(['cursor','bell','ringing','drop','missing','air','visitor','moon','plot','actor'].map(n=>[n,part(n)]));
       const state={u:0};
-      const bird=kind==='lc';
       const juice=!bird&&!['omit','forget','unpleasant'].includes(id);
+      const duration=kind==='value'?4.25:3.75;
       const update=()=>{
-        const u=state.u, dt=u-p.drop, ringing=p.cue===null?0:clamp((u-p.cue)*5);
+        const u=state.u,t=(u-p.drop)*duration;
+        const cue=p.cue===null?null:(u-p.cue)*duration;
+        const ringing=cue===null?0:clamp(cue/.78);
         const swing=Math.sin(ringing*4*Math.PI)*(1-ringing);
-        const peak=Math.sin(Math.PI*clamp((dt+.09)*5));
+        const pose=reaction(id,t,cue,kind);
+        if(!preview||still) actor.pose(blend(from,pose,up(u,0,.085)));
         layers.bell.setAttribute('transform',`rotate(${22*swing})`);
-        layers.ringing.style.opacity=(still&&p.cue!==null)?1:Math.abs(swing);
-        layers.actor.setAttribute('transform',`translate(${(id==='unpleasant'?-20:12)*peak} ${-11*(bird&&id==='repeat'?0:peak)})`);
-        layers.air.style.opacity=id==='unpleasant'?(still?1:peak):0;
-        layers.missing.style.opacity=id==='omit'&&dt>=0?1:0;
-        layers.missing.setAttribute('transform','translate(538 282)');
-        layers.drop.style.opacity=juice&&(still||dt>-.1&&dt<.045)?1:0;
-        layers.drop.setAttribute('transform',`translate(${576-68*clamp((dt+.1)*10)} ${259+27*clamp((dt+.1)*10)})`);
+        layers.ringing.style.opacity=(still&&cue!==null)?1:Math.abs(swing);
+        layers.shadow.style.opacity=1-pose.bob*.02;
+        layers.air.style.opacity=id==='unpleasant'?(still?1:pulse(t,-.12,.02,.5)):0;
+        layers.missing.style.opacity=id==='omit'?up(t,0,.22):0;
+        layers.missing.setAttribute('transform',`translate(542 ${230+12*up(t,0,.45)})`);
+        const fall=clamp((t+.26)/.26);
+        const size=up(t,-.58,-.26)*(1-up(t,-.015,.084));
+        layers.drop.style.opacity=juice&&(still||size>0)?1:0;
+        // A bead swells at the brass lip, then accelerates into the tongue.
+        layers.drop.setAttribute('transform',still?'translate(539 228)':
+          `translate(${541-21*fall} ${206+13*size+23*fall**2}) rotate(19) scale(${size})`);
+        if(juice) motes.forEach((g,i)=>{
+          const v=clamp((t-.05-i*.068)/.93);
+          const r=(still?.8:pulse(v,0,.19,1))*(1-i*.064);
+          g.setAttribute('transform',`translate(${245+i*72+12*Math.sin(v*4+i)} ${114-85*v+i%2*14}) rotate(${(i-2)*9}) scale(${r})`);
+        });
+        layers.feast.style.opacity=juice?1:0;
         if(bird){
-          const flight=smooth(clamp(u/p.drop));
-          layers.visitor.setAttribute('transform',`translate(${205*(1-flight)} ${-135*(1-flight)-21*Math.sin(Math.PI*flight)}) scale(-1 1)`);
+          const flight=smooth(clamp(u/p.drop)), flutter=1-up(t,-.19,.25);
+          const bob=4*Math.sin(23*t)*flutter+3*pulse(t,0,.09,.26);
+          layers.visitor.setAttribute('transform',`translate(${215*(1-flight)} ${-135*(1-flight)-21*Math.sin(Math.PI*flight)+bob}) scale(-1 1)`);
+          layers.wing.setAttribute('transform',`rotate(${-65+flutter*(34+43*Math.sin(23*t))} -9 -11)`);
           layers.visitor.style.filter=id==='change'?'hue-rotate(155deg)':'';
         }
         if(kind==='value'){
           const anticipation=clamp((u-.1)/(p.drop-.1));
-          const lift=id==='ramp'?anticipation**2:clamp((u-(p.cue??p.drop))*13);
-          layers.moon.setAttribute('transform',`translate(0 ${76-89*lift*(id==='unpleasant'?-1:1)*(1-clamp(dt*4))})`);
+          const lift=id==='ramp'?anticipation**2:up(u,p.cue??p.drop,(p.cue??p.drop)+.1);
+          layers.moon.setAttribute('transform',`translate(0 ${76-89*lift*(id==='unpleasant'?-1:1)*(1-up(t,0,.94))})`);
         }
-        layers.plot.style.clipPath=`inset(-5px ${100*(1-X(u)/800)}% -5px -5px) view-box`;
-        layers.cursor.setAttribute('transform',`translate(${X(u)} 0)`);
-        layers.cursor.style.opacity=u===1?0:1;
+        graph.style.clipPath=`inset(-5px ${100*(1-X(u)/800)}% -5px -5px) view-box`;
+        cursor.setAttribute('transform',`translate(${X(u)} 0)`);
+        cursor.style.opacity=1-up(u,.95,1);
       };
-      if(still||immediate){state.u=1;update();return;}
+      if(still||preview){state.u=1;update();return;}
       update();
-      tween=gsap.to(state,{u:1,duration:kind==='value'?3.9:3.3,ease:'none',onUpdate:update});
+      tween=gsap.to(state,{u:1,duration,ease:'none',onUpdate:update});
     }
     const first={rpe:'surprise',value:'ramp',lc:'novel'}[kind];
     play(first,true);
     $$('.signal__picks button',root).forEach(b=>b.onclick=()=>{
       started=true;
       if(b.dataset.run==='train'){
-        // Run the same learning rule as ten individual pairings, then
-        // animate the next trial so the shift to the bell is visible.
+        // Keep the learning rule and the illustration on separate clocks.
         learner=M.createLearner();
         for(let i=0;i<10;i++) M.learnTrial(learner,{bell:true,drop:true});
         play('pair');
         say(root,'learned','train');
       }else play(b.dataset.run);
     });
-    visible(svg,on=>{
+    let arrived=still, inFrame=false;
+    function resume(){
+      const on=inFrame&&arrived;
       if(!still&&on&&!started){started=true;play(first);}
       else tween?.paused(!on);
-    });
-    return {play,get learner(){return learner;}};
+    }
+    visible(svg,on=>{inFrame=on;resume();});
+    function arrive(on){arrived=on;resume();}
+    return {play,actor,arrive,get learner(){return learner;}};
   }
 
 

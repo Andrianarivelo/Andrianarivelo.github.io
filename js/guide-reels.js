@@ -123,6 +123,134 @@
   }
 
   // ====================================================================================
+  // A single continuous shot between signal experiments. Its clock belongs
+  // to the scroll timeline, so reversing or interrupting a swipe is safe.
+  function platformHops(track,traveller,size,jumps,labels,timeline) {
+    const {up,leap,mount}=window.NightMouse;
+    const {ink,paper,gold,rect,line,path,at,group,forest,arch,count,star,glyph,mouse,dot,skyDots}=window.NightLine;
+    const stations=jumps.map(j=>j.from).concat(jumps.at(-1).to);
+    const trials=stations.map(el=>window.__signals[$('[data-signal]',el).dataset.signal]);
+    const start=labels[labels.length-stations.length];
+    const pass=document.createElement('div');
+    pass.className='nl-pass';
+    pass.setAttribute('aria-hidden','true');
+    const chalet=path('M-28 0V-29L0-51L28-29V0','#9c5767',ink,4)
+      +line('M-35-27L0-55L35-27',paper,5)+rect(-17,-24,11,14,gold)+rect(5,-24,11,14,gold);
+    const peaks=path('M-260 498L-60 270L60 386L246 176L360 297L448 230L600 371L813 122L930 246L1002 215L1230 457V650H-260Z','#574977')
+      +path('M137 299L246 176L356 294L265 234L281 277L222 235ZM710 242L813 122L930 246L831 182L851 235L786 174Z','#c78e9c')
+      +path('M360 297L448 230L556 330L468 275L487 313L437 262L420 281L425 267Z','#e7a5a0')
+      +path('M448 230L405 330L289 431L324 353Z','#413e66')
+      +path('M-260 320Q-70 287 148 415L370 315L480 402L633 344L766 409L1030 281L1230 382V650H-260Z','#352f58');
+    const lake=rect(-270,455,1540,170,'#36516b')+count(47,i=>
+      rect(-212+(i*279)%1450,463+(i*103)%129,13+i%6*7,3,i%4?'#6c8c9c':'#eea472',2));
+    const village=forest(-222,461,55,.91,'#201e3c')+at(435,459,chalet,.88)
+      +at(506,457,chalet,1.22)+at(573,461,chalet,.74)+at(836,460,chalet,.96);
+    const viaduct=count(16,i=>at(i*116-350,546,arch))+rect(-360,535,1860,17,ink)
+      +line('M-360 535H1500',gold,4);
+    const train=rect(21,0,208,37,ink,8)+count(3,i=>at(26+i*66,4,
+      rect(0,0,61,26,'#d36f56',4)+count(3,j=>rect(5+18*j,6,13,13,paper,1))))
+      +path('M226 2H253L294 25V34H225Z','#ef8963',ink,5)+path('M237 7H251L272 20H237Z',paper)
+      +path('M294 24L399 10V40L294 31Z','#ffde9147');
+    pass.innerHTML=`<svg viewBox="0 0 1000 610" preserveAspectRatio="xMidYMax slice">`
+      +skyDots(1000,236)+dot(568,304,139,'#ffd9780f')+dot(568,304,107,'#ffd97822')
+      +dot(568,304,81,'#ffe6b4')+group('nl-ridges',peaks)+group('nl-shore',lake+village)+group('nl-aqueduct',viaduct)
+      +group('nl-express',train)+'</svg>';
+    traveller.before(pass);
+    // A few sparks follow the scarf. The glyphs change from a star
+    // to a petal, then a spark, as on the preceding three synapses.
+    const trails=[0,1].map(k=>group('nl-trail',count(13,i=>{
+      const x=215-39*i, y=225+i*11+23*Math.sin(i*.65);
+      return at(x,y,i%3?star:glyph(k+Number(i>5)),1.18-i*.052,i*13);
+    }))).join('');
+    traveller.innerHTML='<svg class="nl-jumper" viewBox="0 0 600 414">'
+      +trails+group('nl-rider',mouse(0,0,600,false,false))+'</svg>';
+    const jumper=mount($('.nl-rider',traveller));
+    const sparks=$$('.nl-trail',traveller);
+    const ridge=$('.nl-ridges',pass),lakeSide=$('.nl-shore',pass);
+    const arches=$('.nl-aqueduct',pass),express=$('.nl-express',pass);
+    const anchors=stations.map(s=>$('[data-mouse-anchor]',s));
+    const place=(elem,x,y=0)=>elem.setAttribute('transform',`translate(${x} ${y})`);
+    let active=-1,previous=-1,layout;
+    const change=k=>{
+      if(k===active)return;
+      active=k;
+      trials.forEach((v,i)=>v.arrive(k===i));
+    };
+    function update(){
+      const time=timeline.time();
+      const index=jumps.findIndex(j=>time>j.start&&time<j.start+CONFIG.slide);
+      if(index===-1){
+        if(previous!==-1) {
+          stations.forEach(s=>s.classList.remove('nl-in-air'));
+          traveller.style.visibility='hidden';
+          pass.style.visibility='hidden';
+          track.style.opacity='';
+          previous=-1;
+        }
+        change(time<start-.025?-1:jumps.filter(j=>time>=j.start+CONFIG.slide).length);
+        return;
+      }
+      change(-1);
+      const jump=jumps[index];
+      const p=(time-jump.start)/CONFIG.slide;
+      if(index!==previous){
+        previous=index;
+        traveller.style.visibility='visible';
+        pass.style.visibility='visible';
+        stations.forEach((s,i)=>s.classList.toggle('nl-in-air',i===index||i===index+1));
+        sparks.forEach((s,i)=>s.style.display=i===index?'':'none');
+      }
+      // Read the fixed image bounds once per jump. Only the vertical
+      // return of an oversize panel can still move a foot after that.
+      if(layout?.jump!==jump){
+        const frame=track.getBoundingClientRect();
+        const bounds=[0,1].map(i=>{
+          const el=stations[index+i];
+          const box=anchors[index+i].getBoundingClientRect();
+          return {x:box.left-frame.left-size.w*(jump.column+i),width:box.width,
+            floor:box.bottom-frame.top-(Number(gsap.getProperty(el,'y'))||0)};
+        });
+        layout={jump,bounds};
+      }
+      const [a,b]=layout.bounds;
+      const bottom=a.floor+(Number(gsap.getProperty(stations[index],'y'))||0);
+      const t=Math.max(0,Math.min(1,(p-.155)/.655));
+      const arc=4*t*(1-t),pan=up(t,0,1);
+      const dissolve=up(t,0,.32)*(1-up(t,.69,1));
+      const base=a.width+(b.width-a.width)*pan;
+      const floor=bottom+(b.floor-bottom)*pan;
+      // Leave space for the ears, then tip the mouse around his centre
+      // of mass rather than the top corner of the drawing.
+      const room=Math.max(0,floor-Math.max(70,size.h*.095));
+      const width=base*(1-.055*arc);
+      const height=width*.69;
+      const lift=Math.max(0,Math.min(size.h*.18,room-height-width*.115));
+      const x=a.x+(b.x-a.x)*pan+base*.5
+        -Math.min(size.w*.126,base*.34)*Math.sin(t*2*Math.PI)*arc;
+      const y=floor-height*.5-lift*arc;
+      track.style.opacity=String((1-dissolve)**2);
+      pass.style.opacity=String(dissolve);
+      sparks[index].style.opacity=String(dissolve);
+      place(ridge,35-70*pan);
+      place(lakeSide,154-308*pan);
+      place(arches,228-456*pan);
+      place(express,650-575*pan,498);
+      jumper.pose(leap(trials[index].actor.current,trials[index+1].actor.current,p));
+      traveller.style.transform=`translate3d(${x}px,${y}px,0) rotate(${-10*Math.sin(t*2*Math.PI)}deg) scale(${width/600}) translate(-300px,-207px)`;
+    }
+    timeline.eventCallback('onUpdate',update);
+    return {
+      refresh(){layout=null;update();},
+      kill(){
+        change(-1);
+        pass.remove();
+        stations.forEach(s=>s.classList.remove('nl-in-air'));
+        traveller.replaceChildren();
+      }
+    };
+  }
+
+
   // 3. ONE REEL
   // ====================================================================================
 
@@ -293,6 +421,7 @@
     let shown = 0;                 // the screen the reader is on
     const steps = [];
     const jumps = [];
+    const hops = [];
     // A passing viaduct keeps the wheels on rails between two panels.
     function crossing(){
       const {engine,arch,at,count,rect,ink,gold}=window.NightLine;
@@ -331,7 +460,7 @@
           p: 1, duration: CONFIG.back, ease: 'none',
           onUpdate() { comeBack(stop, next, source, state.p); },
         }, at);
-        timeline.set(track, { x: shift(index + 1) }).set(next.panel, { x: 0 });
+        timeline.set(track, { x: shift(index + 1) }).set(next.panel, { x: 0, autoAlpha: 1 });
         return;
       }
       const zooming = (stop.leave === 'zoom-in' || stop.leave === 'zoom-out') && next.panel !== stop.panel;
@@ -377,10 +506,18 @@
           .fromTo(next.panel, { scale: diving ? CONFIG.zoomSmall : CONFIG.zoomBig, autoAlpha: 0 },
             { scale: 1, autoAlpha: 1, duration: CONFIG.zoom * 0.7, ease: 'power2.out', immediateRender: false }, from + CONFIG.zoom * 0.42)
           .set(track, { x: shift(index + 1) })
-          .set(next.panel, { x: 0 });
+          .set(next.panel, { x: 0, autoAlpha: 1 });
         return;
       }
       const at = timeline.duration();
+      if (stop.leave==='jump' && reel.dataset.reel==='brain') {
+        // Make space for a crouch before panning, then pause for the landing.
+        hops.push({from:stop.scope,to:next.scope,start:at,column:index});
+        timeline.to({}, {duration:CONFIG.slide},at);
+        if(stop.over)timeline.to(stop.panel,{y:0,duration:CONFIG.slide*.16,ease:'sine.inOut'},at);
+        timeline.to(track,{x:shift(index+1),duration:CONFIG.slide*.655,ease:'sine.inOut'},at+CONFIG.slide*.155);
+        return;
+      }
       timeline.to(track, { x: shift(index + 1), duration: CONFIG.slide });
       // two screens of ONE panel: the next one is read from its top again
       if (next.panel === stop.panel && stop.over > 0) timeline.to(stop.panel, { y: 0, duration: CONFIG.slide }, at);
@@ -464,6 +601,7 @@
       }, jump.start);
     });
 
+    const flight=hops.length?platformHops(track,traveller,size,hops,labels,timeline):null;
     const trigger = window.ScrollTrigger.create({
       animation: timeline,
       trigger: pin,
@@ -474,7 +612,10 @@
       anticipatePin: 1,
       invalidateOnRefresh: true,
       onRefreshInit: layout,
-      onRefresh: () => jumps.forEach((jump) => { jump.a = null; jump.b = null; }),   // measured again at the next leap
+      onRefresh: () => {
+        jumps.forEach((jump) => { jump.a = null; jump.b = null; });
+        flight?.refresh();
+      },   // measured again at the next leap
       onToggle: (self) => { if (api && api.setPinned) api.setPinned(self.isActive); },
       onUpdate: (self) => {
         const time = self.progress * timeline.duration();
@@ -497,7 +638,11 @@
     function goTo(index, immediate) {
       const label = labels[Math.max(0, Math.min(labels.length - 1, index))];
       const y = trigger.start + (label + CONFIG.hold * 0.4) / timeline.duration() * (trigger.end - trigger.start);
-      if (window.__lenis) window.__lenis.scrollTo(y, { immediate: immediate !== false, force: true });
+      // A dot press or swipe between stations gives the whole leap time
+      // to play. Wheel and touch scrolling remain directly scrubbable.
+      const hop=flight&&index>=hops[0].column&&shown>=hops[0].column&&Math.abs(shown-index)===1;
+      const pacing=hop?{duration:compact?1.72:1.42,easing:t=>t-.055*Math.sin(t*2*Math.PI)}:{};
+      if (window.__lenis) window.__lenis.scrollTo(y, { immediate: immediate !== false, force: true, ...pacing });
       else window.scrollTo({ top: y, behavior: immediate === false ? 'smooth' : 'auto' });
       return y;
     }
@@ -544,6 +689,7 @@
       kill() {
         pin.removeEventListener('touchstart', onTouchStart);
         pin.removeEventListener('touchend', onTouchEnd);
+        flight?.kill();
         trigger.kill(true);
         timeline.kill();
         gsap.set([track, traveller, guide, carried, ...panels].filter(Boolean), { clearProps: 'all' });

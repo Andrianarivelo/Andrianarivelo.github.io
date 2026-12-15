@@ -14,7 +14,7 @@
   const word=(x,y,t,c=paper,size=23,anchor='middle')=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${anchor}" font-size="${size}" font-weight="680">${t}</text>`;
   const grad=(id,...stops)=>`<linearGradient id="${id}" x2="0" y2="1">${stops.map((c,i)=>`<stop offset="${i/(stops.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
   const paint=id=>'url(#'+id+')';
-  const mouse=(x,y,w,cap=false,anchor=true)=>`<image ${anchor?'data-mouse-anchor=""':''} x="${x}" y="${y}" width="${w}" height="${w*.69}" href="./assets/img/night-mouse.svg${cap?'#captain':''}"/>`;
+  const mouse=(x,y,w,cap=false,anchor=true)=>`<image ${anchor?'data-mouse-anchor=""':''} x="${x}" y="${y}" width="${w}" height="${w*.69}" href="./assets/img/night-mouse.svg?v=2${cap?'#captain':''}"/>`;
   const star=path('M0-15Q2-2 12 0Q2 2 0 15Q-2 2-12 0Q-2-2 0-15Z',paper);
   const skyDots=(w,h)=>count(55,i=>at((67+173*i)%w,(13+137*i*i+56*i)%h,i%9===1?star:dot(0,0,2.1,paper),.35+i%8*.1));
   const lamp=(x,y,r,c)=>dot(x,y,r*2.7,c+'18')+dot(x,y,1.58*r,c+'33')+dot(x,y,r,c);
@@ -57,23 +57,33 @@
       +path('M-7-240Q-27-282-84-290H-7Z','none',ink,8)+line('M0-300H-125',ink,13)
       +line('M0-300H-125',gold,4)+line('M-102-300v22',ink,7)
       +at(0,-306,clock,.75)+bell(-102,-278,1.27)
-      +(!meet&&!na?line('M-8-149h-126v26',ink,21)+line('M-8-149h-126v26','#bb805e',13)
-          +line('M-8-153h-130',gold,3)+rect(-147,-133,25,16,gold,4,ink):''));
+      +(!meet&&!na?line('M-8-182H-145Q-158-182-164-168',ink,22)
+        +line('M-8-182H-145Q-158-182-164-168','#bb805e',14)
+        +line('M-8-186H-144',gold,3)+at(-165,-168,rect(-15,-8,30,16,gold,5,ink),1,22):''));
     const lampPost=line('M83 360V136M43 136H123',ink,12)+lamp(83,100,34,gold)
       +path('M52 78L83 50L114 78L103 134H63Z',paper,ink,6)+path('M42 77L83 39L124 77Z',teal,ink,5)
       +line('M68 79l6 52M98 79l-6 52',ink,4)+rect(70,324,26,52,teal,3,ink);
     const bellTower=meet?at(-8,0,signal):signal;
     const visitor=at(602,281,group('nl-visitor',
-      path('M-6 11Q-42 45-59 8L-26 7Q-44-31-15-30Q12-53 21-26L39-19L20-10Q11 20-6 11Z',coral,ink,4)
-      +path('M-7-8Q-15-46-50-47Q-39-5-7-8Z',gold,ink,3)+dot(8,-26,5,ink)+dot(10,-27,1.8,paper)),1.20);
+      line('M-6 10v5h5m8-6v6h6',gold,3)
+      +path('M-6 11Q-39 21-60-8L-26-5Q-44-31-15-30Q12-53 21-26L39-19L20-10Q11 20-6 11Z',coral,ink,4)
+      +path('M-21-3Q-6-4 9-22L19-10Q9 15-6 11Z',paper)
+      +path('M20-26L39-19L20-10Z',gold,ink,2)
+      +group('nl-wing',path('M-7-8Q-15-46-50-47Q-39-5-7-8Z',gold,ink,3)
+        +line('M-20-18L-38-37M-26-17L-37-28','#cc6139',2))
+      +dot(8,-26,5,ink)+dot(10,-27,1.8,paper)),1.20);
     const perch=line('M563 299H705',ink,13)+line('M563 296H705',gold,4)
       +line('M624 306L696 354',ink,10);
     return valley(id,({meet:0,rpe:0,value:1,lc:2})[id])+lampPost+bellTower+platform()
-      +oval(342,368,223,13,'#161329a0')
+      +group('nl-shadow',oval(343,368,211,12,'#161329a0'))
       +group('nl-actor',mouse(meet?53:139,meet?7:87,meet?541:415,na,!meet))
-      +group('nl-air',line('M560 259q-37-15-48 2t-21-3M568 274q-29 1-47 20m34-15-12 22',paper,5))
+      +group('nl-air',line('M550 214q-37-15-48 2t-21-3M558 229q-29 1-47 20m34-15-12 22',paper,5))
       +group('nl-drop',path('M0-19Q-20 1-10 11Q0 22 10 11Q20 0 0-19Z','#ffa136',ink,3)+dot(-4,3,4,paper))
-      +(na?perch+visitor:'')+group('nl-missing',line('M-10-10L10 10M10-10L-10 10',coral,6));
+      +(na?perch+visitor:'')+group('nl-missing',
+        `<path d="M0-22Q-27 4-11 16Q0 25 11 16Q27 4 0-22Z" fill="${ink}" stroke="${paper}" stroke-width="3" stroke-dasharray="4 5"/>`
+        +line('M-17 18L18-15',coral,5))
+      +group('nl-feast',count(5,i=>group('nl-mote',i%2?star:
+        path('M0 13C-31-5-9-24 0-10C9-24 31-5 0 13Z','#ff737a',ink,2))));
   }
   // The locomotive has three coupled wheels. The link pin moves on
   // the same circle on all three, keeping the connecting rod level.
@@ -116,15 +126,19 @@
 
   // The left side shows vesicle fusion. The right side changes with the
   // selected condition. The repeating paths describe flux, not affinity.
-  function synapse(i,mode){
-    const c=[gold,'#ff9bba',mint][i], dark=['#70434b','#65406b','#1c545d'][i];
-    const label=['DAT','SERT','NET'][i],id='nl-'+label;
-    const glyph=[
+  function glyph(i){
+    const c=[gold,'#ff9bba',mint][i];
+    return [
       path('M0-12L4-4L12 0L4 4L0 12L-4 4L-12 0L-4-4Z',c,ink,2),
       path('M0 0C-22-9 5-23 0 0C12-22 24 6 0 0C23 13-9 23 0 0C-9 20-23-8 0 0Z',c,c,1)+dot(0,0,3,ink),
       path('M5-13L-11 2H-1L-5 13L11-2H2Z',c,ink,2)
     ][i];
-    const mark=(x,y,k=1)=>at(x,y,glyph,k);
+  }
+  function synapse(i,mode){
+    const c=[gold,'#ff9bba',mint][i], dark=['#70434b','#65406b','#1c545d'][i];
+    const label=['DAT','SERT','NET'][i],id='nl-'+label;
+    const symbol=glyph(i);
+    const mark=(x,y,k=1)=>at(x,y,symbol,k);
     const block=mode==='block', outward=['out','weak','mobilise'].includes(mode);
     const end=path('M-3-3H423V120Q404 163 295 155L167 164Q148 166 144 153C172 82 48 78 79 149Q79 169-2 137Z',paint(id),c,5);
     const receptor=path('M-13 22L-14 3Q-34-27-17-24Q0 3 17-24Q32-26 14 3L13 22Z',dark,c,4);
@@ -136,7 +150,7 @@
     // CSS offset-path uses absolute viewBox units for these SVG groups.
     function stream(d,n=2){
       return `<path d="${d}" fill="none" stroke="${c}" stroke-dasharray="3 7" opacity=".66" stroke-width="2.5"/>`
-        +count(n,j=>`<g class="nl-particle" style="offset-path:path('${d}');offset-distance:${(j+.4)*100/n}%;animation-delay:-${(j+.4)*3.2/n}s">${glyph}</g>`);
+        +count(n,j=>`<g class="nl-particle" style="offset-path:path('${d}');offset-distance:${(j+.4)*100/n}%;animation-delay:-${(j+.4)*3.2/n}s">${symbol}</g>`);
     }
     return `<defs>${grad(id,dark,'#342b52',dark)}</defs>`+rect(0,0,420,300,'#18132e')+end
       +path('M0 251Q60 222 170 249T421 230V310H0Z',paint(id),c,5)
@@ -183,5 +197,5 @@
       +rect(241,456,318,59,ink,27,gold)
       +`<text class="nl-round" x="400" y="494" fill="${paper}" text-anchor="middle" font-weight="650" font-size="27"></text>`;
   }
-  window.NightLine={ink,gold,paper,coral,mint,teal,path,line,rect,dot,oval,at,group,count,word,grad,paint,mouse,star,skyDots,lamp,forest,clock,arch,valley,platform,station,engine,descent,synapse,tanks,turn};
+  window.NightLine={ink,gold,paper,coral,mint,teal,path,line,rect,dot,oval,at,group,count,word,grad,paint,mouse,star,skyDots,lamp,forest,clock,arch,valley,platform,station,engine,descent,glyph,synapse,tanks,turn};
 })();
