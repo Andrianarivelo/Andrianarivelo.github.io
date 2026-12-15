@@ -1,0 +1,194 @@
+/* The lake, train and viaduct share the same 1800 × 600 panorama. */
+body { background: var(--ink); color: var(--paper); }
+html.motion .bar__index { background: var(--paper); color: var(--ink); }
+.hero {
+  position: relative; isolation: isolate; overflow: clip;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center;
+  padding: max(6rem, 11svh) max(var(--pad), 6vw) 22svh;
+}
+.hero__sky, .hero__stars, .hero__dusk, .hero__panorama, .hero::after {
+  position: absolute; inset: 0; pointer-events: none; user-select: none;
+}
+.hero__sky {
+  background:
+    radial-gradient(ellipse 66% 57% at 77% 83%, #ffbe73 0%, #fb8e78 28%, #ba627e 48%, #6f4877 65%, transparent 98%),
+    linear-gradient(#15102e 9%, #242049 50%, #423261 75%, #a9657b);
+}
+.hero__pulse { opacity: 0; filter: drop-shadow(0 0 6px #87ffad); }
+.hero__sky::after {
+  content: ''; position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(ellipse 52% 43% at 75% 36%, #7ee4d598 0%, #4fb1b580 50%, #676aba4d 70%, transparent);
+}
+.hero:has(.flight[aria-pressed=true]) .hero__sky::after,
+.hero:has(.flight[aria-pressed=true]) .hero__pulse { opacity: 1; }
+.hero__dusk { opacity: 0; background: var(--ink); }
+.hero__sky::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 75% at 10% 42%, #1714329e 12%, transparent 86%);
+}
+.hero::after { content: ''; background: url(../assets/img/sky-grain.svg); opacity: .14; mix-blend-mode: soft-light; }
+.hero__stars {
+  inset: -5%; background: url(../assets/img/starfield.svg) center top / clamp(31rem, 43vw, 56rem) auto;
+  mask-image: radial-gradient(ellipse 49% 58% at 20% 39%, #0000 41%, #000 91%), linear-gradient(transparent 8%, #000 20%, #000 50%, transparent 83%);
+  mask-composite: intersect;
+}
+.hero__constellation { position: absolute; width: 1.8em; top: .05em; left: 3.09em; transform: rotate(-9deg); }
+.hero__comet {
+  position: absolute; top: 12%; left: 48%; height: 2px; width: min(9vw, 12rem);
+  transform: rotate(-26deg); opacity: 0;
+  background: linear-gradient(90deg, #fff4bf, transparent);
+}
+.hero__comet::after {
+  content: ''; position: absolute; left: 0; top: -1px; border-radius: 100%; width: 5px; height: 5px;
+  background: #fff5b4; box-shadow: 0 0 11px #ffd886;
+}
+.hero__panorama { top: auto; height: min(53%,42vw); bottom: -1px; }
+.hero .hero__range, .hero .hero__bridge { position: absolute; width: 100%; height: 100%; bottom: 0; }
+.hero__moon {
+  position: absolute; width: min(8%,14svh); left: 62.5%; top: 20%; aspect-ratio: 1;
+  background: linear-gradient(#fff9c9, #ffca74); border-radius: 50%;
+  box-shadow: 0 0 0 1.4vw #ffe39024, 0 0 0 3.2vw #ffdda21a, 0 0 7vw #ffce7e;
+}
+.hero__rail { position: absolute; width: 100%; height: 12.33%; bottom: 21%; }
+.hero .hero__train { position: absolute; left: 0; bottom: 0; width: 26.667%; height: 100%; transform: translateX(130%); }
+.hero__copy { position: relative; color: #fff2d9; width: 54vw; }
+.hero__eyebrow { max-width: 49vw; color: #ffda9d; line-height: 1.6; text-wrap: pretty; }
+.hero__school { white-space: nowrap; }
+.hero__eyebrow span:not(.hero__school) { color: #ff9475; }
+.hero__title {
+  position: relative; margin: clamp(.85rem,2.1svh,2.2rem) 0 0 -.044em;
+  font: 680 min(9.4vw,14.4svh,12.25rem)/.93 var(--f-display);
+  letter-spacing: -.05em; font-variation-settings: "SOFT" 100, "WONK" 1;
+}
+.hero__word { display: block; white-space: nowrap; }
+.hero__word--b { font-weight: 380; font-style: italic; padding-bottom: .12em; }
+.hero__lede {
+  margin-top: clamp(.94rem,2.5svh,2rem); max-width: min(46vw, 23em);
+  font-size: clamp(1.28rem, min(2.12vw,3.54svh), 2.45rem); line-height: 1.22;
+  letter-spacing: -.024em; font-weight: 490; text-wrap: balance;
+}
+.hero__lede em { font: italic 590 1.06em/1 var(--f-display); color: #ff9a79; }
+.hero__lede em + em { color: #92e4cb; }
+.hero__work {
+  margin-top: clamp(.65rem,1.9svh,1.6rem); color: #e6deea; max-width: min(40vw, 46ch);
+  font-size: clamp(1rem, 1.36vw, 1.45rem); text-wrap: balance; line-height: 1.4;
+}
+.hero__start {
+  display: inline-flex; gap: .75rem; align-items: center; margin-top: clamp(.9rem, 2.7svh, 2rem);
+  color: #ffda90; font-size: clamp(1rem,1.29vw,1.42rem); font-weight: 660; text-decoration: none;
+}
+.hero__start svg { width: clamp(2.75rem, 3.2vw, 4rem); height: auto; overflow: visible; }
+.hero__start span { position: relative; }
+.hero__start span::after {
+  content: ''; position: absolute; height: 1.5px; inset: auto 0 -.1em; background: currentColor;
+  transform-origin: left center; transform: scaleX(0); transition: transform .42s var(--ease);
+}
+.hero__start:is(:hover,:focus-visible) span::after { transform: scaleX(1); }
+.hero__start:is(:hover,:focus-visible) { color: #fff2d9; }
+
+/* Keep the orbit separate so the gondola can sway inside it. */
+.hero__land {
+  position: absolute; inset: 0 0 22% 51%; display: grid; place-items: center; pointer-events: none;
+}
+.flight, .flight__basket { display: block; position: relative; width: 100%; padding: 0; }
+.flight { width: min(36vw,54svh,45rem); pointer-events: auto; }
+.flight:disabled { cursor: auto; }
+.flight__basket img { width: 100%; user-select: none; -webkit-user-drag: none; }
+.flight__orbit, .flight__signals { position: absolute; inset: 0; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+.flight__signals { opacity: 0; filter: drop-shadow(0 0 5px #ffe16b); }
+.flight__signals path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.flight[aria-pressed=true] .flight__signals { opacity: 1; }
+.flight[aria-pressed=true] .flight__signals path { stroke-dashoffset: 0; }
+.flight:focus-visible { outline: 2px dashed #ffd192; border-radius: 44%; }
+.flight__basket { transform-origin: 50% 30%; }
+.flight__orbit { transform-origin: 50% 33%; }
+.flight[aria-pressed=true] .flight__orbit { transform: rotate(12deg); }
+@media (prefers-reduced-motion:no-preference) {
+  .hero__sky::after { transition: opacity 1.5s ease; }
+  .hero:has(.flight[aria-pressed=true]) .hero__pulse { animation: sky-signal 3.8s ease-in-out infinite; }
+  .flight__signals { transition: opacity .38s; }
+  .flight__signals path { transition: stroke-dashoffset 1.2s ease-in-out; }
+  .flight__signals g + g { transition: opacity 1s .35s; opacity: 0; }
+  .flight[aria-pressed=true] .flight__signals g + g { opacity: 1; }
+  .flight { transition: translate 1.1s var(--ease); }
+  .flight[aria-pressed=true] { translate: 0 -3%; }
+  .flight:is(:hover,:focus-visible) .flight__orbit { filter: drop-shadow(0 0 6px #ffcd67); }
+  .flight__orbit { transition: transform 1.6s var(--ease); }
+  .flight__twinkle { animation: north-light 3s ease-in-out infinite alternate; }
+  .flight__basket { animation: air-current 7.6s ease-in-out infinite; }
+  .hero__comet { animation: meteor 11s ease-out infinite 1.5s; }
+  .hero__start svg path:last-child { animation: onward 2.65s ease-in-out infinite; }
+  .motion .hero__train { animation: express 26s linear infinite -11.2s; }
+  .hero.is-away *, html.index-open .hero * { animation-play-state: paused; }
+}
+@keyframes sky-signal {
+  0%,15% { stroke-dasharray: .3 1; stroke-dashoffset: -.99; }
+  70%,100% { stroke-dasharray: .3 1; stroke-dashoffset: .31; }
+}
+@keyframes air-current {
+  0%,100% { transform: translate(0,1.2%) rotate(-1.4deg); }
+  45% { transform: translate(1.5%,-1.7%) rotate(2deg); }
+  73% { transform: translate(-.5%,.15%) rotate(.5deg); }
+}
+@keyframes north-light { from {opacity:.4} to {opacity:1} }
+@keyframes meteor {
+  0% { opacity: 0; transform: rotate(-26deg) translateX(95%); }
+  3% { opacity: 1; }
+  11%,100% { opacity: 0; transform: rotate(-26deg) translateX(-175%); }
+}
+@keyframes onward { 50% { transform: translateY(3px); } }
+@keyframes express { from { transform: translateX(-100%); } to { transform: translateX(390%); } }
+
+/* Stack the text over the flight on taller screens. Reserve the bottom
+   of the frame for the village, even at larger text sizes. */
+@media (max-aspect-ratio: 11/10), (max-width: 760px) {
+  .hero {
+    padding: calc(var(--bar-h) + 1.3svh) max(5.5vw, var(--pad)) 14svh;
+    flex-direction: column; align-items: flex-start; justify-content: space-between;
+  }
+  .hero__copy { width: 100%; flex: none; }
+  .hero__eyebrow { max-width: none; font-size: clamp(.72rem, 2.65vw, .88rem); line-height: 1.42; }
+  .hero__title { font-size: min(14.8vw, 9.4svh, 6.7rem); margin-top: .2em; }
+  .hero__lede { font-size: clamp(1.13rem, min(4.95vw, 2.6svh), 1.8rem); max-width: 24em; margin-top: .52em; }
+  .hero__work { font-size: clamp(.96rem, min(4vw, 2.07svh), 1.25rem); max-width: 52ch; margin-top: .57em; }
+  .hero__start { margin-top: .54em; gap: .55em; }
+  .hero__sky {
+    background: radial-gradient(ellipse 104% 36% at 75% 88%, #ffc374 5%, #f68674 36%, #9a567d 60%, transparent 98%),
+                linear-gradient(#15102e 12%, #242049 55%, #543365 79%, #ce7987);
+  }
+  .hero__sky::after { background: radial-gradient(ellipse 76% 32% at 50% 70%, #84ecbe9c 0%, #459fb8a6 44%, #6964b151 67%, transparent); }
+  .hero__stars { mask-image: linear-gradient(transparent 8%, #0003 21% 47%, #000 57%, #000 70%, transparent 90%); }
+  .hero__land {
+    position: relative; inset: auto;
+    width: 100%; flex: 1 0 13.35rem; container-type: size;
+  }
+  .flight { width: min(70vw,32svh); width: min(73vw,90cqh); }
+  .hero__panorama { width: max(100%, min(89svh,188vw)); height: min(29svh,61vw); left: 65%; transform: translateX(-65%); }
+  .hero__moon { left: 75.5%; width: 8%; top: 12%; }
+  .hero .hero__train { transform: translateX(157%); }
+}
+@media (min-width: 761px) and (aspect-ratio > 11/10) and (max-height: 740px) {
+  .hero { padding: calc(var(--bar-h) + 1.2rem) 5vw 23svh; }
+  .hero__title { margin-top: .08em; }
+  .hero__work { margin-top: .54em; font-size: 1rem; }
+  .hero__start { margin-top: .8em; }
+  .hero__lede { font-size: clamp(1.15rem, 2.9svh, 1.43rem); margin-top: .5em; }
+  .hero__land { top: 5%; }
+  .hero__panorama { height: min(53%,42vw,calc(100% - 14rem)); }
+}
+@media (min-width: 761px) and (max-height: 565px) {
+  .hero { padding-bottom: 8.6rem; }
+  .hero__panorama { height: 15rem; }
+  .hero__land { top: var(--bar-h); bottom: 30%; }
+  .flight { width: min(34vw,15rem); }
+}
+@media (max-width: 515px) {
+  .hero__eyebrow span:nth-child(2) { display: none; }
+  .hero__school { display: block; }
+}
+@media (max-width: 760px) and (max-height: 660px) {
+  .hero { padding-top: calc(var(--bar-h) + .5rem); padding-bottom: 6rem; }
+  .hero__title { font-size: min(14vw, 3.25rem); }
+  .hero__panorama { height: 11.5rem; width: max(100%,35rem); }
+}

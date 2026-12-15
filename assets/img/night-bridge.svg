@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 600" preserveAspectRatio="none">
+ <defs>
+  <g id="span">
+   <path d="M-1 0H120V120H106V74A48 48 0 0 0 10 74V120H-1Z" fill="#14132f"/>
+   <path d="M0 10H120V110H114V76Q114 25 64 18Q8 23 6 76V110H0Z" fill="#443251"/>
+   <path d="M15 47Q28 22 63 21Q100 23 111 53" fill="none" stroke="#845369" stroke-width="2"/>
+   <path d="M-5 80H13M109 80H119M0 12H120" stroke="#5d4260" stroke-width="4"/>
+   <path d="M0 1V-12H121M40 1V-12M80 1V-12" stroke="#17142e" stroke-width="3" fill="none"/>
+   <path d="M0-12H121" stroke="#9e686a" stroke-width="1.7"/>
+  </g>
+  <g id="crossing">
+   <use href="#span"/><use href="#span" x="120"/><use href="#span" x="240"/><use href="#span" x="360"/><use href="#span" x="480"/>
+  </g>
+  <g id="fir">
+   <path fill="#15102e" d="M-4 0V-24L-46-17L-23-43L-36-40L-18-66L-32-62L-14-89L-24-85L-8-112L-17-107L-6-132L-11-129L0-170L13-127L7-131L19-100L10-105L28-76L17-80L34-52L19-56L39-32L30-35L50-14L5-24L6 0Z"/>
+   <path fill="#2c2346" d="M0-161L10-129L5-133L15-105L7-111L21-84L0-100L4-101L-4-121L1-119Z"/>
+  </g>
+  <g id="cluster">
+   <use href="#fir" transform="translate(0 0) scale(.8)"/>
+   <use href="#fir" transform="translate(37 7) scale(1.13)"/>
+   <use href="#fir" transform="translate(81 -17) scale(.62)"/>
+   <use href="#fir" transform="translate(116 9) scale(.9)"/>
+   <use href="#fir" transform="translate(155 19) scale(.6)"/>
+  </g>
+  <g id="lamp">
+   <path d="M0 0V-43" stroke="#15102e" stroke-width="5"/>
+   <circle cy="-47" r="21" fill="#ffb05f" opacity=".14"/>
+   <circle cy="-47" r="12" fill="#ffb05f" opacity=".32"/>
+   <path d="M-7-53L-4-41H4L7-53Z" fill="#ffdc8a" stroke="#201535" stroke-width="3"/>
+   <path d="M-10-54H10L1-63Z" fill="#191431"/>
+  </g>
+ </defs>
+ <use href="#crossing" y="474"/><use href="#crossing" x="600" y="474"/><use href="#crossing" x="1200" y="474"/>
+ <path d="M0 476H1800" stroke="#15102e" stroke-width="9"/>
+ <path d="M0 472H1800" stroke="#ffb173" stroke-width="3"/>
+ <path d="M0 448Q281 419 531 498L588 558Q750 578 840 564Q1184 546 1345 559L1458 522L1540 462L1800 402V600H0Z" fill="#1c1738"/>
+ <g transform="translate(268 471)">
+  <path d="M-107 0V-59H57V0" fill="#553552"/>
+  <path d="M-109-43H58M-99-9H54" stroke="#261d3d" stroke-width="5"/>
+  <path d="M-122-55L-87-86H37L71-55Z" fill="#231c3d"/>
+  <path d="M-122-55L-87-86H37L45-78L-83-81Z" fill="#bf6573"/>
+  <path d="M-84-36H-65V-17H-84ZM-53-36H-34V-17H-53ZM16-36H36V-17H16Z" fill="#ffac59"/>
+  <path d="M-74-39V-16M-43-39V-16M26-39V-16M-87-28H39" stroke="#291d39" stroke-width="3"/>
+  <path d="M-17 0V-34Q-9-44 1-34V0Z" fill="#211935"/>
+  <path d="M46 0V-98H99V0Z" fill="#332542"/>
+  <path d="M39-93L72-139L107-93Z" fill="#221939"/><path d="M72-139L42-93H56L80-128Z" fill="#b15b6b"/>
+  <path d="M72-128V-152L105-145L72-143" fill="#ff9e64" stroke="#281f37" stroke-width="2"/>
+  <path d="M42-89H102M42-48H102" stroke="#a25763" stroke-width="5"/>
+  <circle cx="72" cy="-69" r="15" fill="#ffe2a0" stroke="#201939" stroke-width="4"/>
+  <path d="M72-79V-68L80-64" fill="none" stroke="#281839" stroke-width="3"/>
+  <path d="M61 0V-27Q72-46 83-27V0Z" fill="#ed935c"/>
+  <path d="M69 0V-27Q77-42 84-27V0Z" fill="#191431"/>
+  <path d="M98-50H171L188-32H98Z" fill="#311e39"/><path d="M99-49H171L188-32H98" fill="none" stroke="#d16b65" stroke-width="4"/>
+  <path d="M110 0V-30H174V0M173-17L160-30" fill="none" stroke="#1b1732" stroke-width="5"/>
+  <path d="M-148 0H221" stroke="#17122e" stroke-width="11"/>
+  <path d="M-103-3H217" stroke="#ffc867" stroke-width="3"/>
+ </g>
+ <use href="#lamp" x="469" y="469"/><use href="#lamp" x="1543" y="469"/>
+ <path d="M0 439Q342 474 475 534Q851 601 1141 573T1510 516L1800 445V601H0Z" fill="#15102e"/>
+ <use href="#cluster" transform="translate(-41 480) scale(1.23)"/><use href="#cluster" transform="translate(146 523) scale(.81)"/>
+ <use href="#cluster" transform="translate(266 563) scale(.68 .61)"/><use href="#cluster" transform="translate(394 567) scale(.44)"/>
+ <use href="#cluster" transform="translate(1399 569) scale(.47 .39)"/>
+ <use href="#cluster" transform="translate(1498 559) scale(.8 .68)"/><use href="#cluster" transform="translate(1601 489) scale(1.2)"/>
+ <use href="#fir" transform="translate(1776 469) scale(1.55)"/>
+</svg>

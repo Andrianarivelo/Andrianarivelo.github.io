@@ -10,7 +10,7 @@
  *   5. scroll scenes       built inside ONE gsap.matchMedia() so that everything
  *                          is destroyed and rebuilt, in page order, when the
  *                          layout switches between desktop and mobile
- *   6. loader + intro
+ *   6. entry links and intro
  *
  * Without JavaScript, or with "prefers-reduced-motion", the page stays a plain
  * readable document: the class "motion" is simply never added to <html>.
@@ -25,12 +25,6 @@
     desktopQuery: '(min-width: 900px)',
     smooth: { lerp: 0.11, wheelMultiplier: 1 },        // Lenis smooth scrolling
     theme: { duration: 0.7 },                           // background colour morph between chapters
-    loader: { minimum: 0.12, timeout: 2.4 },             // seconds
-    hero: {
-      brainIdle: 2.4,          // frames per second of the idle brain rotation
-      brainCursor: 10,         // frames of rotation across the full width of the screen
-      brainScroll: 15,         // frames of rotation while the hero scrolls away
-    },
     film: {
       scrollLength: 4.45,       // pinned scroll distance, in viewport heights
       scrub: 0.29,
@@ -49,12 +43,6 @@
   // --------------------------------------------------------------------------
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
-
-  /** Remove the loader immediately (static mode, or if an animation library is missing). */
-  function dropLoader() {
-    const loader = $('.loader');
-    if (loader) loader.remove();
-  }
 
   // --------------------------------------------------------------------------
   // 3. STATIC WIDGETS (always on)
@@ -97,6 +85,12 @@
 
   // ---- static start: these never depend on animation libraries ----------------
   const staticMode = reducedMotion || !gsap || !window.ScrollTrigger;
+  // The illustration is a toggle. A still sky has the same two states.
+  const flight = $('.flight');
+  flight.disabled = false;
+  flight.addEventListener('click', () => {
+    flight.setAttribute('aria-pressed', String(flight.getAttribute('aria-pressed') !== 'true'));
+  });
   initFilters();
   const sequences = initSequences();
   // the "to know more" explorer: beads to pick, one card at a time (js/factors.js). It works without animation too.
@@ -157,7 +151,6 @@
       }), { once: true });
     }
     window.GuideScenes?.buildStill();
-    dropLoader();
     document.addEventListener('click', (event) => {
       const link = event.target.closest('a');
       if (!indexOpen || !link) return;
@@ -216,11 +209,8 @@
   const themeMeta = $('meta[name="theme-color"]');
   const cursor = $('.cursor');
   let currentLabel = '';
-  const theme = { bg: '#a8e6bd', fg: '#15102e' };
   function setTheme(section) {
     const { bg, fg, label } = section.dataset;
-    theme.bg = bg;
-    theme.fg = fg;
     gsap.to(document.body, { backgroundColor: bg, color: fg, duration: CONFIG.theme.duration, ease: 'power2.out', overwrite: 'auto' });
     gsap.to('.bar__index', { backgroundColor: fg, color: bg, duration: CONFIG.theme.duration, overwrite: 'auto' });
     if (themeMeta) themeMeta.setAttribute('content', bg);
@@ -483,44 +473,41 @@
     });
   }
 
-  // ---- 00 hero: the sleds share the same camera as the illustrated mountain. ----
-  const heroScene = (window.HeroScene && window.HERO_ISLAND) ? new window.HeroScene($('.hero'), window.HERO_ISLAND) : null;
-  window.__hero = heroScene;   // used by the tests in tools/
-
-  // ---- 00 hero: parallax on scroll and on pointer, living brain ---------------------------------------
-  const brainState = { idle: 0, cursor: 0, scroll: 0 };
+  // ---- 00. Follow the train into the valley. The scenery and the pilot
+  // move at different speeds, with the pointer acting only on the pilot.
   function sceneHero(isDesktop) {
     const hero = $('.hero');
-    gsap.to('.hero__land', { yPercent: -4, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.hero__brain canvas', { yPercent: -4, rotation: 5, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.hero__title', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to(brainState, { scroll: CONFIG.hero.brainScroll, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+    const land = $('.hero__land', hero);
+    const depth = gsap.timeline({
+      scrollTrigger: {
+        trigger: hero, start: 'top top', end: 'bottom top', scrub: true,
+        onToggle: self => hero.classList.toggle('is-away', self.progress === 1),
+      },
+      defaults: { ease: 'none' },
+    });
+    depth.to('.hero__stars', { yPercent: 18 }, 0)
+      .to('.hero__moon', { yPercent: 95 }, 0)
+      .to('.hero__range', { yPercent: 6 }, 0)
+      .to('.hero__rail', { xPercent: 32 }, 0)
+      .to('.hero__dusk', { opacity: .53 }, 0)
+      .to(land, { yPercent: -16 }, 0);
 
-    if (!isDesktop || !finePointer) return undefined;
-    // pointer parallax: each prop moves according to its data-depth
-    const movers = $$('.hero [data-depth]').map((element) => ({
-      depth: Number(element.dataset.depth),
-      x: gsap.quickTo(element, 'x', { duration: 0.9, ease: 'power3' }),
-      y: gsap.quickTo(element, 'y', { duration: 0.9, ease: 'power3' }),
-    }));
-    const brainCursor = gsap.quickTo(brainState, 'cursor', { duration: 0.8, ease: 'power3' });
-    const onMove = (event) => {
-      const nx = event.clientX / window.innerWidth - 0.5;
-      const ny = event.clientY / window.innerHeight - 0.5;
-      movers.forEach((mover) => { mover.x(-nx * mover.depth * window.innerWidth); mover.y(-ny * mover.depth * window.innerHeight); });
-      brainCursor(nx * CONFIG.hero.brainCursor);
+    if (!isDesktop || !finePointer) return;
+    const turn = gsap.quickTo(land, 'rotation', { duration: 1.25, ease: 'power2.out' });
+    const glide = gsap.quickTo(land, 'x', { duration: 1.25, ease: 'power2.out' });
+    function fly(event) {
+      const offset = event.clientX / innerWidth - .5;
+      turn(offset * 5);
+      glide(offset * 32);
+    }
+    function settle() { turn(0); glide(0); }
+    hero.addEventListener('pointermove', fly, { passive: true });
+    hero.addEventListener('pointerleave', settle);
+    return () => {
+      hero.removeEventListener('pointermove', fly);
+      hero.removeEventListener('pointerleave', settle);
     };
-    hero.addEventListener('pointermove', onMove, { passive: true });
-    return () => hero.removeEventListener('pointermove', onMove);
   }
-
-  // the brain turns slowly on its own, a little more with the cursor and the scroll
-  let heroVisible = true;
-  gsap.ticker.add((time, deltaTime) => {
-    if (!sequences.brain || !heroVisible || indexOpen) return;
-    brainState.idle += (Math.min(deltaTime, 80) / 1000) * CONFIG.hero.brainIdle;
-    sequences.brain.setFrame(brainState.idle + brainState.cursor + brainState.scroll);
-  });
 
   // Three stops on one scroll-linked railway. All positions, including jumps
   // from the route buttons, refer to the same reversible timeline.
@@ -801,7 +788,6 @@
       themeTrigger(section);
       $$('[data-subchapter]', section).forEach((part) => subThemeTrigger(part, section));
     });
-    ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom top', onToggle: (self) => { heroVisible = self.isActive; } });
     // the top bar slides away while reading downwards and returns when scrolling up
     ScrollTrigger.create({
       start: 0, end: 'max',
@@ -816,7 +802,7 @@
   });
 
   // --------------------------------------------------------------------------
-  // 6. LOADER + INTRO
+  // 6. ENTRY LINKS AND INTRO
   // --------------------------------------------------------------------------
   // Native fragment navigation runs before the pinned chapters have their
   // final heights. Revisit the requested section once the layout is measured.
@@ -839,62 +825,19 @@
     else target.scrollIntoView();
   }
 
-  function intro() {
-    const loader = $('.loader');
-    const words = SplitText.create('.hero__word', { type: 'chars', aria: 'none' });
-    gsap.set('.hero__title', { autoAlpha: 1 });
-    const timeline = gsap.timeline({ defaults: { ease: 'power4.out' }, onComplete: () => ScrollTrigger.refresh() });
-    if (loader) {
-      timeline
-        .to('.loader__marbles i', { y: -80, autoAlpha: 0, duration: 0.4, stagger: 0.06, ease: 'power2.in' })
-        .to('.loader__count', { autoAlpha: 0, duration: 0.3 }, 0)
-        .to(loader, { yPercent: -100, duration: 0.9, ease: 'power4.inOut' }, 0.25)
-        .add(() => loader.remove());
-    }
-    timeline
-      .from(words.chars, { yPercent: 75, autoAlpha: 0, rotation: 9, duration: 1, stagger: 0.025 }, 0.55)
-      .from('.hero__eyebrow', { y: 20, autoAlpha: 0, duration: 0.7 }, 0.7)
-      .from('.hero__brain', { scale: 0, rotation: -18, duration: 1.05, ease: 'power3.out' }, 0.75)
-      .from('.hero__land', { yPercent: 6, autoAlpha: 0, duration: 1.1 }, 0.56)
-      .add(() => heroScene?.begin(), 1.0)
-      .from('.hero__lede, .hero__lines, .hero__launch', { y: 18, autoAlpha: 0, duration: 0.75, stagger: 0.09 }, 0.78)
-      .from('.hero__hint', { autoAlpha: 0, duration: 0.6 }, 1.8)
-      .from('.bar > *', { y: -30, autoAlpha: 0, duration: 0.7, stagger: 0.08 }, 0.9);
+  // Render the scene immediately. The name remains legible while the
+  // balloon rises, even before the display font is available.
+  if (!entryHash && !indexOpen && window.scrollY < innerHeight) {
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .from('.flight', { yPercent: 14, rotation: -6, duration: 1.65, clearProps: 'transform' }, 0)
+      .from('.hero__word', { yPercent: 12, duration: .98, stagger: .08 }, 0)
+      .from('.hero__constellation', { opacity: 0, duration: 1.1 }, .38);
   }
-
-  (function load() {
-    const counter = $('[data-loader-count]');
-    const shown = { value: 0 };
-    const assets = [
-      document.fonts ? document.fonts.ready : Promise.resolve(),
-      sequences.brain ? sequences.brain.loadFirst() : Promise.resolve(),
-      ...$$('.hero img').map((image) => (image.complete ? Promise.resolve() : new Promise((resolve) => { image.onload = resolve; image.onerror = resolve; }))),
-    ];
-    let done = 0;
-    const progress = () => {
-      done += 1;
-      gsap.to(shown, { value: (done / assets.length) * 100, duration: 0.4, overwrite: true, onUpdate: () => { if (counter) counter.textContent = String(Math.round(shown.value)); } });
-    };
-    assets.forEach((asset) => asset.then(progress, progress));
-    const ready = Promise.all(assets.map((asset) => asset.catch(() => null)));
-    const minimum = new Promise((resolve) => setTimeout(resolve, CONFIG.loader.minimum * 1000));
-    const timeout = new Promise((resolve) => setTimeout(resolve, CONFIG.loader.timeout * 1000));
-    Promise.race([Promise.all([ready, minimum]), timeout]).then(() => {
-      // the other frames are fetched only once the page is on screen (brain) or close (molecule)
-      if (sequences.brain) {
-        const nearby = new IntersectionObserver(([entry]) => {
-          if (!entry.isIntersecting) return;
-          nearby.disconnect();
-          sequences.brain.loadRest();
-        });
-        nearby.observe($('.hero'));
-      }
-      if (sequences.dopamine) sequences.dopamine.loadFirst();
-      if (entryHash) {
-        if (document.readyState === 'complete') alignEntry();
-        else window.addEventListener('load', alignEntry, { once: true });
-      }
-      intro();
-    });
-  }());
+  sequences.dopamine?.loadFirst();
+  document.fonts.ready.then(() => {
+    ScrollTrigger.refresh();
+    if (!entryHash) return;
+    if (document.readyState === 'complete') alignEntry();
+    else window.addEventListener('load', alignEntry, { once: true });
+  });
 }());

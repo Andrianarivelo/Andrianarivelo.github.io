@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 74" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ffab70"/><stop offset=".4" stop-color="#eb6550"/><stop offset="1" stop-color="#902e4c"/></linearGradient>
+  <linearGradient id="light"><stop stop-color="#ffebae" stop-opacity=".8"/><stop offset="1" stop-color="#ffda74" stop-opacity="0"/></linearGradient>
+  <g id="car">
+   <rect x="3" y="14" width="102" height="51" rx="8" fill="url(#red)" stroke="#1b142d" stroke-width="5"/>
+   <path fill="#24192e" d="M0 22L8 9H100L108 22Z"/>
+   <path d="M11 12H98" stroke="#dc826b" stroke-width="3"/>
+   <path d="M9 29H98V50H9Z" fill="#ffe790"/>
+   <path d="M29 27V51M51 27V51M80 26V50" stroke="#a13e4e" stroke-width="5"/>
+   <path d="M12 49Q17 40 22 49M58 50Q64 37 71 50M85 50Q89 40 94 50" fill="#572e48"/>
+   <path d="M6 57H102" stroke="#ffbd75" stroke-width="3"/>
+   <path d="M10 68H97" stroke="#181329" stroke-width="9" stroke-dasharray="23 41"/>
+  </g>
+ </defs>
+ <path d="M344 49L480 8V73L340 61Z" fill="url(#light)"/>
+ <use href="#car"/><use href="#car" x="110"/>
+ <path d="M224 61V21Q224 13 232 13H289Q310 14 321 27L352 49Q367 63 343 64H226Z" fill="url(#red)" stroke="#191431" stroke-width="5"/>
+ <path d="M229 29H249V50H229ZM256 29H276V50H256ZM286 29H313L341 49H286Z" fill="#ffeb9e"/>
+ <path d="M303 29L310 49M257 50Q266 37 271 50" stroke="#a43849" stroke-width="5"/>
+ <path d="M220 22L228 10H298L317 22ZM237 64H334L327 72H242Z" fill="#24192e"/>
+ <path d="M231 12H296M228 57H340" stroke="#ffbf7e" stroke-width="3"/>
+ <circle r="6" cx="349" cy="55" fill="#fffadc"/>
+</svg>

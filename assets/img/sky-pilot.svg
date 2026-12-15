@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 660" fill="none" stroke="#231832" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+ <title>A little black mouse sails by brain balloon</title>
+ <defs>
+  <radialGradient id="silk" cx=".35" cy=".03" r="1.06">
+   <stop stop-color="#ffe4a3"/><stop offset=".31" stop-color="#ffab70"/><stop offset=".62" stop-color="#fa6c59"/><stop offset=".84" stop-color="#d3485b"/><stop offset="1" stop-color="#763458"/>
+  </radialGradient>
+  <linearGradient id="copper" x2="0" y2="1">
+   <stop stop-color="#ffdf91"/><stop offset=".35" stop-color="#ffb751"/><stop offset="1" stop-color="#c25c42"/>
+  </linearGradient>
+  <linearGradient id="velvet" x2=".8" y2=".6">
+   <stop stop-color="#524362"/><stop offset=".54" stop-color="#302a48"/><stop offset="1" stop-color="#19162d"/>
+  </linearGradient>
+  <linearGradient id="woven">
+   <stop stop-color="#ffd17e"/><stop offset=".46" stop-color="#db7043"/><stop offset="1" stop-color="#88334d"/>
+  </linearGradient>
+  <pattern id="engrave" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+   <path d="M1 0V10" stroke="#65264a" opacity=".53" stroke-width="2.2"/>
+  </pattern>
+  <pattern id="wicker" width="18" height="12" patternUnits="userSpaceOnUse">
+   <path d="M0 1H18M0 7H18M4 1V7M13 7V13" stroke="#672b45" stroke-width="1.7"/>
+   <path d="M7 3H17M0 9H8" stroke="#ffe199" stroke-width="1.4"/>
+  </pattern>
+  <pattern id="freckles" width="10" height="10" patternUnits="userSpaceOnUse">
+   <path d="M2 3h.1m5 5h.1" stroke="#90254a" stroke-width="1.6"/>
+  </pattern>
+  <path id="cortex" d="M72 155Q67 105 121 92Q140 55 189 54Q214 22 267 37Q310 14 356 44Q405 34 431 75Q481 74 494 118Q546 140 540 192C577 224 556 289 520 293Q500 342 440 321Q404 369 362 348Q329 391 277 369Q214 382 182 335Q155 332 141 306C91 319 54 298 55 257Q18 226 51 185Q53 167 72 155Z"/>
+  <path id="sulci" d="M72 155Q103 124 144 150Q160 164 152 183
+   M115 139Q117 114 142 112Q180 109 179 82Q178 66 189 54
+   M57 258C69 227 91 240 101 206Q104 177 130 177
+   M59 199Q75 181 98 184
+   M106 269Q101 240 144 224C194 210 206 174 184 147
+   M169 120Q210 116 218 81Q220 66 241 64
+   M185 151Q207 166 232 147Q245 138 245 116
+   M268 37Q290 47 282 75Q276 98 255 99Q231 99 222 119
+   M356 44Q320 48 319 83C308 116 274 108 274 148Q274 180 235 182
+   M301 108Q316 111 319 137Q321 162 300 183
+   M431 75Q381 84 391 134Q396 164 363 166Q337 163 340 142
+   M355 83Q355 110 379 114Q391 116 392 126
+   M493 118Q456 94 435 127Q425 142 436 162
+   M540 192Q535 176 508 173Q486 172 481 150
+   M506 173Q512 207 481 212Q465 214 455 227
+   M141 306Q125 284 140 265Q158 245 191 251C228 259 250 220 286 219Q320 218 345 206C381 189 405 221 425 198
+   M191 251Q188 220 220 209
+   M179 302Q193 286 214 288Q234 289 249 270
+   M277 369Q259 361 255 342Q249 322 272 308Q294 295 291 273Q290 251 319 245
+   M222 321Q239 321 256 342
+   M362 348Q390 330 379 303Q371 282 389 263Q407 246 398 226
+   M303 333Q312 317 338 320Q348 322 357 312
+   M339 319Q326 294 349 274Q362 261 350 241
+   M440 321Q413 313 411 288Q413 255 444 255Q473 256 486 235
+   M520 293Q536 267 514 245M452 289Q469 296 482 276"/>
+  <path id="cables" d="M73 221Q81 313 183 279Q195 348 301 327Q394 351 427 281Q505 307 529 222M183 279L242 553M427 281L359 553M73 221L233 554M529 222L368 554M301 327V419"/>
+  <g id="brooch">
+   <circle r="14" fill="url(#copper)" stroke-width="4"/>
+   <path d="M0-10 3-3 10 0 3 3 0 10-3 3-10 0-3-3Z" fill="#ffffcd" stroke="none"/>
+  </g>
+  <g id="weight">
+   <path d="M-5-7H6L4 2Q25 37 0 38Q-23 36-4 2Z" fill="url(#copper)" stroke-width="4"/>
+   <path d="M-5 3H6" stroke-width="3"/><path d="M-5 21 0 11 5 21 0 30Z" fill="#e06446" stroke="none"/>
+  </g>
+  <g id="eye">
+   <path d="M-12 3C-13-19 9-21 11-2Q13 17 1 17Q-10 17-12 3Z" fill="#08091d" stroke="#110e28" stroke-width="3"/>
+   <path d="M-8 9Q0 21 9 10" stroke="#c06c59" stroke-width="2.5"/>
+   <circle cx="-4" cy="-6" r="5.6" fill="#fffbed" stroke="none"/>
+   <circle cx="4" cy="3" r="2.3" fill="#ffdf93" stroke="none"/>
+  </g>
+ </defs>
+ <!-- The wind pulls the pennant and the suspension lines in opposite directions. -->
+ <path d="M348 477Q410 410 454 451Q490 480 523 437L507 471L537 472Q507 501 458 476Q419 447 392 483L354 503Z" fill="#44b5a5"/>
+ <path d="M386 464Q417 424 457 458T513 464" stroke="#a9edd3" stroke-width="5"/>
+ <path d="M367 479Q404 459 429 493T496 506L473 531Q434 535 407 507Q391 490 364 510Z" fill="#197b80"/>
+ <path d="M181 275Q300 230 427 275L339 423H262Z" fill="#572743"/>
+ <use href="#cortex" fill="url(#silk)" stroke-width="8"/>
+ <use href="#cortex" fill="url(#freckles)" stroke="none" opacity=".31"/>
+ <!-- Backlight across the gyri, shadows along the lower bank of each fold. -->
+ <path d="M57 220Q42 243 80 253Q97 287 148 274Q179 286 187 306Q225 333 266 322Q300 350 335 324Q360 334 396 307Q495 323 530 253Q540 250 555 224Q560 282 519 293Q497 344 440 321Q411 366 362 348Q322 386 277 369Q207 382 182 335Q150 330 141 306Q53 322 55 257Q30 240 46 206Z" fill="#752c57" opacity=".54" stroke="none"/>
+ <path d="M52 218Q59 261 140 250Q104 291 141 306Q65 312 55 257L45 235ZM173 327Q189 293 262 282Q218 324 269 362Q205 370 173 327ZM285 336Q303 323 336 332Q371 342 379 305Q394 361 345 349Q313 389 275 360ZM413 267Q450 301 482 265Q512 259 555 218Q557 274 516 284Q493 331 441 318Q407 304 413 267Z" fill="url(#engrave)" stroke="none"/>
+ <use href="#sulci" transform="translate(0 6)" stroke="#ffcc86" stroke-width="8" opacity=".65"/>
+ <use href="#sulci" stroke="#902f4c" stroke-width="10" opacity=".54"/>
+ <use href="#sulci" stroke="#53223d" stroke-width="4.3"/>
+ <path d="M89 123Q103 103 129 101Q141 68 176 68M200 58Q225 28 265 48M285 42Q307 31 336 46M369 54Q399 53 416 73M446 88Q464 91 475 103M495 136Q518 146 521 164M56 207Q57 178 85 161M160 246Q198 240 207 237M313 72Q309 102 285 104M338 68Q343 56 359 56M408 139Q407 105 435 97M122 198Q125 191 133 193M206 133Q222 128 228 115M305 229Q349 208 369 217" stroke="#fff1bd" stroke-width="6" opacity=".91"/>
+ <path d="M122 91Q144 55 189 54M40 232Q30 208 49 185M356 44Q404 32 431 75" stroke="#ffba72" stroke-width="3"/>
+ <path d="M172 238Q134 201 156 168M257 226Q344 193 376 213M452 244Q472 244 490 224" stroke="#a33b51" stroke-width="2.4" stroke-dasharray="1 7"/>
+ <use href="#cables" stroke-width="9"/>
+ <use href="#cables" stroke="#ffca68" stroke-width="4"/>
+ <path d="M104 265Q143 288 182 266Q198 317 301 312Q373 329 424 266Q468 281 502 264" stroke="#fff2b0" stroke-dasharray="1 9" stroke-width="3"/>
+ <path d="M209 369 246 429H356L401 365L354 416H250Z" fill="url(#copper)" stroke-width="4"/>
+ <path d="M257 395H347L340 427H266Z" fill="#4a3750"/>
+ <path d="M248 387Q299 397 354 387L351 402Q307 415 250 402Z" fill="url(#copper)" stroke-width="4"/>
+ <use href="#brooch" x="73" y="221"/><use href="#brooch" x="183" y="279"/><use href="#brooch" x="301" y="326"/><use href="#brooch" x="427" y="281"/><use href="#brooch" x="529" y="222"/>
+ <!-- The pilot. -->
+ <g class="pilot">
+  <path d="M252 554Q251 503 296 487Q344 484 352 553Z" fill="#284c62"/>
+  <path d="M268 510Q315 496 349 465L359 484Q348 529 282 537Z" fill="#57c4aa"/>
+  <g class="face">
+   <path d="M267 470C210 472 217 391 262 407Q292 417 276 457Z" fill="url(#velvet)"/>
+   <path d="M259 458C220 449 232 397 258 420Q270 435 259 458" fill="#ee887c" stroke-width="3"/>
+   <path d="M256 446Q269 414 308 416Q363 417 370 474L362 470L365 488L358 482C337 516 279 521 250 502Q212 481 247 469L246 459L251 463Z" fill="url(#velvet)"/>
+   <path d="M332 450Q319 412 351 397C392 373 427 436 387 461Q369 472 350 462" fill="url(#velvet)"/>
+   <path d="M343 439C343 391 403 405 389 437Q384 456 360 454L368 445L353 451L357 443Z" fill="#ef847f" stroke="#21152d" stroke-width="3"/>
+   <path d="M354 423Q365 399 384 420" stroke="#ffbe92" stroke-width="4"/>
+   <path d="M235 484Q261 460 276 483Q291 494 324 486Q312 503 293 506Q250 507 235 484" stroke="none" fill="#deaea0"/>
+   <path d="M310 476Q326 468 338 474" stroke="#af6375" stroke-width="7"/>
+   <g class="eyes"><use href="#eye" transform="translate(260 460) scale(.66)"/><use href="#eye" transform="translate(303 455) scale(1.13)"/></g>
+   <path d="M237 482Q243 497 254 488Q263 501 276 490" stroke="#281535" stroke-width="3.5"/>
+   <path d="M223 477C226 468 248 470 249 479Q248 487 236 489Q222 486 223 477Z" fill="#ff8274" stroke-width="3"/><path d="M228 476 234 475" stroke="#ffdeb4" stroke-width="3"/>
+   <path d="M230 466Q215 452 195 451M225 478Q205 470 184 479M259 484Q317 476 352 484M264 491Q313 488 335 505" stroke="#ffdeb1" stroke-width="2.7"/>
+   <path d="M254 428Q218 416 239 401Q279 371 324 385Q345 390 334 415L320 425Z" fill="#22858b"/>
+   <path d="M233 409Q277 369 329 391" stroke="#82e5c4" stroke-width="4"/>
+   <path d="M249 418Q294 399 332 410L327 424Q291 416 251 433Z" fill="#13243f" stroke-width="4"/>
+   <path d="M306 416Q232 421 217 440Q225 452 269 434Z" fill="#1d213e" stroke-width="4"/>
+   <path d="M220 440Q241 448 275 430" stroke="#ffc46a" stroke-width="3"/>
+   <use href="#brooch" transform="translate(271 408) scale(.88)"/>
+  </g>
+ </g>
+ <!-- Woven gondola and a little brass compass. -->
+ <path d="M226 545H374L359 619Q308 644 242 619Z" fill="url(#woven)"/>
+ <path d="M226 545H374L359 619Q308 644 242 619Z" fill="url(#wicker)"/>
+ <path d="M226 549Q298 581 374 549M242 611Q302 633 359 611" stroke="#401f37" stroke-width="13"/>
+ <path d="M226 549Q298 581 374 549M242 611Q302 633 359 611" stroke="#ffc369" stroke-width="6"/>
+ <path d="M221 535Q300 554 380 535L378 555Q298 573 222 555Z" fill="url(#copper)"/>
+ <path d="M246 552Q224 536 249 529Q274 528 271 553Q268 565 260 555Q252 562 246 552ZM333 555Q313 541 330 532Q351 526 357 542Q356 556 347 552Q342 563 333 555Z" fill="#ffb19a" stroke-width="4"/>
+ <path d="M246 553 245 545M259 555 257 545M333 555 333 547M347 552 345 544" stroke-width="3"/>
+ <circle cx="300" cy="588" r="26" fill="#143a53" stroke-width="4"/>
+ <circle cx="300" cy="588" r="22" stroke="#ffcc6d" stroke-width="2"/>
+ <path d="M300 569 304 584 319 588 304 592 300 607 296 592 281 588 296 584Z" fill="#ffe49a" stroke="none"/>
+ <use href="#weight" x="228" y="562"/><use href="#weight" x="371" y="562"/>
+ <style>
+  @media(prefers-reduced-motion:no-preference){
+   .eyes{transform-origin:290px 456px; animation:blink 5.3s infinite}
+   .face{transform-origin:300px 512px; animation:look 8s ease-in-out infinite}
+  }
+  @keyframes blink{0%,56%,60%,94%,98%,100%{transform:none}58%,96%{transform:scaleY(.08)}}
+  @keyframes look{0%,20%,75%,100%{transform:none}30%,44%{transform:rotate(6deg)}60%{transform:rotate(-5deg)}}
+ </style>
+</svg>

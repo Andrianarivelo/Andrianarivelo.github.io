@@ -13,14 +13,7 @@
 .j-jumps button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .j-jumps button[aria-pressed=true], .j-jumps button[aria-current] { color: #842639; text-decoration-thickness: 3px; }
 
-/* From the slope down to the valley, then out onto the water. */
-.j-dawn { background: linear-gradient(172deg, #95ddc3 2%, #c3edcd 56%, #f8dcaa 93%); }
-.j-dawn .j-pan { width: max(100%,44rem); }
-.journey .hero__tip { color: #15102e; background: #e7f2ceec; padding: .18rem .4rem; border-radius: .25rem; }
-.journey .hero__hint { bottom: .45rem; }
-.j-dawn .j-wind { width: 32%; position: absolute; top: 10%; left: 28%; opacity: .8; }
-.journey .hero__hint { color: #fff1cf; text-shadow: 0 1px 5px #15102e; }
-.journey .hero__hint i { background-color: #fff1cf; }
+/* The river below the valley. */
 .journey .model { padding-bottom: max(15.8vw,7.85rem); }
 .j-river { background: linear-gradient(#d5dfe6,#f6efe2 39%,#fae2b9); }
 .j-river::before { content: ''; position: absolute; inset: 0; opacity: var(--storm,0);
@@ -133,9 +126,6 @@
 
 /* Small screens keep the subject of each panorama in the middle. */
 @media(max-width:899px){
-  .j-dawn .j-wind { display:none; }
-  .journey .hero { padding-bottom: 4.65rem; }
-  .j-dawn .j-pan { width: 43rem; }
   .j-woods .j-canopy { top: -1rem; right:-8%; opacity:.21; }
   .journey .panel--intro .display,.journey .guide__head .display,.journey .path__head .display,
   .journey .papers__head .display,.journey .tools__head .display { font-size: clamp(2.6rem,10vw,4.8rem); max-width: 16ch; }

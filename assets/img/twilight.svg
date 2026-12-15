@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 600" preserveAspectRatio="none">
+ <title>Last light over the village and lake</title>
+ <defs>
+  <linearGradient id="stone" x2="0" y2="1">
+   <stop stop-color="#80567d"/><stop offset="1" stop-color="#383461"/>
+  </linearGradient>
+  <linearGradient id="lake" x2=".95" y2=".15">
+   <stop stop-color="#26274e"/><stop offset=".43" stop-color="#536493"/><stop offset=".61" stop-color="#ed9e8e"/><stop offset=".72" stop-color="#756395"/><stop offset="1" stop-color="#303862"/>
+  </linearGradient>
+  <linearGradient id="snow" x2=".28" y2=".95">
+   <stop stop-color="#ffecbd"/><stop offset=".57" stop-color="#ffad8b"/><stop offset="1" stop-color="#ba758e"/>
+  </linearGradient>
+  <linearGradient id="cloud" x2=".98" y2=".22">
+   <stop stop-color="#bb6290" stop-opacity="0"/><stop offset=".59" stop-color="#ff9881"/><stop offset="1" stop-color="#ffd684"/>
+  </linearGradient>
+  <g id="fir">
+   <path d="M0 0V-10H-20L-9-24L-16-22L-7-39L-12-36L-4-55L-8-51L0-77L10-51L5-54L14-34L8-37L17-21L11-23L21-10H3V0Z"/>
+  </g>
+  <g id="pines">
+   <use href="#fir" transform="translate(0 5) scale(.43)"/><use href="#fir" transform="translate(11 4) scale(.3 .44)"/>
+   <use href="#fir" transform="translate(21 7) scale(.7 .83)"/><use href="#fir" transform="translate(33 7) scale(.52)"/>
+   <use href="#fir" transform="translate(46 5) scale(.4 .6)"/><use href="#fir" transform="translate(56 4) scale(.33)"/>
+   <use href="#fir" transform="translate(65 8) scale(.86 .8)"/><use href="#fir" transform="translate(81 4) scale(.45)"/>
+   <use href="#fir" transform="translate(93 8) scale(.6 .92)"/><use href="#fir" transform="translate(106 7) scale(.58)"/>
+  </g>
+  <g id="chalet">
+   <path d="M-21 0V-21L-10-36L17-33L26-20V0Z" fill="#282247"/>
+   <path d="M-20 0V-21L-10-33L0-21V0Z" fill="#854560"/>
+   <path d="M-24-20L-10-38H16L30-20H0L-10-32L-20-20Z" fill="#362347"/>
+   <path d="M-25-20L-10-38H16L21-33L-10-35Z" fill="#fa9a7a"/>
+   <path d="M-14-18H-8V-10H-14ZM6-14H11V-7H6ZM16-14H21V-7H16Z" fill="#ffcc72"/>
+   <path d="M-13-18H-10V-13H-13ZM16-14H20V-10H16Z" fill="#fff3ac"/>
+  </g>
+  <g id="town">
+   <use href="#chalet" transform="translate(0 0) scale(.7)"/><use href="#chalet" transform="translate(29 -7) scale(.8)"/>
+   <use href="#chalet" transform="translate(62 1) scale(.6)"/><use href="#chalet" transform="translate(95 0) scale(1.15 .85)"/>
+   <use href="#chalet" transform="translate(135 7) scale(.76)"/>
+   <path d="M-20 0Q41-7 169 4V12H-20Z" fill="#292045"/>
+   <path d="M11 1H43M59-1H88M141 4H158" stroke="#f59d68" stroke-width="2" stroke-dasharray="3 7"/>
+  </g>
+  <g id="light">
+   <path d="M0 0h44m-27 4h35M8 11h20m-7 5h24M14 22H32M17 28H40M3 32h18m4 8h13M3 48h23M27 58h9M19 67h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  </g>
+ </defs>
+ <!-- Cloud banks and the folds of the distant range. -->
+ <path fill="url(#cloud)" opacity=".68" d="M829 223L987 207Q1017 193 1078 198Q1164 182 1240 200L1353 210ZM1040 235L1246 221L1442 230ZM1389 132L1481 129Q1525 108 1581 116Q1625 93 1709 125L1800 125V140Z"/>
+ <path fill="#fcb398" opacity=".53" d="M712 195L879 179H950L1014 185ZM1548 95L1686 87L1759 91ZM1062 186L1159 178H1210L1190 183Z"/>
+ <path fill="#b46f88" d="M550 361L797 245L829 251L902 210L979 261L1092 194L1120 206L1162 176L1253 219L1333 169L1401 223L1515 136L1589 199L1800 101V436H550Z"/>
+ <path fill="#ffbb91" d="M1023 234L1092 194L1120 206L1162 176L1232 210L1165 188L1148 211L1150 196L1109 223L1092 203ZM1280 202L1333 169L1383 209L1334 180L1314 205L1318 188ZM1445 190L1515 136L1589 199L1519 149L1510 183L1503 155Z"/>
+ <path fill="#945b82" d="M396 383L706 260L736 266L789 244L921 346L1082 271L1152 231L1196 262L1315 217L1433 278L1569 169L1774 246L1800 221V424H396Z"/>
+ <path fill="#daa0aa" d="M1144 248L1104 274L1152 231L1196 262L1155 241L1156 266ZM1283 245L1245 251L1315 217L1351 238L1311 224L1307 243L1294 233Z"/>
+ <path fill="#fa9982" opacity=".63" d="M885 274Q995 249 1078 254L1229 259L1083 263ZM1254 281L1336 268L1452 275Z"/>
+ <!-- The two faces of the nearest snowfields. -->
+ <path fill="url(#stone)" d="M0 208L113 299L153 287L229 342L288 313L353 360L447 339L513 367L667 295L720 324L815 235L921 119L956 174L981 162L1084 278L1123 260L1223 333L1336 232L1365 247L1417 199L1453 207L1637 61L1689 118L1720 100L1800 187V419H0Z"/>
+ <path fill="#4a3b6b" d="M921 119L956 174L981 162L1084 278L1123 260L1223 333L1178 371L1045 336L846 345L967 253L926 208L876 241ZM1637 61L1689 118L1720 100L1800 187V405L1446 351L1538 284L1514 279L1620 157L1598 167Z"/>
+ <path fill="#54406b" d="M0 208L113 299L153 287L229 342L288 313L353 360L447 339L513 367L667 295L770 371L0 408ZM1336 232L1365 247L1417 199L1453 207L1621 334L1338 343L1284 361L1371 284Z"/>
+ <path fill="url(#snow)" d="M720 324L815 235L921 119L956 174L981 162L1084 278L982 195L948 211L954 196L921 157L909 195L899 189L838 272L855 228L816 264L818 249ZM1261 300L1336 232L1365 247L1417 199L1453 207L1637 61L1689 118L1720 100L1800 187L1722 125L1705 151L1657 123L1636 85L1616 157L1606 143L1551 219L1560 184L1500 221L1514 196L1459 229L1440 218L1417 231L1416 217L1368 273L1339 250L1310 281L1313 265Z"/>
+ <path fill="#bc83a1" d="M921 157L954 196L948 211L981 162L1084 278L984 207L1001 253L965 213L954 236ZM1637 61L1689 118L1720 100L1800 187L1719 124L1724 154L1686 139L1692 172L1658 124L1670 166L1636 88L1621 128Z"/>
+ <path fill="#ffd7a3" d="M816 236L921 119L893 168L892 153ZM1453 207L1637 61L1592 115L1594 104L1522 161L1557 141ZM1331 241L1271 295L1335 232Z"/>
+ <path fill="#f7ad91" d="M864 253L908 201L876 249L882 233ZM1541 262L1603 171L1581 221L1579 216L1524 280ZM1416 231L1398 265L1432 230L1422 251L1381 278ZM763 317L823 273L812 294L823 289L739 344Z"/>
+ <path fill="#82628b" d="M992 224L1069 302L1028 272L1038 291ZM1668 166L1693 198L1705 221L1702 201L1745 223L1755 247ZM963 257L998 291L993 293L1062 335L982 310Z"/>
+ <path fill="#57426d" d="M664 352L907 286L964 326L986 319L1183 384L1284 333L1323 352L1486 273L1541 296L1748 168L1800 199V430H0Z"/>
+ <path fill="#a16b90" opacity=".72" d="M561 358Q843 310 969 329L1106 346L871 337ZM1126 318L1220 307L1344 311ZM1394 340L1502 306L1657 312Z"/>
+ <!-- Lower slopes, with windows climbing into the trees. -->
+ <path fill="#393159" d="M0 265L147 354L364 348L566 386L678 333L850 366L978 344L1087 377L1191 392L1281 371L1364 355L1445 302L1533 331L1683 246L1800 224V432H0Z"/>
+ <g fill="#383057">
+  <use href="#pines" transform="translate(692 344) rotate(9) scale(.77 .32)"/>
+  <use href="#pines" transform="translate(844 369) rotate(-8) scale(.99 .33)"/>
+  <use href="#pines" transform="translate(1291 379) rotate(-14) scale(.85 .5)"/>
+  <use href="#pines" transform="translate(1399 345) rotate(-16) scale(.92 .6)"/>
+  <use href="#pines" transform="translate(1518 349) rotate(-21) scale(1.2 .88)"/>
+  <use href="#pines" transform="translate(1663 287) rotate(-12) scale(1.32 1.04)"/>
+ </g>
+ <path stroke="#ffac68" stroke-width="3" stroke-dasharray="4 11 2 4 2 22 4 7" d="M660 353L788 375M749 384L934 371M1340 377L1449 338M1437 361L1602 329"/>
+ <path fill="#30274c" d="M0 346L448 363Q613 349 811 388L1034 372L1246 396Q1512 325 1800 312V408H0Z"/>
+ <use href="#town" transform="translate(851 399) scale(.63)"/>
+ <use href="#town" transform="translate(954 393) scale(.8 .74)"/>
+ <use href="#town" transform="translate(1085 396) scale(.93)"/>
+ <use href="#town" transform="translate(1344 388) scale(.8)"/>
+ <use href="#town" transform="translate(1210 402) scale(.54)"/>
+ <g transform="translate(987 401)">
+  <path d="M-17 0V-52H13V-32H61V0Z" fill="#221d41"/>
+  <path d="M-23-50L-4-102L18-50ZM13-32L24-49H53L67-32Z" fill="#302348"/>
+  <path d="M-23-50L-4-102L-12-55L8-50ZM13-32L24-49H53L24-45Z" fill="#d8796c"/>
+  <path d="M-4-100V-115L16-111L-4-106" fill="#ffe59e" stroke="#f8a065"/>
+  <path d="M-16-50H-11V0H-16Z" fill="#93455c"/>
+  <path d="M-6-4V-17A4 4 0 0 1 2-17V-4ZM19-12V-22A3 3 0 0 1 25-22V-12ZM33-12V-22A3 3 0 0 1 39-22V-12ZM47-12V-22A3 3 0 0 1 53-22V-12Z" fill="#ffbf70"/>
+  <circle cy="-36" r="7" fill="#ffebaf"/><path d="M-4-38L0-36V-42" fill="none" stroke="#372443" stroke-width="2"/>
+ </g>
+ <!-- Broken streaks of reflected light on the lake. -->
+ <path fill="url(#lake)" d="M0 397H1800V600H0Z"/>
+ <path fill="#483864" opacity=".45" d="M487 397L814 551L995 399L1097 468L1239 397ZM1374 397L1611 554L1800 401Z"/>
+ <g color="#ffca7e" opacity=".85">
+  <use href="#light" transform="translate(872 400) scale(.53 .68)"/><use href="#light" transform="translate(930 398) scale(.38 .92)"/>
+  <use href="#light" transform="translate(971 404) scale(.59 1.06)"/><use href="#light" transform="translate(1023 400) scale(.53 .47)"/>
+  <use href="#light" transform="translate(1110 399) scale(.51 .62)"/><use href="#light" transform="translate(1170 403) scale(.72 .58)"/>
+  <use href="#light" transform="translate(1399 399) scale(.76 .85)"/>
+ </g>
+ <g color="#ffe9ad">
+  <use href="#light" transform="translate(1203 399) scale(1.8 1.65)"/>
+  <use href="#light" transform="translate(1252 402) scale(2.31 1.26)"/>
+ </g>
+ <path d="M673 434H860M754 444H969M1060 433H1196M920 459H1208M1311 431H1514M633 514H1541M678 533H1677" stroke="#ffdad1" opacity=".54" stroke-width="2" stroke-dasharray="6 21 41 20 24 11"/>
+ <path d="M0 305L395 369Q591 331 734 403L876 426L586 454L0 463ZM1800 308Q1677 290 1500 395L1351 421L1511 430L1477 440L1623 452H1800Z" fill="#242143"/>
+ <g fill="#242143">
+  <use href="#pines" transform="translate(465 389) scale(1.35 .84)"/><use href="#pines" transform="translate(586 384) rotate(4) scale(.83 .68)"/>
+  <use href="#pines" transform="translate(667 396) rotate(10) scale(1.04 .68)"/><use href="#pines" transform="translate(769 419) scale(.7 .62)"/>
+  <use href="#pines" transform="translate(1426 421) rotate(-11) scale(.9 .82)"/><use href="#pines" transform="translate(1533 403) rotate(-15) scale(1.28 1.22)"/>
+  <use href="#pines" transform="translate(1648 345) rotate(-7) scale(1.5 1.42)"/>
+ </g>
+</svg>

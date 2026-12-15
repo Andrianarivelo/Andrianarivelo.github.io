@@ -98,26 +98,7 @@
     +path('M32-7L49-2L32 1Z',coral)+dot(20,-9,3,cream)
     +(mail ? at(23,36,line('M-10-12L4-30L9-13',ink)
       +box(-25,-14,50,31,cream,2,ink)+line('M-24-12L0 5 24-12',ink)+dot(0,4,4,coral),1.1,-13):'');
-  function firstLight() {
-    const hero=$('#top');
-    const bridge=box(-1,196,1602,12,ink)
-      +times(22,i=>at(i*77,208,path('M0 60V0H77V60H70V40A31 31 0 0 0 7 40V60Z',ink)))
-      +line('M0 197H1600','#edac79',3);
-    const morning = veil(.64,peaks('#70b2a1','#fff9da'))
-      +path('M0 107Q189 119 302 188Q550 102 832 179T1600 147V270H0Z','#348b82')
-      +grove(0,192,24,pine,.78)+grove(990,204,36,pine)
-      +path('M0 177Q595 180 1092 222T1600 171V300H0Z','#264962')
-      +group('j-train',at(0,196,train(),.78))+bridge
-      +path('M0 247Q332 205 584 242T1066 225T1600 201V270H0Z',night)
-      +grove(1370,226,11,night)+grove(0,235,6,night);
-    const layer=backdrop(hero,'j-dawn',frame(1600,260,morning,'j-pan')
-      +frame(600,150,group('j-drift',at(6,89,cloud(cream),.68)+at(410,49,cloud(cream),.86))
-        +at(252,59,birds(pine),.87),'j-wind'));
-    const engine=$('.j-train',layer);
-    follow(hero,()=>{
-      const progress=motion.matches ? 0 : clamp(-hero.getBoundingClientRect().top/hero.clientHeight);
-      shift(engine,420+progress*1060);
-    });
+  function river() {
     const model=$('#model');
     const shore=veil(.5,peaks('#98b5ad','#fff5dc'))+grove(1020,150,23,'#557e77',1.22)
       +grove(32,158,20,'#557e77',.78)
@@ -708,7 +689,7 @@
 
   if ($('#main > .chapter')) {
     document.documentElement.classList.add('journey');
-    firstLight();
+    river();
     woodland();
     experiments();
     guide();
