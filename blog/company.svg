@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" fill="none" stroke="#18142e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <title>Two friends at dusk, between a corner café and a music rehearsal</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#292247"/><stop offset=".46" stop-color="#996699"/><stop offset=".83" stop-color="#ffac85"/>
+    </linearGradient>
+    <g id="spark" fill="#ffe5ab" stroke="none"><path d="M0-14 3-3 13 0 3 3 0 14-3 3-13 0-3-3Z"/></g>
+    <g id="windows">
+      <path d="M0 68V18Q19-9 38 18V68ZM69 68V18Q88-9 107 18V68Z" fill="#ffdb8d"/>
+      <path d="M0 30H38M69 30H107M19 11V68M88 11V68"/>
+      <path d="M-9 50H116V72H-9ZM3 50V70M17 50V70M31 50V70M45 50V70M59 50V70M73 50V70M87 50V70M101 50V70" stroke-width="4"/>
+    </g>
+    <g id="plants">
+      <path d="M0 0Q-48-18-43-54Q-12-52 0-11Q-19-68 5-91Q29-67 9-21Q29-59 53-49Q46-8 0 0Z" fill="#499486"/>
+      <path d="M-30-34L1-5 5-66M1-5 36-36" stroke-width="3"/>
+      <path d="M-30-9H31L22 38H-21Z" fill="#cf6d56"/><path d="M-32-14H33V-1H-32Z" fill="#ffb483"/>
+    </g>
+    <g id="city">
+      <path d="M0 0H760V520H0Z" fill="url(#sky)" stroke="none"/>
+      <path fill="#ffe8ac" stroke="none" d="M432 29A46 46 0 1 0 485 89Q413 95 432 29Z"/>
+      <path d="M196 314V223L241 186H269V146H286V210H321V148L360 132 396 149V242H412V204H425V232H458V188H477V173H525V321Z" fill="#635581"/>
+      <path d="M225 335V274H262V253L308 231H364V212L391 191 419 212V246H493V350Z" fill="#9578a4"/>
+      <path d="M306 266V276M323 266V276M348 162V178M367 162V178M392 220V231M448 272V287M467 271V284" stroke="#ffcd88" stroke-width="9"/>
+      <path d="M0 299H760V520H0Z" fill="#d89089"/>
+      <path d="M150 343H611M98 385H671M-10 440H766M-10 502H766M341 299 175 520M425 299 605 520M275 301 0 482M488 301 760 480" stroke="#b77178" stroke-width="3"/>
+      <path d="M0 382Q245 405 320 334M760 385Q520 404 455 333" stroke-width="14" stroke="#705176"/>
+      <path d="M-3 53L131 15 244 94V360L-3 392" fill="#d87162"/>
+      <path d="M-5 47L136 5 263 93 252 108 132 43-5 85Z" fill="#48406e"/>
+      <path d="M43 32V-3H72V24Z" fill="#af5e68"/>
+      <use href="#windows" transform="translate(49 61) rotate(3)"/>
+      <path d="M518 357V103L603 66 616 39H653V67L766 37V390Z" fill="#69a799"/>
+      <path d="M499 104L763 24V52L507 124Z" fill="#48406e"/>
+      <use href="#windows" transform="translate(598 82) rotate(-8)"/>
+      <path d="M165 5Q277 180 536 31" fill="none" stroke-width="4"/>
+      <g fill="#ffce72" stroke-width="3">
+        <circle cx="200" cy="50" r="8"/><circle cx="235" cy="80" r="8"/><circle cx="278" cy="99" r="8"/><circle cx="322" cy="107" r="8"/><circle cx="368" cy="103" r="8"/><circle cx="413" cy="91" r="8"/><circle cx="465" cy="73" r="8"/><circle cx="511" cy="50" r="8"/>
+      </g>
+    </g>
+    <g id="lights">
+      <use href="#spark" x="333" y="46"/><use href="#spark" x="526" y="125"/>
+      <use href="#spark" x="264" y="32"/><use href="#spark" x="581" y="45"/>
+      <use href="#spark" x="410" y="139"/><use href="#spark" x="293" y="129"/>
+    </g>
+    <g id="cafe">
+      <path d="M24 374V181H224V350Z" fill="#ffcd80"/>
+      <path d="M142 189V352M21 319 224 301M181 295v-9" stroke-width="7"/>
+      <path d="M31 374 138 361V312L27 322Z" fill="#aa5261"/>
+      <path d="M25 159 226 161 271 220 0 217Z" fill="#fff1d2"/>
+      <path d="M52 158 85 159 74 217H28ZM116 159H147L159 217H113ZM178 161H212L246 218H202Z" fill="#ed745f" stroke="none"/>
+      <path d="M0 217 271 220Q248 263 225 220Q202 265 180 219Q158 260 135 219Q113 261 90 218Q68 262 45 218Q23 260 0 217Z" fill="#fff3d4"/>
+      <path d="M45 218Q68 262 90 218ZM135 219Q158 260 180 219ZM225 220Q248 263 271 220Z" fill="#e97360"/>
+      <path d="M81 241V265M62 275Q81 239 100 275Z" fill="#ff8161"/>
+      <path d="M154 374V352L222 344V366Z" fill="#a26574"/>
+      <path d="M66 331H138M104 333V404M73 404H134" stroke-width="8"/>
+      <path d="M78 329V310Q59 306 61 282H96Q95 307 78 310M66 329H90" fill="#ffedce"/>
+      <path d="M63 295H93Q90 309 78 310Q67 305 63 295" fill="#ac3652" stroke-width="3"/>
+      <path d="M110 327 105 297H132L128 327Z" fill="#fbad57"/>
+      <use href="#plants" transform="translate(18 387) scale(1.2)"/>
+    </g>
+    <g id="music">
+      <path d="M537 351V251Q620 103 734 222V377Z" fill="#ffd785"/>
+      <path d="M537 246Q620 98 734 220M537 259Q620 115 734 234" stroke-width="8"/>
+      <path d="M546 244Q593 207 621 221L661 244 699 236 734 248V377L537 351Z" fill="#e38575" stroke="none"/>
+      <path d="M559 240V350M539 342 580 348M633 315V369M619 367 650 369"/>
+      <ellipse cx="561" cy="250" rx="33" ry="7" transform="rotate(13 561 250)" fill="#ffbf52"/>
+      <path d="M608 281H661V316H608Z" fill="#a09bd8"/>
+      <circle cx="604" cy="329" r="41" fill="#548dac"/><circle cx="604" cy="329" r="33" fill="#ffefd0"/>
+      <use href="#spark" x="604" y="330" style="stroke:#18142e"/>
+      <g transform="translate(687 315) rotate(20)">
+        <path d="M0-34Q-37-64-31-15Q-22-6-38 12Q-51 64 1 61Q52 64 38 12Q22-6 31-15Q37-64 0-34Z" fill="#fcb646"/>
+        <path d="M-6-25V-97L-12-114H12L6-96V-25Z" fill="#a16850"/>
+        <circle r="13" fill="#2f2750"/><path d="M-12 33H12" stroke-width="7"/>
+      </g>
+      <use href="#plants" transform="translate(747 392)"/>
+    </g>
+    <g id="notes" fill="#fff1b1">
+      <path d="M576 196v-42l39-10v42M575 168l39-10" stroke-width="6"/>
+      <ellipse cx="566" cy="198" rx="12" ry="9"/><ellipse cx="604" cy="187" rx="12" ry="9"/>
+    </g>
+    <g id="duo">
+      <ellipse cx="376" cy="481" rx="154" ry="15" fill="#745174" stroke="none"/>
+      <path d="M285 393 282 451 271 479H309L326 414 349 467H377L356 388Z" fill="#36315b"/>
+      <path d="M282 454 254 472Q249 483 273 483H308L311 459ZM350 461 356 478H394Q397 468 374 459Z" fill="#fff2cc"/>
+      <path d="M430 389 397 469H430L459 420 476 472H506L500 393Z" fill="#51456d"/>
+      <path d="M400 459 383 473Q374 482 406 482H428L435 462ZM475 465 478 482H522Q528 470 504 463Z" fill="#fff2cc"/>
+      <path d="M320 299Q269 307 256 355L242 404 263 411 282 376 279 402Q317 427 365 400L354 361 379 399 403 388 379 330Q366 302 320 299Z" fill="#65c6ad"/>
+      <path d="M293 302Q300 333 340 353Q367 338 359 309L337 289Z" fill="#409783"/>
+      <path d="M270 378 284 349M290 392q18 8 38 7M304 329l26 23" stroke="#277468"/>
+      <path d="M246 407q-4 23 10 20l5-17M309 302V274L340 273 348 305Q338 329 309 302" fill="#be6b4c"/>
+      <path d="M339 208Q297 192 286 244Q274 282 312 299L334 310Q367 313 365 286L376 277 361 253Z" fill="#d8885a"/>
+      <path d="M300 294Q262 289 274 265Q248 237 274 227Q260 198 292 201Q301 175 332 196Q367 185 373 216L359 237Q334 235 326 249L309 274Z" fill="#221d3e"/>
+      <path d="M325 259Q298 246 312 273L324 276" fill="#d8885a"/>
+      <path d="M358 289l8-5M345 251l8-2"/><circle cx="353" cy="263" r="3" fill="#191631"/>
+      <path d="M283 230q-9-18 17-11m30-13q11-3 17 4m-56 49 12-9" stroke="#6b537d"/>
+      <path d="M421 303Q406 302 392 353L372 390 388 403 414 376 409 410Q458 425 508 412L498 370 517 393 538 381 505 331Q497 306 463 299Z" fill="#f6af42"/>
+      <path d="M416 395 427 361M498 371 487 352M461 327 487 409" stroke="#984b42"/>
+      <path d="M370 387Q350 393 368 406Q378 416 386 401ZM520 392Q535 420 545 398L535 380Z" fill="#feb87d"/>
+      <path d="M423 222Q405 239 407 263L393 276 406 283Q405 305 424 303L436 302V321Q454 337 473 307V238Z" fill="#ffbf83"/>
+      <path d="M415 248Q419 235 438 239Q426 262 454 277Q429 324 474 353Q498 367 523 333Q489 320 493 293Q521 223 457 216Z" fill="#582d43"/>
+      <path d="M402 237Q399 190 451 186Q502 183 503 243L490 255Z" fill="#ee6b59"/>
+      <path d="M398 222Q440 220 507 242L502 262Q442 241 397 243Z" fill="#ff8864"/>
+      <path d="M416 227v11m20-8v10m21-6-2 9m26-3-3 10" stroke="#be3943"/>
+      <path d="M446 267Q466 244 464 265Q462 279 448 279M420 285l-11 3"/><circle cx="420" cy="263" r="3"/>
+      <circle cx="454" cy="282" r="9" fill="#ffde7a"/>
+      <path d="M434 306Q414 300 413 327Q428 343 451 341L463 321Z" fill="#e5664c"/>
+    </g>
+  </defs>
+  <use href="#city"/><use href="#lights"/><use href="#cafe"/><use href="#music"/><use href="#notes"/><use href="#duo"/>
+</svg>

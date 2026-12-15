@@ -200,3 +200,14 @@ body:not(.ready) .bars button { pointer-events:none; }
   .research-trails b { display:block; }
   .research-trails nav strong { width:100%; }
 }
+
+.artwork.company-cover { background:#ffda9d; padding:6% 10%; }
+.company-cover img { border-radius:.4em 1.4em .4em .4em; border:2px solid; box-shadow:0 .2em; }
+@media (min-width:731px) {
+  .shelf-list .latest { grid-column:1/-1; }
+  .shelf-list .latest a { display:grid; grid-template-columns:48% 1fr; column-gap:5%; align-content:center; }
+  .latest .artwork { grid-row:1/4; margin:0; }
+  .latest .mono { align-self:end; }
+  .latest h2 { font-size:clamp(2.7rem,5.25vw,4.7rem); align-self:center; }
+  .latest p:last-child { align-self:start; }
+}

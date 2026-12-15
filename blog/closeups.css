@@ -1,0 +1,24 @@
+/* Illustrated comparisons in the empathy and microbiota essays. */
+.prose .closeup { margin:1.75em auto 0; max-width:32em; }
+.closeup .animal-result { min-height:0; text-align:left; }
+.closeup .animal-result p { font-size:1em; line-height:1.53; }
+#meaning .cx-note { font-size:.86em; margin:1.1em 0 2em; }
+.closeup .animal-controls { margin:1.25em 0 .85em; }
+@media (prefers-reduced-motion:no-preference) {
+  .relay { animation:cx-signal 1.35s linear infinite; }
+  .cx-beat { animation:cx-beat 1.85s ease-in-out infinite; }
+  .cx-float { animation:cx-bob 2.8s ease-in-out infinite alternate; }
+  .cx-drift { animation:cx-drift 2.65s ease-in-out infinite alternate; }
+  .cx-seat { animation:cx-seat .46s calc(var(--i) * 55ms) both; }
+  .cx-track { animation:cx-track 4s ease-in-out infinite alternate; }
+  [data-frame="0"] .row-0 .ci,[data-frame="1"] .row-1 .ci { animation:cx-spread .7s ease-out; transform-box:fill-box; transform-origin:center; }
+  @keyframes cx-signal { to { stroke-dashoffset:-50; } }
+  @keyframes cx-spread { from { opacity:.25; } }
+  @keyframes cx-beat { 20%,45% { transform:scale(1.12); } 32%,60% { transform:none; } }
+  @keyframes cx-bob { to { transform:translateY(-13px) rotate(6deg); } }
+  @keyframes cx-drift { to { transform:translateX(33px); } }
+  @keyframes cx-seat { from { transform:translateY(14px); opacity:.55; } }
+  @keyframes cx-track { to { transform:translateX(530px); } }
+}
+.animal-plate:has(.animal-controls:not([hidden])) [data-select] { cursor:pointer; }
+.paused .animal-plate :is(.an-frame,.cx-seat,.co-badge,.ci,.co-test) { animation:none; }

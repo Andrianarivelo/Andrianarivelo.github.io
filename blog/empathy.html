@@ -12,7 +12,8 @@
   <link rel="stylesheet" href="story.css?v=harbour-1">
   <script src="story.js?v=harbour-1" defer></script>
   <link rel="stylesheet" href="animals.css?v=1">
-  <script src="animals.js?v=1" defer></script>
+  <script src="animals.js?v=2" defer></script>
+  <link rel="stylesheet" href="closeups.css?v=1">
 </head>
 <body>
   <a class="skip" href="#entry">Skip to story</a>
@@ -1056,35 +1057,192 @@
           <div class="mono">04 &nbsp;/&nbsp; Interpreting the evidence</div>
           <h2 id="meaning-title">So is it <em>empathy?</em></h2>
           <p><strong>The clearest case is feeling more for someone.</strong> Across four MDMA studies with 102 participants, volunteers gave slightly higher ratings when asked how much they felt for the people in the photographs. The combined results showed no clear improvement in identifying what those people felt. <a href="#peled">[6]</a></p>
-          <figure class="effects">
-            <figcaption>MDMA compared with placebo</figcaption>
-            <svg viewBox="0 0 530 245" role="img" aria-label="Emotional empathy rating, Hedges’ g 0.29 with 95% confidence interval 0.09 to 0.48. Emotion identification accuracy, 0.09 with interval minus 0.11 to 0.29. The second interval includes zero.">
-              <g fill="#191633" font-size="21" font-weight="650">
-                <text x="15" y="30">Feeling for someone</text>
-                <text x="15" y="119">Identifying their emotion</text>
+          <figure class="animal-plate closeup" id="empathy-chart" data-frame="0" data-animate>
+            <svg viewBox="0 0 640 410" role="img" aria-label="Feeling for someone, g 0.288, 95% CI 0.094 to 0.481. Identification, g 0.089, CI −0.110 to 0.289. The latter interval spans zero.">
+              <path fill="#fff4da" stroke="none" d="M0 0H640V410H0Z" />
+              <text class="an-label" x="320" y="48" style="font-size:33px" fill="#191631">MDMA compared with placebo</text>
+              <g class="interval row-0">
+                <g class="an-frame an-0">
+                  <rect x="14" y="64" rx="16" width="612" height="108" stroke="none" fill="#ffd9c6" />
+                </g>
+                <g transform="translate(78 119) scale(1)">
+                  <g class="cx-beat">
+                    <path d="M0 33C-82-15-26-56 0-24C24-57 83-15 0 33Z" fill="#f6766c" />
+                    <path d="M-26-13q0-9 10-9" fill="none" stroke="#fff1d2" />
+                  </g>
+                </g>
+                <text class="an-label" x="328" y="103" style="font-size:28px" fill="#191631">Feeling for someone</text>
+                <g stroke="#a32e46" stroke-width="6">
+                  <path class="ci" d="M292.4 137H524.6M292.4 124v26M524.6 124v26" />
+                  <circle cx="408.8" cy="137" r="11" fill="#a32e46" />
+                </g>
               </g>
-              <path d="M170 40V86M170 129V201" stroke="#191633" stroke-width="2" stroke-dasharray="4 5"/>
-              <g stroke="#a52c46" stroke-width="4">
-                <path d="M230.16 69H477.84M230.16 58v22M477.84 58v22"/>
-                <circle cx="354.32" cy="69" r="10" fill="#a52c46"/>
+              <g class="interval row-1">
+                <g class="an-frame an-1">
+                  <rect x="14" y="181" rx="16" width="612" height="108" stroke="none" fill="#c0e8d7" />
+                </g>
+                <g transform="translate(78 236) scale(1)">
+                  <g class="blink">
+                    <path d="M-46 0Q-2-53 46 0Q0 58-46 0Z" fill="#fff7db" />
+                    <circle cx="0" cy="0" r="17" fill="#5aa89a" />
+                    <circle cx="0" cy="0" r="6" fill="#191631" />
+                    <circle cx="6" cy="-6" r="5" fill="#fff" stroke="none" />
+                  </g>
+                </g>
+                <text class="an-label" x="328" y="220" style="font-size:28px" fill="#191631">Naming the emotion</text>
+                <g stroke="#19665f" stroke-width="6">
+                  <path class="ci" d="M170 254H409.4M170 241v26M409.4 241v26" />
+                  <circle cx="289.4" cy="254" r="11" fill="#19665f" />
+                </g>
               </g>
-              <g stroke="#17675e" stroke-width="4">
-                <path d="M99.6 156H354.96M99.6 145v22M354.96 145v22"/>
-                <circle cx="226.96" cy="156" r="10" fill="#17675e"/>
-              </g>
-              <path d="M42 201H490m-448 0v9m128-9v9m128-9v9m128-9v9" stroke="#191633" stroke-width="2"/>
-              <g font-size="19" text-anchor="middle" fill="#191633">
-                <text x="42" y="232">−0.2</text><text x="170" y="232">0</text><text x="298" y="232">+0.2</text><text x="426" y="232">+0.4</text>
-              </g>
+              <path d="M236 115v53m0 65v87" fill="none" stroke-width="3" stroke-dasharray="4 8" />
+              <path d="M116 320H565M116 320v10m120-10v10m120-10v10m120-10v10" fill="none" stroke-width="3" />
+              <text class="an-label" x="116" y="362" style="font-size:26px" fill="#191631">−0.2</text>
+              <text class="an-label" x="236" y="362" style="font-size:26px" fill="#191631">0</text>
+              <text class="an-label" x="356" y="362" style="font-size:26px" fill="#191631">+0.2</text>
+              <text class="an-label" x="476" y="362" style="font-size:26px" fill="#191631">+0.4</text>
+              <text class="an-label" x="320" y="398" style="font-size:24px" fill="#191631">Difference in standard deviations</text>
+              <rect x="0" y="61" width="640" height="114" fill="transparent" stroke="none" data-select="0" />
+              <rect x="0" y="175" width="640" height="118" fill="transparent" stroke="none" data-select="1" />
             </svg>
-            <p>Each dot is the pooled difference in standard deviation units (Hedges’ <em>g</em>). The lines are 95% confidence intervals. Zero means no difference. For accuracy, the interval spans zero.</p>
+            <figcaption>
+              <div class="choices animal-controls" role="group" aria-label="Explore the two empathy measures" hidden>
+                <button data-frame="0">Feeling</button>
+                <button data-frame="1">Identifying</button>
+              </div>
+              <div class="animal-result" aria-live="polite" aria-atomic="true">
+                <p><strong>“How much do I feel for her?”</strong> The average rating rose a little. The whole interval sits to the right of zero (<em>g</em> = 0.29, 95% CI 0.09 to 0.48).</p>
+                <p><strong>“What is she feeling?”</strong> The interval crosses zero (<em>g</em> = 0.09, 95% CI −0.11 to 0.29). The data fit a slight loss, no change or a small gain in accuracy.</p>
+              </div>
+            </figcaption>
           </figure>
+          <p class="cx-note">Each dot shows the pooled difference (Hedges’ <em>g</em>). The line shows its 95% confidence interval. Zero means no difference from placebo. These intervals alone can’t establish that the two effects differ from one another. <a href="#peled">[6]</a></p>
           <p>The psilocybin study points in a similar direction. For 4-MMC, the pleasure and sociability score leaves both questions unanswered. And even a genuine increase in concern leaves a third question open. <strong>Does Léa get the help she wants?</strong></p>
           <h3>What else could explain the warmth?</h3>
-          <p><strong>More reward.</strong> A smile might feel especially good. Stimulation from a drug like 4-MMC might also make talking feel easier. Jules could want to keep talking because he enjoys the conversation. To test that explanation, compare his response to a friend’s good news with an equally pleasant event that involves nobody else.</p>
-          <p><strong>Less threat.</strong> Jules may worry less about saying the wrong thing. That could make it easier to ask a difficult question. It could also leave him slower to notice a worried look. A drop in fear recognition alone can’t tell us which is happening.</p>
-          <p><strong>A change in the observer.</strong> Arousal, a brighter mood or the expectation of feeling connected could all move a rating. Ask whether Jules’s feelings follow <em>Léa’s</em> moment-to-moment changes, even when her mood turns in the opposite direction to his.</p>
-          <p><strong>What about oxytocin?</strong> MDMA raised blood oxytocin in the 32-person study. People with larger hormone changes didn’t reliably show larger empathy changes. A blood sample also tells us little about where or when oxytocin acts in the brain. <a href="#hysek">[1]</a></p>
+          <p>Imagine the same call four ways. What would you have to measure to tell the explanations apart?</p>
+          <figure class="animal-plate closeup warmth" id="warmth" data-frame="0" data-animate>
+            <svg viewBox="0 0 640 410" role="img" aria-label="Léa and Jules on the phone. Follow the smile, the worried look, their diverging moods or the gap between blood and brain.">
+              <g class="an-frame an-0">
+                <path fill="#39345f" stroke="none" d="M0 0H640V410H0Z" />
+                <g transform="translate(70 68) scale(1.1)">
+                  <use class="stars" href="animals.svg#star" />
+                </g>
+                <g transform="translate(350 163) scale(0.63)">
+                  <use class="stars" href="animals.svg#star" />
+                </g>
+                <g transform="translate(481 105) scale(0.61)">
+                  <use class="stars" href="animals.svg#star" />
+                </g>
+                <g transform="translate(545 69) scale(0.89)">
+                  <use class="stars" href="animals.svg#star" />
+                </g>
+                <g transform="translate(251 142) scale(0.6)">
+                  <use class="stars" href="animals.svg#star" />
+                </g>
+                <g stroke-width="5">
+                  <use href="#lea" transform="translate(9 -24) scale(.84)" />
+                  <use href="#jules" transform="translate(-60 -24) scale(.84)" />
+                </g>
+                <g transform="translate(319 105) scale(1.28)">
+                  <g class="cx-beat">
+                    <path d="M0 33C-82-15-26-56 0-24C24-57 83-15 0 33Z" fill="#f6766c" />
+                    <path d="M-26-13q0-9 10-9" fill="none" stroke="#fff1d2" />
+                  </g>
+                </g>
+                <g transform="translate(320 52)">
+                  <path class="an-glint" stroke="#fff1bc" stroke-width="8" d="M-19-2l-12-17M0-13v-22M19-2l12-17" />
+                </g>
+                <path d="M262 226Q306 228 322 181Q335 222 385 218" fill="none" stroke-width="12" />
+                <path d="M262 226Q306 228 322 181Q335 222 385 218" fill="none" stroke="#ffb957" stroke-width="6" stroke-dasharray="4 21" class="relay" />
+                <path d="M-2 335H642V415H-2Z" fill="#fff0c8" />
+                <text class="an-label" x="320" y="383" style="font-size:30px" fill="#191631">A smile feels especially good</text>
+              </g>
+              <g class="an-frame an-1">
+                <path fill="#39345f" stroke="none" d="M0 0H640V410H0Z" />
+                <g transform="translate(70 68) scale(1.1)">
+                  <use class="stars" href="animals.svg#star" />
+                </g>
+                <g transform="translate(350 163) scale(0.63)">
+                  <use class="stars" href="animals.svg#star" />
+                </g>
+                <g transform="translate(481 105) scale(0.61)">
+                  <use class="stars" href="animals.svg#star" />
+                </g>
+                <g transform="translate(545 69) scale(0.89)">
+                  <use class="stars" href="animals.svg#star" />
+                </g>
+                <g transform="translate(251 142) scale(0.6)">
+                  <use class="stars" href="animals.svg#star" />
+                </g>
+                <g stroke-width="5">
+                  <use href="#lea" transform="translate(9 -24) scale(.84)" />
+                  <use href="#jules" transform="translate(-60 -24) scale(.84)" />
+                </g>
+                <g transform="translate(319 103) scale(1)">
+                  <g class="cx-float">
+                    <path d="M0-51L47-33Q48 25 0 56Q-48 27-48-33Z" fill="#9edbbe" />
+                    <path d="M-20 1l14 13 28-32" fill="none" />
+                  </g>
+                </g>
+                <path d="M217 182q34-37 48-5t24-11" fill="none" stroke="#ffc278" stroke-dasharray="7 12" class="relay" />
+                <path d="M-2 335H642V415H-2Z" fill="#fff0c8" />
+                <text class="an-label" x="320" y="383" style="font-size:30px" fill="#191631">Is a worried look easier to miss?</text>
+              </g>
+              <g class="an-frame an-2">
+                <path fill="#ffe2bc" stroke="none" d="M0 0H640V410H0Z" />
+                <g transform="translate(0 8) scale(0.52)">
+                  <g stroke-width="5">
+                    <use href="#lea" transform="translate(9 -24) scale(.84)" />
+                    <use href="#jules" transform="translate(-60 -24) scale(.84)" />
+                  </g>
+                </g>
+                <path d="M0 183H640V332H0Z" fill="#39345f" />
+                <path d="M50 233Q215 162 310 235T590 231" fill="none" stroke="#8bdfb8" stroke-width="8" />
+                <path d="M50 287Q188 300 288 261T590 270" fill="none" stroke="#ffb772" stroke-width="8" />
+                <path d="M54 196v119" fill="none" class="cx-track" stroke="#fff1d2" />
+                <circle cx="305" cy="68" r="10" fill="#8bdfb8" />
+                <text class="an-label" x="442" y="78" style="font-size:30px" fill="#191631">Léa feels torn</text>
+                <circle cx="305" cy="114" r="10" fill="#ffb772" />
+                <text class="an-label" x="442" y="124" style="font-size:30px" fill="#191631">Jules is thrilled</text>
+                <path d="M-2 335H642V415H-2Z" fill="#fff0c8" />
+                <text class="an-label" x="320" y="383" style="font-size:30px" fill="#191631">Whose mood does the rating track?</text>
+              </g>
+              <g class="an-frame an-3">
+                <path fill="#d6c6ee" stroke="none" d="M0 0H640V410H0Z" />
+                <path d="M0 140Q164 116 258 145V260Q172 234 0 264" fill="#f58f7f" />
+                <circle cx="3" cy="195" r="17" fill="#ffe39a" class="cx-drift" />
+                <circle cx="65" cy="195" r="17" fill="#ffe39a" class="cx-drift" />
+                <circle cx="123" cy="195" r="17" fill="#ffe39a" class="cx-drift" />
+                <circle cx="195" cy="195" r="17" fill="#ffe39a" class="cx-drift" />
+                <path d="M275 193H386" fill="none" stroke-dasharray="3 14" />
+                <circle cx="329" cy="192" r="35" fill="#fff4d8" />
+                <text class="an-label" x="329" y="208" style="font-size:46px" fill="#191631">?</text>
+                <g transform="translate(498 184) scale(1.22)">
+                  <path d="M13 18Q20 46 43 63L20 72Q-3 47-8 25" fill="#ffb67d" />
+                  <path d="M-80 17Q-104-5-80-24Q-81-46-55-46Q-40-70-12-58Q13-73 33-54Q65-53 70-32Q102-23 84 1Q87 30 55 31Q41 52 15 37Q-4 53-25 34Q-64 44-80 17Z" fill="#ff9b83" />
+                  <path d="M-80-24Q-57-25-60-6M-12-58Q-25-41-12-33T-6-4M-47 3Q-43-21-26-16M-25 34Q-33 10-10 15M33-54Q20-51 26-28Q11-13 28 0M26-28Q46-37 52-14M55 31Q40 15 59 3M15 37Q1 20 21 16" fill="none" />
+                </g>
+                <text class="an-label" x="120" y="84" style="font-size:31px" fill="#191631">Blood</text>
+                <text class="an-label" x="498" y="68" style="font-size:31px" fill="#191631">Brain</text>
+                <path d="M-2 335H642V415H-2Z" fill="#fff0c8" />
+                <text class="an-label" x="320" y="383" style="font-size:30px" fill="#191631">What can a blood sample tell us?</text>
+              </g>
+            </svg>
+            <figcaption>
+              <div class="choices animal-controls" role="group" aria-label="Choose a possible explanation" hidden>
+                <button data-frame="0">Reward</button>
+                <button data-frame="1">Threat</button>
+                <button data-frame="2">Mood</button>
+                <button data-frame="3">Oxytocin</button>
+              </div>
+              <div class="animal-result" aria-live="polite" aria-atomic="true">
+                <p><strong>More reward.</strong> A smile might feel especially good. Stimulation from a drug like 4-MMC might also make talking feel easier. Jules could want to keep talking because he enjoys the conversation. To test that explanation, compare his response to a friend’s good news with an equally pleasant event that involves nobody else.</p>
+                <p><strong>Less threat.</strong> Jules may worry less about saying the wrong thing. That could make it easier to ask a difficult question. It could also leave him slower to notice a worried look. A drop in fear recognition alone can’t tell us which is happening.</p>
+                <p><strong>A change in the observer.</strong> Arousal, a brighter mood or the expectation of feeling connected could all move a rating. Ask whether Jules’s feelings follow <em>Léa’s</em> moment-to-moment changes, even when her mood turns in the opposite direction to his.</p>
+                <p><strong>What about oxytocin?</strong> MDMA raised blood oxytocin in the 32-person study. People with larger hormone changes didn’t reliably show larger empathy changes. A blood sample also tells us little about where or when oxytocin acts in the brain. <a href="#hysek">[1]</a></p>
+              </div>
+            </figcaption>
+          </figure>
           <h3>Five questions about people</h3>
           <div class="open-questions">
             <details open>
@@ -1124,7 +1282,7 @@
               <summary>What would count as help?</summary>
               <p>In voles, score recognition, time near the partner, grooming and the partner’s recovery separately. If contact increases even when a partner tries to withdraw, should we call that empathy? Ask both people about welcome and unwanted contact in human studies. <a href="#e24">[24]</a></p>
             </details>
-            <a class="animal-index" href="./#research">Compare questions across all four essays →</a>
+            <a class="animal-index" href="./#research">Compare questions across the essays →</a>
           </div>
           <p class="limits">These studies don’t establish that any of these drugs improves relationships. MDMA can cause dangerous overheating, psilocybin can provoke panic, and 4-MMC can raise heart rate and blood pressure. <a href="#safety">[4]</a> <a href="#papaseit">[5]</a></p>
         </div>
