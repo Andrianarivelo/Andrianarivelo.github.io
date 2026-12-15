@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="./css/guide-signals.css?v=night-1">
   <link rel="stylesheet" href="./css/guide-acts.css?v=signal-2">
   <link rel="stylesheet" href="./css/guide-reels.css?v=night-1"><!--reel-->
-  <link rel="stylesheet" href="./css/guide-burden.css?v=passenger-1"><!--burden-->
+  <link rel="stylesheet" href="./css/guide-burden.css?v=commute-1"><!--burden-->
   <link rel="stylesheet" href="./css/guide-stories.css?v=signal-1">
   <link rel="stylesheet" href="./css/factors.css?v=autumn-gust-1">
   <link rel="stylesheet" href="./css/factor-botany.css?v=balance-2">
@@ -1754,14 +1754,30 @@
                       <path d="M-11 41L11 42M-8 43L-8 53M-2 43L-1 53M4 44L4 54M9 44L9 53M-17 10L-6 15M-16 27L-8 35M17 16L7 23" stroke-width="1.8"/>
                       <path d="M12 9L11 14M14 23L11 35" stroke="#ffb670" stroke-width="2.6"/>
                     </g>
-                    <g id="rx-hand" stroke-width="2.2">
-                      <path d="M-9-6L-8 8Q-8 14-5 22L3 29Q8 31 8 27Q13 29 13 24L11 17Q14 19 16 16L12 7L8 3L8-7Z" fill="#dc7846"/>
-                      <path d="M-3 13L0 21L8 27M3 13L5 19L10 24M11 17L8 10" stroke-width="1.45"/>
-                      <path d="M9 8L13 14M-5 7L-4 11" stroke="#ffc785" stroke-width="1.9"/>
+                    <!-- The thumb stays ahead of the fingers in profile.
+                         The fingers curve inwards when the arm hangs loose. -->
+                    <g id="rx-hand" stroke-width="2">
+                      <path d="M-6-6L-7 6Q-10 15-6 22L-2 26Q1 28 3 25Q7 26 7 22L6 13Q11 18 11 13L9 6L6 2L6-6Z" fill="currentColor"/>
+                      <path d="M-4 14Q-5 21 3 25M1 14Q0 19 6 22M6 13L5 9" stroke-width="1.25"/>
+                      <path d="M6 6L8 10M-5 7L-6 11" stroke="#ffbf80" stroke-width="1.7"/>
+                    </g>
+                    <g id="rx-palm" stroke-width="2" fill="#e88a50">
+                      <path d="M-6-6L-8 9Q-9 13-7 20L-5 25Q-4 28 0 27Q2 30 5 27Q8 27 9 23L7 12Q12 17 13 13L7 3L6-6Z"/>
+                      <path d="M-3 13Q-3 21 0 27M2 13L5 27M7 12V17" stroke-width="1.35" fill="none"/>
                     </g>
                   </defs>
                   <ellipse id="rx-shadow" cx="438" cy="466" rx="83" ry="9" stroke="none" fill="#100f2a" opacity=".66"/>
                   <g id="rx-body" transform="translate(438 266)">
+                    <!-- The far hand passes behind the hip and both legs. -->
+                    <g id="rx-back">
+                      <g id="rx-rear-arm" transform="translate(6 -98) rotate(3)" color="#b53139">
+                        <use href="#rx-sleeve"/>
+                        <g id="rx-rear-elbow" transform="translate(0 62) rotate(-13)">
+                          <use id="rx-rear-wrist" href="#rx-hand" color="#bd6039" transform="translate(0 56)"/>
+                          <use href="#rx-forearm"/>
+                        </g>
+                      </g>
+                    </g>
                     <g color="#343456">
                       <use href="#rx-thigh" id="rx-far-thigh" transform="translate(12 0) rotate(-8)"/>
                       <use href="#rx-shin" id="rx-far-shin" transform="translate(25 91) rotate(4)"/>
@@ -1773,13 +1789,6 @@
                       <use href="#rx-boot" id="rx-near-boot" transform="translate(-22 181)"/>
                     </g>
                     <g id="rx-upper">
-                      <g id="rx-rear-arm" transform="translate(12 -98) rotate(-13)" color="#ba3240">
-                        <use href="#rx-sleeve"/>
-                        <g id="rx-rear-elbow" transform="translate(0 62) rotate(-14)">
-                          <use href="#rx-hand" y="55"/>
-                          <use href="#rx-forearm"/>
-                        </g>
-                      </g>
                       <g id="rx-jumper">
                         <path id="rx-knit" d="M-28-109Q-44-99-34-54L-38-25Q-44-16-35-9L-34 7Q-2 16 32 6L32-7Q39-15 33-31L32-53Q47-67 29-85L20-111Z" fill="#ee4935"/>
                         <path d="M-31-100L-3-109Q17-83 20-67L12-47L29-51L14-42L29-46L7-34L22-34L5-15L24-13Q5-5-29-13Z" stroke="none" fill="#ad2939"/>
@@ -1819,19 +1828,20 @@
                       <path d="M-26-128Q-4-107 22-119Q32-114 25-97Q4-85-31-106Q-39-117-26-128Z" fill="#f35135"/>
                       <path d="M-25-123L-32-112M-20-118L-25-106M-14-115L-18-102M-7-113L-11-99M0-111L-3-97M7-112L5-96M14-112L13-98M20-115L21-100" stroke="#822338" stroke-width="2.6"/>
                       <path d="M-23-124Q-2-108 21-117" stroke="#ffae6b" stroke-width="2.5"/>
-                      <g id="rx-arm" color="#f25138" transform="translate(-12 -98) rotate(12)">
+                      <g id="rx-arm" color="#f25138" transform="translate(-8 -98) rotate(6)">
                         <use href="#rx-sleeve"/>
-                        <g id="rx-elbow" transform="translate(0 62) rotate(-17)">
+                        <g id="rx-elbow" transform="translate(0 62) rotate(-11)">
                           <g id="rx-wrist" transform="translate(0 56)">
-                            <g id="rx-dates" opacity="0" transform="rotate(111)">
+                            <g id="rx-dates" opacity="0" transform="rotate(115) translate(2 -1) scale(.87)">
                               <path d="M7-39H64V16H7Z" fill="#115467"/>
                               <path d="M4-43H60V11H4Z" fill="#ffe5ae"/>
                               <path d="M5-42H59V-30H5Z" fill="#d64c38"/>
                               <path d="M16-46V-37M46-46V-37M13-20H51M13-8H51M13 3H51" stroke-width="4" stroke-dasharray="2 10"/>
                               <circle cx="37" cy="-8" r="8" stroke="#dc4f3c"/>
                             </g>
-                            <path id="rx-hand-motion" opacity="0" d="M25 25Q29 14 21 9M-14 23Q-11 34 1 36M-21 25Q-16 40-3 42" stroke="#ffdb92" stroke-width="3"/>
-                            <use href="#rx-hand"/>
+                            <path id="rx-hand-motion" opacity="0" d="M18 25Q23 19 21 11M-15 18Q-15 26-9 31" stroke="#ffdb92" stroke-width="3"/>
+                            <use id="rx-loose" href="#rx-hand" color="#e78b51"/>
+                            <use id="rx-flat" href="#rx-palm" opacity="0"/>
                           </g>
                           <g id="rx-test" opacity="0">
                             <path d="M-14 3Q-14 25-8 54L8 54Q14 25 14 2" fill="#d77745"/>
@@ -1882,7 +1892,7 @@
               </div>
               <div id="rx-movement">
                 <h4>Movements she didn’t choose</h4>
-                <p>Her lips purse and her wrist turns without her intending to move them. <b>Tardive dyskinesia</b> can appear after months or years and may persist.</p>
+                <p>Her lips purse and her hand twitches involuntarily. <b>Tardive dyskinesia</b> can appear after months or years and may persist.</p>
                 <p>Other movement effects include tremor, stiffness, slower movements and painful muscle spasms. Akathisia is an inner restlessness that can make sitting still feel impossible.</p>
                 <p class="rx-small">Across 41 studies, 25.3% of people taking antipsychotics showed signs of tardive dyskinesia at assessment (20.7% on second-generation drugs, 30.0% on first-generation drugs).</p>
                 <p class="rx-ref"><a href="https://doi.org/10.4088/JCP.16r10832" target="_blank" rel="noopener">Carbon et al., 2017</a></p>
@@ -1901,7 +1911,7 @@
               </div>
               <div id="rx-heart">
                 <h4>A dizzy spell on standing</h4>
-                <p>She feels lightheaded. Blood pressure can drop when someone stands up. A trip to the kitchen can suddenly mean dizziness, fainting or a fall.</p>
+                <p>She feels lightheaded and steadies herself on the bench. Blood pressure can drop when someone stands up. A trip to the kitchen can suddenly mean dizziness, fainting or a fall.</p>
                 <p>Some medicines also lengthen the QT interval, the time the heart’s lower chambers take to activate and reset. This can raise the risk of a dangerous rhythm. An ECG can check that timing when needed.</p>
               </div>
               <div id="rx-gut">
@@ -1928,33 +1938,62 @@
         <div class="reel__panel" data-panel="daily-life"><div class="reel__fit">
           <section class="rx rx--life" id="antipsychotics-daily-life" aria-labelledby="daily-heading">
             <header>
-              <p class="rx-folio mono">Antipsychotics · living with treatment</p>
+              <p class="rx-folio mono">Living with treatment · a fictional story</p>
               <h3 id="daily-heading">The <em>morning train</em></h3>
-              <p>She feels ready to go back to work, but some mornings she can barely stay awake for the journey. What would you want your care team to ask?</p>
+              <p>Her medicine has quieted the voices enough for her to go back to work. It also makes her drowsy. Her first shift starts at eight.</p>
             </header>
-            <figure class="rx-art">
-              <div class="rx-scene rx-carriage">
-                <img src="./assets/img/treatment/passenger.webp"
-                  srcset="./assets/img/treatment/passenger-864.webp 864w, ./assets/img/treatment/passenger.webp 1536w"
-                  sizes="(min-width: 900px) 46vw, (min-width: 640px) 576px, 92vw" width="1536" height="1024" loading="lazy" alt="The woman in the red sweater gazes across the lake from the train, her notebook beside a steaming cup.">
-                <svg class="rx-steam" viewBox="0 0 1536 1024" fill="none" stroke="#fff5c8" stroke-linecap="round" stroke-width="6" aria-hidden="true">
-                  <path d="M715 846C780 782 627 721 729 653"/><path d="M753 848Q793 811 745 759T778 639"/>
-                  <path d="M690 841C642 791 685 789 676 726"/>
-                </svg>
+            <div class="rx-art rx-commute">
+              <div class="rx-frames" aria-live="polite" aria-atomic="true">
+                <figure id="rx-missed-stop">
+                  <div class="rx-scene rx-carriage">
+                    <img src="./assets/img/treatment/missed-stop.webp"
+                      srcset="./assets/img/treatment/missed-stop-864.webp 864w, ./assets/img/treatment/missed-stop.webp 1536w"
+                      sizes="(min-width: 900px) 46vw, (min-width: 640px) 576px, 92vw" width="1536" height="1024" loading="lazy"
+                      alt="Commuters hurry along the platform. Inside the train, the woman in the red sweater sleeps on her folded arms beside her work bag.">
+                  </div>
+                  <figcaption><time>07:46</time> The doors open at her stop. She sleeps through the announcement.</figcaption>
+                </figure>
+                <figure id="rx-empty-carriage">
+                  <div class="rx-scene rx-carriage">
+                    <img src="./assets/img/treatment/empty-carriage.webp"
+                      srcset="./assets/img/treatment/empty-carriage-864.webp 864w, ./assets/img/treatment/empty-carriage.webp 1536w"
+                      sizes="(min-width: 900px) 46vw, (min-width: 640px) 576px, 92vw" width="1536" height="1024" loading="lazy"
+                      alt="Alone among rows of empty seats, she stares down at her watch with a furrowed brow.">
+                    <svg class="rx-watch" viewBox="0 0 1536 1024" aria-hidden="true">
+                      <g transform="matrix(.96 .42 .24 .86 702 677)" stroke="#25182b" stroke-linecap="round">
+                        <circle r="26" fill="#ffce80" stroke="none"/>
+                        <circle r="25" fill="none" stroke-dasharray="1 12.09" stroke-width="5"/>
+                        <path d="M-14 7L0 0L8-18" stroke-width="2.8" fill="none"/>
+                        <path class="rx-second" d="M0 5V-22" stroke="#ba3529" stroke-width="1.7"/>
+                        <circle r="2" fill="#392031"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <figcaption><time>08:04</time> She wakes up two stops too late. Her shift has already started.</figcaption>
+                </figure>
+                <figure id="rx-next-station">
+                  <div class="rx-scene rx-carriage">
+                    <img src="./assets/img/treatment/next-station.webp"
+                      srcset="./assets/img/treatment/next-station-864.webp 864w, ./assets/img/treatment/next-station.webp 1536w"
+                      sizes="(min-width: 900px) 46vw, (min-width: 640px) 576px, 92vw" width="1536" height="1024" loading="lazy"
+                      alt="The train pulls away. She sits alone on a bench, holding her phone to her ear and her satchel against her chest.">
+                    <svg viewBox="0 0 1536 1024" aria-hidden="true" fill="none" stroke="#ffe0a2" stroke-width="3" stroke-linecap="round">
+                      <path class="rx-ripples" d="M11 489h30m25 8h32m6-11h55m-14 12h51m25-10h48m-249 24h43m30 11h34m50-12h70M3 553h22m42-16h38m16 8h45"/>
+                    </svg>
+                  </div>
+                  <figcaption><time>08:13</time> She calls work from the platform. She’ll be an hour late on her first day back.</figcaption>
+                </figure>
               </div>
-              <figcaption class="rx-ticket" data-reel-depth="-6">
-                <div class="rx-prompts" aria-live="polite" aria-atomic="true">
-                  <p>“What has become easier? What’s harder now?”</p>
-                  <p>“When do you feel most tired? What do you miss doing?”</p>
-                  <p>“Are there changes in your sex life you’d like to talk about?”</p>
-                  <p>“What would tell us this treatment is working for you?”</p>
-                </div>
-                <button type="button" aria-label="Next question for the appointment"><span class="mono" aria-hidden="true"></span><span aria-hidden="true">→</span></button>
-              </figcaption>
-            </figure>
+              <button type="button" class="rx-advance" aria-label="Next moment on the morning train"><span aria-hidden="true">→</span></button>
+              <div class="rx-ticket rx-switch" role="group" aria-label="Follow her morning">
+                <button type="button" aria-controls="rx-missed-stop">07:46</button>
+                <button type="button" aria-controls="rx-empty-carriage">08:04</button>
+                <button type="button" aria-controls="rx-next-station">08:13</button>
+              </div>
+            </div>
             <div class="rx-evidence">
               <h4>Staying well</h4>
-              <p>Across 30 trials, <b>24 in 100</b> people on maintenance antipsychotics relapsed over 7 to 12 months, compared with <b>61 in 100</b> on placebo. <a class="rx-ref" href="https://doi.org/10.1002/14651858.CD008016.pub3" target="_blank" rel="noopener">Ceraso et al., 2020</a></p>
+              <p>Her goal is to get to work and stay awake through her shift. Clinical trials often track whether symptoms return. Across 30 trials, <b>24 in 100</b> people on maintenance antipsychotics relapsed over 7 to 12 months, compared with <b>61 in 100</b> on placebo. <a class="rx-ref" href="https://doi.org/10.1002/14651858.CD008016.pub3" target="_blank" rel="noopener">Ceraso et al., 2020</a></p>
               <h4>Finding a treatment that fits</h4>
               <p>In the CATIE trial, <b>74% of 1,432 people</b> stopped their assigned medicine before 18 months for side effects, too little benefit or other reasons. Some switched drugs. <a class="rx-ref" href="https://doi.org/10.1056/NEJMoa051688" target="_blank" rel="noopener">Lieberman et al., 2005</a></p>
               <p class="rx-small">In a Finnish study of 62,250 people, antipsychotic use was linked to lower mortality than non-use (adjusted hazard ratio 0.48). This observational study can’t establish cause. <a class="rx-ref" href="https://doi.org/10.1002/wps.20699" target="_blank" rel="noopener">Taipale et al., 2020</a></p>
@@ -2731,7 +2770,7 @@
   <script src="./js/guide-stories.js?v=signal-1"></script>
   <script src="./js/guide-acts.js?v=signal-1"></script>
   <script src="./js/guide-reels.js?v=night-3"></script><!--reel-->
-  <script src="./js/guide-burden.js?v=passenger-1"></script><!--burden-->
+  <script src="./js/guide-burden.js?v=commute-1"></script><!--burden-->
   <script src="./js/visit.js?v=journey-1"></script>
   <script src="./js/journey.js?v=arrival-1"></script>
   <script src="./js/main.js?v=arrival-1"></script>

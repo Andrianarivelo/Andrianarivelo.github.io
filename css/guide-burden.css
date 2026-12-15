@@ -95,10 +95,9 @@
 /* An interlude on the train */
 .rx--life { grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); grid-template-areas: 'heading plate' 'notes plate' 'foot plate'; }
 .rx--life .rx-art { width: 100%; }
-.rx-carriage { aspect-ratio: 1.5; border-radius: 1.3em 1.3em .35em .35em; }
+.rx-carriage { aspect-ratio: 1.5; border-radius: 1.15em 1.15em 0 0; }
 .rx-carriage::after { display:none; }
-.rx--life figcaption { font-size: 1.35em; font-style: italic; line-height: 1.17; }
-.rx-steam path { opacity: 0; }
+
 
 /* Two groups of 100. The train moves with the two-position control. */
 .rx--need .rx-art { width: min(100%,67vh); }
@@ -142,7 +141,6 @@
   .rx--need .rx-art { max-width: 30rem; }
   .rx--need footer { font-size:1.26em; }
   .rx-threshold button { padding-inline: .78em; font-size: clamp(.84rem,3.95vw,1rem); }
-  .rx--life figcaption { font-size: 1.24em; }
 }
 @media (max-width: 365px) {
   .rx-weights dd { font-size: 1.5em; }
@@ -150,7 +148,7 @@
   #reel-schizophrenia .reel__dots { gap: 0; }
 }
 
-.rx-replay, .rx-ticket:not(.is-ready) button { display: none; }
+.rx-replay { display: none; }
 .rx-replay span {
   position: absolute; display: flex; align-items: center; justify-content: center; gap: .45em;
   left: 0; right: 0; bottom: 1.5%; line-height: 1.15; color: #ffedc7;
@@ -162,33 +160,54 @@
 .rx-platform:has(:focus-visible) { outline: 3px solid var(--gold); outline-offset: 3px; }
 .rx a.rx-ref { white-space: nowrap; }
 .rx-weights > div + div { padding-left: 1.1em; border-left: 1px solid var(--rule); }
-.rx--life .rx-ticket {
-  margin: .55em auto 0;
-  display: grid; grid-template-columns: 1fr auto; align-items: stretch;
-  background: #ffe1af url(../assets/img/sky-grain.svg); background-blend-mode: soft-light;
-  color: #281836; text-align: left; position: relative; border-radius: .24em; isolation: isolate;
-  mask: radial-gradient(circle .3em at 0 50%,transparent 98%, black),
-        radial-gradient(circle .3em at 100% 50%,transparent 98%, black);
-  mask-composite: intersect;
+/* Each illustration and its caption stay together in reading order without
+   scripting. In the reel their shared grid takes the tallest caption. */
+.rx-commute { position: relative; --ticket: #ffe2b3; }
+.rx-frames { display: grid; gap: .9em; }
+.rx-frames figure { display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.rx-commute.is-ready figure { grid-area: 1 / 1; visibility: hidden; }
+.rx-commute.is-ready figure.is-shown { visibility: visible; }
+.rx--life .rx-frames figcaption {
+  display: grid; align-content: center; padding: .8em 1em;
+  font-size: clamp(1.13rem, 1.55vw, 1.65rem); font-style: italic; line-height: 1.22;
+  background: var(--ticket) url(../assets/img/sky-grain.svg); background-blend-mode: soft-light;
+  color: #281836; text-shadow: none; letter-spacing: -.02em; text-align: left;
 }
-.rx-prompts { display: grid; align-items: center; padding: .78em 1em; }
-#guide .rx-ticket p { text-shadow:none; }
-.rx-ticket.is-ready p { grid-area: 1 / 1; visibility: hidden; }
-.rx-ticket.is-ready p.is-shown { visibility: visible; }
-.rx-ticket button {
-  width: 3.8em; padding: .5em .05em; background: #ffc274; color: var(--ink);
-  border-left: 2px dashed #613b45b3; font: 590 .95em/1 var(--f-body);
+.rx-frames time { font: 600 .8rem/1.6 var(--f-mono); }
+.rx-commute.is-ready time { position: absolute; clip-path: inset(50%); }
+.rx-advance { display: none; }
+.rx-commute.is-ready .rx-advance {
+  display: flex; position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 1.5;
+  align-items: flex-end; justify-content: flex-end; padding: .75em; cursor: pointer;
 }
-.rx-ticket button::after { content: ''; position: absolute; inset: 0; }
-.rx-ticket button:focus-visible { outline-offset: -6px; }
-.rx-ticket button span { display: block; }
-.rx-ticket button .mono { font-size: max(.72rem,.56em); }
-.rx-ticket button span + span { font-size: 1.4em; }
-.rx-ticket button:hover { background: #ffaf59; }
+.rx-advance span {
+  display: grid; place-items: center; border-radius: 50%; width: 1.7em; aspect-ratio: 1;
+  background: var(--ticket); color: #241735; border: 2px solid #281836; font: 550 1.4em/1 var(--f-body);
+}
+.rx-advance:focus-visible { outline: 3px solid var(--gold); outline-offset: -5px; }
+.rx-commute.is-ready .rx-ticket {
+  display: grid; position: relative; grid-template-columns: repeat(3, 1fr); isolation: isolate;
+  border-top: 1px dashed #68334199; background: #ffce89; color: #281836;
+  mask: radial-gradient(circle .4em at 0 0, transparent 98%, black),
+        radial-gradient(circle .4em at 100% 0, transparent 98%, black);
+  mask-composite: intersect; border-radius: 0 0 .45em .45em;
+}
+.rx-ticket::before {
+  content: ''; position: absolute; inset: 50% 16.666% auto;
+  border-top: 2px solid #693244; z-index: -1;
+}
+.rx-ticket button { font: 600 clamp(.86rem,1.1vw,1.08rem)/1.2 var(--f-mono); min-height: 48px; }
+.rx-ticket button::before {
+  content: ''; position: absolute; width: 5.1em; height: 2.1em; border-radius: 3px;
+  inset: 50% auto auto 50%; transform: translate(-50%,-50%); z-index: -1; background: #ffce89;
+}
+.rx-ticket button[aria-pressed=true] { color: #fff1d2; }
+.rx-ticket button[aria-pressed=true]::before { background: #2b1c3c; }
+.rx-ticket button:focus-visible { outline: 3px solid #512438; outline-offset: -4px; }
+.rx-ticket button:hover { text-decoration: underline; text-underline-offset: .15em; }
 @media (max-width: 430px) {
   .rx-weights > div + div { padding-left: .4em; }
-  .rx-prompts { padding: .6em .8em; }
-  .rx--life .rx-ticket { font-size: 1.1em; }
+  .rx--life .rx-frames figcaption { padding: .72em .85em; }
 }
 
 /* Everything at rest is a complete print. Let the individual mechanisms
@@ -225,19 +244,33 @@
   @keyframes rx-float { to {translate:9px 16px} }
   .rx-platform.is-seen .rx-piece.is-shown .rx-mercury { animation:rx-temperature 3.5s ease-in-out infinite alternate; }
   @keyframes rx-temperature { from {clip-path:inset(43% 0 0)} to {clip-path:inset(20% 0 0)} }
-  .rx-carriage.is-seen .rx-steam path { stroke-dasharray:92 230; animation: rx-steam 4.8s linear infinite; }
-  .rx-carriage.is-seen .rx-steam path:nth-child(2) { animation-delay:-2.7s; }
-  .rx-carriage.is-seen .rx-steam path:last-child { animation-delay:-1.6s; }
-  @keyframes rx-steam { from {stroke-dashoffset:92} 25% {opacity:.5} 80% {opacity:0} to {stroke-dashoffset:-220} }
-  .rx-carriage.is-seen::before {
-    content:''; position:absolute; z-index:1; pointer-events:none; inset:0;
-    background: radial-gradient(ellipse at 86% 16%,#ffb74258,transparent 24%);
-    animation: rx-light 3s ease-in-out infinite alternate;
+  .rx-commute .is-shown .rx-carriage { animation: rx-arrive .55s var(--ease); }
+  @keyframes rx-arrive {
+    from { opacity: .35; clip-path: inset(0 32% 0 0); }
+    to { opacity: 1; clip-path: inset(0); }
   }
-  @keyframes rx-light { from {opacity:.2} to {opacity:.9} }
-  .rx-ticket .is-shown { animation: rx-print .48s var(--ease); }
-  @keyframes rx-print { from {transform:translateX(-1em) rotate(-2deg);opacity:0} }
-  .rx-ticket button:active span + span { transform:translateX(.13em); }
+  .rx-commute .is-shown figcaption { animation: rx-print .48s var(--ease); }
+  @keyframes rx-print { from { transform: translateY(.35em); opacity: .5; } }
+  .rx-advance span { transition: transform .3s var(--ease); }
+  .rx-advance:hover span { transform: translateX(.15em); }
+  .rx-advance:active span { transform: scale(.9); }
+  .rx-commute .is-shown .is-seen .rx-second { animation: rx-time 60s steps(60) infinite; }
+  @keyframes rx-time { to { transform: rotate(1turn); } }
+  .rx-commute .is-shown .is-seen .rx-ripples { animation: rx-glint 3s ease-in-out infinite alternate; }
+  @keyframes rx-glint {
+    from { opacity: .14; transform: translateX(-8px); }
+    to { opacity: .85; transform: translateX(16px); }
+  }
+  .rx-commute .is-shown .rx-carriage.is-seen::before {
+    content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(110deg, transparent 28%, #ffc46740 32%, transparent 36%, #ffd68f33 43%, transparent 68%);
+    animation: rx-sunlight 8s ease-in-out infinite;
+  }
+  @keyframes rx-sunlight {
+    0%, 60%, 100% { transform: translateX(-76%); opacity: 0; }
+    22% { opacity: .8; }
+    48% { transform: translateX(76%); opacity: 0; }
+  }
   .rx-village:not(.is-dragging) .rx-express { transition:transform 1.05s cubic-bezier(.39,.02,.17,1); }
   .rx-village.is-seen .rx-hotel use { transition: opacity .32s ease-in calc(.5s - var(--delay)); }
   .rx-village.is-seen .rx-hotel use.is-lit { transition:opacity .42s ease-out var(--delay); }
