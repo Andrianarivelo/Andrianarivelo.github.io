@@ -18,13 +18,13 @@
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/main.css?v=arrival-1">
   <link rel="stylesheet" href="./css/visit.css?v=glass-tip-1">
-  <link rel="stylesheet" href="./css/guide.css?v=night-3">
+  <link rel="stylesheet" href="./css/guide.css?v=on-air-1">
   <link rel="stylesheet" href="./css/guide-signals.css?v=night-1">
   <link rel="stylesheet" href="./css/guide-acts.css?v=species-2">
   <link rel="stylesheet" href="./css/guide-reels.css?v=night-1"><!--reel-->
   <link rel="stylesheet" href="./css/guide-burden.css?v=commute-1"><!--burden-->
   <link rel="stylesheet" href="./css/guide-outcomes.css?v=lantern-1">
-  <link rel="stylesheet" href="./css/guide-stories.css?v=lantern-1">
+  <link rel="stylesheet" href="./css/guide-stories.css?v=on-air-1">
   <link rel="stylesheet" href="./css/factors.css?v=autumn-gust-1">
   <link rel="stylesheet" href="./css/factor-botany.css?v=balance-2">
   <link rel="stylesheet" href="./css/valley.css?v=substances-1">
@@ -1407,28 +1407,69 @@
           <p class="guide__intro">Follow the woman in the red sweater through three moments in her life. Her story is fictional. Everyone’s experience of schizophrenia is different.</p>
         </div>
         <div class="guide__families">
-          <figure class="guide__family">
-            <div class="guide__portrait" data-vignette="listen">
-              <img class="guide__drawing" src="./assets/img/guide-persona-listen.webp?v=quiet-2" width="1080" height="720" loading="lazy" decoding="async" alt="The woman cups her ear beside the river. A golden sound wave crosses the empty street.">
+          <figure class="guide__family" id="hearing-a-voice" data-reel-focus>
+            <div class="vignette">
+              <div class="guide__portrait" data-vignette="listen">
+                <img class="guide__drawing" src="./assets/img/guide-persona-listen.webp?v=quiet-2" width="1080" height="720" loading="lazy" decoding="async" alt="She cups her ear beside the river in the rain. The street is quiet.">
+              </div>
+              <div class="scene-bar" role="group" aria-label="Compare what each person hears">
+                <button type="button" aria-pressed="true">
+                  <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M1 12h4l3-6 4 14 4-18 4 20 4-14 3 4h4"/></svg>
+                  What she hears
+                </button>
+                <button type="button" aria-pressed="false">
+                  <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M7 2 4 8m11-6-4 9m11-7-2 4m9-7-3 7M7 15c-10 2-4 6 6 6 15 1 24-5 12-6m-15 1q5 2 11 0"/></svg>
+                  A passer-by
+                </button>
+              </div>
             </div>
             <figcaption><h4>Positive symptoms</h4>
-              <p>On her walk home, she hears a voice even though nobody is speaking. This is one kind of hallucination.</p>
+              <div class="scene-lines" aria-live="polite">
+                <p class="is-current">On her walk home, she hears a voice over the rain. Nobody nearby is speaking. This is one kind of <strong>hallucination</strong>.</p>
+                <p>A passer-by hears the rain and the river. They don’t hear the voice. To her, it sounds as real as the rain.</p>
+              </div>
             </figcaption>
           </figure>
-          <figure class="guide__family">
-            <div class="guide__portrait" data-vignette="garden">
-              <img class="guide__drawing" src="./assets/img/guide-persona-garden.webp?v=quiet-2" width="1080" height="720" loading="lazy" decoding="async" alt="In her rooftop garden, she looks down at the watering can, her expression still as petals drift past.">
+          <figure class="guide__family" id="rooftop-garden" data-reel-focus>
+            <div class="vignette">
+              <div class="guide__portrait" data-vignette="garden">
+                <img class="guide__drawing" src="./assets/img/guide-persona-garden.webp?v=quiet-2" width="1080" height="720" loading="lazy" decoding="async" alt="In her rooftop garden, she looks down at the watering can, her expression still as petals drift past.">
+              </div>
+              <div class="scene-bar" role="group" aria-label="Explore the two parts of her morning">
+                <button type="button" aria-pressed="true">
+                  <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M14 9C5 1 21-1 18 8 26-1 30 12 20 12 31 16 19 24 17 15 12 26 3 15 12 13 1 13 6 2 14 9Z"/><circle cx="16" cy="11.5" r="3" fill="currentColor"/><path d="m16 17-2 6"/></svg>
+                  The flowers
+                </button>
+                <button type="button" aria-pressed="false">
+                  <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M6 9h13l-1 12H7ZM7 9C7 0 18 0 18 9M6 11C0 8 0 21 7 19M19 13l7-6 2 2-10 10M24 5l6 5M27 5l2-2m0 4 2-1M7 17h11"/></svg>
+                  The watering can
+                </button>
+              </div>
             </div>
             <figcaption><h4>Negative symptoms</h4>
-              <p>She loves these flowers, though little of that pleasure shows on her face. This is called <strong>blunted affect</strong>. Low motivation can also make it hard to pick up the watering can.</p>
+              <div class="scene-lines" aria-live="polite">
+                <p class="is-current">She loves these flowers, though little of that pleasure shows on her face. This is called <strong>blunted affect</strong>.</p>
+                <p>She imagines watering the flowers. The can stays on the table. When <strong>motivation</strong> is low, even reaching for it can take a huge effort.</p>
+              </div>
             </figcaption>
           </figure>
-          <figure class="guide__family">
-            <div class="guide__portrait" data-vignette="sort">
-              <img class="guide__drawing" src="./assets/img/guide-persona-sort.webp?v=quiet-2" width="1080" height="720" loading="lazy" decoding="async" alt="She studies three wooden shapes at a library table. The last shape in the sequence above her fades.">
+          <figure class="guide__family" id="working-memory" data-reel-focus>
+            <div class="vignette">
+              <div class="guide__portrait" data-vignette="sort">
+                <img class="guide__drawing" src="./assets/img/guide-persona-sort.webp?v=quiet-2" width="1080" height="720" loading="lazy" decoding="async" alt="She studies a wooden triangle, cube and ball on the library table.">
+                <div class="memory-pieces" role="group" aria-label="Wooden shapes on the table">
+                  <button type="button" aria-label="Triangle" disabled></button>
+                  <button type="button" aria-label="Cube" disabled></button>
+                  <button type="button" aria-label="Ball" disabled></button>
+                </div>
+              </div>
+              <div class="scene-bar memory-bar">
+                <span role="status" aria-atomic="true"><span class="memory-prompt">Remember the order</span><span class="visually-hidden"></span></span>
+                <button type="button">Hide shapes</button>
+              </div>
             </div>
             <figcaption><h4>Cognitive symptoms</h4>
-              <p>Triangle, cube… what came next? As she reaches for a piece, the order slips away. Holding the sequence in mind takes working memory.</p>
+              <p>As she reaches for a piece, the order slips away. Holding the sequence in mind while she picks up the shapes takes <strong>working memory</strong>.</p>
             </figcaption>
           </figure>
         </div>
@@ -1443,23 +1484,84 @@
           <div class="reel__panel" data-panel="treatment" data-read-through><div class="reel__fit">
         <section class="story story--radio" id="schizophrenia-treatment" aria-labelledby="radio-title">
           <div class="spread">
-            <div class="story-copy">
+            <header>
               <p class="mono">8.1 / treatment</p>
               <h3 id="radio-title">Which symptoms <em>ease?</em></h3>
-              <p>Each channel follows one part of her story. Choose a course to see how hearing voices, finding motivation and thinking clearly can change with treatment.</p>
-              <div class="story-choices" role="group" aria-label="Compare treatment courses">
-              <button type="button" data-choice="responds">Responds</button><button type="button" data-choice="early">Resistant early</button><button type="button" data-choice="later">Resistant later</button><button type="button" data-choice="trials">Trial findings</button>
+              <p class="radio-hint">Tap a dial to follow one symptom. Switch on <b>Antipsychotics</b> to see how her symptoms might change over time.</p>
+            </header>
+            <div class="radio-face">
+              <figure class="print print--radio" data-print="radio">
+                <img width="1200" height="800" loading="lazy" decoding="async" src="./assets/img/stories/radio.webp" alt="An orange tabletop radio with three coloured signals. Taller waves mean stronger symptoms.">
+                <canvas aria-hidden="true"></canvas>
+                <noscript><img class="still-overlay" loading="lazy" src="./assets/img/stories/still-radio.webp?v=on-air-1" alt=""></noscript>
+                <div class="radio-dials" role="group" aria-label="Focus on a signal. Press again to see all three.">
+                  <button type="button" aria-label="Positive symptoms, hearing a voice" aria-pressed="false"></button>
+                  <button type="button" aria-label="Negative symptoms, getting started" aria-pressed="false"></button>
+                  <button type="button" aria-label="Cognitive symptoms, remembering the order" aria-pressed="false"></button>
+                </div>
+                <button class="radio-power" type="button" role="switch" aria-checked="false" aria-label="Antipsychotics" aria-controls="radio-outcomes">
+                  <svg viewBox="0 0 240 86" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="tuner-edge" x2="0" y2="1">
+                        <stop stop-color="#fff3c9"/><stop offset=".37" stop-color="#eeb27c"/><stop offset="1" stop-color="#ae5137"/>
+                      </linearGradient>
+                      <linearGradient id="tuner-lever" x2="0" y2="1">
+                        <stop stop-color="#fffdf3"/><stop offset=".35" stop-color="#ffeac1"/><stop offset=".72" stop-color="#eaba83"/><stop offset=".74" stop-color="#a76446"/><stop offset="1" stop-color="#d69664"/>
+                      </linearGradient>
+                      <g id="radio-rivet">
+                        <circle r="5.2" fill="url(#tuner-edge)" stroke="#17142e" stroke-width="1.5"/>
+                        <path d="M-3 3l6-6" stroke="#48344a" stroke-width="1.8"/>
+                      </g>
+                    </defs>
+                    <rect x="2" y="4" width="236" height="81" rx="14" fill="#6c2829"/>
+                    <rect x="2" y="1" width="236" height="80" rx="14" fill="url(#tuner-edge)" stroke="#23162d" stroke-width="2.6"/>
+                    <rect x="7" y="6" width="226" height="69" rx="10" fill="#221d38" stroke="#6b3b40" stroke-width="2"/>
+                    <use href="#radio-rivet" x="19" y="23"/><use href="#radio-rivet" x="221" y="23"/>
+                    <text x="120" y="32" fill="#fff1d2" font-size="24">Antipsychotics</text>
+                    <text class="radio-off" x="44" y="63" font-size="21">OFF</text>
+                    <text class="radio-on" x="196" y="63" font-size="21">ON</text>
+                    <rect x="77" y="42" width="86" height="24" rx="12" fill="#0b0c21" stroke="#b37c55" stroke-width="2"/>
+                    <path d="M85 54h70" stroke-width="3" stroke="#573c43"/>
+                    <g class="tuner-handle">
+                      <rect x="75" y="42" width="46" height="30" rx="6" fill="#05041c"/>
+                      <rect x="74" y="39" width="46" height="29" rx="6" fill="url(#tuner-lever)" stroke="#17132c" stroke-width="2"/>
+                      <path d="M87 44v16m5-16v16m5-16v16m5-16v16m5-16v16" stroke="#764439" stroke-width="2"/>
+                    </g>
+                  </svg>
+                </button>
+              </figure>
+              <div class="print-caption radio-key" aria-live="polite">
+                <p class="active">Taller waves mean stronger symptoms. The radio is silent.</p>
+                <p><b>Positive</b> · She hears a voice on the walk home.</p>
+                <p><b>Negative</b> · She finds it hard to start watering the flowers.</p>
+                <p><b>Cognitive</b> · She loses the order of the shapes.</p>
+                <p>The dashed line marks the start of treatment. Read from left to right.</p>
+              </div>
             </div>
-            <div class="story-notes" aria-live="polite" aria-atomic="true">
-              <p data-note="responds"><b>The yellow signal fades.</b> Voices or delusions may ease after the first medicine. Difficulties with motivation and thinking often persist. <span class="story-ref"><a href="https://doi.org/10.4103/NRR.NRR-D-24-01375" target="_blank" rel="noopener">Lim et al., 2026</a></span></p>
-              <p data-note="early"><b>The yellow signal stays strong</b> after two medicines. Of 323 people followed for ten years, 23% had treatment resistance. In 84% of that group it was present from the start. <span class="story-ref"><a href="https://doi.org/10.1017/S0033291717000435" target="_blank" rel="noopener">Demjaha et al., 2017</a></span></p>
-              <p data-note="later"><b>The yellow signal returns.</b> In a five-year study of 246 people, seven in ten of those with treatment resistance had it from the start. The rest developed it later. <span class="story-ref"><a href="https://doi.org/10.1017/S0033291716002014" target="_blank" rel="noopener">Lally et al., 2016</a></span></p>
-              <p data-note="trials">In 168 trials, the average change in negative symptoms was too small to make a clear difference in daily life. In another study, 817 people showed small gains in thinking after two months. Without a placebo group, it’s hard to tell how much the medicine helped. <span class="story-ref"><a href="https://doi.org/10.1093/schbul/sbu170" target="_blank" rel="noopener">Fusar-Poli et al., 2015</a> · <a href="https://doi.org/10.1001/archpsyc.64.6.633" target="_blank" rel="noopener">Keefe et al., 2007</a></span></p>
-            </div>
-            </div>
-            <div>
-              <figure class="print print--radio" data-print="radio"><img width="1200" height="800" loading="lazy" decoding="async" src="./assets/img/stories/radio.webp" alt="A three-channel radio showing positive, negative and cognitive symptoms. Larger signals represent stronger symptoms."><canvas aria-hidden="true"></canvas><noscript><img class="still-overlay" loading="lazy" src="./assets/img/stories/still-radio.webp" alt=""></noscript></figure>
-              <p class="print-caption">The dashed line marks the start of treatment. Taller signals mean stronger symptoms. This is a silent illustration.</p>
+            <div id="radio-outcomes">
+              <div class="radio-before">
+                <h4>Before treatment</h4>
+                <p>Each colour follows a moment from her day. Tap the same dial again to see all three together.</p>
+                <ul>
+                  <li><b>Positive</b> Hearing a voice</li>
+                  <li><b>Negative</b> Losing motivation</li>
+                  <li><b>Cognitive</b> Losing track of the shapes</li>
+                </ul>
+              </div>
+              <div class="radio-results">
+                <div class="story-choices" role="group" aria-label="Compare possible responses to treatment">
+                  <button type="button" data-choice="responds">Voice fades</button>
+                  <button type="button" data-choice="early">Little change</button>
+                  <button type="button" data-choice="later">Voice returns</button>
+                  <button type="button" data-choice="trials">Trial findings</button>
+                </div>
+                <div class="story-notes" aria-live="polite" aria-atomic="true">
+                  <p data-note="responds"><b>The yellow wave gets smaller.</b> The voice may grow quieter. Getting started and remembering the shapes can still be difficult. <span class="story-ref"><a href="https://doi.org/10.4103/NRR.NRR-D-24-01375" target="_blank" rel="noopener">Lim et al., 2026</a></span></p>
+                  <p data-note="early"><b>The voice persists.</b> Two medicines have brought little relief. In a ten-year study, 23 in 100 people had treatment resistance. For most of them it was present from the start. <span class="story-ref"><a href="https://doi.org/10.1017/S0033291717000435" target="_blank" rel="noopener">Demjaha et al., 2017</a></span></p>
+                  <p data-note="later"><b>The voice quiets, then returns.</b> Treatment can help at first and become less effective later. In one five-year study, about 3 in 10 people with treatment resistance developed it later. <span class="story-ref"><a href="https://doi.org/10.1017/S0033291716002014" target="_blank" rel="noopener">Lally et al., 2016</a></span></p>
+                  <p data-note="trials">Across 168 trials, the average improvement in negative symptoms was small. In another study, thinking improved a little, but without a placebo group it’s hard to tell why. <span class="story-ref"><a href="https://doi.org/10.1093/schbul/sbu170" target="_blank" rel="noopener">Fusar-Poli et al., 2015</a> · <a href="https://doi.org/10.1001/archpsyc.64.6.633" target="_blank" rel="noopener">Keefe et al., 2007</a></span></p>
+                </div>
+              </div>
             </div>
           </div>
           <div class="field-prints">
@@ -3086,8 +3188,8 @@
   <script src="./js/guide-mouse.js?v=1"></script>
   <script src="./js/guide-dioramas.js?v=night-2"></script>
   <script src="./js/guide.js?v=night-3"></script>
-  <script src="./js/guide-portraits.js?v=ink-1"></script>
-  <script src="./js/guide-stories.js?v=lantern-1"></script>
+  <script src="./js/guide-portraits.js?v=on-air-1"></script>
+  <script src="./js/guide-stories.js?v=on-air-1"></script>
   <script src="./js/guide-acts.js?v=species-2"></script>
   <script src="./js/guide-reels.js?v=alpine-1"></script><!--reel-->
   <script src="./js/guide-burden.js?v=commute-1"></script><!--burden-->

@@ -29,7 +29,7 @@ Open http://localhost:8000/. Any static file server works.
 | `js/guide-stories.js`, `css/guide-stories.css` | The radio, population scenes and four research panels. Their canvas clocks run only in view. Each illustration pairs printed artwork with a procedural overlay. |
 | `js/guide-burden.js`, `css/guide-burden.css` | The station platform, train passenger and two hotels. The clinical text, articulated passenger, eight sign illustrations and response rates live in `index.html`. The landscape, platform, flowers, morning train illustrations and hotel fronts are in `assets/img/treatment/`. |
 | `js/guide-outcomes.js`, `css/guide-outcomes.css` | Lanterns over the lake, seven paths through the valley, two switches at the flower shop, the evenings on the balcony and the train through two treatment trials. Illustrations are in `assets/img/treatment/` and inline SVG. The first two scenes use `css/guide-stories.css`. |
-| `js/guide-portraits.js` | Silent canvas effects over the three illustrated symptom examples. The animation clock runs only for visible scenes when motion is enabled. |
+| `js/guide-portraits.js`, `css/guide.css` | A riverside listening comparison, a garden scene and a self-paced working memory exercise. The animation clock runs only for visible scenes when motion is enabled. |
 | `tools/render-guide.py` | Blender source for the TMS coil, boat, branching neurons, signal gauge, shield, sockets, year tiles, stands and figures. The WebP assets are served directly. |
 | `css/arrival.css`, `js/main.js` | Opening flight. The mouse in `assets/img/sky-pilot.svg` floats above the lake. The train and viaduct share the view of `assets/img/twilight.svg`. The button around the balloon lights the constellation in `index.html`. |
 | `js/sequence.js` | Plays pre-rendered 3D turntables on a canvas. Use `data-blend` to interpolate adjacent frames, including across the loop boundary. |
@@ -83,6 +83,10 @@ See `SOURCES.md` for the references and for what is and is not simulated.
 ### Schizophrenia illustrations
 
 Open `/#schizophrenia-symptoms` to review all eight panels. Compare the human and mouse views at `/#schizophrenia-messengers`. Links to `/#trial-lanterns`, `/#twenty-year-journey`, `/#finding-a-treatment`, `/#beyond-the-voices` and `/#when-symptoms-persist` open the illustrations within the longer panels. Use the same hash with reduced motion enabled to check the static positions and controls.
+
+At `/#hearing-a-voice` compare the two listeners. At `/#rooftop-garden` select the flowers and the watering can. At `/#working-memory` hide the shapes and use the pieces on the table to recall the order. The exercise has no timer or score.
+
+At `/#schizophrenia-treatment` the radio starts with Antipsychotics off. Select a dial to highlight a signal, then select it again to see all three. Switching on reveals the start of treatment and the response controls. Switching off resets the display. With reduced motion the final state appears immediately. Without JavaScript, the explanatory text is available in full.
 
 To re-render the 3D pieces with Blender 4.3, run `blender -b -t 4 -P tools/render-guide.py -- /tmp/pieces` from the repository root. Append a function name such as `neurons` to render just one set. Convert the transparent PNGs to WebP without trimming them. The boat, circuit and cast pieces go in `assets/acts/`. The rest go in `assets/img/burden/`. Join the nine intermediate views with `magick /tmp/pieces/turn-[1-9].png +append -quality 91 assets/img/burden/turn.webp`.
 

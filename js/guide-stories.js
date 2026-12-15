@@ -42,27 +42,67 @@
     c.restore();
   }
 
-  // Three independent channels on the same dial. The trace runs from before treatment to after.
-  function radio(c,t,choice) {
-    ['Positive','Negative','Cognitive'].forEach((name,i) => {
+  // Before the switch is on there is no treatment marker, no attenuation,
+  // and no result to read. A single sweep reveals the selected example.
+  function radio(c, t, choice, focus = -1) {
+    const on = choice !== 'off';
+    const start = .25;
+    const edge = start + (1 - start) * clamp(t / 2.45);
+    ['Positive','Negative','Cognitive'].forEach((name, i) => {
       const color = [sun,pink,blue][i], y = 164 + i * 36;
+      c.globalAlpha = focus < 0 || focus === i ? 1 : .35;
       label(c,name,126,y,16,color);
       const points = [];
-      for (let j=0; j<=350; j++) {
+      for (let j = 0; j <= 350; j++) {
         const u = j/350;
         const response = choice === 'early' ? 0 : choice === 'later' ? 1-ease((u-.62)*9) : 1;
-        const relief = ease((u-.25)*10) * (i ? .1 : .86*response) * ease(t*1.1-.2);
+        const change = on ? ease((u-start)*8) * ease((edge-u)*13 + 1) : 0;
+        const relief = change * (i ? .1 : .86 * response);
         const phase = u*68 - t*3.1 + i*2;
         const amplitude = 12*(1-relief);
         points.push([171+j, y+amplitude*(.7*sin(phase)+.28*sin(phase*2.7)+.21*cos(phase*5.2))]);
       }
       line(c,[[171,y],[521,y]],color+'55',1);
       line(c,points,color,2.4);
-      const index = Math.floor(t*82)%351;
-      dot(c,...points[index],3.2,paper);
+      if (on && edge < 1) dot(c,...points[Math.round(edge * 350)],3.3,paper);
     });
+    c.globalAlpha = 1;
+    if (!on) return;
+    if (edge < 1) {
+      const x = 171 + edge * 350;
+      line(c,[[x,144],[x,255]],mint+'a0',1.8);
+    }
     c.setLineDash([3,5]);
-    line(c,[[258,144],[258,255]],paper+'90',1.5);
+    line(c,[[258,144],[258,255]],paper+'c5',1.5);
+  }
+
+  function wireRadio(story, buttons, select, paint) {
+    const power = story.querySelector('.radio-power');
+    const dials = [...story.querySelectorAll('.radio-dials button')];
+    const keys = [...story.querySelectorAll('.radio-key p')];
+    let on = false;
+    let focus = -1;
+    function changeFocus(index) {
+      focus = index;
+      dials.forEach((dial, i) => dial.setAttribute('aria-pressed', i === focus));
+      const active = focus < 0 && on ? keys.length - 1 : focus + 1;
+      keys.forEach((key, i) => key.classList.toggle('active', i === active));
+    }
+    function powerUp(enabled) {
+      on = enabled;
+      power.setAttribute('aria-checked', on);
+      story.classList.toggle('radio-live', on);
+      buttons.forEach(button => { button.disabled = !on; });
+      changeFocus(-1);
+      select(on ? 'responds' : 'off');
+    }
+    dials.forEach((dial, i) => dial.addEventListener('click', () => {
+      changeFocus(i === focus ? -1 : i);
+      paint();
+    }));
+    power.addEventListener('click', () => powerUp(power.getAttribute('aria-checked') !== 'true'));
+    powerUp(false);
+    return (ctx, time, key) => radio(ctx, time, key, focus);
   }
 
   // Ten buildings, five columns and twenty storeys each. Four fixed addresses light up.
@@ -437,7 +477,8 @@
       if(buttons.length) {
         story.classList.add('interactive');
         buttons.forEach(b=>b.addEventListener('click',()=>{manual=true; select(b.dataset.choice);}));
-        select(choice);
+        if (name === 'radio') draw = wireRadio(story, buttons, select, paint);
+        else select(choice);
       }
       function tick(now) {
         if(!visible) return;
@@ -468,7 +509,7 @@
   // Reserve the height of the longest note before the horizontal panels are measured.
   document.querySelectorAll('.story-choices').forEach(row=>{
     row.closest('.story').classList.add('interactive');
-    row.nextElementSibling.firstElementChild.classList.add('active');
+    if (!row.closest('.story--radio')) row.nextElementSibling.firstElementChild.classList.add('active');
   });
   document.addEventListener('DOMContentLoaded',start);
 })();

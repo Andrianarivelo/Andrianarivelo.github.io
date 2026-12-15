@@ -203,3 +203,54 @@
   content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   box-shadow: inset 0 -15px 32px #08032338;
 }
+
+/* Actions sit on the edge of each print. Reserve the longer caption so that
+   toggling between points of view won't move the rest of the chapter. */
+.guide__family { scroll-margin-top: calc(var(--bar-h) + 1rem); }
+.vignette { min-width: 0; container-type: inline-size; }
+.scene-bar, .memory-pieces { display: none; }
+.can-explore .scene-lines { display: grid; }
+.can-explore .scene-lines p { grid-area: 1 / 1; visibility: hidden; }
+.can-explore .scene-lines .is-current { visibility: visible; }
+.can-explore .scene-bar {
+  display: flex; align-items: stretch; line-height: 1.15; font-weight: 580;
+  font-size: clamp(.8rem, 4.12cqi, 1em);
+}
+.can-explore .guide__portrait:not([data-vignette="sort"]) { cursor: pointer; touch-action: manipulation; }
+.can-explore figcaption { margin-top: 0; }
+.can-explore figcaption::before { display: none; }
+.vignette button { touch-action: manipulation; padding: 0; }
+.vignette button:focus-visible { outline: 2px solid #fff4d2; outline-offset: -2px; border-radius: .4rem; }
+.scene-bar button {
+  position: relative; display: flex; flex: 1 1 50%; align-items: center;
+  justify-content: center; gap: .38em; min-height: max(3.35em, 44px); color: #d7ccdd;
+}
+.scene-bar button[aria-pressed=true], .scene-bar button:hover, .memory-bar button { color: var(--scene-ink); }
+.scene-bar button::after {
+  content: ''; position: absolute; inset: auto 0 -1px; height: 3px;
+  background: currentColor; transform: scaleX(0);
+}
+.scene-bar button[aria-pressed=true]::after, .memory-bar button::after { transform: none; }
+.scene-bar svg { width: 1.72em; flex: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.memory-bar { justify-content: space-between; gap: .5em; }
+.memory-bar > span { align-self: center; }
+.memory-bar button { flex: 0 0 auto; padding: 0 .28em; }
+.memory-bar button::before { content: '↻'; font-size: 1.3em; }
+.can-explore .memory-pieces { display: block; }
+.memory-pieces button {
+  position: absolute; top: 82%; left: 34%; translate: -50% -50%;
+  width: 14.5%; height: max(23%,44px); border-radius: 45%; z-index: 1;
+}
+.memory-pieces button:nth-child(2) { left: 48.8%; }
+.memory-pieces button:nth-child(3) { left: 63.5%; }
+.memory-pieces button:disabled { display: none; }
+.memory-pieces button:focus-visible { box-shadow: 0 0 0 3px #15102e; }
+.memory-pieces button:active { background: #ffe9ab33; }
+@media (min-width: 541px) and (max-width: 900px) {
+  .can-explore .scene-bar { border-bottom: 1px solid #f6efe252; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .scene-bar button::after { transition: transform .38s var(--ease); }
+  .can-explore .scene-lines .is-current { animation: scene-ink .38s ease-out; }
+  @keyframes scene-ink { from { opacity: .2; transform: translateY(3px); } }
+}
