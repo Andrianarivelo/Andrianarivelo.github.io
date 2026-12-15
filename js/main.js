@@ -225,7 +225,7 @@
     gsap.to('.bar__index', { backgroundColor: fg, color: bg, duration: CONFIG.theme.duration, overwrite: 'auto' });
     if (themeMeta) themeMeta.setAttribute('content', bg);
     // the coral cursor would vanish on the coral chapter: switch it to ink there
-    if (cursor) gsap.to(cursor, { backgroundColor: bg === '#ff5436' ? '#15102e' : '#ff5436', color: bg === '#ff5436' ? '#f6efe2' : '#15102e', duration: 0.4 });
+    if (cursor) gsap.to(cursor, { backgroundColor: section.id === 'contact' ? '#15102e' : '#ff5436', color: section.id === 'contact' ? '#f6efe2' : '#15102e', duration: 0.4 });
     if (label !== currentLabel && chapterLabel) {
       currentLabel = label;
       gsap.timeline()
@@ -248,7 +248,7 @@
       const tagged = event.target.closest('[data-cursor]');
       const clickable = event.target.closest('a, button, input');
       // over a canvas the visitor plays with (board, portrait is separate), the decorative dot would trail behind the object in hand
-      const playing = event.target.closest('canvas[data-board], [data-live-canvas], .hero, .model, [data-factors], [data-factors-stage], .guide__families, .reel__dots');
+      const playing = event.target.closest('canvas[data-board], [data-live-canvas], .hero, .model, [data-factors], [data-factors-stage], .guide__families, .reel__dots, .j-jumps');
       if (tagged) {
         label.textContent = tagged.dataset.cursor;
         gsap.to(cursor, { scale: 1, duration: 0.45, ease: 'back.out(2)', overwrite: 'auto' });
@@ -442,7 +442,7 @@
   function themeTrigger(section) {
     // pinned scenes pin an inner element, so the chapter keeps its whole scroll height
     ScrollTrigger.create({
-      trigger: section, start: 'top 55%', end: 'bottom 55%',
+      trigger: section, start: 'top 11%', end: 'bottom 11%',
       onToggle: (self) => { if (self.isActive) setTheme(section); },
     });
   }
@@ -455,7 +455,7 @@
    */
   function subThemeTrigger(part, section) {
     ScrollTrigger.create({
-      trigger: part, start: 'top 55%', end: 'bottom 55%',
+      trigger: part, start: 'top 11%', end: 'bottom 11%',
       onToggle: (self) => {
         if (self.isActive) setTheme(part);
         else if (self.direction < 0) setTheme(section);

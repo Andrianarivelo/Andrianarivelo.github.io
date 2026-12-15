@@ -2,6 +2,10 @@
 
 Content review date: 2026-11-30 (version 2: visit chapters, portrait, LinkedIn).
 
+## Illustrated journey
+
+The railway panoramas, woodland, instruments, cityscapes, article covers and reading train are original SVG drawings in `js/journey.js`. The landscape combines places from the research story in an imagined route. The moving signals and tracking display on the software monitor are illustrations. The typewriter counts publications visible under the selected filter.
+
 ## About the author
 
 - Role, university, education, career dates, teaching, email and ORCID: public CV (`assets/Andry_Andrianarivelo_CV.pdf`, November 2026).

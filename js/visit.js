@@ -73,9 +73,9 @@
 
     // -- Paris draws itself: district outlines, then the river, then the pin
     timeline
-      .fromTo(districts, { drawSVG: '0%', fillOpacity: 0 }, { drawSVG: '100%', duration: 1.3, ease: 'none', stagger: { amount: 0.7, from: 'center' } }, 0)
+      .fromTo(districts, { drawSVG: '88%', fillOpacity: .45 }, { drawSVG: '100%', duration: 1.3, ease: 'none', stagger: { amount: 0.7, from: 'center' } }, 0)
       .to(districts, { fillOpacity: 1, duration: 0.5, stagger: { amount: 0.4, from: 'center' } }, 1.1)
-      .fromTo(river, { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.5, ease: 'none', stagger: 0.16 }, 1.0)
+      .fromTo(river, { drawSVG: '37%' }, { drawSVG: '100%', duration: 0.5, ease: 'none', stagger: 0.16 }, 1.0)
       .from($$('.mark, .map__river-label', city), { autoAlpha: 0, duration: 0.4, stagger: 0.1 }, 1.9)
       .from(pinBody, { y: -430, autoAlpha: 0, duration: 0.9, ease: 'bounce.out' }, 2.1)
       .fromTo($$('.pin__pulse', pin), { scale: 1, autoAlpha: 0.9 }, { scale: 5, autoAlpha: 0, duration: 1, stagger: 0.3, transformOrigin: '50% 50%', ease: 'power1.out' }, 2.8)
