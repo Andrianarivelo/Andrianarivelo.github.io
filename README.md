@@ -21,7 +21,7 @@ Open http://localhost:8000/. Any static file server works.
 | `css/main.css` | Styles. Design tokens (colours, type, spacing) are at the top. |
 | `js/main.js` | Animations (GSAP, ScrollTrigger, SplitText, Lenis). Every tunable value is in the `CONFIG` object at the top. |
 | `js/factors.js` | The "vulnerability factors" explorer: a tree of four families (its wood is drawn by `js/factors-tree.js`); every node (root, families, factors) has a card and a drawing. The text of the cards is in `index.html`. |
-| `js/factor-scenes.js` | The drawings of that explorer: one small scene to play with per node (tap or drag). Parameters and colours at the top. |
+| `js/factor-scenes.js` | Twenty SVG scenes with discrete comparisons, captions and motion tied to the active illustration. Use tap, drag, arrow keys or the labelled buttons. |
 | `js/guide.js` | The "field guide" chapter: the map of the dopamine pathways drawn on a canvas, the ring of the three stages of the addiction cycle, and the figures that count up. The text of every card is in `index.html`. Parameters at the top. |
 | `js/toy-model.js` | Same rain, different risks. Stress and support shift water levels in three jars and update the count across 100 fictional people. The illustration uses inline SVG and `assets/img/rain-garden.svg`. |
 | `js/guide-acts.js` | Messenger map and circuit. Signal routes and levels are stored in the markup in `index.html`. |
@@ -37,6 +37,7 @@ Open http://localhost:8000/. Any static file server works.
 | `js/compute-scene.js`, `css/compute.css` | The Computation panel: one simulated cohort of sixty individuals (fixed seed, no real data) in four steps: a table of measures, correlations across scales, a map with k-means, a small neural network trained in the browser. Every parameter (cohort, algorithms, colours, timings) is in `CONFIG` at the top; the texts of the steps are in `index.html` (one `<li data-compute-step>` each). The still image `assets/img/compute.webp` is made from the scene itself. |
 | `js/portrait.js` | The portrait as a toy: a jigsaw to assemble first (drag, click or tap; it finishes itself when nobody plays), then marbles pushed by the pointer, with a photo lens and eight looks reached by clicking (marbles, three pop art palettes, two op art palettes with a bulge under the pointer, halftone, photo). Parameters and palettes at the top. |
 | `js/visit.js` | Animations of the "Come visit us" chapters: Paris map, neighbourhood plan, facade, garden. |
+| `css/valley.css` | Layout of the scroll-linked night train, twin portraits and interactive tree illustrations. |
 | `css/factors.css` | Styles of the "vulnerability factors" explorer. |
 | `css/guide.css` | Styles of the "field guide" chapter. |
 | `css/guide-acts.css` | Styles of those pictures: layers, name tags, beads (tokens at the top). |

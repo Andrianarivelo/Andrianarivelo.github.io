@@ -1,0 +1,125 @@
+/* A continuous night train runs below the survey, the register and the scales. */
+.valley, .film__route[hidden] { display: none; }
+.motion .valley {
+  display: block; position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  background: linear-gradient(transparent, #15122de6 24%, #211a40 54%, #6f4964 88%, #211a40);
+}
+.valley > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.valley__sun {
+  position: absolute; top: 61%; left: 49%; width: min(8vw,11svh); aspect-ratio: 1;
+  background: linear-gradient(#ffe5ad, #ed946a); border-radius: 50%;
+  box-shadow: 0 0 0 1.4vw #ffbd7c10, 0 0 0 3vw #ffbd7c0c, 0 0 8vw #ffb88538;
+}
+.valley__train { position: absolute; width: clamp(4rem,9vw,22svh); transform-origin: 50% 100%; }
+.valley__train svg { width: 100%; display: block; overflow: visible; }
+.film__route { display: flex; position: absolute; top: 19%; left: var(--pad);
+  gap: clamp(.9rem, 2vw, 2rem); z-index: 1; }
+.film__route button { position: relative; font: 520 clamp(.78rem, 1vw, 1rem) var(--f-body); min-height: 44px;
+  color: #d3c8d3; transition: color .25s; }
+.film__route button::after, .film__route button::before { content: ''; position: absolute;
+  bottom: .4rem; left: 0; width: 100%; height: 2px; background: #eab89b50; }
+.film__route button::after { background: #ffba83; transform-origin: left; transform: scaleX(var(--route,0)); }
+.film__route button:is(:hover,[aria-current]) { color: #ffd1a2; }
+.film__aside { display: block; margin-top: 1.3em; font: 440 clamp(1.05rem,1.42vw,1.62rem)/1.44 var(--f-body);
+  letter-spacing: -.012em; max-width: 39ch; text-wrap: pretty; }
+.film__crowd { display: block; }
+.town { width: 100%; overflow: visible; }
+.town .sitter { width: 49px; height: 46px; }
+.window-glow { fill: #ffce95; opacity: .1; }
+.sitter[data-ill] .window-glow { fill: #c94235; opacity: .43; }
+.town .ink-circle { stroke: #ffd39e; stroke-width: 3; }
+.film__twins { gap: 0; }
+.twin { border: 0; grid-template-columns: 37% 26% 37%; align-items: center; gap: 0; padding: 3% 0; }
+.twin::before { display: none; }
+.kinship { width: 100%; }
+.impression { overflow: visible; }
+.impression:last-child use { transform: translateX(210px) scaleX(-1); }
+.proof-mark { stroke-width: 5; }
+html.motion .film__lines { z-index: 1; font-size: min(4.15vw,8svh,5.75rem); text-shadow: 0 2px 6px #19153780; }
+html.motion .film__source { bottom: 17svh; max-width: 56ch; font-size: clamp(.74rem, 1vw, 1rem); color: #f6e8d2; text-shadow: 0 1px 5px #0e0b26; z-index: 1; }
+html.motion .film__crowd, html.motion .film__twins, html.motion .film__balance {
+  width: min(44vw,79svh); right: 4.5vw; top: 49%; }
+html.motion .film__twins { width: min(42vw,75svh); }
+@media (min-width: 900px) and (max-height: 670px) {
+  .film__route { top: max(3.2rem,13%); }
+  html.motion .film__source { bottom: 12svh; font-size: .73rem; }
+  .film__aside { font-size: min(1.2rem,3svh); }
+}
+@media (max-width: 899px) {
+  .film__route { top: max(3.25rem,7svh); gap: 1.45rem; }
+  html.motion .film__lines { top: calc(max(3.25rem,7svh) + 52px); font-size: min(7.7vw,4.7svh); }
+  .film__aside { margin-top: .6em; font-size: min(4vw,2.1svh); max-width: 54ch; }
+  html.motion .film__crowd, html.motion .film__twins, html.motion .film__balance {
+    width: min(87vw,46svh); right: auto; top: 56%; }
+  html.motion .film__source { bottom: auto; top: 80%; max-width: 68ch; font-size: clamp(.68rem,1.5svh,.88rem); line-height: 1.32; }
+  .valley__sun { left: 81%; width: 10vw; }
+  .valley__stars { opacity: .6; }
+}
+@media (max-width: 899px) and (max-height: 690px) {
+  html.motion .film__lines { font-size: min(7vw,4.15svh); top: 5.85rem; }
+  html.motion .film__source { top: 77%; }
+  html.motion .film__crowd, html.motion .film__twins, html.motion .film__balance { width: min(78vw,40svh); }
+  .film__route { top: 2.95rem; }
+  .film__aside { font-size: .8rem; }
+}
+@media (max-width: 899px) and (max-height: 510px) and (orientation: landscape) {
+  html.motion .film__lines { width: 48%; top: 30%; font-size: 5.7svh; }
+  html.motion .film__source { top: auto; bottom: 10%; width: 49%; font-size: .63rem; }
+  html.motion .film__crowd, html.motion .film__twins, html.motion .film__balance { width: min(41vw,73svh); left: 76%; }
+  .film__aside { font-size: 3.2svh; }
+  .valley__sun { left: 52%; width: 7vw; }
+}
+
+/* The night sky keeps breathing between scroll gestures. */
+@media (prefers-reduced-motion: no-preference) {
+  .valley.is-visible .valley__stars circle:nth-child(4n) { animation: night-glint 3.6s ease-in-out infinite alternate; }
+  .valley.is-visible .valley__stars circle:nth-child(3n) { animation: night-glint 2.4s -2s ease-in-out infinite alternate; }
+  .valley.is-visible ~ .film__panel .sitter:not([data-ill]):nth-child(7n) .window-glow {
+    animation: lamplight 3s ease-in-out infinite alternate;
+  }
+}
+@keyframes night-glint { 0% { opacity: .18; } 100% { opacity: 1; } }
+@keyframes lamplight { from { fill-opacity: .3; } to { fill-opacity: 1; } }
+
+/* The print, its comparison controls and the study stay in a stable stack. */
+#factors .factors__stage {
+  border-radius: .55rem 2.5rem .55rem 2.5rem;
+  overflow: hidden; box-shadow: 0 0 0 2px #321e2d, 0 6px #391f2d;
+  isolation: isolate; background: #2f2444;
+}
+.factors__stage > svg { aspect-ratio: 640/380; }
+.factors__stage svg text { user-select: none; }
+.factors__stage::after { content: ''; pointer-events: none; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: inset 0 0 0 2px #fff3d554; }
+.factors__hint { position: absolute; right: .6rem; bottom: .55rem; padding: .3rem .6rem; font-size: .73rem;
+  background: #19162dea; color: #fff1cb; border-radius: 2rem; }
+.factors__controls { display: flex; flex-wrap: wrap; gap: .36rem; margin-top: 1.22rem; }
+.factors__controls button {
+  flex: 1 1 0; border: 1px solid #f6dcb98a; border-radius: 1.6rem; padding: .43rem .62rem;
+  min-height: 44px; line-height: 1.18; font-size: clamp(.85rem,1vw,1.05rem); font-weight: 580;
+  transition: background-color .18s, color .18s; text-wrap: balance;
+}
+.factors__controls button:hover { border-color: #fff1cb; }
+.factors__controls button[aria-pressed=true] { color: #301f31; background: #ffda92; }
+.factors__controls button:focus-visible { outline: 2px solid #fff1cb; outline-offset: 3px; }
+.factors__reading { margin: .72rem 0 .88rem; font: 470 clamp(.94rem,1.07vw,1.12rem)/1.38 var(--f-body);
+  min-height: 4.14em; color: #ffe4c3; text-wrap: pretty; }
+@media (min-width: 1150px) {
+  .factors__cards { width: 100%; max-width: 44rem; justify-self: center; }
+  .factors__tree { align-self: center; }
+}
+@media (max-width: 500px) {
+  .factors__reading { min-height: 5.52em; }
+  .factors__controls button { padding: .28rem .22rem; font-size: clamp(.76rem,3.54vw,.88rem); }
+  .factors__hint { font-size: .65rem; bottom: .35rem; right: .35rem; }
+  .factors__cards { gap: .35rem; }
+  #factors .factors__stage { border-radius: .5rem 1.7rem .5rem 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .factors__controls button { transition: none; }
+}
+
+.factors__panel { scroll-margin-block-start: calc(var(--bar-h) + .8rem); }
+.factors__hint { pointer-events: none; transition: opacity .22s; }
+.factors__stage.is-explored .factors__hint { opacity: 0; }
+.factors__stage[data-scene="substance-use"] .factors__hint { right: auto; left: 1.8rem; }

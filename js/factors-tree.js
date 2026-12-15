@@ -72,6 +72,41 @@
     }
   };
 
+  // Print a distinct silhouette for each study. A shared petiole at (10,40)
+  // keeps cuttings aligned both on the branch and in the caption.
+  const LEAVES = {
+    heredity: ['M10 40L14 30C-2 17 20 2 21 24C24 7 28 5 38 3Q44 19 24 24C45 13 44 38 19 32Z',
+      'M10 40L20 26L34 8M16 32L13 16M19 30L34 26'],
+    mutations: ['M10 40L17 26Q8 23 10 18L18 19Q13 10 19 8L25 14Q23 3 35 3L35 13L42 11Q46 18 32 19L41 24Q35 31 27 25L30 33L18 30Z',
+      'M11 39L32 7M18 29L15 21M21 23L19 13M21 24L33 24M26 17L37 15'],
+    epigenetics: ['M10 40L16 32Q-1 19 14 12C14 2 27 2 29 9C38 4 46 12 41 21Q37 33 18 34Z',
+      'M11 39Q16 25 37 12M16 31L10 22M20 24L17 14M25 19L25 9M18 29L33 28M25 20L37 20'],
+    people: ['M10 40L13 29Q0 14 15 7Q23 5 24 20Q27 8 45 4Q45 21 30 25Q45 27 35 32Q28 37 16 32Z',
+      'M11 39Q21 23 40 9M16 31Q19 22 15 12M18 29L34 29M24 24L37 17'],
+    socioeconomic: ['M10 40L15 30Q12 10 40 4Q42 29 18 32Z',
+      'M11 39Q19 24 38 7M18 29L18 21M23 23L25 14M19 28L31 26M26 20L35 15'],
+    pollution: ['M10 40L13 31L10 22L15 23L17 15L21 16L26 10L32 10L43 3L39 13L41 15L35 20L36 24L27 27L27 30L17 33Z',
+      'M11 39L40 7M18 30L16 26M23 24L23 18M26 21L33 20M19 29L26 27'],
+    'life-events': ['M10 40L14 30Q0 16 13 10Q19 7 22 15Q31 0 42 5Q43 30 18 32Z',
+      'M11 39Q20 21 38 9M17 29L13 16M23 22L29 10M18 28L31 26M26 19L36 16'],
+    'early-life': ['M10 40L16 26Q7 24 10 15L17 17L16 7Q23 5 25 15L31 3L37 7L32 19L43 12Q49 21 36 26L41 30Q28 36 20 29Z',
+      'M10 40L22 24M20 28L14 19M23 24L20 11M24 23L32 10M24 25L41 18M22 28L35 29'],
+    prenatal: ['M10 40L17 30C-1 9 23 0 24 14Q34-2 43 7Q51 20 29 28L20 31Z',
+      'M10 40Q22 25 39 9M18 30L13 16M20 27L20 15M24 23L30 10M22 26L37 18'],
+    teens: ['M10 40L19 29L5 21L15 20L9 12L19 15L19 5L25 15L36 1L33 16L45 13L39 23L44 25L29 27L32 34L22 31Z',
+      'M10 40L32 9M20 30L12 22M22 26L20 13M23 26L40 18M21 29L28 30'],
+    aging: ['M10 40L18 25Q5 24 7 13L18 17Q10 1 27 5L26 17L34 5Q47 11 36 19Q47 17 44 26L21 28Z',
+      'M10 40L22 24M22 25L11 17M22 25L21 10M24 25L35 11M24 25L40 23'],
+    nutrition: ['M10 40L16 30Q5 27 9 15Q20 17 19 26L24 19Q15 11 20 5Q27 8 27 16Q30 4 42 4Q41 17 29 18Q38 14 45 21Q40 28 25 22L20 30Q31 22 37 32Q27 38 17 33Z',
+      'M11 39L37 8M17 31L12 20M17 32L31 31M26 19L22 10M26 19L40 21'],
+    sleep: ['M10 40Q16 26 17 8Q28 14 21 23Q29 7 45 5Q42 19 28 22Q40 19 44 28Q31 36 21 27Z',
+      'M11 39L38 11M18 29L19 15M21 26L37 27'],
+    activity: ['M10 40L15 32L6 19L17 28L13 10L22 22L24 3L28 16L41 2L33 19L46 13L34 25L44 27L25 29L34 34L16 34Z',
+      'M10 40L36 9M16 33L23 31M22 25L17 18M26 21L26 12M24 24L34 20'],
+    'substance-use': ['M10 40L17 29L6 24L17 24L7 9L22 19L21 3L26 19L43 2L31 21L44 16L32 26L43 33L23 29L28 37L18 31Z',
+      'M10 40L37 9M22 26L14 16M24 23L23 14M24 25L36 22M19 28L32 30']
+  };
+
   /** Print a leaf inside its anchor. Small rotations vary the foliage by node. */
   function plant(link, kind, index) {
     const drawing = document.createElementNS(NS, 'svg');
@@ -79,7 +114,8 @@
     drawing.setAttribute('viewBox', '0 0 48 44');
     drawing.setAttribute('aria-hidden', 'true');
     drawing.setAttribute('focusable', 'false');
-    const { blade, veins } = SPECIMENS[kind];
+    const base = SPECIMENS[kind];
+    const [blade, veins] = LEAVES[link.dataset.factor] || [base.blade, base.veins];
     const tilt = [0, -9, 7, -4, 4][index % 5];
     drawing.innerHTML = `<g class="leaf-spring"><g transform="rotate(${tilt} 10 40)"><path class="blade" d="${blade}"/><path class="veins" d="${veins}"/></g></g>`;
     link.prepend(drawing);

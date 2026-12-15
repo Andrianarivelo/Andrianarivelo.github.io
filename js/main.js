@@ -32,8 +32,8 @@
       brainScroll: 15,         // frames of rotation while the hero scrolls away
     },
     film: {
-      scrollLength: 5.4,       // pinned scroll distance, in viewport heights
-      scrub: 0.38,
+      scrollLength: 4.45,       // pinned scroll distance, in viewport heights
+      scrub: 0.29,
       portraitInk: '#ebdcc7', redInk: '#ff765e', twinInk: '#9bd9c3', coralInk: '#ff8168',
     },
     marquee: { duration: 26 },                          // seconds for one loop
@@ -102,6 +102,7 @@
   // the "to know more" explorer: beads to pick, one card at a time (js/factors.js). It works without animation too.
   const factorsSection = $('#factors');
   const factors = factorsSection && window.FactorExplorer ? new window.FactorExplorer(factorsSection) : null;
+  if (factors && location.hash.startsWith('#factor-')) factors.select(location.hash.slice(8));
   window.__factors = factors;   // used by the tests in tools/
 
   // The target gallery can show still binding poses without the animation libraries.
@@ -150,6 +151,11 @@
 
   if (staticMode) {
     Object.values(sequences).forEach((sequence) => sequence.loadFirst());
+    if (factors && location.hash === '#factor-' + factors.current) {
+      window.addEventListener('load', () => requestAnimationFrame(() => {
+        factors.panel.scrollIntoView({ block: 'start' });
+      }), { once: true });
+    }
     window.GuideScenes?.buildStill();
     dropLoader();
     document.addEventListener('click', (event) => {
@@ -516,22 +522,44 @@
     sequences.brain.setFrame(brainState.idle + brainState.cursor + brainState.scroll);
   });
 
-  // The ink is already on the page in static mode. With motion, scrolling
-  // reconstructs the print in three passes: ink, annotation, and twin proofs.
+  // Three stops on one scroll-linked railway. All positions, including jumps
+  // from the route buttons, refer to the same reversible timeline.
   function sceneFilm(isDesktop) {
     const film = $('.film');
     const ink = CONFIG.film;
     const plate = $('[data-crowd]', film);
-    const prints = $$('.sitter', plate);
-    const selected = $$('.sitter[data-ill]', plate);
     const twins = $('[data-twins]', film);
     const balance = $('.film__balance', film);
-    const marks = $$('.ink-circle, .proof-mark', film);
-
-    gsap.set(prints, { color: ink.portraitInk });
-    gsap.set('.impression', { color: ink.twinInk });
-    gsap.set(marks, { strokeDasharray: 1, strokeDashoffset: 1 });
-    gsap.set($$('.film__line', film), { yPercent: isDesktop ? -50 : 0 });
+    const route = $('.film__route', film);
+    const stops = $$('button', route);
+    const bounds = [0, 6, 11.6, 15];
+    const track = $('.valley > svg > path:last-child', film);
+    const train = $('.valley__train', film);
+    const length = track.getTotalLength();
+    const clock = { time: 0 };
+    route.hidden = false;
+    const valley = $('.valley', film);
+    const visibility = new IntersectionObserver(([entry]) => {
+      valley.classList.toggle('is-visible', entry.isIntersecting);
+    });
+    visibility.observe(film);
+    function travel() {
+      const t = clock.time;
+      stops.forEach((button, i) => {
+        const part = (t - bounds[i]) / (bounds[i + 1] - bounds[i]);
+        button.style.setProperty('--route', Math.min(1, Math.max(0, part)));
+        if (part >= 0 && (part < 1 || i === 2)) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+      });
+      const d = length * t / 15;
+      const pt = track.getPointAtLength(d);
+      const a = track.getPointAtLength(Math.max(0, d - 15));
+      const b = track.getPointAtLength(Math.min(length, d + 15));
+      const turn = Math.atan2((b.y - a.y) * 1.6 * innerHeight, (b.x - a.x) * innerWidth);
+      train.style.left = pt.x / 14.4 + '%';
+      train.style.top = pt.y / 9 + '%';
+      train.style.transform = `translate(-50%, -97%) rotate(${turn}rad)`;
+    }
     const tl = gsap.timeline({
       defaults: { ease: 'power2.inOut' },
       scrollTrigger: {
@@ -540,59 +568,75 @@
         onToggle: (self) => { pinnedScene = self.isActive; },
       },
     });
-
-    // Keep headings still long enough to read. Sources share the exact
-    // visibility interval of their statistic and disappear from tab order on exit.
-    function caption(name, start, end) {
-      const line = $('[data-line="' + name + '"]', film);
-      const note = $('[data-source="' + name + '"]', film);
-      const elements = note ? [line, note] : [line];
-      tl.fromTo(elements, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: .42 }, start);
-      if (end !== null) tl.to(elements, { autoAlpha: 0, y: -7, duration: .32 }, end);
+    function jump(event) {
+      const button = event.target.closest('[data-stop]');
+      if (!button) return;
+      const { start, end } = tl.scrollTrigger;
+      const target = start + (end - start) * [.4, 7.55, 13.9][button.dataset.stop] / 15;
+      if (lenis) lenis.scrollTo(target, { duration: .98 });
+      else window.scrollTo({ top: target, behavior: 'smooth' });
     }
+    route.addEventListener('click', jump);
+    travel();
+    tl.to(clock, { time: 15, duration: 15, onUpdate: travel, ease: 'none' }, 0)
+      .to('.valley__stars', { y: -84, x: -27, duration: 15, ease: 'none' }, 0)
+      .to('.valley__sun', { y: '-40svh', x: '1.2vw', duration: 15, ease: 'none' }, 0)
+      .to('.valley__ranges', { y: 82, duration: 15, ease: 'none' }, 0);
 
-    // Complete the opening as the section comes into view. A direct jump
-    // to the pinned chapter must already show all one hundred portraits.
-    const firstLine = $('[data-line="people"]', film);
-    gsap.set(firstLine, { autoAlpha: 1 });
-    gsap.fromTo(plate, { clipPath: 'inset(-1% -1% 101%)' }, { clipPath: 'inset(-1% -1% -1%)', ease: 'power1.out',
-      scrollTrigger: { trigger: film, start: 'top 80%', end: 'top 7%', scrub: true } });
-    tl.to(firstLine, { autoAlpha: 0, y: -7, duration: .32 }, 1.9);
-    caption('drug', 2.18, 3.78);
-    caption('few', 4.08, 6.8);
-    tl.to(prints.filter((face) => !face.hasAttribute('data-ill')), { opacity: .52, duration: .75 }, 4.1)
-      .to(selected, { color: ink.redInk, duration: .45, stagger: .026 }, 4.16)
-      .to($$('.ink-circle', plate), { strokeDashoffset: 0, duration: .56, stagger: .034 }, 4.24)
-      .fromTo(plate, { autoAlpha: 1 }, { autoAlpha: 0, duration: .56, immediateRender: false }, 6.72);
+    // Keep centering relative to the live SVG bounds across orientation changes.
+    gsap.set([plate, twins, balance], { x: 0, y: 0, xPercent: isDesktop ? 0 : -50, yPercent: -50 });
+    gsap.set($$('.film__line', film), { yPercent: isDesktop ? -50 : 0 });
+    function caption(name, start, end) {
+      const elements = $$(`[data-line="${name}"],[data-source="${name}"]`, film);
+      if (start === 0) gsap.set(elements, { autoAlpha: 1 });
+      else tl.fromTo(elements, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: .48, ease: 'power2.out' }, start);
+      if (end) tl.to(elements, { autoAlpha: 0, y: -18, duration: .41, ease: 'power2.in' }, end);
+    }
+    caption('people', 0, 1.22);
+    caption('drug', 1.52, 3.04);
+    caption('few', 3.34, 5.84);
+    caption('twins', 6.14, 8.22);
+    caption('third', 8.52, 11.43);
+    caption('tips', 11.73);
 
-    // One matrix prints twice. The second impression moves into register,
-    // leaving the drawing identical on the two sides of each pair.
-    caption('twins', 7.1, 9.05);
-    tl.set(twins, { autoAlpha: 1 }, 7.1)
-      .fromTo($$('.impression:first-child', twins), { opacity: 0, xPercent: 14 },
-        { opacity: 1, xPercent: 0, duration: .63, stagger: .13 }, 7.1)
-      .fromTo($$('.impression:last-child', twins), { opacity: 0, xPercent: -82 },
-        { opacity: 1, xPercent: 0, duration: .9, stagger: .13 }, 7.25);
-    caption('third', 9.36, 12.35);
-    tl.to($$('.impression:first-child', twins), { color: ink.coralInk, duration: .48, stagger: .09 }, 9.4)
-      .to($$('.impression:first-child .proof-mark', twins), { strokeDashoffset: 0, duration: .43, stagger: .09 }, 9.48)
-      .to($('.impression:last-child[data-affected]', twins), { color: ink.coralInk, duration: .6 }, 10.1)
-      .to($('.impression:last-child .proof-mark', twins), { strokeDashoffset: 0, duration: .42 }, 10.2)
-      .to(twins, { autoAlpha: 0, duration: .48 }, 12.28);
+    gsap.set('.sitter', { color: ink.portraitInk });
+    gsap.set('.impression', { color: ink.twinInk });
+    gsap.set('.ink-circle,.proof-mark,.kinship path:first-child', { strokeDasharray: 1, strokeDashoffset: 1 });
+    gsap.set('.window-glow', { opacity: .09 });
+    gsap.from('.sitter', { opacity: 0, y: 12, stagger: .009, duration: .43, ease: 'power1.out',
+      scrollTrigger: { trigger: film, start: 'top 82%', end: 'top 6%', scrub: true } });
+    tl.fromTo(plate, { scale: .93 }, { scale: 1, duration: 5.6, ease: 'none' }, 0)
+      .to('.sitter:not([data-ill])', { opacity: .39, duration: .73 }, 3.13)
+      .to('.sitter[data-ill]', { color: ink.redInk, duration: .38, stagger: .04 }, 3.23)
+      .to('.sitter[data-ill] .window-glow', { opacity: .6, duration: .46, stagger: .04 }, 3.24)
+      .to('.ink-circle', { strokeDashoffset: 0, duration: .68, stagger: .04 }, 3.3)
+      .to(plate, { y: 105, scale: .83, autoAlpha: 0, duration: 1.15 }, 5.46);
 
-    caption('tips', 12.66, null);
-    tl.fromTo(balance, { autoAlpha: 0 }, { autoAlpha: 1, duration: .54 }, 12.54);
+    tl.set(twins, { autoAlpha: 1 }, 5.88)
+      .from('.impression:first-child', { opacity: 0, xPercent: 45, duration: .82, stagger: .16 }, 5.89)
+      .from('.impression:last-child', { opacity: 0, xPercent: -45, duration: .82, stagger: .16 }, 5.97)
+      .to('.kinship path:first-child', { strokeDashoffset: 0, duration: .86, stagger: .13 }, 6.18)
+      .from('.kinship path:last-child', { opacity: 0, duration: .48, stagger: .13 }, 6.54)
+      .to('.impression:first-child', { color: ink.coralInk, duration: .5, stagger: .11 }, 8.31)
+      .to('.impression:first-child .proof-mark', { strokeDashoffset: 0, duration: .7, stagger: .11 }, 8.36)
+      .to('.impression:last-child[data-affected]', { color: ink.coralInk, duration: .6 }, 9.02)
+      .to('.impression:last-child .proof-mark', { strokeDashoffset: 0, duration: .74 }, 9.07)
+      .to(twins, { autoAlpha: 0, scale: 1.12, y: -42, duration: .93 }, 11.1)
+      .fromTo(balance, { autoAlpha: 0, scale: .82 }, { autoAlpha: 1, scale: 1, duration: .97 }, 11.53);
     const beam = $('.scale-beam', balance);
     const pans = $$('.scale-pan', balance);
     gsap.set(pans[0], { svgOrigin: '78 118', rotation: 12 });
     gsap.set(pans[1], { svgOrigin: '332 118', rotation: 12 });
     gsap.set(beam, { svgOrigin: '205 111', rotation: -12 });
-    // Equal and opposite rotations keep the strings vertical, even in reverse.
-    for (const [at, duration, angle] of [[12.65, .92, 10], [13.57, .56, -4], [14.13, .52, 4]]) {
+    for (const [at, duration, angle] of [[11.66, 1.22, 10], [12.88, 1, -6], [13.88, 1.12, 3]]) {
       tl.to(beam, { rotation: angle, duration, ease: 'sine.inOut' }, at)
         .to(pans, { rotation: -angle, duration, ease: 'sine.inOut' }, at);
     }
-    tl.to({}, { duration: .5 });
+    return () => {
+      visibility.disconnect();
+      route.hidden = true;
+      route.removeEventListener('click', jump);
+    };
   }
 
   // ---- 02 model: preload the next chapter ------------------------------------------
@@ -608,7 +652,7 @@
     reveals(section);
     const tree = $('.factors__tree', section);
     gsap.from(tree, {
-      clipPath: 'inset(100% -1rem -1rem -1rem)', duration: 1.05, ease: 'power2.out',
+      clipPath: 'inset(100% -1rem -1rem -1rem)', duration: 1.3, ease: 'power2.inOut',
       clearProps: 'clipPath', scrollTrigger: { trigger: tree, start: 'top 88%', once: true },
     });
   }
@@ -633,7 +677,7 @@
     const distance = () => track.scrollWidth - window.innerWidth;
     const travel = gsap.to(track, {
       x: () => -distance(), ease: 'none',   // ease "none" keeps scroll and position in step
-      scrollTrigger: { trigger: $('.scales__pin', section), start: 'top top', end: () => `+=${distance()}`, pin: true, scrub: 0.38, anticipatePin: 1, invalidateOnRefresh: true, onToggle: (self) => { pinnedScene = self.isActive; } },
+      scrollTrigger: { trigger: $('.scales__pin', section), start: 'top top', end: () => `+=${distance()}`, pin: true, scrub: 0.29, anticipatePin: 1, invalidateOnRefresh: true, onToggle: (self) => { pinnedScene = self.isActive; } },
     });
 
     gsap.from($$('.panel--intro > *', section), { y: 50, autoAlpha: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: section, start: 'top 60%', once: true } });
@@ -780,6 +824,12 @@
   function alignEntry() {
     if (!entryHash || entryHash !== location.hash) return;
     const target = document.getElementById(entryHash.slice(1));
+    if (factors && target?.matches('#factors .factor')) {
+      lenis?.resize();
+      if (lenis) lenis.scrollTo(factors.panel, { immediate: true, force: true });
+      else factors.panel.scrollIntoView({ block: 'center' });
+      return;
+    }
     if (!target || !target.matches('.chapter, .guide__third, .reel, .reel__panel, .reel__panel *')) return;
     ScrollTrigger.refresh();
     lenis?.resize();

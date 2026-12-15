@@ -19,13 +19,9 @@
   const CONFIG = {
     stagger: 0.045,         // seconds between the lines of a card as they come in
     rise: 5,              // pixels the lines of a card travel when they come in
-    flightTime: 1.16,     // seconds from the petiole breaking to the specimen landing
-    inView: 0.6,           // when the panel is under the mobile: if less than this share of the drawing is on screen
-                           // after a pick, the page scrolls to it
+    flightTime: .86,     // seconds from the petiole breaking to the specimen landing
     topRoom: 90,           // pixels kept above the drawing after that scroll (the top bar)
     drag: 5,               // pixels of sideways movement before a press counts as a drag
-    stage: { width: 320, height: 200, left: 30, right: 290 },   // drawing units; a drag runs from left to right
-    keyStep: 0.1,          // how far an arrow key moves a sliding drawing (0 to 1)
   };
   const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
@@ -41,21 +37,15 @@
       this.panel = section.querySelector('.factors__panel');
       this.stage = section.querySelector('[data-factors-stage]');
       this.svg = this.stage ? this.stage.querySelector('svg') : null;
-      this.hint = section.querySelector('[data-factors-hint]');
       this.current = null;
-      this.sketch = null;                                // the drawing being shown (FactorSketch)
-      this.scene = null;                                 // interaction contract: hint, tap, slide, points
-      this.ring = null;                                  // shows a keyboard user where Enter will act
-      this.fraction = 0.5;                               // position of a sliding drawing, 0 to 1
-      this.cursor = 0;                                   // which of its points a keyboard user is on
-
+      this.scene = null;
       this.beads.forEach((bead) => {
         bead.addEventListener('click', (event) => {
           event.preventDefault();                       // the link is only a fallback for pages without this script
           this.select(bead.dataset.factor, bead);
           this.bringIntoView();
         });
-        // arrow keys walk along the nodes, in the order of the page
+        // arrow keys walk along the nodes in page order
         bead.addEventListener('keydown', (event) => {
           const move = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
           if (!move) return;
@@ -77,7 +67,7 @@
       });
       if (previous) previous.addEventListener('click', () => this.step(-1));
       if (next) next.addEventListener('click', () => this.step(1));
-      if (this.svg && window.FACTOR_SCENES && window.FactorSketch) this.bindStage();
+      if (this.svg && window.FACTOR_SCENES) this.bindStage();
 
       section.classList.add('is-live');
       this.select(this.order[0]);                        // neutral start: the top of the tree
@@ -106,9 +96,10 @@
       const tree = this.section.querySelector('.factors__tree');
       if (!target || !tree) return;
       const box = target.getBoundingClientRect();
-      if (box.left >= tree.getBoundingClientRect().right - 4) return;      // wide screen: the panel is beside the mobile, nothing to do
+      if (box.left >= tree.getBoundingClientRect().right - 4
+          && box.top >= CONFIG.topRoom - 10 && this.panel.getBoundingClientRect().bottom <= window.innerHeight) return;
       const shown = Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0);
-      if (shown >= box.height * CONFIG.inView) return;
+      if (shown >= box.height - 1 && box.top >= CONFIG.topRoom - 10 && box.top < window.innerHeight * .24) return;
       const top = window.scrollY + box.top - CONFIG.topRoom;
       if (window.__lenis) window.__lenis.scrollTo(top, { duration: 0.8 });
       else window.scrollTo({ top, behavior: this.moving ? 'smooth' : 'auto' });
@@ -237,94 +228,116 @@
       paint();
       this.transfer = window.gsap.timeline({ onComplete: land });
       this.transfer.to(state, { progress: 1, duration: CONFIG.flightTime, ease: 'power1.inOut', onUpdate: paint })
-        .call(show, [], CONFIG.flightTime * .54);
+        .call(show, [], CONFIG.flightTime * .36);
     }
 
-    // ------------------------------------------------------------ the drawing ----
-    /** Throw away the current drawing and build the one of this node. */
+    // Each print owns its geometry. Only the visible one needs a clock.
+    bindStage() {
+      this.controls = this.panel.querySelector('.factors__controls');
+      this.reading = this.panel.querySelector('.factors__reading');
+      this.tick = (now) => {
+        const dt = Math.min(.05, (now - this.last) / 1000);
+        this.last = now;
+        this.time += dt;
+        this.position += (this.choice - this.position) * (1 - Math.exp(-dt * 8));
+        if (Math.abs(this.position - this.choice) < .001) this.position = this.choice;
+        this.render();
+        this.frame = requestAnimationFrame(this.tick);
+      };
+      this.visible = true;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          this.visible = entry.isIntersecting;
+          this.run();
+        }).observe(this.panel);
+      }
+      document.addEventListener('visibilitychange', () => this.run());
+      const advance = (n) => {
+        const count = this.scene.labels.length;
+        this.choose((Math.round(this.choice) + n + count) % count);
+      };
+      this.stage.addEventListener('keydown', (event) => {
+        if (!['Enter',' ','ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+        event.preventDefault();
+        if (event.key === 'Home') this.choose(0);
+        else if (event.key === 'End') this.choose(this.scene.labels.length - 1);
+        else advance(event.key === 'ArrowLeft' ? -1 : 1);
+      });
+      this.stage.addEventListener('pointerdown', (event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        this.gesture = { id: event.pointerId, start: event.clientX, moved: false };
+        this.stage.setPointerCapture(event.pointerId);
+      });
+      this.stage.addEventListener('pointermove', (event) => {
+        const gesture = this.gesture;
+        if (!gesture || event.pointerId !== gesture.id) return;
+        if (!gesture.moved && Math.abs(event.clientX - gesture.start) < CONFIG.drag) return;
+        gesture.moved = true;
+        const { left, width } = this.stage.getBoundingClientRect();
+        const fraction = clamp(((event.clientX - left) / width - .1) / .8, 0, 1);
+        this.choose(fraction * (this.scene.labels.length - 1));
+      });
+      const finish = (event) => {
+        if (this.gesture?.id !== event.pointerId) return;
+        this.choose(Math.round(this.choice));
+        this.gesture = null;
+      };
+      this.stage.addEventListener('pointercancel', finish);
+      this.stage.addEventListener('pointerup', (event) => {
+        if (this.gesture?.id !== event.pointerId) return;
+        if (!this.gesture.moved) advance(1);
+        finish(event);
+      });
+      // Screen readers can dispatch a click without a pointer event.
+      this.stage.addEventListener('click', (event) => { if (!event.detail) advance(1); });
+    }
+
+    run() {
+      cancelAnimationFrame(this.frame);
+      if (!this.scene || !this.moving || !this.visible || document.hidden) return;
+      this.last = performance.now();
+      this.frame = requestAnimationFrame(this.tick);
+    }
+
     draw(slug) {
-      if (!this.svg || !window.FACTOR_SCENES || !window.FactorSketch) return;
-      if (this.sketch) this.sketch.destroy();
-      this.sketch = null;
-      this.scene = null;
-      this.ring = null;
-      this.fraction = 0.5;
-      this.cursor = 0;
-      const card = this.cards.find((candidate) => candidate.dataset.card === slug);
-      const build = window.FACTOR_SCENES[slug];
+      if (!this.controls) return;
+      const scene = window.FACTOR_SCENES[slug]();
       this.stage.hidden = false;
-      this.stage.dataset.family = card.dataset.family || 'root';
-      if (!build) { this.hint.textContent = ''; return; }
-      this.sketch = new window.FactorSketch(this.svg, this.moving);
-      this.scene = build(this.sketch) || {};
-      this.hint.textContent = this.scene.hint || '';
-      this.stage.setAttribute('aria-label', `Drawing to play with: ${card.querySelector('.factor__name').textContent}. ${this.scene.hint || ''}`);
-      this.ring = this.sketch.node('circle', { r: 17, fill: 'none', stroke: '#fff4b8', 'stroke-width': 2, 'stroke-dasharray': '4 4', opacity: 0 });
-      if (this.moving) {                                 // the drawing pops in (the class is restarted at every pick)
-        this.svg.classList.remove('is-in');
-        this.svg.getBoundingClientRect();
-        this.svg.classList.add('is-in');
+      this.stage.classList.remove('is-explored');
+      this.stage.dataset.scene = slug;
+      this.stage.setAttribute('aria-label', scene.description + ' Tap to advance, drag across the picture or use the arrow keys.');
+      this.gesture = null;
+      this.scene = scene;
+      this.time = this.position = 0;
+      this.svg.innerHTML = scene.art;
+      this.render = window.renderFactor(this.svg, scene, this);
+      this.controls.replaceChildren(...scene.labels.map((text, i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = text;
+        button.addEventListener('click', () => this.choose(i));
+        return button;
+      }));
+      this.selected = -1;
+      this.choose(0);
+      this.run();
+      if (this.moving && this.svg.animate && this.visible) {
+        this.svg.animate([{ clipPath: 'inset(5% 2% 5% 2% round 10%)', opacity: .35 },
+          { clipPath: 'inset(0 round 0)', opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.22,.74,.3,1)' });
       }
     }
 
-    /** Pointer and keyboard on the stage: one protocol for every drawing. */
-    bindStage() {
-      const { svg, stage } = this;
-      const size = CONFIG.stage;
-      const position = (event) => {
-        const box = svg.getBoundingClientRect();
-        return { x: ((event.clientX - box.left) / box.width) * size.width, y: ((event.clientY - box.top) / box.height) * size.height };
-      };
-      const toFraction = (x) => clamp((x - size.left) / (size.right - size.left), 0, 1);
-      let press = null;
-      svg.addEventListener('pointerdown', (event) => {
-        press = { x: event.clientX, dragged: false };
-        if (event.pointerType !== 'touch') svg.setPointerCapture(event.pointerId);
-      });
-      svg.addEventListener('pointermove', (event) => {
-        if (!press || !this.scene || !this.scene.slide) return;
-        if (Math.abs(event.clientX - press.x) > CONFIG.drag) press.dragged = true;
-        if (!press.dragged) return;
-        this.fraction = toFraction(position(event).x);
-        this.scene.slide(this.fraction);
-      });
-      svg.addEventListener('pointerup', (event) => {
-        if (!press || !this.scene) { press = null; return; }
-        const point = position(event);
-        if (!press.dragged) {
-          if (this.scene.tap) this.scene.tap(point.x, point.y);
-          else if (this.scene.slide) { this.fraction = toFraction(point.x); this.scene.slide(this.fraction); }
-        }
-        press = null;
-      });
-      svg.addEventListener('pointercancel', () => { press = null; });
-      // keyboard: arrows choose (a place, or a position along a slide), Enter or Space acts
-      stage.addEventListener('keydown', (event) => {
-        if (!this.scene) return;
-        const move = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
-        const points = this.scene.points;
-        if (move) {
-          event.preventDefault();
-          if (points) {
-            this.cursor = (this.cursor + move + points.length) % points.length;
-            this.ring.setAttribute('cx', points[this.cursor][0]);
-            this.ring.setAttribute('cy', points[this.cursor][1]);
-            this.ring.setAttribute('opacity', 1);
-          } else if (this.scene.slide) {
-            this.fraction = clamp(this.fraction + move * CONFIG.keyStep, 0, 1);
-            this.scene.slide(this.fraction);
-          }
-        } else if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          if (this.scene.tap) {
-            const [x, y] = points ? points[this.cursor] : [size.width / 2, size.height / 2];
-            this.scene.tap(x, y);
-          } else if (this.scene.slide) {
-            this.fraction = this.fraction >= 1 ? 0 : clamp(this.fraction + 0.25, 0, 1);
-            this.scene.slide(this.fraction);
-          }
-        }
-      });
+    choose(value) {
+      if (value !== 0) this.stage.classList.add('is-explored');
+      this.choice = value;
+      if (!this.moving || !this.visible) this.position = Math.round(value);
+      const index = Math.round(value);
+      if (index !== this.selected) {
+        this.selected = index;
+        Array.from(this.controls.children).forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+        this.reading.textContent = this.scene.notes[index];
+      }
+      this.render();
     }
   }
 

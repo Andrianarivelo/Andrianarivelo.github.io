@@ -28,7 +28,9 @@ Every entry links to its DOI. The site shows no citation count, h-index, funding
 
 The four families and fifteen factors form the author's classification. Each leaf links to the study behind its example. The measures include heritability, odds, relative risk and age at onset, each specific to the study population and outcome. The genetics branch draws on both a genome-wide study of common variants and a study of DNA deletions and duplications. [Trubetskoy et al., 2022](https://doi.org/10.1038/s41586-022-04434-5), [Marshall et al., 2017](https://doi.org/10.1038/ng.3725).
 
-The drawings (one per node, `js/factor-scenes.js`) are illustrations drawn in the browser. Three of them show a figure: it is the figure of the card, at the level the study reports it (relative risks of the two generations; shares of disorders begun by the ages of 14, 18 and 25; odds for the heaviest use against none, drawn to scale). Nothing is interpolated. The other drawings show no quantity.
+The night train and the 20 animated scenes in `js/factor-scenes.js` are original SVG illustrations. The 100 windows round the US survey result to 15. The three pairs of lockets illustrate the Danish twin concordance. The studies describe separate populations.
+
+The illustrated scenes use study estimates at their reported comparison points. The ring in Heredity shows a population estimate of 81% from Sullivan et al. In Social environment the two pooled relative risks (2.7 and 4.5) each compare with local groups. The train journey links those comparisons visually. Pollution shows an odds ratio of 1.71 for reported psychotic experiences. The three fairground tickets give estimated cumulative shares of first onsets by ages 14, 18 and 25 among cases. The cannabis chart draws the relative odds of 1 and 3.9 on a common scale. Moving the illustrations between settings does not calculate new estimates.
 
 Factor cards, in tree order:
 
