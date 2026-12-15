@@ -21,7 +21,7 @@ Open http://localhost:8000/. Any static file server works.
 | `css/main.css` | Styles. Design tokens (colours, type, spacing) are at the top. |
 | `js/main.js` | Animations (GSAP, ScrollTrigger, SplitText, Lenis). Every tunable value is in the `CONFIG` object at the top. |
 | `js/factors.js` | The "vulnerability factors" explorer: a tree of four families (its wood is drawn by `js/factors-tree.js`); every node (root, families, factors) has a card and a drawing. The text of the cards is in `index.html`. |
-| `js/factor-scenes.js` | Twenty SVG scenes with discrete comparisons, captions and motion tied to the active illustration. Use tap, drag, arrow keys or the labelled buttons. |
+| `js/factor-scenes.js`, `js/factor-stories.js` | Twenty SVG scenes, including six illustrated human stories, with discrete comparisons, captions and motion tied to the active illustration. Use tap, drag, arrow keys or the labelled buttons. |
 | `js/guide.js` | The "field guide" chapter: the map of the dopamine pathways drawn on a canvas, the ring of the three stages of the addiction cycle, and the figures that count up. The text of every card is in `index.html`. Parameters at the top. |
 | `js/toy-model.js` | Same rain, different risks. Stress and support shift water levels in three jars and update the count across 100 fictional people. The illustration uses inline SVG and `assets/img/rain-garden.svg`. |
 | `js/guide-acts.js` | Messenger map and circuit. Signal routes and levels are stored in the markup in `index.html`. |

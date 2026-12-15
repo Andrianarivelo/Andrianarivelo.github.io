@@ -36,8 +36,6 @@
     +P('M63 166L139 91L212 156L154 131L146 144L126 124L111 148L102 141ZM294 139L331 111L379 151L337 136L332 147L320 132ZM427 133L501 59L599 147L535 113L539 127L505 96L478 126L488 101Z',cream)
     +P('M0 204L103 172L216 219L336 168L466 204L640 134V284H0Z',teal)
     +P('M0 185Q169 217 253 273Q454 184 640 191V356H0Z',pine);
-  const water = (y) => gradient('leaf-water','#91d7ca','#3e8497')+R(0,y,640,380-y,'url(#leaf-water)')
-    +part('ripples',repeat(44,i => R(i*171%655-20,y+4+(i*29)%(377-y),13+i%6*7,2+i%2,i%3?cream:teal,2)));
   const fir = (x,y,s=1,c=pine) => at(x,y,P('M-4 0V-21H-33L-14-51L-28-47L-12-75H-22L0-127L22-75H12L28-47L14-51L33-21H4V0Z',c)
     +P('M0-120L-19-78L0-88L-23-54L0-67L-27-26L0-42Z',teal),s);
   const forest = (x,y,n,s) => repeat(n,i => fir(x+i*29*s,y+sin(i)*10,s*(.63+.37*cos(i*4))));
@@ -84,6 +82,10 @@
         parts[id].setAttribute('transform',`translate(${x} ${y}) rotate(${a}) scale(${s})`);
       },
       fade(id,v) { parts[id].setAttribute('opacity', Math.min(1,Math.max(0,v))); },
+      text(id,value) {
+        const node=parts[id].firstElementChild;
+        if(node.textContent!==value) node.textContent=value;
+      },
       set(id,key,v) { parts[id].setAttribute(key,v); }
     };
     let previous = 0;
@@ -101,14 +103,16 @@
       if (parts.stars) draw.fade('stars',.72+.28*sin(2*t));
       if (parts.clouds) draw.move('clouds',26*sin(t*.27));
       if (parts.gulls) draw.move('gulls',12*sin(t*.7),6*cos(t*1.5));
-      if (parts.ripples) draw.move('ripples',7*sin(t*1.6),2*sin(t*1.3));
       if (parts.hands) draw.move('hands',0,0,130*p+4*t);
       if (parts.rain) draw.move('rain',-60*(t%1),150*(t%1));
-      scene.paint(draw,p,t,distance);
+      scene.paint(draw,p,t,distance,player.choice);
     };
   };
 
-  const scenes = window.FACTOR_SCENES = {};
+  const scenes = window.FACTOR_SCENES = window.createFactorStories({
+    print, P, L, C, R, E, at, part, fade, flip, repeat, backdrop, label, sparkle, sprig,
+    ink, cream, gold, red, teal, mint, lilac, pine, blue, prune, bark
+  });
 
   scenes.vulnerability = () => {
     const tree = P('M-110 8Q-12-19-24-87L-69-140L-24-111L-44-202L-9-124L17-223L14-135L82-198L26-113L110-136L22-82Q4-20 102 6L23-2L42 18L-21 7L-42 22L-39 4Z',bark,ink,5)
@@ -229,19 +233,13 @@
       }
     });
 
-  // Environment. The train from the night journey reappears in daylight.
+  // Environment. The street and the air around it.
   const carriage = R(-85,-50,89,49,red,8,ink,4)+P('M7-1V-50H57Q78-49 90-14V-1Z',red,ink,4)
     +R(-83,-48,85,7,cream,2)+P('M8-48H57L68-41H8Z',cream)
     +repeat(5,i=>R(-76+i*26+(i>=3?13:0),-35,19,21,ink,4))
     +P('M63-35L75-16H64Z',gold)+L('M-80-8H84',gold,4)
     +repeat(4,i=>C([-66,-13,22,68][i],0,9,ink)+C([-66,-13,22,68][i],0,4,lilac))
     +C(86,-13,5,cream,ink,2);
-  const viaduct = repeat(6,i=>at(i*116-29,232,
-    P('M0 113V0H116V111H100V67C100 9 16 9 16 67V113Z',pink,ink,3)
-    +P('M16 111H29V71Q29 36 66 25Q23 19 16 66Z',bark)
-    +L('M7 64V60A51 49 0 0 1 109 60V65M0 85H16M100 78H116M58 25V10M15 25L24 36M95 25L87 34',bark,3)))
-    +R(0,227,640,12,gold,1,ink)+L('M0 219H640',ink,4)+repeat(44,i=>R(i*15,219,3,7,ink));
-  const boat = P('M-37 0H44L23 14H-23Z',red,ink,3)+P('M-29-7L5-54V-7ZM12-42L35-7H12Z',cream,ink);
   const lamp = (x,y) => at(x,y,L('M0 0V-116q0-26 26-26h16',ink,7)
     +P('M26-116L29-134H57L60-116Z',ink)+C(43,-115,8,gold));
   const shop = R(0,0,186,211,pink,2,ink)+R(14,86,158,125,prune,1,ink)
@@ -261,51 +259,6 @@
       +sprig(14,405,.67)+sprig(600,411,.65,-15)+part('glow',E(0,0,90,104,'none',cream,5)
         +sparkle(76,-63,1.5,gold)+sparkle(-89,21,1.5,gold)),
     ({move},p,t)=>move('glow',109+216*p,179+26*Math.max(0,1-p)+53*Math.max(0,p-1)+3*sin(t),0,1+.03*sin(3*t)));
-
-  scenes.people = () => {
-    const heights = [129,94,152,113,184];
-    const city = repeat(5,i=>at(67*i,0,R(0,-heights[i],66,200,[blue,prune,teal,lilac,blue][i],0,ink)
-      +repeat(12,j=>R(11+j%3*17,-heights[i]+12+Math.floor(j/3)*24,10,16,(j+i)%3?cream:ink))));
-    return print('A train crosses an arched viaduct between a mountain village and a city. Compare populations in a migration study.',
-      ['Local group','First generation','Second generation'],[
-        'Local comparison groups provide the reference for each study of schizophrenia risk.',
-        'For people who migrated, the pooled relative risk was 2.7. What changed after the move?',
-        'For children of migrants the estimate was 4.5, with greater uncertainty. These were separate comparisons with local groups.'
-      ],daylight()+sun(186,65,41)+clouds+peaks+at(361,207,city,.85)
-        +forest(14,224,6,.86)+town(0,214,.77)+town(433,214,.66)+at(214,77,gulls,.78)
-        +water(250)+viaduct+part('train',carriage)
-        +part('sail',boat)+P('M0 293L59 313L110 329L148 380H0ZM640 278L572 321L510 331L489 380H640Z',teal)
-        +forest(1,370,4,.83)+forest(551,374,4,.98)
-        +sprig(29,413,.55,32)+sprig(600,422,.71,-30)
-        +repeat(3,i=>layer(i,at(327,59,R(-85,-34,170,67,ink,32,cream)
-          +label(0,14,['1×','2.7×','4.5×'][i],46,cream)))),
-      ({move},p,t)=>{
-        move('train',100+p*215+6*sin(.7*t),209+sin(9*t)*.7);
-        move('sail',395-72*p+22*sin(t*.4),341+3*sin(t*2),3*sin(1.7*t),.83);
-      });
-  };
-
-  scenes.socioeconomic = () => print('A café shutter descends as earnings fall. Follow the arrows in either direction.',
-    ['At work','Income loss','Illness'],[
-      'A café owner depends on regular work. Which came first, the missing income or the low mood?',
-      'A fall in earnings can make it harder to meet basic needs and can worsen distress.',
-      'Depression and anxiety can also make it harder to keep working. Both directions can operate together.'
-    ],backdrop('#c48b93',gold)+town(60,321,1.47)+R(0,316,640,64,teal)
-      +at(21,27,shop,1.39)
-      +at(41,147,`<svg width="220" height="173" viewBox="0 0 220 173" overflow="hidden">${part('slats',
-        R(0,0,220,172,blue,1,ink)+repeat(12,i=>L('M0 '+i*14+'H220',ink,2)))} </svg>`)
-      +E(454,179,124,145,cream,ink,4)+part('owner',person(457,292,1.93,red,'#c7815e',ink,true))
-      +R(297,291,343,34,bark,4,ink)+part('coins',repeat(6,i=>E(348,278-i*13,36,13,gold,ink)))
-      +R(457,245,88,45,teal,16,ink)+L('M543 252q46-14 3 28',ink,8)+part('steam',L('M482 232q-11-14 3-28t0-27m22 51q-10-11 1-28',cream,6))
-      +layer(1,L('M239 117Q324 61 378 109l-2-26m2 26-28 1',ink,9))
-      +layer(2,L('M377 116Q323 63 240 110l25 6m-25-6 10-26',ink,9))
-      +sprig(628,412,.99,-30)+sprig(8,418,.64),
-    ({move,fade,set},p,t)=>{
-      move('slats',0,-169+158*Math.min(p,1)+13*Math.max(0,p-1));
-      move('steam',0,7*sin(t*2)); fade('steam',.72+.24*sin(t*2));
-      move('owner',0,3*sin(t*1.6)+7*p);
-      set('coins','transform',`translate(0 ${222*Math.min(1,p)}) scale(1 ${1-.78*Math.min(1,p)})`);
-    });
 
   scenes.pollution = () => print('Traffic moves past a school. A haze appears over the street and a lens follows particles.',
     ['Street','Higher exposure','Study result'],[
@@ -330,76 +283,7 @@
       fade('gas',2-p);
     });
 
-  scenes['life-events'] = () => print('A calendar turns between two sisters. A storm marks the month of a stressful event.',
-    ['Before','Event month','Twin comparison'],[
-      'Imagine looking at the months leading up to a stressful event.',
-      'Depression was more likely to begin in the month of the event.',
-      'The association shrank when researchers compared identical twins. What did the sisters share?'
-    ],backdrop('#6993ae',pink)+clouds+town(0,351,1.18)+town(411,348,1.15)
-      +R(184,75,272,216,cream,15,ink,5)+R(184,75,272,54,red,13,ink)
-      +repeat(5,i=>R(209+i*50,51,17,47,gold,9,ink))
-      +repeat(28,i=>R(202+i%7*35,149+Math.floor(i/7)*32,24,21,i===11?red:lilac,4))
-      +part('event',C(354,191,24,'none',bark,5)+P('M355 159L388 94L366 99L388 43L336 110L355 106Z',gold,ink))
-      +part('storm',at(103,93,cloud,1.38)+fade(.65,rain))
-      +part('sister',person(105,367,1.65,teal))+part('other',person(539,367,1.65,red,pink,ink,true))
-      +sprig(6,418,.61)+sprig(632,411,.53,-24),
-    ({move,fade},p,t)=>{
-      move('storm',9*sin(t),-116*Math.max(0,1-p)); fade('storm',p);
-      fade('event',p); move('event',0,4*sin(2*t));
-      move('sister',0,3*cos(2*t)); move('other',0,212*Math.min(1,2-p)+4*sin(t));
-    });
-
-  // Development. Follow changing seasons, different routes and ages at onset.
-  const kite = P('M0-51L43-6L0 59L-43-6Z',red,ink,4)+P('M0-51L-43-6H0L43-6L0 59Z',gold,ink)
-    +L('M0 59q-4 40 37 37t25 40',ink)+P('M23 79L48 109L19 109L52 84Z',mint,ink);
   const blossom = repeat(6,i=>at(0,0,E(0,-14,8,14,cream,ink,2),1,i*60))+C(0,0,9,gold,ink,2);
-  scenes.development = () => print('A young kite flyer grows taller as the seasons change on a mountain slope.',
-    ['Childhood','Adolescence','Adulthood'],[
-      'How early could the experiences behind a later difficulty begin?',
-      'For many disorders, first symptoms cluster in the teenage years.',
-      'A peak in adolescence still leaves room for many later beginnings.'
-    ],daylight()+sun(485,94,55)+peaks+clouds
-      +P('M0 225Q226 310 640 191V385H0Z',mint)+part('autumn',P('M0 225Q226 310 640 191V385H0Z',gold))
-      +L('M103 302V66M91 83h30M91 167h30M91 247h30',ink,6)
-      +repeat(9,i=>L('M103 '+(96+i*23)+'h13',ink))
-      +part('child',person(0,0,1.7,teal,'#c7815e'))+part('thread',L('M0 0q83 12 194-114',ink))
-      +part('kite',kite)+meadow+sprig(563,409,.98,19)+sprig(45,421,.67,-13)
-      +part('flowers',repeat(4,i=>at(546+i*22,312-45*sin(i),blossom,.5+i*.07))),
-    ({move,fade},p,t)=>{
-      move('child',235,322,0,.61+.33*p);
-      move('kite',447,164-42*p+7*sin(t*1.7),19+9*sin(t*1.4),.83);
-      move('thread',267,307-43*p,3*sin(t*.9));
-      fade('autumn',p*.5); move('flowers',0,49*p+sin(t)*4);
-    });
-
-  scenes['early-life'] = () => {
-    const paper = P('M-100-34L-40-26L-8-85L40-34L100-41L49 6H-54Z',cream,ink,5)
-      +P('M-100-34L-7-10L100-41L49 6H-54Z',pink,ink)
-      +P('M-39-22L-8-85L-6-10Z',gold,ink);
-    const wave = (c) => P('M-80 0'+repeat(9,()=> 'q34 33 90 0')+'V139H-80Z',c,ink)
-      +repeat(9,i=>L('M'+(-62+i*90)+' 29q21 13 52 2',cream,3));
-    return print('A little paper boat meets a swell beneath a lighthouse. Explore what changes around it.',
-      ['Launch','Rough water','A different shore'],[
-        'Imagine following a child’s journey from its beginning.',
-        'Adversity was linked to higher odds of psychosis across studies. One boat cannot show what happens to a whole population.',
-        'Which kinds of support might change the journey? The lighthouse represents an open research question.'
-      ],backdrop('#4b4d83','#f9a886')+stars+sun(113,102,46)+at(233,94,gulls)
-        +part('beam',P('M520 82L58 23L61 196Z',cream))+P('M460 254L478 202L559 192L638 143L660 312Z',prune,ink)
-        +P('M478 223L501 93H536L554 208Z',cream,ink,5)
-        +P('M496 118L540 111L545 138L490 147ZM486 175L549 163L553 185L482 199Z',red)
-        +R(495,57,47,37,gold,3,ink)+P('M484 56L519 24L552 57Z',red,ink)+L('M514 59V93M486 94H551',ink,5)
-        +forest(587,228,3,.75)+part('badWeather',rain)
-        +at(0,243,wave(blue))+part('swell',wave(teal))+part('ship',paper)
-        +part('foam',wave(pine)),
-      ({move,fade},p,t)=>{
-        const high=1-Math.abs(1-p);
-        move('ship',118+132*p,300+sin(2*t)*(5+21*high)-54*high,(4+14*high)*sin(t*2+.8),.9);
-        move('swell',17*cos(t*2),271-high*59+10*sin(t*2));
-        move('foam',-18*cos(t*2),312-high*32+4*sin(t*2));
-        fade('badWeather',high*.8); fade('beam',.1+.5*Math.max(0,p-1)+.07*sin(2*t));
-      });
-  };
-
   scenes.prenatal = () => {
     const mother = P('M0 379V225Q77 230 82 122C80 23 189 24 187 107L142 227L190 376Z',ink)
       +P('M129 117Q158 118 177 81L201 128L187 130Q189 155 164 147L162 173L126 179Z',pink,ink,4)
@@ -422,31 +306,6 @@
         +layer(2,person(442,264,1.43,gold,pink,ink,true))+sprig(572,419,.86,23),
       ({move},p,t)=>move('orbit',0,0,9*t+75*p,.96+.03*sin(2*t)));
 
-  };
-
-  scenes.teens = () => {
-    const rim = C(0,0,144,'none',cream,7)+C(0,0,125,'none',gold,3)
-      +repeat(12,i=>at(0,0,L('M0 0L-34-139L34-139Z',lilac,2),1,i*30))+C(0,0,24,gold,ink);
-    const seats = repeat(12,i=>part('seat'+i,L('M0 0L-17 19H17Z',ink)
-      +R(-22,16,44,28,palette[i%6],9,ink)+C(0,0,5,cream,ink,2)));
-    return print('A Ferris wheel turns at three ages. The ticket gives the estimated share of cases that had already begun.',
-      ['By 14','By 18','By 25'],[
-        'An estimated 34.6% of people who ever developed a mental disorder had a first onset by age 14.',
-        'By 18, the share reached 48.4% among those who ever developed a disorder.',
-        'By 25, the share reached 62.5%. These percentages describe timing among cases.'
-      ],sky()+sun(490,76,41)+town(1,370,1.15)+town(372,370,.96)
-        +at(188,166,part('wheel',rim)+L('M-93 214L0 0L93 214',ink,22)+L('M-93 214L0 0L93 214',red,11)+C(0,0,19,gold,ink)+seats)
-        +at(490,196,R(-117,-83,234,166,cream,17,ink,5)+L('M-115-23H115',bark)
-          +repeat(3,i=>layer(i,label(0,-42,'By age '+[14,18,25][i],30)+label(0,45,[34.6,48.4,62.5][i]+'%',55,bark))),1,-5)
-        +sprig(22,400,.61)+sprig(568,428,.68,29),
-      ({move},p,t)=>{
-        const a=p*72+t*4;
-        move('wheel',0,0,a);
-        for(let i=0;i<12;i++){
-          const b=(a+i*30)*PI/180;
-          move('seat'+i,144*sin(b),-144*cos(b),4*sin(2*t+i));
-        }
-      });
   };
 
   const windowView = R(-12,-11,278,253,bark,14,ink,5)+R(0,0,254,228,blue)
