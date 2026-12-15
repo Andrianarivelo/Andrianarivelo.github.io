@@ -122,3 +122,32 @@ const observer = new IntersectionObserver(entries => {
   for (const entry of entries) entry.target.classList.toggle('playing', entry.isIntersecting);
 });
 document.querySelectorAll('[data-animate]').forEach(scene => observer.observe(scene));
+
+// The field manual has one caption and one drawing state per choice.
+// Keep the first drawing and every caption readable without JavaScript.
+for (const scene of document.querySelectorAll('.study-art')) {
+  const tabs = [...scene.querySelectorAll('.field-tabs button')];
+  const notes = scene.querySelectorAll('.observations p');
+  choices('#' + scene.id + ' .field-tabs', index => {
+    const data = tabs[index].dataset;
+    scene.dataset.view = data.view;
+    notes.forEach((note,i) => { note.hidden = i !== index; });
+    if (data.count) {
+      const mentions = Number(data.count);
+      scene.querySelector('#tweet-count').textContent = mentions.toLocaleString('en-US');
+      scene.querySelector('#tweet-bar').style.setProperty('--volume', mentions/3000);
+    }
+    if (data.means) {
+      const [placebo, drug] = data.means.split(' ');
+      scene.querySelector('svg').setAttribute('aria-label', data.task + ' mean scores. Placebo ' + placebo + ', Adderall ' + drug + '.');
+      scene.querySelector('#test-name').textContent = data.task;
+      scene.querySelector('#placebo-result').textContent = placebo;
+      scene.querySelector('#drug-result').textContent = drug;
+    }
+    if (data.route) scene.querySelector('#route-name').textContent = data.route;
+    if (data.score) {
+      scene.querySelector('#pack-value').textContent = data.score + ' pts';
+      scene.querySelector('#pack-cost').textContent = data.cost;
+    }
+  }, tabs.findIndex(tab => tab.dataset.view === scene.dataset.view));
+}
