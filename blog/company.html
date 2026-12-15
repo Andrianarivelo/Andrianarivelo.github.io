@@ -10,7 +10,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/main.css?v=empathy-1">
   <link rel="stylesheet" href="story.css?v=harbour-1">
-  <link rel="stylesheet" href="company.css?v=2">
+  <link rel="stylesheet" href="company.css?v=3">
   <link rel="stylesheet" href="animals.css?v=1">
   <script src="animals.js?v=2" defer></script>
   <link rel="stylesheet" href="closeups.css?v=1">
@@ -90,9 +90,205 @@
         <div class="spread">
           <p class="mono">01 &nbsp;/&nbsp; A seat at the bar</p>
           <h2 id="story-title">Who ordered <em>first?</em></h2>
-          <p class="animal-intro">Noé had planned to go straight home. Then Inès texted. He misses her. He also misses the place they always go and the first sip they always take together. Which one brought him back?</p>
-          <p class="animal-intro">Friends often drink alike. Maybe they copied one another. Maybe they met because they already liked the same things. A third possibility is right there on the street. After ten, the café might be the only place still open.</p>
-          <p class="animal-intro">To isolate one piece of that puzzle, researchers put <strong>135 young adults</strong> in a bar with someone working for the study. Participants could choose a soft drink. Over half an hour, they drank more alcohol alongside a heavy drinker than alongside someone drinking lightly or abstaining. One evening can show influence. It can’t tell us who will develop an addiction. <a href="#s1">[1]</a></p>
+          <div class="bar-study">
+            <div class="bar-copy">
+              <p>Noé had planned to go straight home. Then Inès texted. He misses her. He also misses the place they always go and the first sip they always take together. Which one brought him back?</p>
+              <p>Friends often drink alike. Maybe they copied one another. Maybe they met because they already liked the same things. A third possibility is right there on the street. After ten, the café might be the only place still open.</p>
+              <p>To isolate the influence of another person, researchers gave <strong>135 young adults</strong> a half-hour break in a bar set up for an experiment. Each participant sat with someone of the same sex who worked for the study. Only that person followed a script. The participant was free to choose alcohol or a soft drink. <a href="#s1">[1]</a></p>
+              <p><strong>Change the partner’s script.</strong> Participants drank more alcohol on average alongside a heavy drinker than alongside someone drinking lightly or abstaining. <a href="#s1">[1]</a></p>
+              <p>One evening can show influence. It can’t tell us who will develop an addiction.</p>
+            </div>
+            <figure class="animal-plate" id="bar-study" data-frame="0" data-animate>
+              <svg viewBox="0 0 720 470" role="img" aria-labelledby="bar-title bar-description">
+                <title id="bar-title">A half-hour break in the bar laboratory</title>
+                <desc id="bar-description">The study partner on the left changes drinks or pace. The participant on the right looks over a menu. Her individual order stays open. The captions compare group results.</desc>
+                <defs>
+                  <linearGradient id="bar-dusk" x1="0" x2="0" y1="0" y2="1">
+                    <stop stop-color="#29244f"/>
+                    <stop offset=".65" stop-color="#946692"/>
+                    <stop offset="1" stop-color="#ffa573"/>
+                  </linearGradient>
+                  <clipPath id="bar-rim">
+                    <path d="M244 324H300L294 409H250Z"/>
+                  </clipPath>
+                  <g id="bar-lamp">
+                    <path d="M0-120V-18"/>
+                    <circle cy="10" r="44" fill="#ffcd84" stroke="none" opacity=".18"/>
+                    <circle cy="10" r="17" fill="#fff1ba"/>
+                    <path d="M-39 9Q-36-14-10-19V-30H10V-19Q33-13 39 9Z" fill="#e67760"/>
+                    <path d="M-10-19H10M-19 8Q-15-9 0-19Q15-9 19 8" stroke-width="3"/>
+                  </g>
+                  <g id="bar-bottle">
+                    <path d="M-8 0V22C-8 33-18 33-18 42V93H18V42C18 33 8 33 8 22V0Z" fill="currentColor"/>
+                    <path d="M-10 0H10V9H-10ZM-17 52H17V75H-17Z" fill="#ffda87"/>
+                  </g>
+                </defs>
+                <!-- Light through the café window and the clock over the booth. -->
+                <path d="M0 0H720V470H0Z" fill="#59456d"/>
+                <path d="M114 362V-5H606V362" fill="#bd7868"/>
+                <path d="M134 348V-6H586V348Z" fill="url(#bar-dusk)"/>
+                <g stroke="none">
+                  <circle cx="456" cy="122" r="31" fill="#ffe6aa"/>
+                  <path d="M136 256L212 159L255 184V143H279V200L321 163L408 199V173H430V147H445V174H469L519 141L587 169V338H136Z" fill="#544573"/>
+                  <path d="M148 227H230V252H275V227L341 206V258H376V195L439 235V214H495V274L583 220V356H148Z" fill="#312e55"/>
+                </g>
+                <g stroke="#ffcc80" stroke-linecap="butt" stroke-width="9">
+                  <path d="M287 210V219M301 204V213M329 174V186M352 183V193M452 184V195M467 184V195M395 227V239"/>
+                  <path class="stars" d="M297 242V253M320 233V244M365 206V218M411 240V249M437 254V265"/>
+                </g>
+                <path d="M136 154H586M136 162H586M359 0V332" stroke-width="8"/>
+                <g color="#5ba293">
+                  <use href="#bar-bottle" x="23" y="100"/>
+                  <use href="#bar-bottle" x="68" y="87" color="#c57876"/>
+                  <use href="#bar-bottle" x="651" y="92"/>
+                  <use href="#bar-bottle" x="694" y="104" color="#c57876"/>
+                </g>
+                <path d="M-4 180H115V195H-4M608 180H724V195H608" fill="#e39a6f"/>
+                <use href="#bar-lamp" x="264" y="97"/>
+                <use href="#bar-lamp" x="456" y="97"/>
+                <circle cx="360" cy="68" r="57" fill="#77b6a2"/>
+                <circle cx="360" cy="68" r="46" fill="#fff1d2"/>
+                <path d="M360 28V33M360 103V108M320 68H325M395 68H400M360 68L339 56"/>
+                <path class="bar-minute" d="M360 68V35" stroke="#a42f48" stroke-width="6"/>
+                <circle cx="360" cy="68" r="4" fill="#1c1733"/>
+                <path d="M-4 252Q12 240 40 240H136Q195 239 242 291H477Q517 237 584 240H685Q713 240 724 248V438H-4Z" fill="#944459"/>
+                <path d="M-5 268Q9 254 35 254H138Q193 254 229 304H491Q526 256 583 254H687Q711 254 725 264" stroke="#e78b76" stroke-width="7"/>
+                <path d="M287 305V391M336 305V390M384 305V390M433 305V390" stroke="#633150"/>
+                <!-- The study partner. The elbow, wrist and glass have separate pivots. -->
+                <g>
+                  <path d="M122 314L128 245H187L180 290L204 320L111 344Z" fill="#c7744c"/>
+                  <path d="M141 259L185 283L182 302L151 285Z" fill="#8f493b" stroke="none"/>
+                  <path d="M24 411Q25 321 111 284L159 315L186 284Q220 308 216 397Z" fill="#56af9f"/>
+                  <path d="M99 294L113 277Q167 318 184 285L201 298Q181 349 99 294Z" fill="#98dfbc"/>
+                  <path d="M176 340L207 357M49 341L120 371M42 365L102 391" stroke="#c4ebcf" stroke-width="11"/>
+                  <path d="M106 281Q66 297 46 267Q10 267 23 232Q-6 202 27 182Q10 150 51 142Q45 111 85 109Q91 75 124 90Q157 62 183 97Q225 95 219 147Z" fill="#24203d"/>
+                  <path d="M49 196Q34 174 68 168M92 124Q95 106 120 118M41 225Q23 247 55 245M149 107Q166 86 180 119" stroke="#635483"/>
+                  <path d="M129 253Q89 229 106 170Q125 115 189 136Q232 146 226 198L246 225Q249 231 228 233L233 249L228 256Q231 280 211 285Q169 286 146 263" fill="#d88458"/>
+                  <path d="M119 237Q79 195 99 154Q139 101 199 134Q226 129 234 155Q209 194 182 180Q183 212 151 211L143 238Z" fill="#24203d"/>
+                  <path d="M100 229Q76 175 147 115L127 101Q55 145 79 237Z" fill="#f9735a"/>
+                  <path d="M88 182L101 187M99 151L116 159M118 127L128 136" stroke="#ffdc8c" stroke-width="7"/>
+                  <path d="M142 226Q120 193 106 222Q102 251 135 252" fill="#d88458"/>
+                  <path d="M119 228L127 236M197 193Q209 185 220 193M212 214L222 209M231 248Q218 253 209 245" stroke-width="4"/>
+                  <ellipse class="blink" cx="211" cy="214" rx="5" ry="7" fill="#1c1733"/>
+                  <ellipse cx="187" cy="233" rx="18" ry="9" stroke="none" fill="#ed7459"/>
+                  <circle cx="118" cy="257" r="17" stroke-width="7"/>
+                  <circle cx="118" cy="257" r="17" stroke-width="4" stroke="#ffdc76"/>
+                </g>
+                <!-- Participant looking from the other person to the menu. -->
+                <g>
+                  <path d="M518 303Q553 229 615 257Q691 269 704 398H475L489 353Z" fill="#afa0da"/>
+                  <path d="M535 232L606 230L616 307L551 352L510 319Q552 292 535 232" fill="#f6af79"/>
+                  <path d="M541 266L571 252L570 274L542 306L524 304Z" stroke="none" fill="#ca7457"/>
+                  <g class="bar-guest">
+                    <path d="M501 168Q502 97 589 93Q679 96 676 203L696 288Q626 316 559 282Z" fill="#934550"/>
+                    <path d="M609 234Q605 273 552 274Q496 298 496 265L489 251L495 239L475 233Q468 230 477 219L496 193Q493 140 550 136Q628 127 609 234" fill="#ffbe86"/>
+                    <path d="M583 226L572 160Q542 196 481 173Q502 120 555 104Q642 81 663 176L672 291L606 289L593 245Z" fill="#a94d50"/>
+                    <path d="M604 144Q640 160 634 250M516 153Q538 129 556 130M649 220L653 271" stroke="#e1775a" stroke-width="7"/>
+                    <path d="M580 221Q601 197 611 222Q616 249 584 250" fill="#ffbe86"/>
+                    <path d="M594 236L600 226M508 192Q519 183 536 191M491 252L508 248" stroke-width="4"/>
+                    <circle cx="521" cy="213" r="25" stroke-width="4"/>
+                    <path d="M494 208L488 208M546 208L583 215M535 202L529 197" stroke-width="4"/>
+                    <g class="bar-gaze">
+                      <ellipse class="blink" cx="513" cy="214" rx="5" ry="7" fill="#1c1733"/>
+                    </g>
+                    <path d="M535 240L535 241M548 233L548 234M555 243L555 244" stroke="#be6253" stroke-width="5"/>
+                    <circle cx="599" cy="252" r="9" fill="#f5d274"/>
+                  </g>
+                  <path d="M504 306L563 312L617 281L649 312L582 345L509 337Z" fill="#ffba48"/>
+                  <path d="M634 302Q699 315 685 396H530L580 354L611 367Z" fill="#b3a5dc"/>
+                  <path d="M639 359L596 383M608 322L579 358L551 336" stroke="#564572"/>
+                  <path d="M551 332L523 307L504 302Q483 297 490 277L502 266L516 276L533 271Q546 265 550 273L545 294L576 313Z" fill="#ffbe86"/>
+                  <path d="M546 291L541 306M493 282L515 293M502 274L520 282" stroke-width="3.5"/>
+                  <path d="M532 325L571 301L640 373Q663 412 599 415Z" fill="#ae9bd8"/>
+                  <path d="M529 321L569 297L586 318L544 343Z" fill="#d7ccf5"/>
+                  <path d="M545 323L553 331M558 316L566 324" stroke="#685389" stroke-width="4"/>
+                </g>
+                <path d="M-6 385H726V478H-6Z" fill="#d98a6c"/>
+                <path d="M0 399H722M61 456H208M485 453H635M674 433H733M304 455H362" stroke="#a65254" stroke-width="7"/>
+                <ellipse cx="272" cy="420" rx="70" ry="11" fill="#934552" stroke="none"/>
+                <ellipse cx="459" cy="425" rx="98" ry="10" fill="#934552" stroke="none"/>
+                <!-- The two menu options stay available in every condition. -->
+                <path d="M374 421L390 316H504L532 421Z" fill="#fff0c8"/>
+                <path d="M504 316L541 421H521Z" fill="#cf8067"/>
+                <path d="M397 355H429L424 397H402Z" fill="#63c7b1"/>
+                <path d="M412 371L398 342L389 340M453 348H487L483 397H457Z" fill="#f9ae56" stroke-width="4"/>
+                <path d="M452 358Q443 342 460 340Q470 330 484 341Q495 346 488 358Z" fill="#fff2dc" stroke-width="4"/>
+                <path d="M612 415Q589 394 566 388L550 377Q532 367 531 380L544 393L520 391Q504 393 513 404L547 418Z" fill="#ffbe86"/>
+                <path d="M523 402L546 407" stroke-width="3"/>
+                <path d="M579 385L638 368Q671 383 652 417L584 423Z" fill="#b3a5dc"/>
+                <g class="bar-thought">
+                  <path d="M396 213Q405 179 443 188Q465 194 460 219Q455 245 427 243L414 257L414 240Q390 234 396 213Z" fill="#fff1c8"/>
+                  <text class="an-label" x="428" y="228" font-size="38" fill="#191631">?</text>
+                </g>
+                <path d="M97 302Q118 311 141 358L170 386L146 423Q100 421 76 370" fill="#60bda6"/>
+                <g class="bar-arm">
+                  <path d="M128 358L226 344L239 397L148 424Q114 428 109 394Q106 365 128 358Z" fill="#67c6af"/>
+                  <path d="M151 361L163 411M175 357L185 403" stroke-width="9" stroke="#bcf0d7"/>
+                  <path d="M210 353L249 339L270 367L251 385L225 394Z" fill="#d88458"/>
+                  <path d="M200 350L224 344L238 399L215 406Z" fill="#a0e3c9"/>
+                  <g class="bar-wrist">
+                    <path d="M241 321H303L296 414H248Z" fill="#ffeecb"/>
+                    <g class="an-0">
+                      <g clip-path="url(#bar-rim)">
+                        <path class="bar-liquid" d="M212 337H332V461H212Z" fill="#63cebb" stroke="none"/>
+                      </g>
+                      <path d="M269 321A24 24 0 0 0 317 321Z" fill="#ffdb6c" stroke-width="4"/>
+                      <path d="M293 321L287 337M293 321L304 334" stroke-width="3"/>
+                      <path class="bar-fizz" d="M280 373v1M276 356v1M263 383v1M287 394v1" stroke="#fff9cd" stroke-width="6"/>
+                    </g>
+                    <g class="bar-ale">
+                      <g clip-path="url(#bar-rim)">
+                        <g class="bar-liquid">
+                          <path d="M212 337H332V461H212Z" fill="#f4a549" stroke="none"/>
+                          <path d="M221 348Q248 340 272 348T322 348V336H221Z" fill="#fff9dd" stroke="none"/>
+                        </g>
+                      </g>
+                      <path d="M283 353V391M293 354L291 383" stroke-width="4" stroke="#ffdb8d"/>
+                    </g>
+                    <path d="M237 355L249 342Q263 334 264 349L258 356L272 355Q287 357 278 370Q286 381 275 385Q276 399 253 394L232 388" fill="#d88458"/>
+                    <path d="M257 368L278 370M256 381L275 385" stroke-width="3.5"/>
+                  </g>
+                </g>
+                <g class="an-2 bar-empty">
+                  <ellipse cx="57" cy="429" rx="45" ry="9" stroke="none" fill="#934552"/>
+                  <path d="M26 329H88L81 423H33Z" fill="#ffeecb" fill-opacity=".72"/>
+                  <path d="M34 396L79 399L78 416H36Z" fill="#f3ad50" stroke="none"/>
+                  <path d="M40 345L42 367M43 378L44 384" stroke="#fff9cd" stroke-width="7"/>
+                </g>
+                <g fill="#fff2cb">
+                  <rect x="17" y="16" width="236" height="51" rx="21"/>
+                  <rect x="479" y="16" width="224" height="51" rx="21"/>
+                </g>
+                <g fill="#191631" font-size="29" class="an-label">
+                  <text x="135" y="51">Study partner</text>
+                  <text x="591" y="51">Participant</text>
+                </g>
+                <!-- Tapping the scene cycles through the same scripts as the controls. -->
+                <g fill="transparent" stroke="none">
+                  <rect class="an-0" width="720" height="470" data-select="1"/>
+                  <rect class="an-1" width="720" height="470" data-select="2"/>
+                  <rect class="an-2" width="720" height="470" data-select="0"/>
+                </g>
+              </svg>
+              <figcaption>
+                <p class="bar-prompt">Choose the partner’s drinking level</p>
+                <div class="choices animal-controls" role="group" aria-label="Study partner’s drinking" hidden>
+                  <button data-frame="0">No alcohol</button>
+                  <button data-frame="1">Light</button>
+                  <button data-frame="2">Heavy</button>
+                </div>
+                <div class="bar-receipt">
+                  <div class="bar-check">Group result <span>30 min</span></div>
+                  <div class="animal-result" aria-live="polite" aria-atomic="true">
+                    <p><strong>No alcohol.</strong> Participants drank less alcohol on average than those paired with a heavy drinker. They could still order alcohol themselves. <a href="#s1">[1]</a></p>
+                    <p><strong>Light drinking.</strong> Participants drank less alcohol on average than those paired with a heavy drinker. Would the first order alone have made a difference? <a href="#s1">[1]</a></p>
+                    <p><strong>Heavy drinking.</strong> Participants drank more alcohol on average than in either of the other groups. Did the extra drinks make another round seem normal? <a href="#s1">[1]</a></p>
+                  </div>
+                </div>
+                <p class="bar-note">The glasses and timing are illustrative. A group average can’t predict this participant’s order.</p>
+              </figcaption>
+            </figure>
+          </div>
           <div class="animal-row" id="voles">
             <div>
               <p class="mono">Prairie voles  /  Alcohol</p>

@@ -86,3 +86,54 @@ body.company { background:#ffda9d; --rose:#922540; }
   #wait-door .co-press { animation:co-reach 4.7s ease-in-out infinite; }
   @keyframes co-reach { 0%,35%,60%,100% { transform:none; } 41%,54% { transform:rotate(14deg); } }
 }
+
+/* A half-hour in the bar lab. The hand turns at the elbow and wrist. */
+.bar-study { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6%; align-items:start; }
+.bar-copy p + p { margin-top:.95em; }
+#bar-study { --pace:6.8s; }
+#bar-study[data-frame="0"] .bar-ale { display:none; }
+#bar-study[data-frame="1"] { --pace:8.1s; }
+#bar-study[data-frame="2"] { --pace:3.85s; }
+.company #bar-study svg { fill:none; }
+#bar-study .bar-prompt { margin-top:1.15em; font-weight:700; font-size:.97em; }
+#bar-study .animal-controls { margin:.6em 0 1em; }
+.bar-receipt { background:#fffaf0; text-align:left; padding:.75em 1.1em 1.1em; border-block:1px dashed #7e604a; margin-top:.75em; }
+.bar-check { display:flex; justify-content:space-between; color:var(--rose); font:700 .77em/1.3 var(--f-mono); text-transform:uppercase; letter-spacing:.075em; border-bottom:1px dashed #7e604a; padding-bottom:.6em; }
+#bar-study .animal-result { margin-top:.65em; font-size:.91em; }
+#bar-study .animal-result p + p { margin-top:.7em; }
+.bar-note { margin-top:.9em; font-size:.78em; line-height:1.4; text-align:left; }
+@media (max-width:950px) {
+  .bar-study { grid-template-columns:100%; gap:1.25em; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .bar-arm { transform-origin:140px 390px; animation:bar-lift var(--pace) ease-in-out infinite; }
+  .bar-wrist { transform-origin:272px 367px; animation:bar-tip var(--pace) ease-in-out infinite; }
+  .bar-liquid { transform-origin:272px 337px; animation:bar-level var(--pace) ease-in-out infinite; }
+  .bar-minute { transform-origin:360px 68px; animation:bar-time 15s ease-in-out infinite; }
+  .bar-gaze { animation:bar-look 5s ease-in-out infinite; }
+  .bar-guest { transform-origin:560px 285px; animation:bar-nod 5s ease-in-out infinite; }
+  .bar-thought { animation:bar-think 3s ease-in-out infinite alternate; }
+  .bar-fizz { animation:bar-bubbles 1.9s linear infinite; }
+  #bar-study .animal-result p { animation:bar-print .45s ease-out; }
+  .paused #bar-study .animal-result p { animation:none; }
+  @keyframes bar-lift {
+    0%,8%,71%,100% { transform:rotate(0); }
+    30%,48% { transform:rotate(-31deg); }
+  }
+  @keyframes bar-tip {
+    0%,8%,71%,100% { transform:rotate(0); }
+    30%,48% { transform:rotate(54deg); }
+    39% { transform:rotate(57deg); }
+  }
+  @keyframes bar-level {
+    0%,8%,71%,100% { transform:none; }
+    30%,48% { transform:rotate(-23deg); }
+    39% { transform:rotate(-26deg); }
+  }
+  @keyframes bar-time { 0% { transform:none; } 90%,99% { transform:rotate(180deg); } 100% { transform:rotate(360deg); } }
+  @keyframes bar-look { 0%,32%,78%,100% { transform:none; } 36%,72% { transform:translate(1px,5px); } }
+  @keyframes bar-nod { 0%,32%,88%,100% { transform:none; } 50%,72% { transform:rotate(-6deg); } }
+  @keyframes bar-think { to { transform:translate(-5px,-10px); } }
+  @keyframes bar-bubbles { from { transform:translateY(7px); opacity:.2; } 65% { opacity:1; } to { transform:translateY(-13px); opacity:.2; } }
+  @keyframes bar-print { from { transform:translateY(-6px); } }
+}
