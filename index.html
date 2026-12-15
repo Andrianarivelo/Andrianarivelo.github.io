@@ -18,10 +18,10 @@
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/main.css?v=empathy-1">
   <link rel="stylesheet" href="./css/visit.css?v=glass-tip-1">
-  <link rel="stylesheet" href="./css/guide.css?v=frameless-1">
-  <link rel="stylesheet" href="./css/guide-signals.css?v=dioramas-7">
+  <link rel="stylesheet" href="./css/guide.css?v=night-1">
+  <link rel="stylesheet" href="./css/guide-signals.css?v=night-1">
   <link rel="stylesheet" href="./css/guide-acts.css?v=signal-1">
-  <link rel="stylesheet" href="./css/guide-reels.css?v=signal-1"><style>.meet__brain{left:44.708%;top:9.312%;width:42.333%}.meet__focus{left:65.9%;top:45.6%}</style><!--reel-->
+  <link rel="stylesheet" href="./css/guide-reels.css?v=night-1"><!--reel-->
   <link rel="stylesheet" href="./css/guide-burden.css?v=burden-people-4"><!--burden-->
   <link rel="stylesheet" href="./css/guide-stories.css?v=signal-1">
   <link rel="stylesheet" href="./css/factors.css?v=autumn-gust-1">
@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="./css/valley.css?v=substances-1">
   <link rel="stylesheet" href="./css/compute.css?v=studio-crt-1">
   <link rel="stylesheet" href="./css/journey.css?v=1">
+  <link rel="stylesheet" href="./css/night-line.css?v=1">
   <!-- flag JavaScript support before first paint (the page is fully readable without it) -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
@@ -1005,18 +1006,26 @@
         <p class="guide__lede" data-reveal>Drugs, dopamine, serotonin, addiction and schizophrenia, in pictures.</p>
       </div>
 
-      <div class="reel" data-reel="brain" id="reel-brain" aria-label="In a mouse brain"><!--reel-->
+      <div class="reel" data-reel="brain" id="reel-brain" aria-label="Follow the black mouse"><!--reel-->
       <div class="reel__pin"><!--reel-->
       <div class="reel__track"><!--reel-->
-      <section class="reel__panel reel__panel--meet" data-panel="mouse" data-leave="zoom-in" aria-labelledby="meet-heading"><div class="reel__fit"><div class="meet"><figure class="meet__figure"><img class="meet__mouse" src="./assets/img/mouse.webp" width="1200" height="800" loading="lazy" alt="A glossy white toy mouse with pink ears, seen from the side, looking to the right."><img class="meet__brain" data-reveal-on-zoom src="./assets/img/mouse-inside.webp" width="1016" height="1016" loading="lazy" alt="" aria-hidden="true"><span class="meet__focus" data-focus></span></figure><div class="meet__words"><p class="meet__kicker mono">the guide</p><h3 class="guide__name" id="meet-heading">Follow the white mouse.</h3><p class="meet__text">Let us look at what happens in a mouse brain: first inside two of its synapses, then along one of its circuits, then at the mouse itself, waiting for a drop of juice.</p><p class="meet__how mono">keep scrolling: the story moves sideways</p></div></div></div></section><!--reel-->
+      <section class="reel__panel reel__panel--meet" data-panel="mouse" data-leave="zoom-in" aria-labelledby="meet-heading"><div class="reel__fit"><div class="meet"><figure class="meet__figure">
+        <img class="meet__mouse" src="./assets/img/night-mouse.svg" width="600" height="414" alt="A black mouse with a red scarf looks up at the station bell.">
+        <img class="meet__brain" data-reveal-on-zoom src="./assets/img/night-brain.svg" alt="" aria-hidden="true">
+        <span class="meet__focus" data-focus></span>
+        </figure><div class="meet__words"><p class="meet__kicker mono">the night train</p>
+        <h3 class="guide__name" id="meet-heading">Follow the <em>black mouse.</em></h3>
+        <p class="meet__text">A little mouse has one night to learn the railway. Under the station clock, a bell sometimes announces a drop of juice. What will he learn to listen for?</p>
+        <button type="button" class="guide__pick nl-listen">Ring the bell</button>
+        <p class="meet__how mono">Scroll into his brain to meet three messengers.</p></div></div></div></section><!--reel-->
       <div class="reel__panel" data-panel="synapses" data-leave="zoom-out"><div class="reel__fit"><!--reel-->
       <!-- ---------- one: what the drugs do at the synapse ---------- -->
       <section id="dopamine-transporter" class="cabinet" aria-labelledby="cab-heading">
         <p class="guide__num mono">one</p>
-        <h3 class="guide__name" id="cab-heading">Two synapses under glass</h3>
-        <p class="cab-intro">Pick a molecule to change the scene. Follow the gold stars of dopamine and the pink petals of serotonin from the nerve ending to the synaptic cleft, or back into storage.</p>
+        <h3 class="guide__name" id="cab-heading">Three synapses under glass</h3>
+        <p class="cab-intro">Follow a star, a petal or a spark. Which signals get taken back up? Pick a substance to see what changes.</p>
         <fieldset class="cab-instrument">
-          <legend class="visually-hidden">Choose a substance for both synapses</legend>
+          <legend class="visually-hidden">Choose a substance for all three synapses</legend>
           <input type="radio" name="dat-condition" class="cab-choice" id="dat-normal" value="normal" checked>
           <input type="radio" name="dat-condition" class="cab-choice" id="dat-cocaine" value="cocaine">
           <input type="radio" name="dat-condition" class="cab-choice" id="dat-amphetamine" value="amphetamine">
@@ -1035,48 +1044,40 @@
           </div>
           <div class="cab-plates">
             <figure class="cab-plate cab-da">
-              <h4>Dopamine synapse</h4>
-              <svg class="cab-art" viewBox="0 0 470 310" role="img" aria-labelledby="cab-da-title cab-da-desc">
-                <title id="cab-da-title">Dopamine storage and transport</title>
-                <desc id="cab-da-desc">A storage vesicle sits inside the nerve ending. A gold star marks dopamine. The condition selected above determines its path through the surface transporter.</desc>
-                <use href="./assets/img/synapse-specimens.svg#da-anatomy" />
-                <g class="cab-reserve"><use href="./assets/img/synapse-specimens.svg#gold" transform="translate(155 105) scale(.77)"/><use href="./assets/img/synapse-specimens.svg#gold" transform="translate(140 116) scale(.77)"/><use href="./assets/img/synapse-specimens.svg#gold" transform="translate(151 127) scale(.77)"/></g>
-                <g class="cab-flow cab-flow-uptake"><path class="cab-trace" d="M347 233Q310 240 289 199T238 146Q211 141 183 131"/><path class="cab-arrow" d="M186 137l-7 -8 11 -1"/><g class="cab-particle cab-inward" style="--x:318px; --y:229px; --delay:-1s"><use href="./assets/img/synapse-specimens.svg#gold" /></g><g class="cab-particle cab-inward" style="--x:239px; --y:147px; --delay:-3.3s"><use href="./assets/img/synapse-specimens.svg#gold" /></g><g class="cab-particle cab-inward" style="--x:160px; --y:117px; --delay:-5.7s"><use href="./assets/img/synapse-specimens.svg#gold" /></g></g>
-            <g class="cab-flow cab-flow-block"><path class="cab-trace" d="M345 237Q315 234 297 218"/><path class="cab-arrow" d="M294 220l7 -8"/><g class="cab-particle cab-drift" style="--x:200px; --y:223px; --delay:-0.0s"><use href="./assets/img/synapse-specimens.svg#gold" /></g><g class="cab-particle cab-drift" style="--x:254px; --y:238px; --delay:-0.81s"><use href="./assets/img/synapse-specimens.svg#gold" /></g><g class="cab-particle cab-drift" style="--x:315px; --y:225px; --delay:-1.62s"><use href="./assets/img/synapse-specimens.svg#gold" /></g><g class="cab-particle cab-drift" style="--x:342px; --y:242px; --delay:-2.43s"><use href="./assets/img/synapse-specimens.svg#gold" /></g><g class="cab-particle cab-drift" style="--x:381px; --y:216px; --delay:-3.24s"><use href="./assets/img/synapse-specimens.svg#gold" /></g><g transform="translate(288 207)"><use href="./assets/img/synapse-specimens.svg#wedge" /></g></g>
-            <g class="cab-flow cab-flow-mobilise"><path class="cab-trace" d="M216 136Q273 135 285 168T294 204Q303 227 357 235"/><path class="cab-arrow" d="M349 227l12 9 -15 3"/><path class="cab-trace" d="M149 106Q167 100 186 112L207 127"/><path class="cab-arrow" d="M201 118l10 11 -14 -2"/><g class="cab-particle cab-from-store" style="--x:211px; --y:130px; --delay:0s"><use href="./assets/img/synapse-specimens.svg#gold" /></g><g class="cab-particle cab-from-store" style="--x:289px; --y:199px; --delay:-0.55s"><use href="./assets/img/synapse-specimens.svg#gold" /></g><g class="cab-particle cab-from-store" style="--x:327px; --y:228px; --delay:-0.95s"><use href="./assets/img/synapse-specimens.svg#gold" /></g><g class="cab-particle cab-drug-in" style="--x:267px; --y:179px; --delay:0s"><use href="./assets/img/synapse-specimens.svg#cargo" /></g></g>
-            <g class="cab-flow cab-flow-efflux"><path class="cab-trace" d="M216 136Q273 135 285 168T294 204Q303 227 357 235"/><path class="cab-arrow" d="M349 227l12 9 -15 3"/><g class="cab-particle cab-outward" style="--x:211px; --y:130px; --delay:0s"><use href="./assets/img/synapse-specimens.svg#gold" /></g><g class="cab-particle cab-outward" style="--x:289px; --y:199px; --delay:-0.55s"><use href="./assets/img/synapse-specimens.svg#gold" /></g><g class="cab-particle cab-outward" style="--x:327px; --y:228px; --delay:-0.95s"><use href="./assets/img/synapse-specimens.svg#gold" /></g><g class="cab-particle cab-drug-in" style="--x:267px; --y:179px; --delay:0s"><use href="./assets/img/synapse-specimens.svg#cargo" /></g></g>
-              </svg>
+              <h4>Dopamine</h4>
+              <svg class="cab-art" viewBox="0 0 420 300" role="img" aria-label="Dopamine moving between a nerve ending and a synaptic gap"></svg>
               <figcaption class="cab-notes" aria-live="polite" aria-atomic="true"><div class="cab-note cab-note-normal"><strong>Reuptake and storage</strong><p>DAT retrieves dopamine from the cleft. Inside the nerve ending, VMAT2 packs it into vesicles for later release.</p></div>
             <div class="cab-note cab-note-cocaine"><strong>Dopamine lingers outside</strong><p>Cocaine blocks DAT. Dopamine already released into the cleft clears more slowly.</p></div>
             <div class="cab-note cab-note-amphetamine"><strong>From vesicle to cytosol to cleft</strong><p>Dextroamphetamine enters via DAT and can redistribute dopamine from vesicles into the cytosol. DAT can then carry that dopamine outward. The vesicle stays inside.</p></div>
             <div class="cab-note cab-note-mdma"><strong>DAT can carry dopamine outward</strong><p>MDMA is a DAT substrate and can release cytosolic dopamine through DAT.</p></div>
             <div class="cab-note cab-note-mdpv"><strong>A cathinone that blocks DAT</strong><p>MDPV potently inhibits dopamine uptake. Released dopamine accumulates outside while the vesicles retain their stores in this illustration.</p></div>
-            <div class="cab-note cab-note-mephedrone"><strong>A cathinone that can release dopamine</strong><p>Mephedrone is a DAT substrate. The outward trail starts in the cytosol, where dopamine is available for transport.</p></div></figcaption>
+            <div class="cab-note cab-note-mephedrone"><strong>Dopamine flows out</strong><p>Mephedrone is a DAT substrate. The outward trail starts in the cytosol, where dopamine is available for transport.</p></div></figcaption>
             </figure>
             <figure class="cab-plate cab-ht">
-              <h4>Serotonin synapse</h4>
-              <svg class="cab-art" viewBox="0 0 470 310" role="img" aria-labelledby="cab-ht-title cab-ht-desc">
-                <title id="cab-ht-title">Serotonin storage and transport</title>
-                <desc id="cab-ht-desc">A storage vesicle sits inside the nerve ending. A pink petal marks serotonin. The condition selected above determines its path through the surface transporter.</desc>
-                <use href="./assets/img/synapse-specimens.svg#ht-anatomy" />
-                <g class="cab-reserve"><use href="./assets/img/synapse-specimens.svg#rose" transform="translate(155 105) scale(.77)"/><use href="./assets/img/synapse-specimens.svg#rose" transform="translate(140 116) scale(.77)"/><use href="./assets/img/synapse-specimens.svg#rose" transform="translate(151 127) scale(.77)"/></g>
-                <g class="cab-flow cab-flow-uptake"><path class="cab-trace" d="M347 233Q310 240 289 199T238 146Q211 141 183 131"/><path class="cab-arrow" d="M186 137l-7 -8 11 -1"/><g class="cab-particle cab-inward" style="--x:318px; --y:229px; --delay:-1s"><use href="./assets/img/synapse-specimens.svg#rose" /></g><g class="cab-particle cab-inward" style="--x:239px; --y:147px; --delay:-3.3s"><use href="./assets/img/synapse-specimens.svg#rose" /></g><g class="cab-particle cab-inward" style="--x:160px; --y:117px; --delay:-5.7s"><use href="./assets/img/synapse-specimens.svg#rose" /></g></g>
-            <g class="cab-flow cab-flow-block"><path class="cab-trace" d="M345 237Q315 234 297 218"/><path class="cab-arrow" d="M294 220l7 -8"/><g class="cab-particle cab-drift" style="--x:200px; --y:223px; --delay:-0.0s"><use href="./assets/img/synapse-specimens.svg#rose" /></g><g class="cab-particle cab-drift" style="--x:254px; --y:238px; --delay:-0.81s"><use href="./assets/img/synapse-specimens.svg#rose" /></g><g class="cab-particle cab-drift" style="--x:315px; --y:225px; --delay:-1.62s"><use href="./assets/img/synapse-specimens.svg#rose" /></g><g class="cab-particle cab-drift" style="--x:342px; --y:242px; --delay:-2.43s"><use href="./assets/img/synapse-specimens.svg#rose" /></g><g class="cab-particle cab-drift" style="--x:381px; --y:216px; --delay:-3.24s"><use href="./assets/img/synapse-specimens.svg#rose" /></g><g transform="translate(288 207)"><use href="./assets/img/synapse-specimens.svg#wedge" /></g></g>
-            <g class="cab-flow cab-flow-weak"><path class="cab-trace" d="M216 136Q273 135 285 168T294 204Q303 227 357 235"/><path class="cab-arrow" d="M349 227l12 9 -15 3"/><g class="cab-particle cab-outward" style="--x:211px; --y:130px; --delay:0s"><use href="./assets/img/synapse-specimens.svg#rose" /></g><g class="cab-particle cab-drug-in" style="--x:267px; --y:179px; --delay:0s"><use href="./assets/img/synapse-specimens.svg#cargo" /></g></g>
-            <g class="cab-flow cab-flow-mobilise"><path class="cab-trace" d="M216 136Q273 135 285 168T294 204Q303 227 357 235"/><path class="cab-arrow" d="M349 227l12 9 -15 3"/><path class="cab-trace" d="M149 106Q167 100 186 112L207 127"/><path class="cab-arrow" d="M201 118l10 11 -14 -2"/><g class="cab-particle cab-from-store" style="--x:211px; --y:130px; --delay:0s"><use href="./assets/img/synapse-specimens.svg#rose" /></g><g class="cab-particle cab-from-store" style="--x:289px; --y:199px; --delay:-0.55s"><use href="./assets/img/synapse-specimens.svg#rose" /></g><g class="cab-particle cab-from-store" style="--x:327px; --y:228px; --delay:-0.95s"><use href="./assets/img/synapse-specimens.svg#rose" /></g><g class="cab-particle cab-drug-in" style="--x:267px; --y:179px; --delay:0s"><use href="./assets/img/synapse-specimens.svg#cargo" /></g></g>
-            <g class="cab-flow cab-flow-efflux"><path class="cab-trace" d="M216 136Q273 135 285 168T294 204Q303 227 357 235"/><path class="cab-arrow" d="M349 227l12 9 -15 3"/><g class="cab-particle cab-outward" style="--x:211px; --y:130px; --delay:0s"><use href="./assets/img/synapse-specimens.svg#rose" /></g><g class="cab-particle cab-outward" style="--x:289px; --y:199px; --delay:-0.55s"><use href="./assets/img/synapse-specimens.svg#rose" /></g><g class="cab-particle cab-outward" style="--x:327px; --y:228px; --delay:-0.95s"><use href="./assets/img/synapse-specimens.svg#rose" /></g><g class="cab-particle cab-drug-in" style="--x:267px; --y:179px; --delay:0s"><use href="./assets/img/synapse-specimens.svg#cargo" /></g></g>
-              </svg>
+              <h4>Serotonin</h4>
+              <svg class="cab-art" viewBox="0 0 420 300" role="img" aria-label="Serotonin moving between a nerve ending and a synaptic gap"></svg>
               <figcaption class="cab-notes" aria-live="polite" aria-atomic="true"><div class="cab-note cab-note-normal"><strong>Reuptake and storage</strong><p>SERT retrieves serotonin. The same vesicular transporter, VMAT2, stores it inside the vesicle.</p></div>
             <div class="cab-note cab-note-cocaine"><strong>Serotonin lingers outside</strong><p>Cocaine also blocks SERT, slowing the return of released serotonin to the nerve ending.</p></div>
             <div class="cab-note cab-note-amphetamine"><strong>A weaker releasing action</strong><p>Dextroamphetamine is much less potent at releasing serotonin through SERT than dopamine through DAT. Serotonin efflux can occur at higher concentrations.</p></div>
-            <div class="cab-note cab-note-mdma"><strong>Vesicular serotonin can feed release</strong><p>MDMA enters through SERT. Vesicular stores can supply serotonin to the cytosol, and SERT can carry it outward into the cleft.</p></div>
+            <div class="cab-note cab-note-mdma"><strong>Serotonin flows out</strong><p>MDMA enters through SERT. Vesicular stores can supply serotonin to the cytosol, and SERT can carry it outward into the cleft.</p></div>
             <div class="cab-note cab-note-mdpv"><strong>Uptake is relatively spared</strong><p>MDPV is a much weaker inhibitor of SERT than DAT. The drawing shows ongoing serotonin uptake for comparison.</p></div>
             <div class="cab-note cab-note-mephedrone"><strong>SERT can carry serotonin outward</strong><p>Mephedrone also promotes serotonin release through SERT. Evidence for direct mobilization of vesicular stores is weaker, so the trail starts outside the vesicle.</p></div></figcaption>
             </figure>
+            <figure class="cab-plate cab-na">
+              <h4>Noradrenaline</h4>
+              <svg class="cab-art" viewBox="0 0 420 300" role="img" aria-label="Noradrenaline transport at a nerve ending"></svg>
+              <figcaption class="cab-notes" aria-live="polite" aria-atomic="true"><div class="cab-note cab-note-normal"><strong>Reuptake and storage</strong><p>NET retrieves noradrenaline. Inside the nerve ending, VMAT2 packs it into vesicles for later release.</p></div>
+              <div class="cab-note cab-note-cocaine"><strong>A blocked return route</strong><p>Cocaine blocks NET too. Noradrenaline that has already been released can linger outside.</p></div>
+              <div class="cab-note cab-note-amphetamine"><strong>Reversing the flow</strong><p>Dextroamphetamine enters via NET and can drive noradrenaline out through the same transporter.</p></div>
+              <div class="cab-note cab-note-mdma"><strong>A third target for MDMA</strong><p>MDMA can also enter via NET and promote noradrenaline release. This is one reason to look beyond serotonin.</p></div>
+              <div class="cab-note cab-note-mdpv"><strong>Uptake slows</strong><p>MDPV potently blocks NET as well as DAT. The spark stays outside longer.</p></div>
+              <div class="cab-note cab-note-mephedrone"><strong>An outward journey</strong><p>Mephedrone can act as a NET substrate and drive noradrenaline out of the nerve ending.</p></div>
+              </figcaption>
+            </figure>
           </div>
-          <div class="cab-legend"><span>VMAT2 packs transmitter into vesicles. DAT and SERT sit in the outer membrane.</span><label><input type="checkbox" class="cab-pause"> Pause motion</label></div>
+          <div class="cab-legend"><span>DAT, SERT and NET sit in the outer membrane. VMAT2 loads vesicles. Arrows show direction. Timing and amounts are illustrative.</span><label><input type="checkbox" class="cab-pause"> Pause motion</label></div>
         </fieldset>
-        <p class="guide__ref mono">Experimental studies and reviews · <a href="https://doi.org/10.1126/science.2820058" target="_blank" rel="noopener">Ritz et al., 1987</a> · <a href="https://doi.org/10.1016/j.pneurobio.2005.04.003" target="_blank" rel="noopener">Sulzer et al., 2005</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/1347426/" target="_blank" rel="noopener">Rudnick &amp; Wall, 1992</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3692398/" target="_blank" rel="noopener">Eshleman et al., 2013</a> · <a href="https://doi.org/10.1007/164_2018_178" target="_blank" rel="noopener">Baumann et al., 2018</a> · <a href="#approach">Rotate the molecules in chapter 03</a>.</p>
+        <p class="guide__ref mono"><a href="https://doi.org/10.1111/j.1476-5381.2012.02145.x" target="_blank" rel="noopener">Simmler et al., 2013</a> · <a href="https://doi.org/10.1126/science.2820058" target="_blank" rel="noopener">Ritz et al., 1987</a> · <a href="https://doi.org/10.1016/j.pneurobio.2005.04.003" target="_blank" rel="noopener">Sulzer et al., 2005</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/1347426/" target="_blank" rel="noopener">Rudnick &amp; Wall, 1992</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3692398/" target="_blank" rel="noopener">Eshleman et al., 2013</a> · <a href="https://doi.org/10.1007/164_2018_178" target="_blank" rel="noopener">Baumann et al., 2018</a> · <a href="#approach">Rotate the molecules in chapter 03</a>.</p>
       </section>
 
       </div></div><!--reel-->
@@ -1085,23 +1086,25 @@
       <div class="guide__scene">
         <div class="guide__picture guide__map" data-guide-map>
           <div class="guide__float">
-            <img class="guide__brain" src="./assets/img/mouse-brain.webp" width="1400" height="896" loading="lazy" alt="A clay model of a mouse brain seen from the side: olfactory bulb on the right, smooth cortex, cerebellum and brain stem on the left.">
-            <canvas class="guide__canvas" data-live-canvas role="img" aria-label="A schematic groups midbrain dopamine neurons at one marker. The routes lead to the nucleus accumbens, medial prefrontal cortex and dorsal striatum. Marbles travel along them. Picking a region shows one line about it."></canvas>
+            <img class="guide__brain" src="./assets/img/night-brain.svg" width="800" height="510" alt="Side view of a mouse brain, with the olfactory bulb at the right and cerebellum at the left.">
+            <svg class="nl-routes" viewBox="0 0 800 510" aria-hidden="true"></svg>
           </div>
         </div>
         <div class="guide__side">
           <p class="guide__num mono">two</p>
-          <h3 class="guide__name">Where dopamine goes</h3>
+          <h3 class="guide__name">Where the signals go</h3>
           <p class="guide__picks" data-guide-places>
             <button type="button" class="guide__pick" data-pick="vta" aria-pressed="false"><i style="background:#ffc531"></i>Midbrain</button>
             <button type="button" class="guide__pick" data-pick="nac" aria-pressed="false"><i style="background:#ff5436"></i>NAc</button>
             <button type="button" class="guide__pick" data-pick="mpfc" aria-pressed="false"><i style="background:#12a58c"></i>mPFC</button>
             <button type="button" class="guide__pick" data-pick="striatum" aria-pressed="false"><i style="background:#4a5cf0"></i>Dorsal striatum</button>
+            <button type="button" class="guide__pick" data-pick="raphe" aria-pressed="false"><i style="background:#ffa4bc"></i>Serotonin</button>
+            <button type="button" class="guide__pick" data-pick="lc" aria-pressed="false"><i style="background:#83ead4"></i>Noradrenaline</button>
           </p>
           <div class="guide__cards">
             <div class="guide__card" data-place="all">
               <b>A mouse brain, from the side.</b>
-              <p>Different groups of midbrain dopamine neurons reach different destinations. Pick a region.</p>
+              <p>Start with dopamine. Trace the lines from the midbrain to three destinations, then switch to serotonin or noradrenaline. These are selected routes in a schematic side view.</p>
             </div>
             <div class="guide__card" data-place="vta">
               <b>Midbrain dopamine neurons</b>
@@ -1120,85 +1123,115 @@
             </div>
             <div class="guide__card" data-place="striatum">
               <b>Dorsal striatum</b>
-              <p>One hypothesis links psychosis to increased dopamine production and release from nerve endings in the striatum.</p>
+              <p>Dopamine from the substantia nigra helps shape action and habit learning here. In humans, one hypothesis links psychosis to increased striatal dopamine synthesis and release.</p>
               <p class="guide__ref mono"><a href="https://doi.org/10.1093/schbul/sbp006" target="_blank" rel="noopener">Howes &amp; Kapur, 2009</a></p>
+            </div>
+            <div class="guide__card" data-place="raphe">
+              <b>From the dorsal raphe</b>
+              <p>Some serotonin neurons project to cortex, others to deeper targets. Tracing these cells in mice revealed groups with different connections and responses to aversive events.</p>
+              <p class="guide__ref mono"><a href="https://doi.org/10.1016/j.cell.2018.07.043">Ren et al., 2018</a></p>
+            </div>
+            <div class="guide__card" data-place="lc">
+              <b>From the locus coeruleus</b>
+              <p>This small nucleus in the pons sends noradrenaline, also called norepinephrine, widely across the brain. Individual neurons can reach several targets. What happens when something new appears on the platform?</p>
+              <p class="guide__ref mono"><a href="https://doi.org/10.1038/nature14600">Schwarz et al., 2015</a></p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- signals:start  Three drawn scenes. Everything they show is SIMULATED in the browser by js/guide-signals.js
-           (see SOURCES.md): no recording is reproduced. The pictures in <img> are the same scenes, finished,
-           made by tools/build_signal_stills.mjs for readers without scripts. The scenes are Blender dioramas
-           assembled by js/guide-dioramas.js. -->
-      <!-- ---------- three: what dopamine says ---------- -->
       </div></div><!--reel-->
+      <!-- signals:start  The model traces are calculated by js/guide-signals.js. -->
       <div class="reel__panel" data-panel="dopamine" data-leave="jump"><div class="reel__fit"><!--reel-->
       <section class="signal" id="dopamine-signal" data-signal="rpe" aria-labelledby="rpe-heading">
         <div class="signal__words">
           <p class="guide__num mono">three</p>
           <h3 class="guide__name" id="rpe-heading">What dopamine says</h3>
-          <p class="signal__lede">Not <q>this is good</q>. Rather: <em>this is better, or worse, than I expected.</em></p>
+          <p class="signal__lede">Pair the bell with juice, then leave the drop out. <em>Where does the surprise go?</em></p>
           <p class="signal__picks" role="group" aria-label="Choose what happens next">
-            <button type="button" class="guide__pick" data-run="surprise" aria-pressed="false">a drop, out of the blue</button>
-            <button type="button" class="guide__pick" data-run="pair" aria-pressed="false">bell, then drop</button>
-            <button type="button" class="guide__pick" data-run="omit" aria-pressed="false">bell, no drop</button>
-            <button type="button" class="guide__pick guide__pick--quiet" data-run="forget" aria-pressed="false">forget it all</button>
+            <button type="button" class="guide__pick" data-run="surprise" aria-pressed="false">Juice alone</button>
+            <button type="button" class="guide__pick" data-run="pair" aria-pressed="false">Bell and juice</button>
+            <button type="button" class="guide__pick" data-run="omit" aria-pressed="false">Bell alone</button>
+            <button type="button" class="guide__pick guide__pick--quiet" data-run="forget" aria-pressed="false">Start over</button>
+            <button type="button" class="guide__pick" data-run="train" aria-pressed="false">Train 10 times</button>
           </p>
           <div class="signal__says" aria-live="polite">
-            <p data-say="surprise"><b>Better than expected.</b> A drop of juice arrives without warning. The neurons answer with a burst.</p>
+            <p data-say="surprise"><b>Better than expected.</b> Juice arrives without warning. Watch the neurons burst when the drop lands.</p>
             <p data-say="early" class="signal__say--live"><b>The bell means nothing yet.</b> The drop is still a surprise, so the burst comes at the drop. Ring again.</p>
-            <p data-say="moving" class="signal__say--live"><b>The burst is moving.</b> The bell begins to announce the drop: a burst grows at the bell and fades at the drop.</p>
+            <p data-say="moving" class="signal__say--live"><b>The burst is moving.</b> A burst grows at the bell and fades at the drop. Pair them again.</p>
             <p data-say="learned"><b>As expected.</b> Once the bell reliably announces the drop, the burst comes at the bell. The drop itself changes nothing: it was predicted.</p>
-            <p data-say="omission"><b>Worse than expected.</b> Bell, but no drop. The neurons fall silent at the very moment the drop was due: their rate drops under the dashed resting line.</p>
+            <p data-say="omission"><b>Worse than expected.</b> At the moment the juice was due, the model firing rate dips below the dashed resting line.</p>
             <p data-say="nothing" class="signal__say--live"><b>Nothing was expected.</b> No drop, but the bell had promised none yet. Nothing to report.</p>
-            <p data-say="forgot" class="signal__say--live"><b>A fresh start.</b> The bell means nothing again. Ring it.</p>
+            <p data-say="forgot" class="signal__say--live"><b>A fresh start.</b> The bell means nothing again. Try pairing it with juice.</p>
           </div>
           <p class="guide__ref mono">Reward prediction error &middot; <a href="https://doi.org/10.1126/science.275.5306.1593" target="_blank" rel="noopener">Schultz, Dayan &amp; Montague, 1997</a> &middot; twelve neurons simulated with the learning rule of that article; the band above the raster is their histogram.</p>
         </div>
         <figure class="signal__stage">
-          <img class="signal__still" src="./assets/img/signal-rpe.webp" width="1440" height="1156" loading="lazy" alt="A cream plinth. On it a toy mouse pricks its ears before a gold bell on a stand and a spout with a blue drop over a bowl. On the front of the plinth lies a gold neuron whose axon runs along it. Under the axon, a raster of twelve rows, one per simulated neuron; above it, their histogram, with a tall bar just after the bell and nothing more than the resting level at the drop.">
-          <svg class="signal__svg" data-signal-svg role="img" aria-label="A toy mouse, a bell and a spout stand on a cream plinth; a gold neuron lies on its front. Under the axon, a raster of twelve simulated neurons and, above it, their histogram. Trial after trial, the burst moves from the drop to the bell. When the announced drop is left out, the neurons fall silent, the histogram drops under its resting line and the mouse droops."></svg>
+          <img class="signal__still" src="./assets/img/rail-rpe.webp" alt="The black mouse at the station bell. A histogram and twelve rows of simulated spikes follow the trial.">
+          <svg class="signal__svg" data-signal-svg role="img" aria-label="The black mouse at the station bell. A histogram and twelve rows of simulated spikes follow the trial."></svg>
         </figure>
       </section>
 
       <!-- ---------- four: what serotonin says ---------- -->
       </div></div><!--reel-->
-      <div class="reel__panel" data-panel="serotonin"><div class="reel__fit"><!--reel-->
+      <div class="reel__panel" data-panel="serotonin" data-leave="jump"><div class="reel__fit"><!--reel-->
       <section class="signal signal--flip" id="serotonin-signal" data-signal="value" aria-labelledby="value-heading">
         <div class="signal__words">
           <p class="guide__num mono">four</p>
           <h3 class="guide__name" id="value-heading">What serotonin says</h3>
-          <p class="signal__lede">A recent proposal: <em>how good the near future looks.</em> And it says so loudest when that outlook improves.</p>
+          <p class="signal__lede">As he waits, <em>how good does the near future look?</em> In one model the firing rate rises as the outlook improves.</p>
           <p class="signal__picks" role="group" aria-label="Choose what happens">
-            <button type="button" class="guide__pick" data-run="ramp" aria-pressed="false">a drop is coming</button>
-            <button type="button" class="guide__pick" data-run="bell" aria-pressed="false">bell, then drop</button>
-            <button type="button" class="guide__pick" data-run="omit" aria-pressed="false">bell, no drop</button>
-            <button type="button" class="guide__pick" data-run="surprise" aria-pressed="false">a drop, out of the blue</button>
-            <button type="button" class="guide__pick" data-run="unpleasant" aria-pressed="false">something unpleasant</button>
+            <button type="button" class="guide__pick" data-run="ramp" aria-pressed="false">Juice is coming</button>
+            <button type="button" class="guide__pick" data-run="bell" aria-pressed="false">Bell and juice</button>
+            <button type="button" class="guide__pick" data-run="omit" aria-pressed="false">Bell alone</button>
+            <button type="button" class="guide__pick" data-run="surprise" aria-pressed="false">Juice alone</button>
+            <button type="button" class="guide__pick" data-run="unpleasant" aria-pressed="false">Puff of air</button>
           </p>
           <div class="signal__says" aria-live="polite">
             <p data-say="ramp"><b>Closer, better.</b> A drop is on its way. The nearer it gets, the better the near future looks, and the neuron ramps up.</p>
             <p data-say="bell"><b>A burst, then a plateau.</b> The bell lifts the outlook at once and the neuron bursts. Then it adapts, and holds a plateau until the drop.</p>
-            <p data-say="omit"><b>The model predicts a pause.</b> The bell rings, the neuron bursts and holds its plateau. No drop comes. In the model the outlook falls back at once and the neuron, still adapted to the better outlook, falls silent before it recovers (the pale trace is the trial with its drop). This extends the author's settings for this page, and recordings do not settle it: in rats waiting for a reward, serotonin neurons showed no significant response when it was omitted <span class="mono">(<a href="https://doi.org/10.1523/JNEUROSCI.3714-10.2011" target="_blank" rel="noopener">Miyazaki et al., 2011</a>)</span>, while a population recording in mice found them activated by outcomes worse than predicted <span class="mono">(<a href="https://doi.org/10.7554/eLife.20552" target="_blank" rel="noopener">Matias et al., 2017</a>)</span>.</p>
+            <p data-say="omit"><b>A pause in this model.</b> The pale curve shows the expected drop. Without it, our simulation dips. <a href="https://doi.org/10.1523/JNEUROSCI.3714-10.2011">One rat study</a> found no clear omission response. <a href="https://doi.org/10.7554/eLife.20552">A mouse study</a> saw activity rise after worse outcomes.</p>
             <p data-say="surprise"><b>Stronger when unannounced.</b> With no bell, the outlook jumps only when the drop lands. The response is larger than for the announced drop, shown as the pale trace.</p>
-            <p data-say="unpleasant"><b>Active for bad news too.</b> A puff of air is announced. The outlook sinks and the neuron falls silent: it cannot fire less than nothing. As the moment passes the outlook recovers, and the neuron fires. The article reports no bonus for surprise here, unlike for rewards.</p>
+            <p data-say="unpleasant"><b>Active for bad news too.</b> A bell predicts a puff of air. The outlook sinks and the model neuron falls silent. As the moment passes, the outlook recovers and firing resumes.</p>
           </div>
           <p class="guide__ref mono">A prospective code for value &middot; <a href="https://doi.org/10.1038/s41586-025-08731-7" target="_blank" rel="noopener">Harkin et al., 2025</a> &middot; model and settings from <a href="https://efharkin.com/blog/2025-03-value/" target="_blank" rel="noopener">the first author's summary</a> &middot; recordings it accounts for include <a href="https://doi.org/10.7554/eLife.06346" target="_blank" rel="noopener">Cohen et al., 2015</a>.</p>
         </div>
         <figure class="signal__stage">
-          <img class="signal__still" src="./assets/img/signal-value.webp" width="1440" height="1262" loading="lazy" alt="The same plinth with green hills at the back. A toy sun stands high behind the hills as a drop is about to fall, and the mouse pricks its ears. On the front of the plinth lies a pink neuron; printed around its axon, the outlook climbs towards the drop and the firing rate climbs with it.">
-          <svg class="signal__svg" data-signal-svg role="img" aria-label="The same plinth with hills. A toy sun rises behind the hills as the outlook improves and sinks when it worsens. The pink neuron on the front of the plinth follows the outlook and fires most when it rises quickly."></svg>
+          <img class="signal__still" src="./assets/img/rail-value.webp" alt="The sky changes as the drop approaches. Two model traces show outlook and firing.">
+          <svg class="signal__svg" data-signal-svg role="img" aria-label="The sky changes as the drop approaches. Two model traces show outlook and firing."></svg>
         </figure>
       </section>
 
-      <!-- ---------- five: when a drug cuts in ---------- -->
+      </div></div><!--reel-->
+      <div class="reel__panel" data-panel="noradrenaline"><div class="reel__fit">
+        <section class="signal" id="noradrenaline-signal" data-signal="lc" aria-labelledby="lc-heading">
+          <div class="signal__words">
+            <p class="guide__num mono">five</p>
+            <h3 class="guide__name" id="lc-heading">A flash of noradrenaline</h3>
+            <p class="signal__lede">He’s earned his cap. Then something changes. <em>Who put a bird on his platform?</em></p>
+            <p class="signal__picks">
+              <button type="button" class="guide__pick" data-run="novel">First visit</button>
+              <button type="button" class="guide__pick" data-run="repeat">Same bird again</button>
+              <button type="button" class="guide__pick" data-run="change">New arrival</button>
+            </p>
+            <div class="signal__says" aria-live="polite">
+              <p data-say="novel"><b>Something changed.</b> In exploring rats, many locus coeruleus neurons briefly increased firing when the animal first encountered something new.</p>
+              <p data-say="repeat"><b>Already familiar.</b> Responses often faded after just one or two encounters. This rapid change is called habituation.</p>
+              <p data-say="change"><b>Worth another look?</b> A different visitor might draw a fresh response. How would we separate novelty from a change in attention, movement or arousal?</p>
+            </div>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1111/j.1460-9568.1995.tb01108.x">Vankov, Hervé-Minvielle &amp; Sara, 1995</a> · The rats explored objects. Birds and traces illustrate the idea. The study measured firing. How closely does release follow?</p>
+          </div>
+          <figure class="signal__stage">
+            <img class="signal__still" src="./assets/img/night-mouse.svg#captain" width="600" height="414" alt="The little conductor watches a new arrival.">
+            <svg class="signal__svg" data-signal-svg role="img" aria-label="A bird visits the station. A schematic burst in locus coeruleus firing gets smaller with repetition."></svg>
+          </figure>
+        </section>
       </div></div><!--reel-->
       </div><!--reel-->
-      <img class="reel__brain" src="./assets/img/mouse-brain-carried.webp" alt="" aria-hidden="true"><!--reel-->
-      <img class="reel__mouse" src="./assets/img/art/stage-mouse-perk.webp" alt="" aria-hidden="true"><!--reel-->
-      <img class="reel__guide" src="./assets/img/art/stage-mouse-neutral.webp" width="423" height="216" alt="" aria-hidden="true"><!--reel-->
-      <p class="reel__dots"><button type="button" class="reel__dot" aria-label="Part 1 of 5"></button><button type="button" class="reel__dot" aria-label="Part 2 of 5"></button><button type="button" class="reel__dot" aria-label="Part 3 of 5"></button><button type="button" class="reel__dot" aria-label="Part 4 of 5"></button><button type="button" class="reel__dot" aria-label="Part 5 of 5"></button></p><!--reel-->
+      <img class="reel__brain" src="./assets/img/night-brain.svg" alt="" aria-hidden="true"><!--reel-->
+      <div class="reel__mouse" aria-hidden="true"><img src="./assets/img/night-mouse.svg" alt=""></div><!--reel-->
+      <img class="reel__guide" src="./assets/img/night-mouse.svg" width="600" height="414" alt="" aria-hidden="true"><!--reel-->
+      <p class="reel__dots"><button type="button" class="reel__dot" aria-label="Meet the black mouse"></button><button type="button" class="reel__dot" aria-label="Synapses"></button><button type="button" class="reel__dot" aria-label="Brain pathways"></button><button type="button" class="reel__dot" aria-label="Dopamine"></button><button type="button" class="reel__dot" aria-label="Serotonin"></button><button type="button" class="reel__dot" aria-label="Noradrenaline"></button></p><!--reel-->
       </div><!--reel-->
       </div><!--reel-->
       <div class="reel" data-reel="addiction" id="reel-addiction" aria-label="Addiction"><!--reel-->
@@ -1207,22 +1240,22 @@
       <div class="reel__panel" data-panel="drug" data-leave="jump" data-span="2" data-parts=".hijack__half" data-inner-leave="jump"><div class="reel__fit"><!--reel-->
       <section class="hijack" id="hijack" data-signal="hijack" aria-labelledby="hijack-heading">
         <div class="signal__words">
-          <p class="guide__num mono">five</p>
+          <p class="guide__num mono">six</p>
           <h3 class="guide__name" id="hijack-heading">When a drug cuts in</h3>
-          <p class="signal__lede">Two ideas from the laboratory, one for each signal. <em>Neither is the whole story.</em></p>
+          <p class="signal__lede">Two water towers track learned expectations. <em>What if one keeps filling?</em></p>
         </div>
         <div class="hijack__pair">
           <div class="hijack__half">
-            <h4>Dopamine: a surprise that does not wear off</h4>
+            <h4>Dopamine and a persistent surprise</h4>
             <figure class="signal__stage">
-              <img class="signal__still" src="./assets/img/signal-jars.webp" width="800" height="609" loading="lazy" alt="Two glass jars on a cream plinth. The jar of juice is filled with blue up to a ring that marks what the drop is worth; under it, a row of gold stars shrinks to dots. The jar of the drug is filled with coral past the ring and runs over; under it, the stars keep their size.">
-              <svg class="signal__svg" data-signal-svg role="img" aria-label="Two glass jars filled round after round. The juice stops at the ring that marks its worth. The drug passes the ring and runs over."></svg>
+              <img class="signal__still" src="./assets/img/rail-jars.webp" alt="Two water towers represent learned expectations for juice and a drug in a model.">
+          <svg class="signal__svg" data-signal-svg role="img" aria-label="Two water towers represent learned expectations for juice and a drug in a model."></svg>
             </figure>
             <div class="signal__says" aria-live="polite">
               <p data-say="start"><b>A drop of juice surprises less and less.</b> The expectation climbs to what the drop is worth, then stops. The surprise is gone.</p>
-              <p data-say="apart"><b>The drug keeps surprising.</b> In this model a drug adds, by its own chemistry, a share of surprise that no expectation can cancel. So the expectation never stops climbing.</p>
+              <p data-say="apart"><b>The second tank keeps filling.</b> In this model, the drug adds a burst that no expectation can cancel. Drag the slider back to the round when the red tank crosses the line.</p>
             </div>
-            <p class="signal__picks"><button type="button" class="guide__pick" data-run="again">play it again</button></p>
+            <p class="signal__picks"><button type="button" class="guide__pick" data-run="again">Refill the tanks</button><button type="button" class="guide__pick" data-run="hold" aria-pressed="false">Pause</button></p>
             <ul class="hijack__catch">
               <li>In rats, a tone already paired with cocaine still blocked learning about a new light. The model said it could not. <a class="guide__ref" href="https://doi.org/10.1016/j.pbb.2007.03.005" target="_blank" rel="noopener">Panlilio et al., 2007</a></li>
               <li>As rats took more and more cocaine, the brief dopamine release in their striatum went down, not up. <a class="guide__ref" href="https://doi.org/10.1038/nn.3694" target="_blank" rel="noopener">Willuhn et al., 2014</a></li>
@@ -1231,23 +1264,23 @@
             <p class="guide__ref mono">A model &middot; <a href="https://doi.org/10.1126/science.1102384" target="_blank" rel="noopener">Redish, 2004</a></p>
           </div>
           <div class="hijack__half">
-            <h4>Serotonin: a brake</h4>
+            <h4>Can serotonin slow the train?</h4>
             <figure class="signal__stage">
-              <img class="signal__still" src="./assets/img/signal-brake.webp" width="800" height="579" loading="lazy" alt="A coral toy cart on a lilac ramp, pushed from behind by a gold star and held by a rope tied with a pink flower to a post at the top. Lower on the ramp, a small flag marks compulsive use.">
-              <svg class="signal__svg" data-brake-svg role="img" aria-label="A toy cart on a ramp, pushed by a gold star and held by a rope tied with a pink flower. When the rope is let go, the cart rolls past the flag that marks compulsive use."></svg>
+              <img class="signal__still" src="./assets/img/rail-brake.webp" alt="The conductor slows at the signal. Without the serotonin rise, his train goes farther.">
+          <svg class="signal__svg" data-brake-svg role="img" aria-label="The conductor slows at the signal. Without the serotonin rise, his train goes farther."></svg>
             </figure>
             <div class="signal__says" aria-live="polite">
-              <p data-brake-say="on" class="is-on"><b>Cocaine also raises serotonin.</b> In mice, that rise holds back the slide into compulsive use.</p>
+              <p data-brake-say="on" class="is-on"><b>A brake on the line.</b> Cocaine also raises serotonin. In one mouse study, that rise reduced the likelihood of developing compulsive cocaine seeking.</p>
               <p data-brake-say="off"><b>Without the rise, the brake is gone.</b> In mice whose serotonin transporter no longer binds cocaine, more animals moved on to compulsive use. In mice that stimulated their own dopamine neurons, raising serotonin did the opposite.</p>
             </div>
-            <p class="signal__picks"><button type="button" class="guide__pick" data-run="brake" aria-pressed="false">take the serotonin rise away</button></p>
+            <p class="signal__picks"><button type="button" class="guide__pick" data-run="brake" aria-pressed="false">Remove the serotonin rise</button></p>
             <ul class="hijack__catch">
-              <li>The drawing shows a direction, not a size. And the outlook signal of part four was described without any drug: nothing here says how a drug distorts it.</li>
+              <li>The train illustrates a difference between groups of mice. The outlook model used drug-free experiments. How cocaine changes that signal is still open.</li>
             </ul>
             <p class="guide__ref mono">In mice &middot; <a href="https://doi.org/10.1126/science.abi9086" target="_blank" rel="noopener">Li et al., 2021</a></p>
           </div>
         </div>
-        <p class="hijack__next"><a href="#addiction-cycle">Next: the cycle, stage by stage.</a></p>
+        <p class="hijack__next"><a href="#addiction-cycle">Ride the loop →</a></p>
       </section>
       <!-- signals:end -->
 
@@ -1264,8 +1297,8 @@
               <picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/img/cycle-relapse.svg#still"><img class="guide__frame" src="./assets/img/cycle-relapse.svg" width="600" height="340" alt="A zoetrope brings the doorway and the coral drug crystal back into view."></picture>
             </div>
             <div class="guide__loop">
-              <!-- Filled by js/guide-dioramas.js: the render of the clay ring, the route of the marble, the arcs. -->
-              <svg class="guide__orbit" viewBox="0 0 943.5 624.75" aria-hidden="true"></svg>
+              <!-- The locomotive follows the SVG track drawn by guide-night.js. -->
+              <svg class="guide__orbit" viewBox="0 0 960 630" aria-hidden="true"></svg>
               <div class="guide__stops">
                 <a class="guide__station guide__station--top" data-station href="#guide-intoxication" aria-label="Stage 1. Binge and intoxication"><span class="guide__stop"><i>1</i>Intoxication</span></a>
                 <a class="guide__station guide__station--top" data-station href="#guide-withdrawal" aria-label="Stage 2. Withdrawal and negative affect"><span class="guide__stop"><i>2</i>Withdrawal</span></a>
@@ -1276,9 +1309,13 @@
           </div>
         </div>
         <div class="guide__side">
-          <p class="guide__num mono">six</p>
+          <p class="guide__num mono">seven</p>
           <h3 class="guide__name">The addiction cycle</h3>
-          <p class="guide__intro">The first three drawings follow stages that can overlap. The fourth shows how a return to use can restart the cycle. <span class="guide__select-step">Select any step to stay with its drawing.</span></p>
+          <p class="guide__intro">Three stages can overlap. A fourth stop shows how use can resume. <span class="guide__select-step">Choose a station, or follow the branch line.</span></p>
+          <div class="nl-choices">
+            <button type="button" class="guide__pick nl-loop-toggle">Stop the train</button>
+            <button type="button" class="guide__pick nl-branch" aria-pressed="false">Take the branch line</button>
+          </div>
           <div class="guide__cards" data-cycle-cards>
             <div class="guide__card" data-stage="1" id="guide-intoxication">
               <picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/img/cycle-intoxication.svg#still"><img class="guide__static-frame" src="./assets/img/cycle-intoxication.svg" width="600" height="340" alt="A coral cocaine crystal blocks a transporter while gold flecks of dopamine drift between neurons."></picture>
@@ -1302,18 +1339,23 @@
               <picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/img/cycle-relapse.svg#still"><img class="guide__static-frame" src="./assets/img/cycle-relapse.svg" width="600" height="340" alt="A zoetrope brings the doorway and the coral drug crystal back into view."></picture>
               <b>4. Relapse</b>
               <span class="mono">return to use</span>
-              <p>Turn the drum and the door and drug come back into view. After time away, someone may use again. Craving can also pass, and recovery can continue after a relapse.</p>
+              <p>The drum turns and the familiar door comes back into view. After time away, someone may use again. Craving can also pass, and recovery can continue after a relapse.</p>
+            </div>
+            <div class="guide__card" data-stage="5">
+              <b>Another route home</b>
+              <span class="mono">recovery and support</span>
+              <p>A familiar cue can bring back craving without leading to use. Friends and treatment can help. Recovery can take many attempts. <a href="https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction/treatment-recovery">NIDA on recovery</a></p>
             </div>
           </div>
           <p class="guide__ref mono"><a href="https://doi.org/10.1016/S2215-0366(16)00104-8" target="_blank" rel="noopener">Koob &amp; Volkow, 2016</a> · <a href="https://nida.nih.gov/sites/default/files/1141-cocaine.pdf" target="_blank" rel="noopener">NIDA, cocaine and dopamine</a></p>
         </div>
       </div>
 
-      <!-- ---------- seven: schizophrenia ---------- -->
+      <!-- ---------- eight: schizophrenia ---------- -->
       </div></div><!--reel-->
       </div><!--reel-->
-      <img class="reel__mouse" src="./assets/img/art/stage-mouse-perk.webp" alt="" aria-hidden="true"><!--reel-->
-      <img class="reel__guide" src="./assets/img/art/stage-mouse-neutral.webp" width="423" height="216" alt="" aria-hidden="true"><!--reel-->
+      <div class="reel__mouse" aria-hidden="true"><img src="./assets/img/night-mouse.svg" alt=""></div><!--reel-->
+      <img class="reel__guide" src="./assets/img/night-mouse.svg#captain" width="600" height="414" alt="" aria-hidden="true"><!--reel-->
       <p class="reel__dots"><button type="button" class="reel__dot" aria-label="Part 1 of 3"></button><button type="button" class="reel__dot" aria-label="Part 2 of 3"></button><button type="button" class="reel__dot" aria-label="Part 3 of 3"></button></p><!--reel-->
       </div><!--reel-->
       </div><!--reel-->
@@ -1323,7 +1365,7 @@
       <div class="reel__track"><!--reel-->
       <div class="reel__panel" data-panel="symptoms"><div class="reel__fit"><!--reel-->
         <div class="guide__side">
-          <p class="guide__num mono">seven</p>
+          <p class="guide__num mono">eight</p>
           <h3 class="guide__name">Schizophrenia, three families of symptoms</h3>
           <p class="guide__intro">Experiences vary from person to person. Each scene illustrates one possible symptom.</p>
         </div>
@@ -1365,7 +1407,7 @@
         <section class="story story--radio" id="schizophrenia-treatment" aria-labelledby="radio-title">
           <div class="spread">
             <div class="story-copy">
-              <p class="mono">7.1 / treatment</p>
+              <p class="mono">8.1 / treatment</p>
               <h3 id="radio-title">Which symptoms <em>ease?</em></h3>
               <p>Each radio channel represents one family of symptoms. Antipsychotics usually help most with positive symptoms. Choose a course to see how the signals change.</p>
               <div class="story-choices" role="group" aria-label="Compare treatment courses">
@@ -1402,7 +1444,7 @@
           <div class="reel__panel" data-panel="messengers"><div class="reel__fit">
           <section class="act act--cast" id="schizophrenia-messengers" data-act="cast">
             <header class="act__head">
-              <p class="act__num mono">7.2 / messengers</p>
+              <p class="act__num mono">8.2 / messengers</p>
               <h4 class="act__title">Not one chemical. A <em>cast</em> of five.</h4>
               <p class="act__lede">Dopamine was the first suspect. Research now implicates at least four other chemical messengers, spread over several places of the brain.</p>
             </header>
@@ -1426,7 +1468,7 @@
           <div class="reel__panel" data-panel="pathways"><div class="reel__fit">
           <section class="act act--paths" id="schizophrenia-pathways" data-act="paths">
             <header class="act__head">
-              <p class="act__num mono">7.3 / pathways</p>
+              <p class="act__num mono">8.3 / pathways</p>
               <h4 class="act__title">One circuit, <em>four</em> places where it may slip.</h4>
               <p class="act__lede">Four hypotheses begin in different places and can end the same way: too strong a dopamine signal in the striatum. They are proposals, not settled facts, and more than one may be at work.</p>
             </header>
@@ -1541,7 +1583,7 @@
         </section><!--burden-->
         </div></div><!--burden-->
       </div><!--reel-->
-      <img class="reel__guide" src="./assets/img/art/stage-mouse-neutral.webp" width="423" height="216" alt="" aria-hidden="true"><!--reel-->
+      <img class="reel__guide" src="./assets/img/night-mouse.svg#captain" width="600" height="414" alt="" aria-hidden="true"><!--reel-->
       <p class="reel__dots"><button type="button" class="reel__dot" aria-label="Part 1 of 7"></button><button type="button" class="reel__dot" aria-label="Part 2 of 7"></button><button type="button" class="reel__dot" aria-label="Part 3 of 7"></button><button type="button" class="reel__dot" aria-label="Part 4 of 7"></button><button type="button" class="reel__dot" aria-label="Part 5 of 7"></button><button type="button" class="reel__dot" aria-label="Part 6 of 7"></button><button type="button" class="reel__dot" aria-label="Part 7 of 7"></button></p><!--reel-->
       </div><!--reel-->
       </div><!--reel-->
@@ -1557,7 +1599,7 @@
             <p class="print-caption">Illustrative targets. Pulses are enlarged and slowed down.</p>
           </div>
           <div class="story-copy">
-            <p class="mono">eight / research to treat</p>
+            <p class="mono">nine / research to treat</p>
             <h3 id="tms-heading">Where does the <em>pulse go?</em></h3>
             <p>In transcranial magnetic stimulation (TMS), a coil against the scalp sends a brief magnetic pulse. It induces a small current in the cortex beneath it, without surgery or anaesthesia.</p>
             <p>Repeated pulses can temporarily change how a circuit behaves. Researchers are testing different targets for different symptoms of schizophrenia.</p>
@@ -1648,7 +1690,7 @@
         </section>
       </div></div><!--burden-->
       </div><!--burden-->
-      <img class="reel__guide" src="./assets/img/art/stage-mouse-neutral.webp" width="423" height="216" alt="" aria-hidden="true"><!--burden-->
+      <img class="reel__guide" src="./assets/img/night-mouse.svg#captain" width="600" height="414" alt="" aria-hidden="true"><!--burden-->
       <p class="reel__dots"><button type="button" class="reel__dot" aria-label="Part 1 of 4"></button><button type="button" class="reel__dot" aria-label="Part 2 of 4"></button><button type="button" class="reel__dot" aria-label="Part 3 of 4"></button><button type="button" class="reel__dot" aria-label="Part 4 of 4"></button></p><!--burden-->
       </div><!--burden-->
       </div><!--burden-->
@@ -2233,14 +2275,14 @@
   <script src="./js/behavior-scene.js?v=30"></script>
   <script src="./js/neuron-scene.js?v=field-index-1"></script>
   <script src="./js/compute-scene.js?v=held-out-scale-1"></script>
-  <script src="./js/guide-signals.js?v=signals-omit-1"></script>
-  <script src="./js/guide-art-data.js?v=dioramas-5"></script>
-  <script src="./js/guide-dioramas.js?v=dioramas-tongue-2"></script>
-  <script src="./js/guide.js?v=dioramas-8"></script>
+  <script src="./js/guide-signals.js?v=night-1"></script>
+  <script src="./js/guide-night.js?v=1"></script>
+  <script src="./js/guide-dioramas.js?v=night-1"></script>
+  <script src="./js/guide.js?v=night-1"></script>
   <script src="./js/guide-portraits.js?v=ink-1"></script>
   <script src="./js/guide-stories.js?v=signal-1"></script>
   <script src="./js/guide-acts.js?v=signal-1"></script>
-  <script src="./js/guide-reels.js?v=signal-1"></script><!--reel-->
+  <script src="./js/guide-reels.js?v=night-1"></script><!--reel-->
   <script src="./js/guide-burden-data.js?v=burden-people-4"></script><!--burden-->
   <script src="./js/guide-burden.js?v=signal-1"></script><!--burden-->
   <script src="./js/visit.js?v=journey-1"></script>

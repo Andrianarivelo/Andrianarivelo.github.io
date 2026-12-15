@@ -23,7 +23,7 @@ Open http://localhost:8000/. Any static file server works.
 | `js/main.js` | Animations (GSAP, ScrollTrigger, SplitText, Lenis). Every tunable value is in the `CONFIG` object at the top. |
 | `js/factors.js` | The "vulnerability factors" explorer: a tree of four families (its wood is drawn by `js/factors-tree.js`); every node (root, families, factors) has a card and a drawing. The text of the cards is in `index.html`. |
 | `js/factor-scenes.js`, `js/factor-stories.js` | Interactive SVG scenes for twenty tree nodes. Six leaves tell human stories and the Substance use leaf switches between four more, each with its own artwork, captions and studies. Use tap, drag, arrow keys or the labelled buttons. |
-| `js/guide.js` | The "field guide" chapter: the map of the dopamine pathways drawn on a canvas, the ring of the three stages of the addiction cycle, and the figures that count up. The text of every card is in `index.html`. Parameters at the top. |
+| `js/guide.js` | Field guide controls for the brain pathways, the addiction railway and its recovery branch. The captions are in `index.html`. |
 | `js/toy-model.js` | Same rain, different risks. Stress and support shift water levels in three jars and update the count across 100 fictional people. The illustration uses inline SVG and `assets/img/rain-garden.svg`. |
 | `js/guide-acts.js` | Messenger map and circuit. Signal routes and levels are stored in the markup in `index.html`. |
 | `js/guide-stories.js`, `css/guide-stories.css` | The radio, population scenes and four research panels. Their canvas clocks run only in view. Each illustration pairs printed artwork with a procedural overlay. |
@@ -68,12 +68,12 @@ Website code: MIT. GSAP is used under the GSAP standard licence, Lenis under MIT
 
 ### Field guide: signals and dioramas
 
-The field guide shows three computed scenes: what dopamine says (reward prediction error), what serotonin says (a value signal read by an adapting neuron) and what a drug may do to them.
+Start at `/#meet-heading` to follow the black mouse. The first six stops move from synapses and projections to three experiments on the station platform. The next reel connects the water towers and brake experiment to the addiction cycle. The track branches at the fourth stop.
 
 - `js/guide-signals.js` holds the models only (parameters in `CONFIG` at the top); nothing in it draws.
-- `js/guide-dioramas.js` and `css/guide-signals.css` assemble and animate the pictures, which are Blender renders: glazed toys on cream plinths, the molecules of the synapse cabinet, the jars, the cart on its ramp, the clay ring of the cycle. The page prints the simulated recording on the front face of the plinth.
-- `js/guide-art-data.js` is generated together with `assets/img/art/` and `assets/seq/mol-*`, `assets/seq/jars` from the renders; never edit it by hand.
-- `assets/img/signal-*.webp` are the same scenes, finished, for readers without scripts.
+- `js/guide-dioramas.js` animates the signal experiments, switches the three synapses between conditions and controls the water levels. Noradrenaline uses a qualitative illustration. Dopamine and serotonin use the models in `js/guide-signals.js`.
+- `js/guide-night.js` draws the station, signal diagrams and engine in SVG. The mouse in `assets/img/night-mouse.svg` wears his cap when addressed with `#captain`. The schematic in `assets/img/night-brain.svg` shares a coordinate system with the interactive projections.
+- `css/night-line.css` handles layout, motion and the compact synapse selector. The `assets/img/rail-*.webp` stills let the illustrated trials and the water tower load without scripting.
 
 See `SOURCES.md` for the references and for what is and is not simulated.
 

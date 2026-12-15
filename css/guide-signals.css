@@ -1,10 +1,10 @@
 /* ==========================================================================
-   guide-signals.css - the three drawn scenes of the field guide
+   guide-signals.css - the station experiments of the field guide
    (what dopamine says, what serotonin says, when a drug cuts in)
 
      1. a scene: words on one side, the stage on the other
      2. buttons and captions (one caption at a time when the scene is live)
-     3. the dioramas: words and print (classes used by js/guide-dioramas.js inside the <svg>)
+     3. See night-line.css for the illustrations and small-screen layout.
      4. the drug scene: two halves, and "the catch"
      5. small screens
    Without scripts each scene shows a finished picture and all of its main captions.
@@ -44,32 +44,6 @@
   [data-signal].is-live .signal__says > .is-on { transition: opacity .35s ease; }
 }
 
-/* ---------- 3. the dioramas: words and print ---------------------------------------------------
-   The pictures are Blender renders. What is computed is printed on the cream front face of the plinth, in ink.
-   Sizes of the words are set by js/guide-dioramas.js (they differ between the wide and the phone picture). */
-.sig-band { font-family: var(--f-mono); font-weight: 500; letter-spacing: .02em; fill: #15102e; opacity: .74; }
-.sig-band--end { text-anchor: end; }
-.sig-band--mid { text-anchor: middle; }
-.sig-mark { fill: none; stroke: #15102e; stroke-width: 1.2; stroke-dasharray: 2 6; opacity: .34; }
-.sig-head { fill: none; stroke: #15102e; stroke-width: 1.2; opacity: .4; }
-.sig-area { stroke: none; }
-.sig-line { fill: none; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
-.sig-line--bold { stroke-width: 4.2; }
-.sig-line--step { stroke-width: 2.2; stroke-linejoin: miter; stroke-linecap: butt; }
-.sig-pause { stroke: none; opacity: .95; }
-.sig-rest { fill: none; stroke: #15102e; stroke-width: 1.3; stroke-dasharray: 7 6; opacity: .5; }
-.sig-tick { fill: none; stroke-width: 1.7; stroke-linecap: round; }
-.sig-tick--new { stroke-width: 2.3; }
-.sig-tick--wire { stroke-width: 2.6; }
-.sig-ghost { opacity: .36; }
-.sig-stamp { font-family: var(--f-display); font-style: italic; font-weight: 640; font-variation-settings: "SOFT" 100, "WONK" 1; }
-.sig-mark-word { font-family: var(--f-display); font-weight: 700; text-anchor: middle; }
-.sig-jar-name { font-family: var(--f-display); font-weight: 560; fill: var(--paper); text-anchor: middle; }
-.sig-note { font-family: var(--f-mono); font-weight: 500; fill: var(--paper); opacity: .78; text-anchor: middle; }
-.sig-note--start { text-anchor: start; }
-.sig-note-line { fill: none; stroke: var(--paper); stroke-width: 1.3; stroke-dasharray: 4 5; opacity: .6; }
-.sig-rope { fill: none; stroke: #ff8fa3; stroke-width: 4.5; stroke-linecap: round; }
-
 /* ---------- 4. the drug scene ----------------------------------------------------------------- */
 .hijack { display: grid; gap: clamp(1.6rem, 4vh, 2.8rem); scroll-margin-top: var(--bar-h); }
 .hijack__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.6rem, 4vw, 5rem); align-items: start; }
@@ -100,10 +74,3 @@
   .signal .signal__says, .signal .signal__words > .guide__ref { order: 2; }
   .hijack__pair { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
 }
-
-/* the recording floats in a thought cloud above the toys (js/guide-dioramas.js, drawCloud) */
-.sig-cloud rect, .sig-cloud circle, .sig-puff { fill: #ece4d5; }
-.sig-block { pointer-events: none; }
-
-/* the white mouse of the jars (js/guide-dioramas.js, drawTank) */
-.sig-tank image { pointer-events: none; }

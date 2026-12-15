@@ -1,5 +1,5 @@
 /**
- * guide-reels.js - the field guide told as the journey of one white mouse: themes from top to
+ * guide-reels.js - the field guide told as the journey of one black mouse: themes from top to
  *                  bottom, and inside a theme everything that goes together scrolls from left to right.
  *
  * READING GUIDE
@@ -11,14 +11,14 @@
  *         .reel__track            the panels side by side
  *           .reel__panel[data-panel]   a part of the guide
  *             .reel__fit          the part itself, narrowed until it fits the height of the window
- *         .reel__mouse            the white mouse in mid-air between two screens
- *         .reel__guide            the small white mouse that walks with the reader
+ *         .reel__mouse            the black mouse in mid-air between two screens
+ *         .reel__guide            the small black mouse that walks with the reader
  *         .reel__dots             where we are in the theme
  *
- *   Without this script (phone, reduced motion, no JavaScript) the wrappers do nothing: the
+ *   Without this script (reduced motion or no JavaScript) the wrappers do nothing: the
  *   stylesheet gives them "display: contents" and the chapter reads from top to bottom as before.
  *
- *   On a desktop window js/guide.js calls GuideReels.build() from inside the ordered build of
+ *   On desktop and mobile, js/guide.js calls GuideReels.build() from inside the ordered build of
  *   js/main.js (so that every pin is measured in page order). For each reel it creates ONE GSAP
  *   timeline driven by the scroll (ScrollTrigger, pin + scrub). The timeline goes from screen to
  *   screen ("stop"). Attributes of a panel say what happens:
@@ -26,7 +26,7 @@
  *     data-leave="zoom-in"    the panel grows towards a focus and fades while the next one arrives
  *                             small and grows: we go INSIDE something (from the mouse to its synapses)
  *     data-leave="zoom-out"   the reverse: we step back (synapse -> circuit -> the animal)
- *     data-leave="jump"       a slide during which the white mouse leaps to the next screen
+ *     data-leave="jump"       a slide during which the black mouse leaps to the next screen
  *     (nothing)               a slide: the track moves one screen to the left
  *     data-span="2" data-parts="<selector>" data-inner-leave="jump"
  *                             the panel is two screens wide; its two parts are two stops
@@ -37,12 +37,8 @@
  *   Scenes inside the panels start by themselves when they come into view (they all use
  *   IntersectionObserver, which follows the track).
  *
- *   The mouse as a character:
- *     - it leaps between two screens (the place it leaves and the place it lands are the mice
- *       already drawn there, see anchorOf);
- *     - it rides the ring of the addiction cycle in place of the marble (ride);
- *     - it stands by the jars and rides the cart of "when a drug cuts in" (dress);
- *     - a small one hops in the corner of every reel while the parts go by.
+ *   Each illustrated scene provides a [data-mouse-anchor]. The mouse
+ *   boards the waiting locomotive, then the whole train crosses the bridge.
  *
  *   window.GuideReels = { build, goTo, CONFIG }; window.__reels lists the live reels for the tests.
  */
@@ -64,9 +60,8 @@
     slide: 1,                 // length of a slide
     zoom: 0.9,                // length of a zoom
     back: 1.15,               // length of a "return": a picture of one screen shrinks back to its place in the next (the brain into the head)
-    // where the brain is in each picture of the standing mouse: its middle (shares of the width and of the
-    // height of the picture) and its width (share of the width). The mouse may have changed pose.
-    head: { neutral: { x: 0.745, y: 0.43, w: 0.2 }, perk: { x: 0.755, y: 0.36, w: 0.2 }, sad: { x: 0.755, y: 0.43, w: 0.2 } },
+    // Brain centre and width relative to the head portrait.
+    head: { x: .70, y: .32, w: .26 },
     backSwap: 0.08,           // share of a return during which the travelling picture takes over from the one of the screen
     backFade: 0.2,            // share of a return during which the rest of the screen fades away
     backShow: [0.62, 0.92],   // the next screen appears between these shares of a return (earlier it would be hugely enlarged)
@@ -74,40 +69,21 @@
     reveal: 0.28,             // before a dive: what is inside appears during this long (the brain in the head)
     revealHold: 0.14,         // and is left to be seen this long before the dive starts
     zoomBig: 3.2,             // how large a panel grows when we dive into it
-    // where a zoom is centred in a panel that has no [data-focus]: an element of the panel and a point in it
-    // (shares of its width and height). The circuit: the midbrain marker of the map (39.26, 35.99 in the 100 x 64
-    // box of js/guide.js), so that stepping back from the two synapses lands on the midbrain they belong to.
+    // Pull back from the synapses to the middle of the projection map.
     focus: { circuit: { within: '.guide__map', at: [0.3926, 0.5623] } },
     zoomSmall: 0.32,          // how small the next panel starts
     zoomInto: 0.07,           // stepping back: how small the panel we leave becomes, at the focus of the next one
     minWidth: 0.6,            // a part may be narrowed to this share of the window before it is scaled
     minScale: 0.74,           // and never scaled below this
-    jumpHeight: 0.2,          // height of the leap, in window heights
     takeOff: 0.05,            // the mouse leaves its screen at this share of the slide
     landing: 0.97,            // and lands on the next one at this share
     hops: 3,                  // hops of the little guide during one slide
     hopHeight: 0.035,         // height of a hop, in window heights
-    mouseFiles: ['stage-mouse', 'brake-rider', 'brake-cart-only'],   // pictures of the mouse (or of its cart) drawn by the scenes
-    sprites: {                // the white mouse and its cart (Blender renders)
-      right: './assets/img/art/stage-mouse-perk.webp',
-      left: './assets/img/art/stage-mouse-perk-left.webp',
-      cart: './assets/img/art/brake-rider.webp',
-      cartLeft: './assets/img/art/brake-rider-left.webp',
-    },
-    seat: { x: 0.36, w: 0.64 },   // where the mouse sits in the picture of the cart (shares of its width)
-    rider: {                  // the cart on the ring of the cycle
-      marker: '[data-cycle-marker]',
-      width: 126, height: 85,   // its size, in units of the drawing of the ring
-      sleepers: 60,             // sleepers of the railroad
-      gauge: 9,                 // half the distance between the two rails
-      lap: 18,                  // seconds for one turn
-      rest: 5,                  // seconds the ride waits after the reader picks a station
-    },
+    // The railway engine carries its driver through the last transition.
   };
 
   const $ = (selector, scope) => (scope || document).querySelector(selector);
   const $$ = (selector, scope) => Array.from((scope || document).querySelectorAll(selector));
-  const hrefOf = (image) => image.getAttribute('href') || image.getAttribute('xlink:href') || '';
   const live = [];            // the reels that are running
 
   // ====================================================================================
@@ -245,22 +221,15 @@
      * { x, y, w, h }, or null if the scene has not drawn it yet. The element found is tagged so
      * that the stylesheet can hide it during a leap.
      */
-    function anchorOf(scope) {
+    function anchorOf(scope,boarding=false) {
       const frame = track.getBoundingClientRect();
-      const mine = $('[data-mouse-anchor]', scope);               // a mouse put there by this script
-      const drawn = $$('image', scope).filter((item) => CONFIG.mouseFiles.some((file) => hrefOf(item).includes(file)));
-      let best = null;
-      const measure = (element, tag, kind) => {
-        tag.classList.add('reel-plinth-mouse');
-        const box = element.getBoundingClientRect();
-        if (box.width && (!best || box.width > best.w)) best = { x: box.left - frame.left, y: box.top - frame.top, w: box.width, h: box.height, kind, element };
-      };
-      if (mine) measure(mine, mine, 'mouse');
-      else drawn.forEach((image) => {
-        const plinth = hrefOf(image).includes('stage-mouse');     // a scene keeps one picture per pose in one group
-        measure(image, plinth ? image.parentNode : image, plinth ? 'mouse' : 'cart');
-      });
-      return best;
+      const mine = (boarding && $('.nl-driver image',scope)) || $('[data-mouse-anchor]',scope);
+      if(!mine) return null;
+      mine.classList.add('reel-plinth-mouse');
+      const box=mine.getBoundingClientRect();
+      if(!box.width) return null;
+      return { x:box.left-frame.left, y:box.top-frame.top, w:box.width, h:box.height,
+        train:mine.dataset.mouseAnchor==='train', element:mine };
     }
 
     /** Focus of a zoom: the middle of [data-focus] inside the panel, as a transform origin. */
@@ -287,11 +256,8 @@
     /** One step of a "return" (see the timeline): p from 0 (this screen) to 1 (the next one). */
     function comeBack(stop, next, source, p) {
       const settle = (panel, alpha) => gsap.set(panel, { scale: 1, autoAlpha: alpha, force3D: 'auto' });
-      // the picture of the mouse that is shown now (a scene keeps one picture per pose, one visible)
-      const poses = $$('image', next.scope).filter((image) => hrefOf(image).includes('stage-mouse'));
-      const mouse = poses.find((image) => Number(getComputedStyle(image).opacity) > 0.5) || poses[0];
-      const pose = mouse ? Object.keys(CONFIG.head).find((key) => hrefOf(mouse).includes(`stage-mouse-${key}`)) || 'neutral' : 'neutral';
-      const head = CONFIG.head[pose];
+      const mouse=$('[data-mouse-anchor]',next.scope);
+      const head=CONFIG.head;
       if (p <= 0 || p >= 1 || !source || !mouse) {         // before, after, or nothing to carry: plain screens
         settle(stop.panel, p >= 1 ? 0 : 1);
         settle(next.panel, p >= 1 ? 1 : 0);
@@ -319,7 +285,7 @@
       gsap.set(carried, {
         x: pole.x + (centre.x - pole.x) * scale - width / 2, y: pole.y + (centre.y - pole.y) * scale - width * from.h / from.w / 2,
         // it sinks into the head: it starts to melt before it arrives, and is gone when the screen is whole
-        width, height: width * from.h / from.w, scaleX: -1, autoAlpha: 1 - between(CONFIG.backLand, 0.98),
+        width, height: width * from.h / from.w, scaleX: 1, autoAlpha: 1 - between(CONFIG.backLand, 0.98),
       });
     }
 
@@ -327,6 +293,15 @@
     let shown = 0;                 // the screen the reader is on
     const steps = [];
     const jumps = [];
+    // A passing viaduct keeps the wheels on rails between two panels.
+    function crossing(){
+      const {engine,arch,at,count,rect,ink,gold}=window.NightLine;
+      const arches=count(40,i=>at(i*116,25,arch));
+      return '<svg viewBox="-34 -5 389 245">'+engine()+'</svg>'
+        +'<svg class="nl-viaduct" viewBox="0 0 3890 108"><g>'+arches
+        +rect(0,0,4640,29,ink)+rect(0,1,4640,6,gold)
+        +count(78,i=>rect(60*i,13,39,9,'#b57663',3))+'</g></svg>';
+    }
     const timeline = gsap.timeline({ defaults: { ease: 'none' } });
     const shift = (index) => () => -index * size.w;           // read again at every refresh
 
@@ -375,7 +350,7 @@
         if (diving) {
           timeline.to(stop.panel, { scale: CONFIG.zoomBig, autoAlpha: 0, transformOrigin: () => focusOf(stop.panel), duration: CONFIG.zoom, ease: 'power2.in' }, from);
         } else {
-          // Stepping back: the panel we leave shrinks INTO the focus of the next one (the two synapses into the
+          // Stepping back: the panel we leave shrinks INTO the focus of the next one (the three synapses into the
           // midbrain of the map). It is steered at every frame towards where that focus is on screen at that
           // moment, because the next panel is itself still settling; it only fades at the end.
           const state = { p: 0 };
@@ -423,44 +398,68 @@
       }
     });
 
-    // ---- the leap of the white mouse between two screens ----
+    // ---- the leap of the black mouse between two screens ----
     jumps.forEach((jump) => {
       const state = { p: 0 };
       timeline.fromTo(state, { p: 0 }, {
         p: 1, duration: CONFIG.slide, ease: 'none',
         onUpdate() {
           jump.a = anchorOf(jump.from) || jump.a;               // the scenes draw their mouse when they wake up; a tall screen moves
-          jump.b = anchorOf(jump.to) || jump.b;                 // the place of landing may move (the cart on the ring)
+          jump.b = anchorOf(jump.to,!jump.a?.train) || jump.b;                 // the place of landing may move (the cart on the ring)
           // ONE mouse: once it has taken off, the screen it left has no mouse any more, and the screen
           // it is going to has none until it lands there
           const known = Boolean(jump.a && jump.b);
           const gone = known && state.p > CONFIG.takeOff;
           const landed = state.p >= CONFIG.landing;
           const flying = gone && !landed;
-          const cartFlies = known && jump.a.kind === 'cart';     // the cart leaves with its mouse
-          const ontoCart = known && !cartFlies && jump.b.kind === 'cart';
-          jump.from.classList.toggle('is-flying', gone);
-          if (ontoCart) {
-            // an empty cart waits for the mouse: its picture is swapped until the mouse sits on it
-            const image = jump.b.element;
-            const wanted = state.p > 0 && !landed ? image.getAttribute('data-empty-href') : CONFIG.sprites.cart;
-            if (wanted && image.getAttribute('href') !== wanted) image.setAttribute('href', wanted);
-          } else jump.to.classList.toggle('is-flying', known && state.p > 0 && !landed);
-          const sprite = cartFlies ? CONFIG.sprites.cart : CONFIG.sprites.right;
-          if (traveller.getAttribute('src') !== sprite) traveller.setAttribute('src', sprite);
-          traveller.style.visibility = flying ? 'visible' : 'hidden';
-          if (guide) guide.style.visibility = flying ? 'hidden' : 'visible';
-          if (!flying) return;
-          // the mouse lands on the SEAT of the cart, at its own size: not on the whole picture of the cart
-          const b = ontoCart ? { x: jump.b.x + jump.b.w * CONFIG.seat.x, y: jump.b.y, w: jump.b.w * CONFIG.seat.w } : jump.b;
-          if (!flying) return;
+          jump.from.classList.toggle('is-flying',gone);
+          const waiting=known && state.p>0 && !landed;
+          const boarding=known && jump.b.element.closest('.nl-driver');
+          jump.to.classList.toggle('is-boarding',!!boarding && waiting);
+          jump.to.classList.toggle('is-flying',!boarding && waiting);
+          if(!flying){
+            track.style.opacity='';
+            traveller.style.visibility='hidden';
+            if(guide) guide.style.visibility='visible';
+            return;
+          }
+          if(guide)guide.style.visibility='hidden';
+          traveller.style.visibility='visible';
+          const b=jump.b;
+          if(jump.a.train!==traveller.classList.contains('nl-rolling')){
+            traveller.classList.toggle('nl-rolling',jump.a.train);
+            traveller.innerHTML=jump.a.train
+              ? crossing()
+              : '<img src="./assets/img/night-mouse.svg" alt="">';
+          }
           const x = Number(gsap.getProperty(track, 'x'));
           const t = Math.min(1, (state.p - CONFIG.takeOff) / (CONFIG.landing - CONFIG.takeOff));   // the leap itself, 0 to 1
           const ease = t * t * (3 - 2 * t);                                         // leaves and lands softly, exactly on the two mice
-          const left = jump.a.x + (b.x - jump.a.x) * ease + x;
-          const top = jump.a.y + (b.y - jump.a.y) * ease - Math.sin(Math.PI * t) * size.h * CONFIG.jumpHeight;
-          const width = jump.a.w + (b.w - jump.a.w) * ease;
-          gsap.set(traveller, { x: left, y: top, width, rotation: -26 * Math.cos(Math.PI * t) * Math.sin(Math.PI * t) * 2 });
+          // Let the rider come forward as the pages turn. Measure in
+          // viewport coordinates so the apex clears the bar on short phones.
+          const stage=Math.sin(t*Math.PI);
+          const closeup=stage*stage;
+          track.style.opacity=Math.pow(1-closeup,2.4);
+          const base=jump.a.w+(b.w-jump.a.w)*ease;
+          const hero=Math.min(size.w*.59,size.h*.49);
+          const width=base+(hero-base)*closeup;
+          const centre=jump.a.x+(b.x-jump.a.x)*ease+x+base/2;
+          const left=centre+(size.w*.5-centre)*closeup-width/2;
+          const start=jump.a.y+(b.y-jump.a.y)*ease;
+          const high=(size.h-width*.69)*(jump.a.train ? .55 : .41);
+          const top=start+(high-start)*closeup;
+          if(jump.a.train) {
+            window.NightLine.turn(traveller,t*680);
+            const bridge=$('.nl-viaduct',traveller);
+            bridge.style.opacity=Math.min(1,closeup*3);
+            $('g',bridge).setAttribute('transform',`translate(${-t*680} 0)`);
+          }
+          else {
+            const url='./assets/img/night-mouse.svg'+(jump.a.element.getAttribute('href')?.includes('#captain')||t>.5&&jump.b.element.getAttribute('href')?.includes('#captain')?'#captain':'');
+            const face=$('img',traveller);
+            if(face.getAttribute('src')!==url)face.src=url;
+          }
+          gsap.set(traveller, { x: left, y: top, width, rotation: (jump.a.train?5:-12) * Math.cos(Math.PI * t) * Math.sin(Math.PI * t) * 2 });
         },
       }, jump.start);
     });
@@ -548,7 +547,7 @@
         trigger.kill(true);
         timeline.kill();
         gsap.set([track, traveller, guide, carried, ...panels].filter(Boolean), { clearProps: 'all' });
-        stops.forEach((stop) => stop.scope.classList.remove('is-flying'));
+        stops.forEach((stop) => stop.scope.classList.remove('is-flying','is-boarding'));
         panels.forEach((panel) => {
           panel.classList.remove('is-tall');
           panel.style.removeProperty('--span');
@@ -563,114 +562,7 @@
   }
 
   // ====================================================================================
-  // 4. THE MOUSE IN THE SCENES OF ADDICTION
-  // ====================================================================================
-
-  /**
-   * The ring of the addiction cycle becomes a railroad that the mouse rides on its cart, round
-   * and round. js/guide.js owns the ring (class CycleRing, window.__guide.ring): its marble is
-   * dressed as the cart, rails and sleepers are drawn along its route, and its `progress` is
-   * turned without end; each time the cart passes a station, that station is selected.
-   * A click on a station still takes the cart there (the ring does it); the ride resumes after.
-   * @returns {function} undo
-   */
-  function ride() {
-    const gsap = window.gsap;
-    const R = CONFIG.rider;
-    const ring = window.__guide && window.__guide.ring;
-    const marker = $(R.marker);
-    if (!ring || !marker || ring.still) return () => {};
-    const svg = marker.ownerSVGElement;
-    const keys = ['href', 'x', 'y', 'width', 'height'];
-    const before = Object.fromEntries(keys.map((key) => [key, marker.getAttribute(key)]));
-
-    // ---- rails and sleepers along the route ----
-    const rails = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    rails.setAttribute('class', 'reel-rails');
-    const at = (fraction) => ring.onPicture(ring.path.getPointAtLength((((fraction % 1) + 1) % 1) * ring.length));
-    const inner = [];
-    const outer = [];
-    let sleepers = '';
-    for (let i = 0; i <= R.sleepers; i += 1) {
-      const p = at(i / R.sleepers);
-      const q = at(i / R.sleepers + 0.004);
-      const length = Math.hypot(q.x - p.x, q.y - p.y) || 1;
-      const nx = -(q.y - p.y) / length;
-      const ny = (q.x - p.x) / length;
-      inner.push(`${(p.x - nx * R.gauge).toFixed(1)} ${(p.y - ny * R.gauge * 0.6).toFixed(1)}`);
-      outer.push(`${(p.x + nx * R.gauge).toFixed(1)} ${(p.y + ny * R.gauge * 0.6).toFixed(1)}`);
-      sleepers += `M${(p.x - nx * R.gauge * 1.5).toFixed(1)} ${(p.y - ny * R.gauge * 0.9).toFixed(1)}L${(p.x + nx * R.gauge * 1.5).toFixed(1)} ${(p.y + ny * R.gauge * 0.9).toFixed(1)}`;
-    }
-    rails.innerHTML = `<path class="reel-rails__sleepers" d="${sleepers}"/><path class="reel-rails__rail" d="M${inner.join('L')}Z"/><path class="reel-rails__rail" d="M${outer.join('L')}Z"/>`;
-    svg.insertBefore(rails, marker);
-
-    // ---- the marble becomes the cart with the mouse ----
-    let heading = 'right';
-    const dress = () => {
-      marker.setAttribute('href', CONFIG.sprites[heading === 'right' ? 'cart' : 'cartLeft']);
-      marker.setAttribute('width', R.width);
-      marker.setAttribute('height', R.height);
-      marker.setAttribute('x', -R.width / 2);
-      marker.setAttribute('y', -R.height * 0.9);                           // its wheels on the rails
-    };
-    dress();
-
-    // ---- round and round ----
-    let lastX = at(ring.progress).x;
-    const turn = () => {
-      ring.put();
-      const now = at(ring.progress);
-      if (Math.abs(now.x - lastX) > 0.8) {                                  // it looks where it goes
-        const next = now.x > lastX ? 'right' : 'left';
-        lastX = now.x;
-        if (next !== heading) { heading = next; dress(); }
-      }
-      // the station it has just passed
-      const place = ((ring.progress % 1) + 1) % 1;
-      let station = ring.stops.length - 1;
-      ring.stops.forEach((stop, index) => { if (place >= stop - 0.012) station = index; });
-      if (place < ring.stops[0] - 0.012) station = ring.stops.length - 1;
-      if (station !== ring.station) ring.select(station, true);
-    };
-    let loop = null;
-    const start = () => {
-      if (loop) loop.kill();
-      if (ring.move) ring.move.kill();
-      if (ring.call) ring.call.kill();
-      ring.held = true;                                                    // the ring no longer tours by itself
-      loop = gsap.to(ring, { progress: ring.progress + 1000, duration: 1000 * R.lap, ease: 'none', onUpdate: turn });
-      loop.paused(!visible);
-    };
-    // a click on a station: the ring takes the cart there; the ride resumes a moment later
-    let resume = null;
-    const onPick = () => {
-      if (loop) { loop.kill(); loop = null; }
-      if (resume) resume.kill();
-      resume = gsap.delayedCall(R.rest, start);
-    };
-    ring.buttons.forEach((button) => button.addEventListener('click', onPick));
-    const watching = new MutationObserver(() => { if (!loop) { const now = at(ring.progress); const next = now.x >= lastX ? 'right' : 'left'; lastX = now.x; if (next !== heading) { heading = next; dress(); } } });
-    watching.observe(marker, { attributes: true, attributeFilter: ['transform'] });
-    let visible = false;
-    const seen = new IntersectionObserver((entries) => {
-      visible = entries[entries.length - 1].isIntersecting;
-      if (loop) loop.paused(!visible);
-    }, { threshold: 0.2 });
-    seen.observe(svg);
-    start();
-    return () => {
-      if (loop) loop.kill();
-      if (resume) resume.kill();
-      seen.disconnect();
-      watching.disconnect();
-      ring.buttons.forEach((button) => button.removeEventListener('click', onPick));
-      rails.remove();
-      keys.forEach((key) => { if (before[key] !== null) marker.setAttribute(key, before[key]); });
-    };
-  }
-
-  // ====================================================================================
-  // 5. ALL THE REELS
+  // 4. ALL THE REELS
   // ====================================================================================
 
   /** A link to a part that lives in a reel must scroll to its screen, not to where the part happens to be. */
@@ -749,17 +641,12 @@
     };
     ScrollTrigger.addEventListener('refresh', onRefresh);
 
-    // the scenes draw their toys a moment after the page is built: dress them then
-    let undo = [];
-    const later = window.setTimeout(() => { undo = [ride()]; }, 1800);
     document.addEventListener('click', onLink, true);
     window.__reels = live;
     return () => {
       ScrollTrigger.removeEventListener('refresh', onRefresh);
       window.clearTimeout(again);
       document.removeEventListener('click', onLink, true);
-      window.clearTimeout(later);
-      undo.forEach((fn) => fn());
       live.splice(0).forEach((item) => item.kill());
       guide.classList.remove('has-reels', 'reels-compact');
     };

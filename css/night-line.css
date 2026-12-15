@@ -1,0 +1,165 @@
+/* The night train. Keep all controls in reading order when panels unpin. */
+#guide :is(.nl-platform,.signal__svg,.guide__orbit,.nl-routes,.cab-art,.reel__mouse svg){
+  stroke-linecap:round;stroke-linejoin:round;font-family:var(--f-body);
+}
+#guide .meet__figure {margin:0;align-self:center;}
+#guide.is-live .meet__mouse,.guide:not(.is-live) :is(.nl-listen,.nl-loop-toggle),#guide [hidden] {display:none!important}
+.nl-platform,.reel__mouse>* {display:block;width:100%;height:auto;}
+#guide .meet__focus {left:54%;top:26%;}
+#guide .meet__brain {left:43.5%;top:14%;width:21%;filter:drop-shadow(0 0 11px #ffd483);}
+#guide .meet__kicker {letter-spacing:.13em;color:#ffda8b;opacity:1;}
+#meet-heading em {color:#ffd587;font-weight:inherit;}
+#guide :is(.nl-listen,.nl-loop-toggle) {justify-self:start;min-height:44px;padding:.65rem 1.15rem;font-size:1rem;}
+#guide .nl-listen {background:#ffc96c;color:#151029;border:0;}
+#guide .nl-listen::before {content:'✦';}
+#guide :is(.nl-air,.nl-ringing,.nl-drop,.nl-missing){opacity:0}
+#guide .nl-still-bell .nl-ringing {opacity:1}
+#guide .nl-platform,.guide__orbit,.signal__svg {overflow:visible;}
+#guide .guide__map {margin:0;aspect-ratio:800/510;}
+#guide .guide__brain {transform:none;}
+.nl-routes {position:absolute;inset:0;width:100%;height:100%;}
+.nl-pin {cursor:pointer;}
+.nl-pin:hover text {text-decoration:underline;}
+#guide .guide__pick:focus-visible,#guide .nl-tabs button:focus-visible {outline:3px solid #ffc96c;outline-offset:3px;}
+#guide [data-guide-places] .guide__pick,#guide [data-run] {min-height:41px;font-size:clamp(.88rem,1.05vw,1.05rem);}
+#guide [data-run]:disabled {opacity:.65;}
+#guide .signal {align-items:center;}
+#guide .signal__stage {align-self:center;}
+#guide .signal__stage svg {display:block;width:100%;height:auto;}
+#guide:not(.is-live) .signal__stage svg {display:none;}
+#guide .nl-green,#guide .nl-go .nl-red {opacity:.12}
+#guide .nl-go .nl-green {opacity:1}
+#guide .nl-steam circle {opacity:.63;}
+#guide .nl-steam circle:nth-child(2) {animation-delay:-.48s;}
+#guide .nl-steam circle:nth-child(3) {animation-delay:-.96s;}
+#guide .nl-steam circle:nth-child(4) {animation-delay:-1.44s;}
+
+/* The three terminals share a common scale. Switch by name on phones. */
+#guide .cabinet {display:grid;grid-template-columns:1fr 1.12fr;grid-template-areas:'num intro' 'name intro' 'instrument instrument' 'ref ref';grid-template-rows:auto;gap:.45rem 1.15rem;}
+#guide .cabinet > .guide__num {grid-area:num;}
+#guide .cabinet > .guide__name {grid-area:name;font-size:clamp(2rem,3.55vw,4.6rem);}
+#guide .cab-intro {grid-area:intro;align-self:center;}
+#guide .cab-instrument {grid-area:instrument;}
+#guide .cabinet>.guide__ref {grid-area:ref;max-width:none;line-height:1.32;}
+#guide .cab-tray {margin:.3rem auto .7rem;width:min(100%,65rem);grid-template-columns:repeat(6,1fr);}
+#guide .cab-mol {width:min(100%,5.7rem,10svh);}
+#guide .cab-specimen {min-width:0;padding:0 0 .45rem;}
+#guide .cab-plates {grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.7rem,2vw,2rem);}
+#guide .cab-plate h4 {text-align:center;font-size:clamp(1.35rem,2vw,2rem);color:#ffd683;}
+#guide .cab-ht h4 {color:#ffa4bc;}
+#guide .cab-na h4 {color:#83ead4;}
+#guide .cab-art {display:block;background:transparent;overflow:hidden;border:1px solid #d5bad67a;border-radius:1.3rem;}
+#guide .cab-note p {line-height:1.35;font-size:clamp(.96rem,1.11vw,1.17rem);}
+#guide .cab-notes {margin-top:.55rem;}
+#guide .cab-legend {margin:0;gap:0 1rem;font-size:.92rem;}
+#guide .cab-legend span {flex:1;min-width:16rem;}
+#guide .cab-legend label {color:#ffd381;}
+.nl-tabs {display:none;}
+#guide .cab-instrument:not(.nl-running) .nl-particle,#guide .cab-instrument:has(.cab-pause:checked) .nl-particle {animation-play-state:paused;}
+
+/* The station prints sit inside the track. HTML links keep their own hit area. */
+#guide .guide__print {position:relative;padding:3rem 0;}
+#guide .guide__screen {position:absolute;top:50%;left:50%;translate:-50% -50%;width:42%;z-index:1;pointer-events:none;border:4px solid #241836;border-radius:15% / 25%;overflow:hidden;box-shadow:0 0 0 3px var(--stage-ink),0 0 0 8px #2b1937;}
+#guide .guide__loop {margin:0;}
+#guide .guide__stops {display:grid;grid-template-columns:1fr 1fr;align-content:space-between;inset:-2.7rem 0 -2.95rem;}
+#guide .guide__station {position:static;display:grid;place-items:center;min-height:44px;}
+#guide .guide__station:nth-child(3) {grid-row:2;grid-column:2;}
+#guide .guide__stop {position:static;transform:none;color:#fff3dd;line-height:1.25;font-size:clamp(.85rem,1.5vw,1.45rem);}
+#guide .guide__stop i {display:inline-flex;align-items:center;justify-content:center;width:1.65rem;aspect-ratio:1;border:1px solid #d5aec5;border-radius:100%;color:#fff3dd;}
+#guide .guide__station.is-on .guide__stop {color:var(--stage-ink);}
+#guide .guide__station.is-on i {background:var(--stage-ink);color:#15112c;}
+#guide .guide__ring {align-self:center;min-width:0;}
+#guide .nl-loop-toggle {color:#ffd383;}
+#guide .reel__mouse>* {max-width:none;}
+#guide .nl-rolling {transform-origin:center;}
+#guide .reel__guide {width:clamp(4.5rem,5.6vw,6.25rem);}
+#guide .reel[data-reel="brain"] .reel__guide,#guide .reel[data-reel="addiction"] .reel__guide {display:none;}
+@media (prefers-reduced-motion:no-preference) {
+ .nl-running .nl-pulse {animation:nl-pulse 2.5s linear infinite;}
+ .nl-particle {animation:nl-trip 3.2s ease-in-out infinite;offset-rotate:0deg;}
+ .nl-running .nl-bob {animation:nl-bob 2.5s ease-in-out infinite alternate;}
+ .nl-call .nl-bell {animation:nl-ring .85s ease-in-out;}
+ #guide .nl-call .nl-ringing {animation:nl-flash .97s ease-in-out;}
+ .nl-call .nl-actor {animation:nl-hop .8s ease-in-out;}
+ .nl-running .nl-steam circle,.is-in-view .nl-steam circle {animation:nl-smoke 2s linear infinite;}
+}
+@keyframes nl-trip {0%{offset-distance:0%;opacity:0}10%,85%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes nl-pulse {to{stroke-dashoffset:-100}}
+@keyframes nl-bob {to{transform:translateY(-6px)}}
+@keyframes nl-ring {15%,60%{transform:rotate(22deg)}36%,80%{transform:rotate(-17deg)}}
+@keyframes nl-hop {25%{transform:translateY(4px)}45%{transform:translateY(-22px)}74%{transform:translateY(3px)}}
+@keyframes nl-flash {0%,100%{opacity:0}10%,68%{opacity:1}}
+@keyframes nl-smoke {from{opacity:0}20%{opacity:.9}to{opacity:0;transform:translate(-45px,-53px)}}
+@media(max-width:899px){
+ #guide .cabinet {display:flex;flex-direction:column;gap:.68rem;}
+ #guide .cabinet > .guide__name {font-size:clamp(2rem,8vw,3rem);}
+ #guide .cab-tray {grid-template-columns:repeat(3,1fr);margin:0 0 .6rem;}
+ #guide .cab-mol {width:3.85rem;}
+ #guide .cab-plates {display:block;}
+ #guide.is-live .cab-plate:not(.nl-chosen),#guide.is-live .cab-plate h4 {display:none;}
+ #guide .cab-art {max-width:29rem;margin:auto;}
+ #guide .cab-plate {min-height:0;}
+ #guide .cab-instrument {display:grid;grid-template-columns:minmax(0,1fr);}
+ #guide .cab-legend {display:block;margin:.5rem 0;}
+ #guide .cab-legend label {width:fit-content;}
+ #guide .nl-tabs {display:flex;justify-content:space-between;gap:.25rem;margin-bottom:.6rem;}
+ #guide .nl-tabs button {font-size:clamp(.74rem,3.45vw,1rem);min-height:44px;border-bottom:2px solid #786477;flex:1;}
+ #guide .nl-tabs [aria-pressed=true] {border-color:currentColor;color:#ffce72;font-weight:750;}
+ #guide .nl-tabs button:nth-child(2)[aria-pressed=true] {color:#ffa4bc;}
+ #guide .nl-tabs button:nth-child(3)[aria-pressed=true] {color:#83ead4;}
+ #guide .signal__stage {order:-1;}
+ #guide .guide__scene--flip .guide__ring {order:-1;}
+ #guide .signal__words {gap:.68rem;}
+ #guide .guide__stop {gap:.23rem;}
+ #guide [data-cycle-cards] .guide__card p {max-width:none;}
+ #guide .guide__screen {border-width:2px;box-shadow:0 0 0 1px var(--stage-ink),0 0 0 4px #2b1937;}
+ #guide .guide__pick {font-size:.92rem;}
+}
+
+
+.is-boarding .nl-driver {visibility:hidden!important;}
+#guide .nl-choices {display:flex;flex-wrap:wrap;gap:.65rem;}
+#guide .nl-branch {color:#9fe2ce;font-size:1rem;padding:.65rem 1.15rem;min-height:44px;}
+#guide .nl-branch[aria-pressed=true] {color:#16122d;background:#9fe2ce;}
+#guide:not(.is-live) .nl-choices,.guide__print:not([data-cycle-active="5"],.nl-offtrack) .nl-spur,
+#guide .guide__print:is([data-cycle-active="5"],.nl-offtrack) .guide__screen {display:none;}
+#guide .guide__print.nl-offtrack .nl-spur {display:inline;}
+#guide .guide__print .nl-spur {pointer-events:none;}
+#guide .guide__ref {opacity:.85;}
+#guide .guide__ref a {text-shadow:0 1px 5px #18142f;}
+#guide .nl-scrub {width:88%;display:block;margin:.1rem auto 0;height:2.5rem;cursor:ew-resize;accent-color:#ffc45b;}
+#guide #hijack .signal__says {align-self:start;}
+#guide #hijack .hijack__catch {background:#15112a99;}
+#guide .hijack__half .signal__stage {order:0;}
+@media (min-width:900px){
+ #guide .hijack__half {row-gap:.36rem;}
+ #guide .hijack__half .signal__stage {max-width:none;}
+ #guide .hijack__catch {padding:.72rem .95rem;font-size:clamp(.85rem,1.01vw,1.04rem);}
+ #guide .hijack__half h4 {font-size:clamp(1.38rem,2.1vw,2.1rem);}
+ #guide .hijack__half .signal__says p {font-size:clamp(.98rem,1.2vw,1.34rem);}
+ #guide .hijack .signal__words {gap:.4rem;}
+ #guide .cab-tray {padding:.1rem 0 .45rem;}
+}
+@media (max-width:899px){
+ #guide .signal {gap:.75rem;}
+ #guide .signal__lede {font-size:1.13rem;}
+ #guide .guide__name {margin-block:0;}
+ #guide .signal .signal__says p {font-size:1rem;}
+ #guide .signal__picks .guide__pick {font-size:.89rem;padding:.4rem .67rem;}
+ #guide .hijack__half {gap:.8rem;align-content:start;}
+ #guide .hijack__half h4 {order:-1;}
+ #guide .hijack__half>.signal__stage {order:0;}
+ #guide .hijack>.signal__words {gap:.55rem;}
+ #guide .guide__map {margin-bottom:1.25rem;}
+ #guide .nl-choices {gap:.4rem;order:1;}
+ #guide .nl-choices .guide__pick {font-size:.89rem;padding:.3rem .66rem;}
+ #guide .guide__picks {margin-bottom:.8rem;}
+}
+
+
+#guide .reel__mouse .nl-viaduct {position:absolute;width:1000%;left:-450%;top:96%;overflow:visible;}
+
+.no-js #guide :is(.cab-art,.cab-legend label) {display:none;}
+@media (prefers-reduced-motion:reduce) {
+  #guide .cab-legend label {display:none;}
+}

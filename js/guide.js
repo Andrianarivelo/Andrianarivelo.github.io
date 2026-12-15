@@ -1,272 +1,70 @@
-/**
- * guide.js - the "field guide" chapter: pictures first, a few words each.
- *
- * WHAT YOU SEE
- *   1. MAP      a clay mouse brain (rendered with Blender). On top of it a canvas draws the
- *               dopamine pathways from a schematic midbrain marker and the marbles that travel
- *               along them. Picking a region (on the picture or by its name) shows one line about it.
- *   2. CYCLE    Four animated prints and, under them, a drawn loop with four stations. A marble
- *               travels round it and paints the arcs it has covered. Pick a station to stay there.
- *   (The scenes on what dopamine and serotonin signal, and on drugs, and the renders of the tray and
- *   of the loop, are in js/guide-dioramas.js.)
- *   3. FAMILIES Three animated prints illustrate examples of schizophrenia symptoms.
- *   4. NUMBERS  a field of 1,000 dots with a few lit, and an age that counts up.
- *
- * WHERE THE CONTENT LIVES
- *   The captions live in index.html. The static layout keeps every stage readable.
- *
- * WHAT IT DOES NOT SAY
- *   The brain is a toy, not an atlas: the places of the regions are schematic. The travelling
- *   marbles stand for signalling. The human figures illustrate individual examples.
- *
- * HOW IT IS STARTED
- *   js/main.js calls GuideScenes.build(isDesktop, api) inside its gsap.matchMedia(), in page
- *   order with the other chapters, and calls the function it returns when the layout changes.
- *
- * Requires GSAP and ScrollTrigger (window.gsap, window.ScrollTrigger).
- */
-(function () {
+/* Field guide controls. Selected projections on the illustrated side
+ * view, the train and four stops, and the later clinical panels. */
+(() => {
   'use strict';
+  const CONFIG={countUp:1.1, dwell:5.8, lap:9};
+  const $=(key,root=document)=>root.querySelector(key);
+  const $$=(key,root=document)=>Array.from(root.querySelectorAll(key));
+  const gsap=window.gsap;
+  const {ink,paper,gold,mint,coral,path,line,at,dot,rect,word,group,count,engine,forest,skyDots,lamp,grad,paint}=window.NightLine;
 
-  // --------------------------------------------------------------------------
-  // PARAMETERS (safe to change)
-  // --------------------------------------------------------------------------
-  const CONFIG = {
-    map: {
-      box: [100, 64],                 // the picture fills this box; positions below are in its units
-      // where the regions fall in the picture (from blender/renders/mouse_brain/regions.json), MIRRORED: the
-      // picture is shown with the front of the brain on the right, like the mouse (css/guide-reels.css)
-      source: { key: 'vta', at: [39.26, 35.99], label: 'midbrain', colour: '#ffc531' },
-      targets: [
-        { key: 'nac', at: [65.63, 35.99], bend: [53, 43.5], label: 'NAc', colour: '#ff5436' },
-        { key: 'mpfc', at: [72.72, 22.55], bend: [59, 33.5], label: 'mPFC', colour: '#12a58c' },
-        { key: 'striatum', at: [58.53, 28.11], bend: [47.5, 29], label: 'striatum', colour: '#4a5cf0' },
-      ],
-      marker: 2.5,                    // radius of a region marker, box units
-      fibre: 0.85,                    // width of a fibre, box units
-      marbles: 5,                     // travelling marbles per fibre
-      marble: 0.95,                   // their radius, box units
-      travel: 0.2,                    // fraction of a fibre crossed per second
-      dim: 0.25,                      // opacity of the fibres that are not picked
-      ink: '#15102e',
-      paper: '#f6efe2',
-    },
-    cycle: {
-      lap: 4.4,                       // seconds the marble would take for one whole turn of the loop
-      dwell: 6.5,                     // reading time before the next stage
-      samples: 400,                   // points tried along the loop to find where a station sits
-    },
-    countUp: 1.1,                     // seconds the age takes to count up
-  };
-
-  const $ = (selector, scope = document) => scope.querySelector(selector);
-  const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
-  const gsap = window.gsap;
-
-  // --------------------------------------------------------------------------
-  // 1. THE MAP: fibres and marbles drawn over the picture of the brain
-  // --------------------------------------------------------------------------
+  // Separate origins for the nigrostriatal and ventral tegmental routes.
+  // Shown in the same orientation as the conductor looking to the right.
   class PathwayMap {
-    /**
-     * @param {HTMLElement} stage  element holding the <img> of the brain and the <canvas>
-     * @param {{onPick?: function(string|null)}} options
-     */
-    constructor(stage, options = {}) {
-      this.stage = stage;
-      this.canvas = $('canvas', stage);
-      this.context = this.canvas.getContext('2d');
-      this.onPick = options.onPick || (() => {});
-      this.grown = 0;               // 0: nothing drawn yet, 1: fibres fully grown (animated by GSAP)
-      this.picked = null;
-      this.hover = null;
-      this.time = 0;
-      this.active = false;
-      this.tick = this.tick.bind(this);
-      this.regions = [CONFIG.map.source, ...CONFIG.map.targets];
-      CONFIG.map.targets.forEach((target, index) => { target.phase = index * 0.37; });
-
-      this.canvas.addEventListener('pointermove', (event) => {
-        const found = this.regionAt(event);
-        if (found === this.hover) return;
-        this.hover = found;
-        this.canvas.classList.toggle('is-over', Boolean(found));
-        if (!this.active) this.draw();
-      });
-      this.canvas.addEventListener('pointerleave', () => { this.hover = null; this.canvas.classList.remove('is-over'); });
-      this.canvas.addEventListener('click', (event) => {
-        const found = this.regionAt(event);
-        if (found) this.pick(found.key);
-      });
-      let timer = 0;
-      window.addEventListener('resize', () => {
-        window.clearTimeout(timer);
-        timer = window.setTimeout(() => { this.measure(); this.draw(); }, 200);
-      });
-      this.measure();
+    constructor(stage,{onPick}) {
+      this.svg=$('.nl-routes',stage);
+      this.grown=1;
+      this.onPick=onPick;
+      this.active=false;
+      this.regions=[
+        ['vta','VTA',338,326,340,442,gold],['vta','SN',290,299,211,142,gold],
+        ['nac','NAc',528,309,562,421,'#ff815e'],['mpfc','mPFC',643,201,712,109,mint],
+        ['striatum','Dorsal striatum',516,229,504,39,'#b1b2ff'],
+        ['raphe','Dorsal raphe',259,273,243,104,'#ffa4bc'],['lc','LC',210,329,146,431,mint]
+      ];
+      this.routes=[
+        ['nac','M338 326C402 359 474 338 528 309','#ff815e'],
+        ['mpfc','M338 326C391 316 408 279 483 280S620 293 643 201',mint],
+        ['striatum','M290 299C345 216 445 193 516 229','#b1b2ff'],
+        ['raphe','M259 273C349 128 565 99 643 201','#ffa4bc'],
+        ['raphe','M259 273C366 247 401 378 528 309','#ffa4bc'],
+        ['lc','M210 329C313 337 319 217 441 159Q540 115 643 201',mint],
+        ['lc','M210 329Q268 164 377 144',mint]
+      ];
+      this.pick(null);
+    }
+    pick(key){
+      this.selected=key && key===this.selected ? null : key;
+      const sel=this.selected;
+      const other=sel==='lc'||sel==='raphe';
+      const tracks=this.routes.filter(([k])=>other?k===sel:k!=='raphe'&&k!=='lc');
+      const nodes=this.regions.filter(([k])=>other?k===sel||k==='mpfc'||(sel==='raphe'&&k==='nac'):k!=='lc'&&k!=='raphe');
+      if(sel==='lc') nodes.push(['lc','Cortex',377,144,412,40,mint]);
+      const name={raphe:'Serotonin',lc:'Noradrenaline'}[sel]||'Dopamine';
+      this.svg.innerHTML=word(92,43,name,paper,25)
+        +tracks.map(([k,d,c])=>{
+          const off=sel && !other && sel!=='vta' && sel!==k;
+          return `<g class="nl-tract" opacity="${off ? .2 : 1}">`+line(d,ink,15)+line(d,c,7)
+            +(off?'':`<path class="nl-pulse" d="${d}" pathLength="100" stroke="${paper}" fill="none" stroke-width="8" stroke-dasharray="3 47"/>`)+'</g>';
+        }).join('')
+        +nodes.map(([k,name,x,y,lx,ly,c])=>{
+          const width=name.length*15+36;
+          return `<g class="nl-pin" data-node="${k}">`+line(`M${x} ${y}L${lx} ${ly}`,ink,6)
+            +line(`M${x} ${y}L${lx} ${ly}`,c,3)+rect(lx-width/2,ly-22,width,45,k===sel?c:ink,22,c)
+            +word(lx,ly+9,name,k===sel?ink:paper,25)+dot(x,y,18,ink,c,4)+dot(x,y,9,c)+dot(x-2,y-2,3,paper)+dot(x,y,32,'transparent')+'</g>';
+        }).join('');
+      this.svg.onclick=e=>{
+        const node=e.target.closest('[data-node]');
+        if(node) this.pick(node.dataset.node);
+      };
       this.draw();
+      this.onPick(sel);
     }
-
-    /** Size the canvas to the stage, at the pixel density of the screen. */
-    measure() {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      this.width = Math.max(120, this.canvas.offsetWidth);
-      this.unit = this.width / CONFIG.map.box[0];          // pixels per box unit
-      this.canvas.width = Math.round(this.width * ratio);
-      this.canvas.height = Math.round(this.width * (CONFIG.map.box[1] / CONFIG.map.box[0]) * ratio);
-      this.context.setTransform(ratio * this.unit, 0, 0, ratio * this.unit, 0, 0);   // draw in box units
-    }
-
-    /** The region under the pointer, or null. */
-    regionAt(event) {
-      const box = this.canvas.getBoundingClientRect();
-      const scale = box.width / CONFIG.map.box[0];          // the stage may be scaled by an animation
-      const x = (event.clientX - box.left) / scale;
-      const y = (event.clientY - box.top) / scale;
-      const reach = Math.max(CONFIG.map.marker * 1.6, 22 / scale);          // never smaller than a finger
-      // On a narrow device the finger targets overlap. Pick the closest dot.
-      let closest = null;
-      let distance = reach;
-      for (const region of this.regions) {
-        const d = Math.hypot(x - region.at[0], y - region.at[1]);
-        if (d < distance) { closest = region; distance = d; }
-      }
-      return closest;
-    }
-
-    /** Show one region; the same again shows the whole map. */
-    pick(key) {
-      this.picked = this.picked === key ? null : key;
-      this.onPick(this.picked);
-      if (!this.active) this.draw();
-    }
-
-    setActive(active) {
-      if (active === this.active || !gsap) return;
-      this.active = active;
-      if (active) gsap.ticker.add(this.tick); else gsap.ticker.remove(this.tick);
-    }
-
-    tick(time, delta) {
-      this.time += Math.min(0.05, (delta || 16.7) / 1000);
-      this.draw();
-    }
-
-    /** A point of a fibre: position 0 at the source, 1 at the target (quadratic curve). */
-    along(target, position) {
-      const [x0, y0] = CONFIG.map.source.at;
-      const [x1, y1] = target.bend;
-      const [x2, y2] = target.at;
-      const rest = 1 - position;
-      return [rest * rest * x0 + 2 * rest * position * x1 + position * position * x2,
-        rest * rest * y0 + 2 * rest * position * y1 + position * position * y2];
-    }
-
-    draw() {
-      const M = CONFIG.map;
-      const c = this.context;
-      c.clearRect(0, 0, M.box[0], M.box[1]);
-      if (this.grown <= 0.001) return;
-      const lit = (key) => !this.picked || this.picked === key || this.picked === M.source.key;
-
-      // ---- the fibres: an ink edge, a coloured core, growing from the source ----
-      M.targets.forEach((target) => {
-        const strength = lit(target.key) ? 1 : M.dim;
-        const steps = 28;
-        const last = Math.max(1, Math.round(steps * this.grown));
-        const trace = () => {
-          c.beginPath();
-          for (let step = 0; step <= last; step += 1) {
-            const [x, y] = this.along(target, step / steps);
-            if (step === 0) c.moveTo(x, y); else c.lineTo(x, y);
-          }
-          c.stroke();
-        };
-        c.lineCap = 'round';
-        c.lineJoin = 'round';
-        c.globalAlpha = strength;
-        c.strokeStyle = M.ink;
-        c.lineWidth = M.fibre * 1.9;
-        trace();
-        c.strokeStyle = target.colour;
-        c.lineWidth = M.fibre;
-        trace();
-        // travelling marbles, once the fibre has reached its target
-        if (this.grown >= 0.999) {
-          for (let index = 0; index < M.marbles; index += 1) {
-            const position = (this.time * M.travel + target.phase + index / M.marbles) % 1;
-            const [x, y] = this.along(target, position);
-            const fade = Math.sin(Math.PI * position);         // appears and fades at both ends
-            c.globalAlpha = strength * fade;
-            c.fillStyle = M.ink;
-            c.beginPath();
-            c.arc(x, y, M.marble * 1.35, 0, Math.PI * 2);
-            c.fill();
-            c.fillStyle = M.paper;
-            c.beginPath();
-            c.arc(x, y, M.marble, 0, Math.PI * 2);
-            c.fill();
-          }
-        }
-      });
-
-      // ---- the regions: a glazed disc with an ink ring, and its short name on an ink tag ----
-      this.regions.forEach((region, index) => {
-        const isSource = region === M.source;
-        const strength = isSource || lit(region.key) ? 1 : 0.45;
-        const arrived = isSource ? Math.min(1, this.grown * 4) : Math.max(0, Math.min(1, (this.grown - 0.75) * 4));
-        if (arrived <= 0) return;
-        const over = this.hover === region;
-        const chosen = this.picked === region.key;
-        const breath = 1 + 0.05 * Math.sin(this.time * 2 + index * 1.7);
-        const radius = M.marker * arrived * breath * (over || chosen ? 1.18 : 1);
-        const [x, y] = region.at;
-        c.globalAlpha = strength;
-        if (chosen || over) {                                 // a pale halo marks the region in the card
-          c.fillStyle = 'rgba(255,255,255,0.55)';
-          c.beginPath();
-          c.arc(x, y, radius * 1.75, 0, Math.PI * 2);
-          c.fill();
-        }
-        c.fillStyle = M.ink;
-        c.beginPath();
-        c.arc(x, y, radius * 1.22, 0, Math.PI * 2);
-        c.fill();
-        c.fillStyle = region.colour;
-        c.beginPath();
-        c.arc(x, y, radius, 0, Math.PI * 2);
-        c.fill();
-        c.fillStyle = 'rgba(255,255,255,0.5)';                // the glaze
-        c.beginPath();
-        c.arc(x - radius * 0.32, y - radius * 0.34, radius * 0.26, 0, Math.PI * 2);
-        c.fill();
-        // the tag, above the region (below for the two low ones)
-        const size = Math.max(2.5, 11 / this.unit);
-        c.font = `700 ${size}px "Hanken Grotesk", system-ui, sans-serif`;
-        const wide = c.measureText(region.label).width + size * 1.1;
-        const high = size * 1.6;
-        const below = region.key === 'nac' || region.key === 'vta';
-        const top = below ? y + radius * 1.22 + size * 0.5 : y - radius * 1.22 - size * 0.5 - high;
-        c.globalAlpha = strength * arrived;
-        c.fillStyle = M.ink;
-        c.beginPath();
-        if (c.roundRect) c.roundRect(x - wide / 2, top, wide, high, high / 2); else c.rect(x - wide / 2, top, wide, high);
-        c.fill();
-        c.fillStyle = M.paper;
-        c.textAlign = 'center';
-        c.textBaseline = 'middle';
-        c.fillText(region.label, x, top + high / 2 + size * 0.04);
-      });
-      c.globalAlpha = 1;
-    }
+    draw(){this.svg.style.opacity=this.grown;}
+    setActive(on){this.active=on;this.svg.classList.toggle('nl-running',on);}
   }
 
-  // --------------------------------------------------------------------------
-  // 2. ONE CARD AT A TIME
-  // --------------------------------------------------------------------------
-  /**
-   * A group of cards of which one is shown. The stylesheet stacks them in one grid cell,
-   * so the height of the page never changes when the card changes.
-   */
+
   class CardStack {
     /**
      * @param {HTMLElement[]} cards     the cards, each carrying data-<attribute>="key"
@@ -301,123 +99,148 @@
   // --------------------------------------------------------------------------
   // 3. THE CYCLE
   // --------------------------------------------------------------------------
+  // A station is an arc length on a closed railway. Movement, stops,
+  // wheel rotation and direction all use that same distance.
   class CycleRing {
-    /**
-     * The loop of the addiction cycle: a ring drawn in SVG, four stations on it, a marble that travels
-     * clockwise and paints the arc it has just covered in the colour of the stage it reaches.
-     * `progress` is the place of the marble along the ring: 0 at the first station, 1 after a whole turn.
-     */
-    constructor(stage, { onStation, still }) {
-      this.print = $('.guide__print', stage);
-      this.buttons = $$('[data-station]', stage);
-      this.path = $('[data-cycle-path]', stage);
-      this.marker = $('[data-cycle-marker]', stage);
-      this.arcs = $$('[data-cycle-arc]', stage);
-      this.length = this.path.getTotalLength();
-      // the route is a circle drawn in a group squashed like the ring is by the camera: where it is on the picture
-      this.flat = { cx: Number(this.path.dataset.cx || 0), cy: Number(this.path.dataset.cy || 0), squash: Number(this.path.dataset.squash || 1) };
-      // each station says where it sits in the drawing (data-at="x y"); find that place along the ring
-      this.stops = this.buttons.map((button) => this.fractionNear(button.dataset.at.split(' ').map(Number)));
-      this.onStation = onStation;
-      this.still = still;
-      this.progress = 0;
-      this.running = false;
-      this.held = false;
-      this.station = 0;
-      this.buttons.forEach((button, index) => {
-        button.addEventListener('click', (event) => {
-          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-          event.preventDefault();
-          this.held = true;
-          this.go(index);
-        });
+    constructor(stage,{onStation,still}) {
+      this.print=$('.guide__print',stage);
+      this.buttons=$$('[data-station]',stage);
+      this.hold=$('.nl-loop-toggle');
+      this.branch=$('.nl-branch');
+      this.detour=0;
+      this.onStation=onStation;
+      this.still=still;
+      this.held=still;
+      this.running=false;
+      this.progress=0;
+      const orbit=$('.guide__orbit',stage);
+      const d='M240 160Q480 123 720 160C966 195 965 454 720 493Q480 534 240 493C-5 454-6 195 240 160Z';
+      const spur='M240 493C38 464 24 266 204 316Q406 374 563 349';
+      const rails=d=>line(d,ink,39)+line(d,paper,30)+line(d,'#412b47',22)
+        +`<path stroke="#b37c64" stroke-width="18" stroke-dasharray="6 12" d="${d}"/>`;
+      const cabin=rect(-42,-53,84,53,'#75445c',3,ink,5)+rect(17,-80,13,35,ink)
+        +path('M-54-49L0-95L54-49Z','#ed7455',ink,5)+line('M-56-50L0-97L56-50',paper,5)
+        +rect(-31,-39,18,39,ink,4)+rect(0,-39,29,25,gold,2,ink)+line('M15-38v24M1-26h27',ink);
+      orbit.innerHTML=`<defs>${grad('nlLake','#49315d','#467388','#254862')}</defs>`
+        +skyDots(960,211)+lamp(491,102,60,gold)
+        +path('M55 278L234 98L310 152L395 52L558 143L660 86L928 297V410H55Z','#615884')
+        +path('M321 141L395 52L474 96L406 80L393 119L368 98Z',paper)
+        +path('M57 281Q66 165 490 157Q876 162 901 305L884 406Q811 555 412 538Q65 518 57 354Z',paint('nlLake'),ink,6)
+        +forest(111,304,15,1,ink)+forest(513,305,11,1,ink)
+        +count(34,i=>rect(100+(113*i)%735,336+i*43%152,17+i*11%44,4,'#75a5b9',2))
+        +at(195,309,cabin,1.15)+at(769,324,cabin,.86)+at(721,305,cabin,.63)
+        +forest(137,424,5,.9,ink)+forest(727,445,5,.98,ink)
+        +count(9,i=>at(126+i*80,486,rect(-8,0,20,73,ink)+line('M-4 64V0','#736086',4)))
+        +at(0,20,line(d,ink,48))+line(d,'#824854',48)
+        +`<path data-cycle-path="" stroke="#ffb076" stroke-dasharray="8 12" stroke-width="46" d="${d}"/>`
+        +rails(d)
+        +group('nl-spur',at(470,330,cabin,1.52)+at(356,314,cabin,.93)
+          +rect(322,174,198,46,ink,12,mint)+word(421,206,'Home',paper,30)
+          +`<path data-spur="" d="${spur}"/>`+rails(spur)
+          +at(763,265,`<g transform="scale(-1 1)">${window.NightLine.mouse(0,0,124,false,false)}</g>`))
+        +line('M108 556Q480 596 852 556','#736089',7)
+        +`<g data-cycle-marker=""><g class="nl-facing"><g transform="translate(-96 -140) scale(.60)" data-mouse-anchor="train">${engine()}</g></g></g>`;
+      this.marker=$('[data-cycle-marker]',orbit);
+      this.face=$('.nl-facing',orbit);
+      this.path=$('[data-cycle-path]',orbit);
+      this.length=this.path.getTotalLength();
+      this.siding=$('[data-spur]',orbit);
+      this.extra=this.siding.getTotalLength();
+      this.branch.onclick=()=>{
+        this.held=this.still||this.station!==4;
+        this.go(this.station===4?0:4);
+      };
+      this.stops=[0,.25,.5,.75];
+      // The long straight and the two bends differ slightly in length.
+      this.stops[1]=this.nearest(720,160);
+      this.stops[3]=this.nearest(240,493);
+      this.buttons.forEach((b,i)=>b.addEventListener('click',e=>{
+        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
+        e.preventDefault();
+        this.held=true;
+        this.go(i);
+      }));
+      this.hold.hidden=still;
+      this.hold.addEventListener('click',()=>{
+        this.held=!this.held;
+        if(!this.held) this.go(this.station===4?0:(this.station+1)%4);
+        else {this.call?.kill();this.move?.pause();this.label();}
       });
-      this.select(0, false);
+      this.select(0);
       this.put();
     }
-
-    /** A point of the route, in the coordinates of the picture. */
-    onPicture(point) { return { x: this.flat.cx + point.x, y: this.flat.cy + point.y * this.flat.squash }; }
-
-    /** Fraction of the ring (0..1) that is closest to a point of the drawing. */
-    fractionNear([x, y]) {
-      let best = 0;
-      let gap = Infinity;
-      for (let step = 0; step < CONFIG.cycle.samples; step += 1) {
-        const point = this.onPicture(this.path.getPointAtLength((step / CONFIG.cycle.samples) * this.length));
-        const distance = Math.hypot(point.x - x, point.y - y);
-        if (distance < gap) { gap = distance; best = step / CONFIG.cycle.samples; }
+    nearest(x,y){
+      let best=0,dist=Infinity;
+      for(let n=0;n<400;n++){
+        const p=this.path.getPointAtLength(n/400*this.length);
+        const delta=Math.hypot(p.x-x,p.y-y);
+        if(delta<dist){best=n/400;dist=delta;}
       }
       return best;
     }
-
-    /** Light the station and reveal its text as soon as the reader chooses a stage. */
-    select(index, animate) {
-      this.station = index;
-      this.print.dataset.cycleActive = String(index + 1);
-      this.buttons.forEach((button, number) => {
-        button.classList.toggle('is-on', number === index);
-        if (number === index) button.setAttribute('aria-current', 'step');
-        else button.removeAttribute('aria-current');
+    label(){this.hold.textContent=this.held?'Resume the ride':'Stop the train';}
+    select(i){
+      this.station=i;
+      this.print.dataset.cycleActive=i+1;
+      this.hold.hidden=this.still||i===4;
+      this.branch.setAttribute('aria-pressed',String(i===4));
+      this.branch.textContent=i===4?'Return to the loop':'Take the branch line';
+      this.buttons.forEach((b,j)=>{
+        b.classList.toggle('is-on',i===j);
+        if(i===j)b.setAttribute('aria-current','step');
+        else b.removeAttribute('aria-current');
       });
-      this.onStation(index, animate);
+      this.label();
+      this.onStation(i,!this.still);
     }
-
-    /** Place the marble and paint the arcs covered so far. */
-    put() {
-      const point = this.onPicture(this.path.getPointAtLength((this.progress % 1) * this.length));
-      this.marker.setAttribute('transform', `translate(${point.x.toFixed(2)} ${point.y.toFixed(2)})`);
-      // after a whole turn the ring stays closed (progress = 1); beyond it, a new turn starts empty
-      const reached = this.progress > 1 ? this.progress % 1 : this.progress;
-      this.arcs.forEach((arc, index) => {
-        const from = this.stops[index];
-        const to = index + 1 < this.stops.length ? this.stops[index + 1] : 1;
-        const painted = Math.max(0, Math.min(to - from, reached - from));
-        arc.setAttribute('stroke-dasharray', `${painted.toFixed(4)} 2`);
-        arc.setAttribute('stroke-dashoffset', (-from).toFixed(4));
-        arc.style.visibility = painted > 0.0005 ? 'visible' : 'hidden';
-      });
+    put(){
+      const branch=this.detour>0;
+      const track=branch?this.siding:this.path;
+      const distance=branch?this.detour*this.extra:(this.progress%1)*this.length;
+      const a=track.getPointAtLength(distance);
+      const b=track.getPointAtLength(branch?Math.min(distance+3,this.extra):(distance+3)%this.length);
+      const previous=track.getPointAtLength(Math.max(0,distance-3));
+      const dx=b.x-previous.x,dy=b.y-previous.y;
+      const slope=Math.atan2(dy,Math.abs(dx))*180/Math.PI;
+      const facing=dx<0?-1:1;
+      this.marker.setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${slope*.22})`);
+      this.print.classList.toggle('nl-offtrack',branch);
+      this.face.setAttribute('transform',`scale(${facing*(.56+.44*Math.abs(dx)/Math.max(Math.hypot(dx,dy),.1))} 1)`);
+      window.NightLine.turn(this.face,distance/.60);
     }
-
-    /** Travel clockwise to a station, from wherever the marble is (a second choice may interrupt a move). */
-    go(index) {
+    go(i){
       this.call?.kill();
       this.move?.kill();
-      let goal = this.stops[index];
-      if (this.still) {
-        this.progress = goal;
-        this.put();
-        this.select(index, false);
-        return;
+      this.select(i);
+      this.progress%=1;
+      const exit=i===4;
+      let target=this.stops[exit?3:i];
+      if(this.still){
+        this.detour=exit?1:0;this.progress=target;this.put();return;
       }
-      this.progress %= 1;
-      if (goal < this.progress + 0.0001) goal += 1;
-      this.select(index, true);
-      this.move = gsap.to(this, {
-        progress: goal, duration: Math.max(0.5, CONFIG.cycle.lap * (goal - this.progress)),
-        ease: 'power2.inOut', onUpdate: () => this.put(), onComplete: () => this.schedule(),
-      });
+      if(target<this.progress-.001) target+=1;
+      this.move=gsap.timeline({onUpdate:()=>this.put(),onComplete:()=>this.schedule()});
+      if(this.detour&&!exit) this.move.to(this,{detour:0,duration:1.55,ease:'sine.inOut'});
+      this.move.to(this,{progress:target,duration:Math.min(3,Math.max(.06,(target-this.progress)*CONFIG.lap)),ease:'sine.inOut'});
+      if(exit)this.move.to(this,{detour:1,duration:1.95,ease:'sine.inOut'});
     }
-
-    /** Give the reader time with the current scene. A manual selection holds it in place. */
-    schedule() {
+    schedule(){
       this.call?.kill();
-      if (this.running && !this.held) {
-        this.call = gsap.delayedCall(CONFIG.cycle.dwell, () => this.go((this.station + 1) % this.buttons.length));
-      }
+      if(this.running&&!this.held)this.call=gsap.delayedCall(CONFIG.dwell,()=>this.go((this.station+1)%4));
     }
-
-    setActive(active) {
-      this.running = active;
-      this.print.classList.toggle('is-in-view', active);
-      if (active) this.move?.resume();
-      else this.move?.pause();
+    setActive(on){
+      this.running=on;
+      this.print.classList.toggle('is-in-view',on);
+      if(!on) {
+        this.movingWhenHidden=this.move?.isActive();
+        this.move?.pause();
+      } else if(this.movingWhenHidden) this.move?.resume();
       this.schedule();
     }
   }
 
-  // --------------------------------------------------------------------------
-  // 5. START
+
+  // 4. START
   // --------------------------------------------------------------------------
   let parts = null;      // what is created once: the map, the ring, the card stacks
 
@@ -426,7 +249,7 @@
     if (parts) return parts;
     parts = {};
     section.classList.add('is-live');
-    // the Blender dioramas: the tray of molecules and the loop are put in place first, the loop is driven below
+    // Place the conductor and prepare the molecule controls before measuring the stops.
     window.GuideDioramas?.prepare(section, still);
     const mapStage = $('[data-guide-map]', section);
     if (mapStage) {
@@ -457,7 +280,7 @@
       if (!still) new IntersectionObserver((entries) => ring.setActive(entries[entries.length - 1].intersectionRatio > 0.4), { threshold: [0, 0.4, 0.8] }).observe(ringStage);
       Object.assign(parts, { ring, stages });
     }
-    // the three scenes (dopamine, serotonin, drug) are dioramas built by js/guide-dioramas.js
+    // Signal models and the water tower share the same illustrated station.
     if (window.GuideDioramas) parts.signals = window.GuideDioramas.create(section, still);
     window.__guide = parts;     // used by the tests in tools/
     return parts;
@@ -473,8 +296,8 @@
     const section = $('#guide');
     if (!section || !gsap || !window.ScrollTrigger) return undefined;
     // themes whose parts scroll sideways (js/guide-reels.js): their pins are made first, in page order
-    const undoReels = window.GuideReels ? window.GuideReels.build(isDesktop, api) : null;
     const { map } = create(section);
+    const undoReels = window.GuideReels ? window.GuideReels.build(isDesktop, api) : null;
     const context = gsap.context(() => {
       if (api && api.reveals) api.reveals(section);
 
@@ -528,4 +351,4 @@
   }
 
   window.GuideScenes = { build, buildStill, CONFIG };
-}());
+})();

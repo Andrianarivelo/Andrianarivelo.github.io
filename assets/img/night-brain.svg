@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="510" viewBox="0 0 800 510" stroke-linecap="round" stroke-linejoin="round">
+ <title>Mouse brain, schematic side view. Front to the right.</title>
+ <defs>
+  <linearGradient id="t" x2=".24" y2="1"><stop stop-color="#ffc89e"/><stop offset=".27" stop-color="#e17d76"/><stop offset=".69" stop-color="#944468"/><stop offset="1" stop-color="#542e56"/></linearGradient>
+  <linearGradient id="s" x2="0" y2="1"><stop stop-color="#ac7287"/><stop offset="1" stop-color="#594375"/></linearGradient>
+  <pattern id="b" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M1 5l4-4M7 11l4-4" stroke="#ffe0bf" stroke-width="1" opacity=".27"/></pattern>
+ </defs>
+ <g stroke="#191329" stroke-width="6">
+  <path d="M50 448Q79 375 177 319L243 197L397 200L478 326L366 363C332 412 277 415 235 390Q156 406 74 470Z" fill="url(#s)"/>
+  <path d="M189 342Q163 373 118 355Q77 363 67 326Q33 302 51 272Q33 249 60 229Q55 201 97 195Q99 175 136 181Q151 153 197 183Q230 171 240 211C263 259 222 319 189 342Z" fill="url(#t)"/>
+  <path d="M631 216Q763 197 776 250C790 302 713 336 608 306Z" fill="url(#t)"/>
+  <path d="M222 236C203 130 327 66 458 75C593 76 694 140 691 242Q695 328 605 349Q556 379 498 370L487 389Q447 407 409 362Q366 342 345 302Q299 316 264 265Z" fill="url(#t)"/>
+ </g>
+ <path d="M63 450Q125 393 232 368Q312 405 361 335M95 436Q175 389 253 386M379 316L421 362" stroke="#d88a95" stroke-width="6" fill="none"/>
+ <path d="M75 310Q112 318 194 255L182 199M120 293L106 209M154 281L136 201M98 291L67 266M146 288L120 339M196 257L180 331M190 254L218 223" fill="none" stroke="#ffd19e" stroke-width="10"/>
+ <path d="M55 272L100 284M62 227L100 258M96 197L119 245M136 183L143 216M192 182L202 221M64 324L104 319M119 353L134 333M188 340L196 298" fill="none" stroke="#803c63" stroke-width="6"/>
+ <path d="M237 233Q232 139 360 103Q493 59 621 145Q691 202 661 273Q626 336 555 345Q621 249 551 195Q455 120 351 195Q291 241 309 291Q254 283 237 233Z" fill="url(#b)"/>
+ <path d="M225 215Q227 116 400 85Q527 65 628 143M668 188L678 212M703 235Q743 228 756 246" fill="none" stroke="#ffdbac" stroke-width="6"/>
+ <path d="M274 241C324 110 607 100 635 251C598 160 382 140 303 249Z" fill="#ffd7a3" stroke="#43254a" stroke-width="4"/>
+ <path d="M375 198Q310 206 314 255Q318 298 373 301Q397 287 414 247Q430 199 375 198Z" fill="#8b587c" stroke="#ea9a97" stroke-width="4"/>
+ <path d="M450 195Q558 170 584 238C598 269 559 309 512 284Q455 263 450 195Z" fill="#512f59" stroke="#d27784" stroke-width="4"/>
+ <path d="M490 287Q539 271 569 306Q558 350 511 338Q479 326 490 287Z" fill="#a34c67"/>
+ <path d="M605 141Q687 187 667 256L624 246Q638 217 590 175Z" fill="#b45975"/>
+ <path d="M241 255C189 265 165 331 217 354Q262 373 331 323L311 280Z" fill="#7c4c76" stroke="#322040" stroke-width="5"/>
+ <path d="M215 275Q264 251 294 326M291 267Q269 218 350 182M459 333Q522 369 572 330M674 283Q712 315 751 275" stroke="#ffd1a0" opacity=".52" stroke-width="4" fill="none"/>
+</svg>

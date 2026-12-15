@@ -2,7 +2,7 @@
    guide-reels.css - the field guide as a journey (see js/guide-reels.js)
 
      1. without the script: the wrappers vanish, the chapter reads top to bottom
-     2. the opening panel: meet the white mouse
+     2. the opening panel: meet the black mouse
      3. with the script (class "has-reels" on #guide): a theme is pinned and its
         panels sit side by side on a track that the scroll moves
      4. small screens
@@ -13,17 +13,9 @@
    the grid of the chapter exactly as before. */
 .reel, .reel__pin, .reel__track, .reel__panel, .reel__fit { display: contents; }
 .reel__mouse, .reel__guide, .reel__dots, .reel__brain, .meet__how { display: none; }
-/* the brain of "where dopamine goes" looks to the right, like the mouse everywhere in the guide: its picture
-   is shown mirrored, and the places drawn over it are mirrored in js/guide.js (tools/patches/p83) */
-.guide__map .guide__brain { transform: scaleX(-1); }
-
-/* ---------- 2. the opening panel -------------------------------------------------------- */
 .meet { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 5rem); align-items: center; }
 .meet__figure { position: relative; margin: -9% -14% -9% -18%; }      /* the picture has wide empty margins: the mouse fills its column */
 .meet__mouse { display: block; width: 100%; height: auto; }
-/* the brain is seen INSIDE the head when we dive in: a Blender picture of the same mouse, by the same
-   camera, with a clear window over the skull. It is laid exactly over the mouse (its place and the aim
-   of the dive are written on the elements by tools/patches/p80_reels.py) and fades in. */
 .meet__brain { position: absolute; height: auto; opacity: 0; visibility: hidden; }
 .meet__focus { position: absolute; width: 1px; height: 1px; }
 .meet__words { display: grid; gap: 1.05rem; align-content: center; }
@@ -52,7 +44,7 @@
 
 @media (min-width: 900px) {
 /* the synapse cabinet is taller than a window when its parts are piled up: in a reel its words
-   stand on the left and the instrument (tray of molecules, two synapses, legend) on the right */
+   stand on the left and the instrument (tray of molecules, three synapses, legend) on the right */
 .guide.has-reels .cabinet {
   grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.5fr); column-gap: clamp(1.5rem, 3vw, 4rem); row-gap: 0.9rem;
   grid-template-areas: ". instrument" "num instrument" "name instrument" "intro instrument" "ref instrument" ". instrument";
@@ -65,17 +57,12 @@
 .guide.has-reels .cabinet > .guide__ref { grid-area: ref; }
 }
 
-/* the mouse in mid-air between two plinths; meanwhile the mice drawn on the plinths are hidden */
+/* the mouse in transit between two stations */
 .guide.has-reels .reel__mouse { display: block; position: absolute; left: 0; top: 0; height: auto; visibility: hidden; pointer-events: none; z-index: 3; }
 /* the brain that goes back into the head of the mouse between two screens (moved by the script) */
 .guide.has-reels .reel__brain { display: block; position: absolute; left: 0; top: 0; object-fit: contain; visibility: hidden; pointer-events: none; z-index: 3; }
-/* a scene may draw its mouse again when it wakes up, and it shows one picture per pose: the
-   pictures themselves are hidden, whatever group they sit in */
 .is-flying .reel-plinth-mouse, .is-flying .reel-plinth-mouse * { visibility: hidden !important; }
-.is-flying image[href*="stage-mouse"] { visibility: hidden !important; }
-.is-flying image[*|href*="stage-mouse"] { visibility: hidden !important; }
-
-/* the little guide: the white mouse sits in the corner of every theme and hops when the parts go by */
+/* the little guide: the black mouse sits in the corner of every theme and hops when the parts go by */
 .guide.has-reels .reel__guide { display: block; position: absolute; left: clamp(0.8rem, 2.2vw, 2.6rem); bottom: 0.5rem; width: clamp(4.2rem, 6vw, 7rem); height: auto; pointer-events: none; z-index: 3; transform-origin: 50% 100%; }
 
 /* addiction: "when a drug cuts in" is TWO screens wide (data-span="2"): the title and the dopamine
@@ -100,13 +87,6 @@
 .guide.has-reels .hijack__half:nth-of-type(1) { grid-row: 2 / span 2; }
 .guide.has-reels .hijack__half > :not(figure):not(h4) { grid-column: 2; max-width: none; }
 }
-
-/* during a leap of the cart: the cart has left its ramp, the molecule that blocked it is gone */
-.is-flying image[href*="brake-rider"] { visibility: hidden !important; }
-.is-flying .sig-block { opacity: 0 !important; transition: opacity 0.3s; }
-/* the ring of the cycle as a railroad */
-.reel-rails__sleepers { fill: none; stroke: #6c5a4c; stroke-width: 4.2; stroke-linecap: round; opacity: 0.85; }
-.reel-rails__rail { fill: none; stroke: #3a1e6e; stroke-width: 2.4; }
 
 /* schizophrenia: this reel lives inside the part, whose own grid gives way to it */
 .guide.has-reels .guide__third { display: block; min-width: 0; }
