@@ -54,7 +54,7 @@
 /* The existing night village crosses the lower lines as long pages scroll. */
 .journey #reel-schizophrenia .reel__pin:has(.reel__dot:nth-last-child(-n+3).is-on) .j-night .j-pan { opacity: .38; }
 
-/* Plates have a shared perspective. Dark edge, sky, apparatus, specimens, plants. */
+/* The clock face in platform.svg is centred on (126,205) in the 800 × 540 print. */
 .rx-scene { position: relative; aspect-ratio: 800/540; isolation: isolate; overflow: hidden; border-radius: 48% 48% 6% 6% / 29% 29% 6% 6%; background: #232140; }
 .rx-scene :is(img,svg) { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; user-select: none; }
 .rx-scene::after {
@@ -63,8 +63,10 @@
 }
 .rx [data-reel-depth] { translate: var(--drift,0%) 0; }
 .rx-scene .rx-distance { object-fit: cover; transform: scale(1.105); }
-.rx-scene .rx-keeper { left: 3%; top: auto; bottom: 24%; width: 41%; height: auto; transform-origin: 60% 100%; }
-.rx-scene .rx-specimen { left: 43.125%; top: 18.52%; width: 37.5%; height: auto; overflow: visible; }
+.rx-scene .rx-flowers { transform: translateY(15%) scale(1.05); }
+.rx-scene .rx-specimen { left: 7.625%; top: 25.926%; width: 16.25%; height: auto; overflow: visible; }
+.rx-platform::after { opacity: .48; }
+.rx-platform .rx-passenger { isolation: isolate; }
 .rx-piece:not(.is-shown) { display:none; }
 .rx-switch, .rx-instruction, .rx-lever, .rx-village { display: none; }
 .rx.is-ready .rx-instruction { display: inline; }
@@ -148,9 +150,16 @@
   #reel-schizophrenia .reel__dots { gap: 0; }
 }
 
-.rx-next, .rx-ticket:not(.is-ready) button { display: none; }
-.rx.is-ready .rx-next { display: block; position: absolute; inset: 0; width: 100%; }
-.rx-cabinet:has(:focus-visible) { outline: 3px solid var(--gold); outline-offset: 3px; }
+.rx-replay, .rx-ticket:not(.is-ready) button { display: none; }
+.rx-replay span {
+  position: absolute; display: flex; align-items: center; justify-content: center; gap: .45em;
+  left: 0; right: 0; bottom: 1.5%; line-height: 1.15; color: #ffedc7;
+  font: 560 clamp(.77rem,1.3vw,1.05rem)/1.14 var(--f-body); text-shadow: 0 1px 3px #181226;
+}
+.rx-scene .rx-replay svg { position: static; width: 1.05em; height: 1.05em; transition: transform .42s var(--ease); }
+.rx-replay:hover svg { transform: rotate(-35deg); }
+.rx-replay:active svg { transform: rotate(-240deg); }
+.rx-platform:has(:focus-visible) { outline: 3px solid var(--gold); outline-offset: 3px; }
 .rx a.rx-ref { white-space: nowrap; }
 .rx-weights > div + div { padding-left: 1.1em; border-left: 1px solid var(--rule); }
 .rx--life .rx-ticket {
@@ -191,31 +200,30 @@
     55% { opacity: 1; transform: translateY(-6px) scale(1.025) rotate(2deg); }
     to { transform: none; }
   }
-  .rx-cabinet .rx-specimen { transition: scale .28s var(--ease); }
-  .rx-cabinet:active .rx-specimen { scale: .94; }
+  .rx.is-ready .rx-replay { display: block; position: absolute; inset: 0; width: 100%; cursor: pointer; }
 
   .rx-stops button::after { transition: transform .36s var(--ease), background .28s; }
   .rx.is-ready .rx-notes .is-shown { animation: rx-ink .32s ease-out; }
   @keyframes rx-ink { from { opacity:.28; transform:translateY(.32em); } }
-  .rx-cabinet.is-seen .rx-piece.is-shown .rx-beam { transform-origin: 150px 68px; animation: rx-weigh 5s ease-in-out infinite alternate; }
-  .rx-cabinet.is-seen .rx-piece.is-shown .rx-pan { transform-origin: 0 0; animation: rx-balance 5s ease-in-out infinite alternate; }
+  .rx-platform.is-seen .rx-piece.is-shown .rx-beam { transform-origin: 150px 68px; animation: rx-weigh 5s ease-in-out infinite alternate; }
+  .rx-platform.is-seen .rx-piece.is-shown .rx-pan { transform-origin: 0 0; animation: rx-balance 5s ease-in-out infinite alternate; }
   @keyframes rx-weigh { from {transform:rotate(-3deg)} to {transform:rotate(15deg)} }
   @keyframes rx-balance { from {transform:rotate(3deg)} to {transform:rotate(-15deg)} }
-  .rx-cabinet.is-seen .rx-piece.is-shown .rx-pendulum { transform-origin:149px 208px; animation:rx-tick .92s ease-in-out infinite alternate; }
+  .rx-platform.is-seen .rx-piece.is-shown .rx-pendulum { transform-origin:149px 208px; animation:rx-tick .92s ease-in-out infinite alternate; }
   @keyframes rx-tick { to {transform:rotate(-55deg)} }
-  .rx-cabinet.is-seen .rx-piece.is-shown .rx-cloud { animation:rx-drift 4s ease-in-out infinite alternate; }
+  .rx-platform.is-seen .rx-piece.is-shown .rx-cloud { animation:rx-drift 4s ease-in-out infinite alternate; }
   @keyframes rx-drift { to {transform:translate(-28px, -7px)} }
-  .rx-cabinet.is-seen .rx-piece.is-shown .rx-gland { transform-origin:107px 211px; animation:rx-glow 2s ease-out infinite; }
+  .rx-platform.is-seen .rx-piece.is-shown .rx-gland { transform-origin:107px 211px; animation:rx-glow 2s ease-out infinite; }
   @keyframes rx-glow { 45% {transform:scale(1.32);fill:#fffdbc} }
-  .rx-cabinet.is-seen .rx-piece.is-shown .rx-pulse { stroke-dasharray: 500; animation:rx-trace 2.45s ease-out infinite; }
+  .rx-platform.is-seen .rx-piece.is-shown .rx-pulse { stroke-dasharray: 500; animation:rx-trace 2.45s ease-out infinite; }
   @keyframes rx-trace { from {stroke-dashoffset:480} 65% {stroke-dashoffset:0} }
-  .rx-cabinet.is-seen .rx-piece.is-shown .rx-bubble { animation:rx-rise 2.9s ease-out infinite; }
-  .rx-cabinet.is-seen .rx-piece.is-shown .rx-bubble + .rx-bubble { animation-delay: -1.45s; }
+  .rx-platform.is-seen .rx-piece.is-shown .rx-bubble { animation:rx-rise 2.9s ease-out infinite; }
+  .rx-platform.is-seen .rx-piece.is-shown .rx-bubble + .rx-bubble { animation-delay: -1.45s; }
   @keyframes rx-rise { from {transform:translateY(16px); opacity:0} 35% {opacity:1} to {transform:translateY(-42px); opacity:0} }
-  .rx-cabinet.is-seen #plate-blood.is-shown use { animation:rx-float 2.5s ease-in-out infinite alternate; }
-  .rx-cabinet.is-seen #plate-blood.is-shown use:nth-child(even) { animation-direction:alternate-reverse; }
+  .rx-platform.is-seen #plate-blood.is-shown use { animation:rx-float 2.5s ease-in-out infinite alternate; }
+  .rx-platform.is-seen #plate-blood.is-shown use:nth-child(even) { animation-direction:alternate-reverse; }
   @keyframes rx-float { to {translate:9px 16px} }
-  .rx-cabinet.is-seen .rx-piece.is-shown .rx-mercury { animation:rx-temperature 3.5s ease-in-out infinite alternate; }
+  .rx-platform.is-seen .rx-piece.is-shown .rx-mercury { animation:rx-temperature 3.5s ease-in-out infinite alternate; }
   @keyframes rx-temperature { from {clip-path:inset(43% 0 0)} to {clip-path:inset(20% 0 0)} }
   .rx-carriage.is-seen .rx-steam path { stroke-dasharray:92 230; animation: rx-steam 4.8s linear infinite; }
   .rx-carriage.is-seen .rx-steam path:nth-child(2) { animation-delay:-2.7s; }

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" fill="none" stroke="#17142e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+ <title>The lake station, just before dawn</title>
+ <defs>
+  <linearGradient id="boards" x2="0" y2="1">
+   <stop stop-color="#f8a363"/><stop offset=".38" stop-color="#9f5247"/><stop offset=".65" stop-color="#5a3344"/><stop offset="1" stop-color="#161735"/>
+  </linearGradient>
+  <linearGradient id="enamel" x2=".95" y2=".24">
+   <stop stop-color="#17223c"/><stop offset=".5" stop-color="#37636a"/><stop offset=".76" stop-color="#153347"/><stop offset="1" stop-color="#111735"/>
+  </linearGradient>
+  <radialGradient id="glass" cx=".49" cy=".43" r=".6">
+   <stop stop-color="#fff5c3"/><stop offset=".72" stop-color="#fee2a1"/><stop offset="1" stop-color="#e99253"/>
+  </radialGradient>
+  <pattern id="scratches" width="211" height="28" patternUnits="userSpaceOnUse">
+   <path d="M37 18h54M26 21l45 1M150 5h31M97 16l31 1M0 10h52M137 24h52" stroke="#ffcd88" stroke-width="1.8"/>
+   <path d="M17 7l45-1M114 12l71 1M51 25h34M185 15h15" stroke-width="2"/>
+  </pattern>
+  <pattern id="iron" width="64" height="103" patternUnits="userSpaceOnUse" y="306">
+   <path d="M0 0V103M64 0V103M0 8Q53 28 10 54Q48 81 0 96M64 8Q11 28 54 54Q16 81 64 96"/>
+   <path d="M32 10V103M24 50L32 32L40 50L32 68Z" fill="#f3a156"/>
+  </pattern>
+  <g id="support">
+   <path d="M0 0L6 121Q11 154-8 177L-7 187H19L20 178L12 171L21 130L42 116V100L20 94L15 0Z" fill="url(#enamel)"/>
+   <path d="M5 6L11 105M13 136L9 163" stroke="#e3954e" stroke-width="2"/>
+   <path d="M25 121q37 1 36 29t-22 8c-5-7 4-18 10-10" stroke-width="7"/>
+  </g>
+  <g id="slat">
+   <path d="M0 0H319V22H0Z" fill="#ab5137"/>
+   <path d="M3 3H316" stroke="#ffc77b" stroke-width="3"/>
+   <path d="M8 3H312V21H8Z" fill="url(#scratches)" opacity=".55" stroke="none"/>
+   <path d="M24 12h1m270 0h1" stroke-width="6"/>
+  </g>
+ </defs>
+
+ <!-- Cast iron balustrade and the boards of the platform -->
+ <path d="M0 306H800V406H0Z" fill="url(#iron)"/>
+ <path d="M-5 301H805V312H-5ZM-5 390H805V400H-5Z" fill="#194858"/>
+ <path d="M0 302H800M0 391H800" stroke="#ffcd81" stroke-width="3"/>
+ <path d="M-3 400H803V544H-3Z" fill="url(#boards)"/>
+ <path d="M-3 400H803V544H-3Z" fill="url(#scratches)" stroke="none" opacity=".58"/>
+ <path d="M0 411H800M0 429H800M0 453H800M0 487H800M0 530H800M108 429l49-18M331 400l-6 11M524 411l17 18M295 453l-22 34M635 453l60 34M508 487l34 43" stroke-width="3" opacity=".72"/>
+ <path d="M38 413H759M41 431H390M342 455H737M112 489H481" stroke="#ffb766" stroke-width="2" opacity=".66"/>
+ <!-- The slatted bench -->
+ <path d="M389 440L773 447L800 414H454Z" fill="#171531" opacity=".55" stroke="none"/>
+ <use href="#support" transform="translate(440 251)"/>
+ <use href="#support" transform="translate(721 251) scale(-1 1)"/>
+ <use href="#slat" x="421" y="255"/>
+ <use href="#slat" x="424" y="281"/>
+ <use href="#slat" x="427" y="307"/>
+ <path d="M438 342H742L733 359H414Z" fill="#e3874d"/>
+ <use href="#slat" x="414" y="358"/>
+ <path d="M427 351H735" stroke-width="3"/>
+ <path d="M413 357H734" stroke="#ffe0a2" stroke-width="4"/>
+ <path d="M720 352C777 274 680 287 698 314C705 323 718 314 709 308" stroke-width="11"/>
+ <path d="M720 348C756 296 711 285 700 301" stroke="#ffc270" stroke-width="3"/>
+
+ <!-- Painted enamel column and the illuminated sign with a changing face -->
+ <path d="M-9-5H53V358L68 367V417H-9Z" fill="url(#enamel)"/>
+ <path d="M39 88V358M48 61V361M14 186V364" stroke="#b6774d" stroke-width="2"/>
+ <path d="M33 166Q63 91 182 88M33 159Q38 105 82 92T110 116" stroke-width="10"/>
+ <path d="M4 86H191V96H4ZM-4 158H61V169H-4ZM-4 348H58V360H-4Z" fill="#eca557"/>
+ <path d="M115 96V133M138 96V133" stroke-width="8"/>
+ <path d="M116 96V133M139 96V133" stroke-width="2" stroke="#ffe197"/>
+ <circle cx="126" cy="205" r="87" fill="url(#enamel)" stroke-width="6"/>
+ <circle cx="126" cy="205" r="81" stroke="#ef9a52" stroke-width="3"/>
+ <circle cx="126" cy="205" r="74" fill="url(#glass)"/>
+ <path d="M57 190Q66 146 117 136M193 222Q179 264 143 271" stroke="#fff9cd" stroke-width="3"/>
+</svg>

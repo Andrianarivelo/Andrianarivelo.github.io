@@ -86,7 +86,7 @@ Four stories explore different kinds of vulnerability. Each comparison belongs t
 - "What serotonin says", button "Bell alone": a prediction of the model of the scene (the reward of the "Bell and juice" run is left out), NOT a result of Harkin et al. 2025. Recordings of an omitted reward disagree: no significant response in rats waiting for a reward (Miyazaki, Miyazaki & Doya, 2011, https://doi.org/10.1523/JNEUROSCI.3714-10.2011); activation by both positive and negative prediction errors in a population recording in mice (Matias et al., 2017, https://doi.org/10.7554/eLife.20552). Both read in their abstracts.
 - The dopamine chart is a simulation. A temporal-difference learner with eligibility traces updates its predictions with each trial. The training shortcut runs ten pairings and then shows a test pairing. The simulated raster has one row per neuron. The histogram shows mean firing across the same twelve neurons in 0.1 s bins. The dashed line marks the illustrative resting rate of six spikes per second.
   - Schultz W, Dayan P, Montague PR (1997). *Science* 275:1593-1599. https://doi.org/10.1126/science.275.5306.1593
-- The black mouse narrates the guide. The experiments behind the dopamine account used monkeys. The serotonin recordings cited here used mice and rats.
+- The black mouse leads the first part of the guide. The train passenger takes over for the schizophrenia chapter. The experiments behind the dopamine account used monkeys. The serotonin recordings cited here used mice and rats.
 - The serotonin panel uses the [interactive summary by Harkin](https://efharkin.com/blog/2025-03-value/) and the published model below. A neuron with adaptation reads an exponentially discounted future reward signal. The lower trace is a nonnegative model rate. The pale traces compare an announced reward with an omitted or unexpected reward. The omission is a model extension for this page.
   - Harkin EF, Grossman CD, Cohen JY, Beique JC, Naud R (2025). *Nature* 641:952-959. https://doi.org/10.1038/s41586-025-08731-7
   - Cohen JY, Amoroso MW, Uchida N (2015). *eLife* 4:e06346. https://doi.org/10.7554/eLife.06346
@@ -102,7 +102,7 @@ Four stories explore different kinds of vulnerability. Each comparison belongs t
 <!-- acts-sources:start -->
 ### Schizophrenia: treatments, messengers, proposed pathways
 
-The three everyday scenes depict fictional people. OpenAI image generation created the character illustrations and reinterpreted the site's existing renders for the glass mouse brain and the earlier weighing scale. The animated waveform, petals and memory shapes are illustrative. No audio plays.
+The riverside, garden and library scenes follow one fictional woman. OpenAI image generation adapted the three original illustrations using the train passenger as the character reference. It also reinterpreted the site’s existing renders for the glass mouse brain and the earlier weighing scale. The animated waveform, petals and memory shapes are illustrative. No audio plays.
 
 The treatment, messenger and pathway scenes combine those backgrounds with Blender models and procedural animation. The branching neurons, dial, shield, terminals and TMS coil are built in `tools/render-guide.py`. The schematic routes follow the original site's coordinates. They summarise figures 2 to 4 of Lim DXE et al. (2026). *Neural Regen Res* 21(3):1089-1103. https://doi.org/10.4103/NRR.NRR-D-24-01375. Nothing was traced from that article. Each figure quoted on the page was read in the abstract of its own reference:
 
@@ -166,7 +166,7 @@ The treatment, messenger and pathway scenes combine those backgrounds with Blend
 <!-- burden-sources:start -->
 ## The weight of schizophrenia, and circuit treatments
 
-The three final scenes of the schizophrenia reel use original SVG drawings of the glass bell, books, flowers, eight objects and two hotels, alongside the site’s black mouse and train. OpenAI image generation created the alpine backdrop and fictional passenger in `assets/img/treatment/`. The questions on the ticket are invented examples of a conversation with a care team.
+OpenAI image generation created the alpine backdrop and train portrait in `assets/img/treatment/`. The platform, walking passenger, flowers, eight station signs and two hotels are original SVG drawings. The passenger’s joints and expressions are animated in `js/guide-burden.js`. Each walk illustrates one possible experience and compresses time. Her movements and changes in body shape do not represent measured changes, typical severity or an individual prognosis. The calendar and the dressing after a blood test illustrate ways someone might notice or monitor an effect. The questions on the ticket are invented examples of a conversation with a care team.
 
 The balance and metronome are metaphors. The objects do not measure severity or simulate a patient. The two buildings show the acute response rates reported by Leucht and colleagues. Each has 100 windows, one per percentage point. Moving the train selects one of two definitions of improvement. The train’s intermediate positions have no clinical meaning. The maintenance trials, CATIE discontinuation study, prevalence estimates and Finnish observational cohort describe distinct groups and outcomes.
 

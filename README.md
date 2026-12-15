@@ -27,12 +27,12 @@ Open http://localhost:8000/. Any static file server works.
 | `js/toy-model.js` | Same rain, different risks. Stress and support shift water levels in three jars and update the count across 100 fictional people. The illustration uses inline SVG and `assets/img/rain-garden.svg`. |
 | `js/guide-acts.js` | Messenger map and circuit. Signal routes and levels are stored in the markup in `index.html`. |
 | `js/guide-stories.js`, `css/guide-stories.css` | The radio, population scenes and four research panels. Their canvas clocks run only in view. Each illustration pairs printed artwork with a procedural overlay. |
-| `js/guide-burden.js`, `css/guide-burden.css` | The travelling cabinet, passenger and two hotels. The clinical text, eight SVG objects and response rates live in `index.html`. The landscape, glass, flowers, passenger and hotel fronts are in `assets/img/treatment/`. |
+| `js/guide-burden.js`, `css/guide-burden.css` | The station platform, train passenger and two hotels. The clinical text, articulated passenger, eight sign illustrations and response rates live in `index.html`. The landscape, platform, flowers, train portrait and hotel fronts are in `assets/img/treatment/`. |
 | `js/guide-portraits.js` | Silent canvas effects over the three illustrated symptom examples. The animation clock runs only for visible scenes when motion is enabled. |
 | `tools/render-guide.py` | Blender source for the TMS coil, boat, branching neurons, signal gauge, shield, sockets, year tiles, stands and figures. The WebP assets are served directly. |
 | `css/arrival.css`, `js/main.js` | Opening flight. The mouse in `assets/img/sky-pilot.svg` floats above the lake. The train and viaduct share the view of `assets/img/twilight.svg`. The button around the balloon lights the constellation in `index.html`. |
 | `js/sequence.js` | Plays pre-rendered 3D turntables on a canvas. Use `data-blend` to interpolate adjacent frames, including across the loop boundary. |
-| `assets/img/guide-persona-{listen,garden,sort}.webp` | Three fictional portraits in the schizophrenia chapter. |
+| `assets/img/guide-persona-{listen,garden,sort}.webp` | Three scenes with the same fictional passenger in the schizophrenia chapter. |
 | `js/molecule-viewer.js`, `js/molecules-data.js` | The Molecules panel: six molecules to turn by hand. The texts are in `index.html` (one `<li data-molecule>` each); the 3D data file is generated from PubChem records and must not be edited by hand. |
 | `js/neuron-scene.js` | The Circuits panel in three levels: a mouse brain (mPFC, NAc, VTA), a circuit of seven neurons of four shapes, and a close-up of one cell. Click a neuron to zoom on it and fire it; + and - step through the levels; a strip shows a simulated recording (membrane potential, calcium). Parameters at the top. |
 | `js/behavior-scene.js` | The Behavior panel: a game in an enclosure seen from above. Tools (treat, ball, wheel, new thing, clap, lights, one more animal in or out) make the mice react; the player ticks a list of 13 behaviours. Parameters at the top. |
@@ -91,8 +91,8 @@ Each `still-*.webp` in `assets/img/stories/` is the transparent canvas layer at 
 
 ### Antipsychotics
 
-- At `/#antipsychotic-burden`, tap the glass to change the object or choose one of eight topics. Each button’s `aria-controls` points to a note. The corresponding SVG group uses the same name with the prefix `plate-` in place of `rx-`.
+- At `/#antipsychotic-burden`, choose a topic to start a walk. Tap the platform to replay it. Check the passenger’s feet on the boards, her posture on the bench and the position of the station sign at different widths. Each button’s `aria-controls` points to a note. The corresponding SVG group uses the same name with the prefix `plate-` in place of `rx-`.
 - At `/#antipsychotics-daily-life`, turn the ticket to read four example questions. The trial reports stay visible underneath or beside the scene.
 - At `/#why-more-research`, choose a response threshold with either button, drag the train or use the arrow keys. Each inn has 100 windows. The script reads both counts from the active note’s `.rx-counts b` elements. The two comparisons are 51 vs 30 and 23 vs 14. Check the difference in the prose whenever changing a rate.
-- `data-reel-depth` gives a layer’s signed horizontal travel as a percentage of its width during a slide. The glass, mountains and plants share the reel’s scroll timeline. Test tall screens as well as short ones. The selected note must never change the measured height of the reel.
-- With reduced motion all controls remain available. With scripting off the document shows all eight notes, all four questions and both comparisons in reading order.
+- `data-reel-depth` gives a layer’s signed horizontal travel as a percentage of its width during a slide. The mountains and plants share the reel’s scroll timeline. Test tall screens as well as short ones. The selected note must never change the measured height of the reel.
+- With reduced motion each topic shows its final pose immediately and replay is hidden. With scripting off the document shows a resting pose, all eight notes, all four questions and both comparisons in reading order.
