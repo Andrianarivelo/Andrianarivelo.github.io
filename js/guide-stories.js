@@ -65,24 +65,6 @@
     line(c,[[258,144],[258,255]],paper+'90',1.5);
   }
 
-  function meter(c,t,color,value) {
-    c.translate(180,192);
-    const angle = n => PI*(1+n/100);
-    const at = (n,r) => [r*cos(angle(n)), r*sin(angle(n))];
-    const amount = value*ease(t/1.6);
-    ring(c,0,0,155,'#42365e',15,PI,tau);
-    ring(c,0,0,155,color,15,PI,angle(amount));
-    for (let n=0;n<=100;n++) {
-      line(c,[at(n,n%10===0?102:123),at(n,137)],n<=amount?color:'#968bab',n%5?1.7:4);
-    }
-    label(c,'0',-91,-10,28);
-    label(c,'100',80,-10,28);
-    line(c,[[0,0],at(amount,132)],paper,7);
-    dot(c,0,0,21,ink);
-    ring(c,0,0,18,color,6);
-    dot(c,-3,-4,7,paper);
-  }
-
   // Ten buildings, five columns and twenty storeys each. Four fixed addresses light up.
   function windows(c,t) {
     const homes = [64,328,574,813];
@@ -435,7 +417,6 @@
         coil.addEventListener('load',()=>paint(),{once:true});
       }
       if(canvas.dataset.effect) draw=(ctx,t)=>effect(ctx,t,color,Number(canvas.dataset.effect));
-      if(canvas.dataset.meter) draw=(ctx,t)=>meter(ctx,t,color,Number(canvas.dataset.meter));
 
       let frame, last=0, time=0, visible=false, manual=false;
       function paint() {
@@ -467,7 +448,7 @@
             select(buttons[buttons.findIndex(b=>b.dataset.choice===choice)+1].dataset.choice);
           } else paint();
         }
-        if(!canvas.dataset.meter || time<1.8) frame=requestAnimationFrame(tick);
+        frame=requestAnimationFrame(tick);
       }
       function toggle(on) {
         visible=on;

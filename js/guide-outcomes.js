@@ -30,13 +30,12 @@
   }));
   shift();
 
-  function stops(section, move) {
-    const show = story(section);
-    const buttons = all(section, '.out-controls button');
+  // Arrow keys work alongside the same two choices on touch screens.
+  function picker(section, selector, paint) {
+    const buttons = all(section, selector);
     function select(index, play = true) {
       buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
-      show(document.getElementById(buttons[index].getAttribute('aria-controls')));
-      move(index, play);
+      paint(index, document.getElementById(buttons[index].getAttribute('aria-controls')), play);
     }
     buttons.forEach((button, i) => {
       button.addEventListener('click', () => select(i));
@@ -52,38 +51,132 @@
     return select;
   }
 
-  const beyond = document.getElementById('beyond-the-voices');
-  const valley = beyond.querySelector('.rx-valley');
-  const cars = all(valley, '.rx-car');
-  function ride(index) {
-    const car = cars[index];
-    const cabin = car.firstElementChild;
-    [car,cabin].forEach(part => part.getAnimations().forEach(animation => animation.cancel()));
-    if (!motion.matches) return;
-    // End at the printed position and use the same speed along both cables.
-    const {e:x, f:y} = car.transform.baseVal.getItem(0).matrix;
-    const duration = x * 3.2;
-    car.animate([
-      {transform: 'translate(0px,0px)'},
-      {transform: 'translate(' + x + 'px,' + y + 'px)'}
-    ], {duration, easing:'cubic-bezier(.36,.04,.32,1)'});
-    cabin.animate([
-      {transform:'rotate(0deg)'}, {transform:'rotate(6deg)', offset:.18},
-      {transform:'rotate(-4deg)', offset:.64}, {transform:'rotate(1.5deg)', offset:.85},
-      {transform:'rotate(0deg)'}
-    ], duration + 460);
+  function stops(section, move) {
+    const show = story(section);
+    return picker(section, '.out-controls button', (index, note) => {
+      show(note);
+      move(index);
+    });
   }
-  const follow = stops(beyond, (index, play) => { if (play) ride(index); });
-  valley.addEventListener('click', event => {
-    const rect = valley.getBoundingClientRect();
-    follow(event.clientY - rect.top < rect.height * .52 ? 0 : 1);
+
+  function onView(scene, callback) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const visible = entry.intersectionRatio >= .26;
+        scene.classList.toggle('in-view', visible);
+        callback(visible);
+      }
+    }, {threshold: .26});
+    observer.observe(scene);
+  }
+
+  // Each sky is a fresh comparison of 100 people, not a reconstruction of
+  // individual participants. Numerical findings are always available as prose.
+  const lake = document.getElementById('trial-lanterns');
+  const sky = lake.querySelector('.lantern-lake');
+  const totals = all(lake, '.light-totals b');
+  const lanterns = all(sky, '[data-sky]').map(group => Array.from({length:100}, (_, i) => {
+    const lamp = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    lamp.setAttribute('x', 34 * (i % 10));
+    lamp.setAttribute('y', 356 - Math.floor(i / 10) * 26);
+    lamp.style.setProperty('--delay', (i * 13) + 'ms');
+    group.append(lamp);
+    return lamp;
+  }));
+  let threshold;
+  const lightUp = picker(lake, '.field-picker button', (index, note) => {
+    threshold = index;
+    all(lake, '.light-findings p').forEach(p => p.classList.toggle('chosen', p === note));
+    const counts = note.dataset.counts.split(' ').map(Number);
+    counts.forEach((count, side) => {
+      totals[side].textContent = count;
+      lanterns[side].forEach((lamp, i) => {
+        lamp.setAttribute('href', i < count ? '#lantern-gold' : '#lantern-dark');
+        lamp.classList.toggle('lit', i < count);
+      });
+    });
   });
-  const start = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.intersectionRatio >= .45)) return;
-    start.disconnect();
-    cars.forEach((car, index) => ride(index));
-  }, {threshold:.45});
-  start.observe(valley);
+  sky.addEventListener('click', () => lightUp(1 - threshold));
+  lake.classList.add('field-ready');
+  onView(sky, visible => { if (visible) sky.classList.add('revealed'); });
+
+  // One schematic railway per OPUS symptom pattern. The rail itself is the
+  // motion path. Its local tangent also sets the angle of the carriage.
+  const hill = document.getElementById('twenty-year-journey');
+  const scene = hill.querySelector('.rail-valley');
+  const track = scene.querySelector('#valley-rail');
+  const markers = all(scene, '.track-scenery circle');
+  const train = scene.querySelector('.hill-train');
+  const trace = scene.querySelector('.rail-ride');
+  const ticket = scene.querySelector('.rail-ticket');
+  let routes, pathIndex, length, frame, entered = false;
+
+  function position(progress) {
+    const d = length * progress;
+    const point = track.getPointAtLength(d);
+    const back = track.getPointAtLength(Math.max(0, d - 24));
+    const ahead = track.getPointAtLength(Math.min(length, d + 24));
+    const angle = Math.atan2(ahead.y - back.y, ahead.x - back.x) * 180 / Math.PI;
+    train.setAttribute('transform', 'translate(' + point.x + ' ' + point.y + ') rotate(' + angle + ')');
+    trace.style.strokeDashoffset = length - d;
+  }
+  function ride(play) {
+    cancelAnimationFrame(frame);
+    if (!play || !motion.matches) {
+      position(1);
+      return;
+    }
+    const start = performance.now();
+    function step(now) {
+      const t = Math.max(0, Math.min(1, (now - start) / 2950));
+      position(.5 - .5 * Math.cos(Math.PI * t));
+      if (t < 1) frame = requestAnimationFrame(step);
+    }
+    position(0);
+    frame = requestAnimationFrame(step);
+  }
+  function showPath(index, play = true) {
+    pathIndex = (index + routes.length) % routes.length;
+    const page = routes[pathIndex];
+    all(hill, '[data-rate]').forEach(p => p.classList.toggle('chosen', p === page));
+    ticket.querySelector('.rail-number').textContent = 'Path ' + (pathIndex + 1) + ' of ' + routes.length;
+    ticket.querySelector('b').textContent = page.dataset.rate + ' in 100';
+    track.setAttribute('d', page.dataset.route);
+    length = track.getTotalLength();
+    markers.forEach((marker, i) => marker.setAttribute('cy', track.getPointAtLength(i * length).y));
+    trace.style.strokeDasharray = length;
+    ride(play);
+  }
+  picker(hill, '.field-picker button', (index, group, play) => {
+    routes = all(group, '[data-rate]');
+    all(hill, '.field-source p').forEach((p, i) => p.classList.toggle('chosen', index === i));
+    hill.classList.toggle('show-negative', index === 1);
+    showPath(0, play);
+  });
+  all(ticket, 'button').forEach((button, i) => {
+    button.addEventListener('click', () => showPath(pathIndex + (i ? 1 : -1)));
+  });
+  scene.addEventListener('click', event => {
+    if (!event.target.closest('button')) showPath(pathIndex + 1);
+  });
+  hill.classList.add('field-ready');
+  onView(scene, visible => {
+    if (!visible) ride(false);
+    else if (!entered) {
+      entered = true;
+      ride(true);
+    }
+  });
+
+  // The golden line is the same voice she heard on the riverbank.
+  const beyond = document.getElementById('beyond-the-voices');
+  const balcony = beyond.querySelector('.rx-balcony');
+  let evening;
+  const compare = stops(beyond, index => {
+    evening = index;
+    balcony.classList.toggle('later', index === 1);
+  });
+  balcony.addEventListener('click', () => compare(1 - evening));
 
   const persist = document.getElementById('when-symptoms-persist');
   const crossing = persist.querySelector('.rx-crossing');
