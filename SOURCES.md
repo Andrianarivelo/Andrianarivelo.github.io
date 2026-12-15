@@ -28,11 +28,11 @@ Every entry links to its DOI. The site shows no citation count, h-index, funding
 
 The four families and fifteen factors form the author's classification. Each leaf links to the study behind its example. The measures include heritability, odds, relative risk and age at onset, each specific to the study population and outcome. The genetics branch draws on both a genome-wide study of common variants and a study of DNA deletions and duplications. [Trubetskoy et al., 2022](https://doi.org/10.1038/s41586-022-04434-5), [Marshall et al., 2017](https://doi.org/10.1038/ng.3725).
 
-The night train and the 20 animated scenes in `js/factor-scenes.js` are original SVG illustrations. The 100 windows round the US survey result to 15. The three pairs of lockets illustrate the Danish twin concordance. The studies describe separate populations.
+The night train and the artwork for all 20 tree nodes are original SVG illustrations. The 100 windows round the US survey result to 15. The three pairs of lockets illustrate the Danish twin concordance. The studies describe separate populations.
 
-The ring in Heredity shows a population estimate of 81% from Sullivan et al. Pollution shows an odds ratio of 1.71 for reported psychotic experiences. The cannabis chart draws the relative odds of 1 and 3.9 on a common scale. Moving the illustrations between settings does not calculate new estimates.
+The ring in Heredity shows a population estimate of 81% from Sullivan et al. Pollution shows an odds ratio of 1.71 for reported psychotic experiences. Moving the illustrations between settings does not calculate new estimates.
 
-The six human stories in `js/factor-stories.js` are fictional. Their comparisons draw on the following studies.
+The characters in `js/factor-stories.js` are fictional. Their comparisons draw on the following studies.
 
 - **Social environment.** A review of 100 studies describes differences in sources of support by age. [Gariépy, Honkaniemi &amp; Quesnel-Vallée, 2016](https://doi.org/10.1192/bjp.bp.115.169094). A ten-year follow-up of 4,642 adults distinguished relationship quality from contact frequency. [Teo, Choi &amp; Valenstein, 2013](https://doi.org/10.1371/journal.pone.0062396). The estimate for new depression compares adults who often felt lonely with those who did not often feel lonely. The pooled adjusted odds ratio across eight cohorts was 2.33 (95% CI 1.62–3.34). Results varied between cohorts. [Mann et al., 2022](https://doi.org/10.1007/s00127-022-02261-7).
 - **Socioeconomic conditions.** Sam’s euro amounts and shifts are invented. The review found that income increases lifting people out of poverty were associated with a larger improvement in mental health than other increases. The authors rated the certainty of the evidence low or very low. [Thomson et al., 2022](https://doi.org/10.1016/S2468-2667(22)00058-5). Ridley et al. discuss pathways in both directions.
@@ -41,7 +41,16 @@ The six human stories in `js/factor-stories.js` are fictional. Their comparisons
 - **Early-life adversity.** Children who had experienced physical abuse identified anger with less visual information than controls. The illustrated face is an analogy for the perception task. [Pollak &amp; Sinha, 2002](https://doi.org/10.1037/0012-1649.38.5.784). Varese et al. pooled different adversities across 36 studies (OR 2.78, 95% CI 2.34–3.31). That estimate does not isolate physical abuse or establish anger recognition as a mechanism.
 - **Adolescence.** In the UK birth cohort, 3,898 participants had both measures. At 18, depression was present in 98/1,769 (5.5%) reporting no peer victimisation at 13, 103/1,446 (7.1%) reporting some and 101/683 (14.8%) reporting frequent victimisation. The picture compares the two outer groups using the observed percentages. After adjustment, frequent versus no victimisation had an odds ratio of 2.32 (95% CI 1.49–3.63). [Bowes et al., 2015](https://doi.org/10.1136/bmj.h2469). Solmi et al. provide the broader context for age at onset.
 
-Factor cards, in tree order:
+### Substance use
+
+Four stories explore different kinds of vulnerability. Each comparison belongs to its own study population. The artwork shows possible experiences and the results describe groups. The studies do not rank the four substances by harm.
+
+- **Cannabis.** The rooftop party illustrates one way a person might interpret a social cue. In a randomised trial with 121 people who had experienced paranoid thoughts, intravenous THC increased acute paranoia. [Freeman et al., 2015](https://doi.org/10.1093/schbul/sbu098). Separately, ten observational studies with 66,816 participants linked the heaviest cannabis use to higher odds of psychosis-related outcomes than no use (OR 3.90, 95% CI 2.84–5.34). This association cannot establish causation. [Marconi et al., 2016](https://doi.org/10.1093/schbul/sbw003).
+- **Cocaine.** The packet represents a film of people using cocaine. Eighteen participants with cocaine addiction watched that film and a nature film. Larger decreases in raclopride binding in the dorsal striatum, consistent with greater dopamine release, correlated with stronger reported craving. [Volkow et al., 2006](https://doi.org/10.1523/JNEUROSCI.1544-06.2006). Across 237 studies of different substances, cues and craving were associated with subsequent use or relapse. [Vafaie & Kober, 2022](https://doi.org/10.1001/jamapsychiatry.2022.1240).
+- **Alcohol.** The two friends illustrate differences in stimulation, liking and wanting. The Chicago Social Drinking Project enrolled 190 young adults and compared their responses to alcohol and placebo in the laboratory. Greater initial responses predicted alcohol use disorder at ten years. The bar scene is fictional. [King et al., 2021](https://doi.org/10.1176/appi.ajp.2020.20030247).
+- **Cigarette smoking.** The balcony illustrates how short-term relief from withdrawal can feel like stress relief. A Cochrane review compared changes in mental health from baseline to at least six weeks later among people who quit and people who continued smoking. Quitting was associated with improvements in anxiety and depressive symptoms. Confounding is possible and certainty varied across outcomes. [Taylor et al., 2021](https://doi.org/10.1002/14651858.CD013522.pub2).
+
+### Factor cards in tree order
 
 - First card: Sullivan PF, Kendler KS, Neale MC (2003). *Arch Gen Psychiatry* 60:1187-1192. https://doi.org/10.1001/archpsyc.60.12.1187
 - Second card: Marshall CR et al. (2017). *Nat Genet* 49:27-35. https://doi.org/10.1038/ng.3725
@@ -57,7 +66,7 @@ Factor cards, in tree order:
 - Twelfth card: Lassale C et al. (2019). *Mol Psychiatry* 24:965-986. https://doi.org/10.1038/s41380-018-0237-8
 - Thirteenth card: Baglioni C et al. (2011). *J Affect Disord* 135:10-19. https://doi.org/10.1016/j.jad.2011.01.011
 - Fourteenth card: Schuch FB et al. (2018). *Am J Psychiatry* 175:631-648. https://doi.org/10.1176/appi.ajp.2018.17111194
-- Fifteenth card: Marconi A et al. (2016). *Schizophr Bull* 42:1262-1269. https://doi.org/10.1093/schbul/sbw003
+- The fifteenth card draws on the six papers listed under [Substance use](#substance-use).
 
 ## Field guide
 

@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="./css/guide-stories.css?v=signal-1">
   <link rel="stylesheet" href="./css/factors.css?v=autumn-gust-1">
   <link rel="stylesheet" href="./css/factor-botany.css?v=balance-2">
-  <link rel="stylesheet" href="./css/valley.css?v=1">
+  <link rel="stylesheet" href="./css/valley.css?v=substances-1">
   <link rel="stylesheet" href="./css/compute.css?v=studio-crt-1">
   <!-- flag JavaScript support before first paint (the page is fully readable without it) -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
@@ -667,6 +667,7 @@
 
       <div class="factors__cards">
         <div class="factors__panel">
+          <div class="factors__topics" role="group" aria-label="Choose a substance" hidden></div>
           <div class="factors__stage" data-factors-stage tabindex="0" role="button" aria-label="Drawing to play with" hidden>
             <svg viewBox="0 0 640 380" aria-hidden="true" focusable="false"></svg>
             <span class="factors__hint mono" aria-hidden="true">↔ Tap or drag</span>
@@ -771,8 +772,22 @@
             </article>
             <article class="factor" id="factor-substance-use" data-card="substance-use" data-family="lifestyle">
               <h3 class="factor__name">Substance use</h3>
-              <p class="factor__text">Across 10 studies, the heaviest cannabis users had 3.9 times the odds of psychosis compared with non-users. The dose-response pattern alone cannot establish causation.</p>
-              <p class="factor__ref mono"><a href="https://doi.org/10.1093/schbul/sbw003" target="_blank" rel="noopener">Marconi et al., 2016</a></p>
+              <div class="factor__study" data-substance="cannabis">
+                <p class="factor__text"><strong>Cannabis.</strong> In a trial of 121 people prone to suspicious thoughts, THC increased paranoia compared with placebo. Separately, ten studies linked the heaviest use to 3.9 times the odds of psychosis-related outcomes compared with no use. That link alone can’t establish cause.</p>
+                <p class="factor__ref mono"><a href="https://doi.org/10.1093/schbul/sbu098" target="_blank" rel="noopener">Freeman et al., 2015</a> <a href="https://doi.org/10.1093/schbul/sbw003" target="_blank" rel="noopener">Marconi et al., 2016</a></p>
+              </div>
+              <div class="factor__study" data-substance="cocaine">
+                <p class="factor__text"><strong>Cocaine.</strong> In 18 people with cocaine addiction, PET scans during the cocaine film suggested dopamine release in the dorsal striatum, a region involved in habits. Larger changes went with stronger cravings. Across drugs, craving predicts a higher chance of using again.</p>
+                <p class="factor__ref mono"><a href="https://doi.org/10.1523/JNEUROSCI.1544-06.2006" target="_blank" rel="noopener">Volkow et al., 2006</a> <a href="https://doi.org/10.1001/jamapsychiatry.2022.1240" target="_blank" rel="noopener">Vafaie &amp; Kober, 2022</a></p>
+              </div>
+              <div class="factor__study" data-substance="alcohol">
+                <p class="factor__text"><strong>Alcohol.</strong> A Chicago study enrolled 190 young adults who drank. Those who initially felt more stimulated, enjoyed the effects more and wanted more were more likely to have alcohol use disorder ten years later. One evening can’t predict anyone’s future.</p>
+                <p class="factor__ref mono"><a href="https://doi.org/10.1176/appi.ajp.2020.20030247" target="_blank" rel="noopener">King et al., 2021</a></p>
+              </div>
+              <div class="factor__study" data-substance="smoking">
+                <p class="factor__text"><strong>Smoking.</strong> A cigarette can briefly ease nicotine withdrawal. After at least six weeks, people who quit reported greater improvements in anxiety and depression symptoms on average than those who kept smoking. Other differences between groups may play a part.</p>
+                <p class="factor__ref mono"><a href="https://doi.org/10.1002/14651858.CD013522.pub2" target="_blank" rel="noopener">Taylor et al., 2021</a></p>
+              </div>
             </article>
           </div>
         </div>
@@ -2209,9 +2224,9 @@
   <script src="./js/hero-data.js?v=30"></script>
   <script src="./js/hero-scene.js?v=divide-1"></script>
   <script src="./js/toy-model.js?v=rain-1"></script>
-  <script src="./js/factor-stories.js?v=stories-1"></script>
-  <script src="./js/factor-scenes.js?v=stories-1"></script>
-  <script src="./js/factors.js?v=valley-1"></script>
+  <script src="./js/factor-stories.js?v=substances-1"></script>
+  <script src="./js/factor-scenes.js?v=substances-1"></script>
+  <script src="./js/factors.js?v=substances-1"></script>
   <script src="./js/factors-tree.js?v=valley-1"></script>
   <script src="./js/portrait.js?v=31"></script>
   <script src="./js/behavior-scene.js?v=30"></script>

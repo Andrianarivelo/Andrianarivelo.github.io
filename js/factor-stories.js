@@ -1,5 +1,5 @@
 'use strict';
-/* Six human stories. The scenes use the same SVG primitives, playback clock
+/* Illustrated human stories. The scenes use the same SVG primitives, playback clock
    and reduced-motion controls as the other leaves. All characters are fictional. */
 window.createFactorStories = function ({
   print: makePrint, P, L, C, R, E, at, part, fade, flip, repeat, backdrop, label, sparkle, sprig,
@@ -427,6 +427,219 @@ window.createFactorStories = function ({
         express(draw,'peer1',t,.57,9*excluded,1,1);
         express(draw,'peer2',t,.66,6*excluded,1,2.3);
         draw.move('results',648-380*later,24,1.3*(1-later));
+      });
+  };
+
+  // Four stories share one leaf. Keep the people and setting fixed within
+  // each comparison, with the study population and outcome in the caption.
+  const stories = {};
+  scenes['substance-use'] = (name = 'cannabis') => stories[name]();
+
+  const skyline = repeat(14,i => {
+    const h = 47+(i*37)%86;
+    return at(i*48,0,R(0,-h,49,h,i%2?pine:indigo,2,ink)
+      +repeat(6,j=>R(8+j%3*13,-h+10+Math.floor(j/3)*17,7,10,(i+j)%3?gold:ink,1)));
+  });
+  const bulbs = L('M-16 7Q320 95 656 7',ink,4)+repeat(13,i=>{
+    const x=19+i*50;
+    return at(x,51-42*((x-320)/336)**2,
+      L('M0 0v12',ink,4)+C(0,19,10,cream,ink)+fade(.19,C(0,19,19,gold)));
+  });
+  const chatter = (text,w) => R(-w/2,-27,w,54,paper,24,ink,4)
+    +type(0,10,text,29)+C(-w*.36,37,8,paper,ink)+C(-w*.47,53,5,paper,ink);
+  const attention = L('M0-19l23-14M4-4l35-5M4 13l26 7',gold,5);
+
+  stories.cannabis = () => {
+    const leaflet = solid('M0 0L-9-18L-5-16L-15-39L-10-37L-17-57L-11-55L0-101L11-55L17-57L10-37L15-39L5-16L9-18Z',teal,2.5)
+      +L('M0 0V-77M0-30l-7-11M0-49l7-10',mint,2);
+    const tin = E(0,0,89,13,prune)+R(-68,-112,136,111,mint,19,ink,5)
+      +R(-70,-123,140,26,teal,8,ink,4)+repeat(11,i=>L('M'+(-58+11.5*i)+'-117v13',mint,2))
+      +E(0,-51,55,43,cream,ink)
+      +at(0,-28,L('M0-6V14',teal,6)+repeat(7,i=>at(0,0,leaflet,1-abs(i-3)*.17,33*(i-3))),.61);
+    const art = backdrop('#414273','#e89180')+at(0,270,skyline)+bulbs
+      +at(385,209,actor('nico',{skin:amber,shirt:gold,style:'curls',outfit:'stripes'}),.88)
+      +at(551,204,actor('lou',{skin:peach,shirt:lilac,style:'bob',left:true,outfit:'jacket'}),.94)
+      +part('laugh',at(472,106,solid('M-42-26Q-71-25-67 4Q-64 25-41 24L-46 43L-14 25H41Q67 24 68 0Q67-27 39-26Z',cream)
+        +type(0,10,'Ha ha!',29),.9,-4))
+      +part('unease',fade(.29,R(0,0,640,380,indigo)))
+      +R(288,293,364,63,brown,1,ink)+L('M289 302H640',gold,5)
+      +part('mara',actor('m',{skin:honey,shirt:red,style:'twists',outfit:'knit'}))
+      +table(325)+at(70,327,arm(red,honey),1.2)+at(357,365,tin,.93)
+      +at(586,345,mug(0,0,cream),.92)+part('doubt',chatter('About me?',195))
+      +part('alarm',at(249,194,attention,.82,-24));
+    return print('Mara is on a roof terrace. Two friends laugh. After THC, she wonders whether they are laughing at her.',
+      ['At the party','After THC'],[
+        'Two friends laugh across the terrace. Mara hasn’t heard the joke. She smiles anyway.',
+        'Now Mara wonders if they’re laughing at her. THC, the main intoxicating compound in cannabis, can heighten suspicion in some people.'
+      ],art,(draw,p,t)=>{
+        draw.move('mara',158-12*p,174+9*p,0,1.53);
+        express(draw,'m',t,.83-1.6*p,1+6*p,.9-.4*p*(1+sin(2.4*t)));
+        for(const [i,id] of ['nico','lou'].entries()){
+          express(draw,id,t,1,-5+4*sin(3*t+i),.96,2*i+.6);
+          draw.set(id+'mouth','d',`M4 30Q15 ${40+6*sin(5*t+i)} 26 29`);
+        }
+        draw.move('laugh',60*p,4*sin(2*t)-12*p);
+        draw.fade('unease',p); draw.fade('alarm',p);
+        draw.move('doubt',338,82-37*(1-p)+3*sin(1.7*t),-4);
+        draw.fade('doubt',p);
+      });
+  };
+
+  stories.cocaine = () => {
+    // The packet is a shorthand for a drug-related film. The experiment
+    // used footage of people using cocaine, not a still image or a dose.
+    const scenery = R(0,0,316,185,'#8dcfd8')+C(236,53,29,cream)
+      +P('M0 112L76 49L111 86L184 23L316 128V185H0Z',indigo)
+      +P('M124 75L184 23L240 68L197 54L205 69L181 46L163 68L162 55Z',paper)
+      +P('M0 89Q124 146 316 98V185H0Z',teal)
+      +P('M0 158Q127 90 316 144V185H0Z',mint)
+      +part('birds',L('M0 0q8 0 15 9q6-10 15-10M29-13q7-2 12 6q5-7 11-7',ink,3.5))
+      +repeat(5,i=>at(14+i*60,162+10*sin(3*i),
+        solid('M-15 0L-7-18H-11L0-45L13-16H8L17 0Z',pine,2),1+i%3*.27));
+    const film = R(0,0,316,185,prune)
+      +repeat(3,i=>at(21+i*124,95,P('M-77-95L58-95L25 90L-5 90Z',i===1?indigo:'#7b536d')))
+      +at(160,94,solid('M-71-72H71L60-45L73 68Q22 78-74 67L-62-44Z','#b5bbd7',4)
+        +solid('M-59 58L-52 8L-26-12L0 3L39-17L51-4L60 57Z',paper,3)
+        +L('M-61-55H63M-57-46H57',red,5)
+        +L('M-40 28l7-8m39 12 10-10m23 7-5 8',lilac,4),.96,-8)
+      +at(152,115,R(-88,-24,176,48,cream,8,ink,4)+type(0,10,'Cocaine',29),1,-7);
+    const video = R(-10,-13,336,242,ink,16,ink,4)
+      +`<svg width="316" height="185" overflow="hidden">${scenery}${part('film',film)}</svg>`
+      +P('M7 194L7 215L23 205Z',cream)+L('M40 204H301',blue,6)
+      +part('playhead',C(0,0,7,gold,ink,2));
+    const art = backdrop('#7c789f','#d4b0ba')
+      +repeat(10,i=>R(i*74,0,8,300,'#71688b'))
+      +R(0,261,640,122,indigo,0,ink)+R(160,233,54,76,lilac,2,ink,5)
+      +R(78,297,222,16,ink,7)+at(30,53,video)
+      +part('glare',fade(.22,P('M334 54L632-3L634 368L334 241Z',cream)))
+      +R(503,180,167,240,pine,52,ink,6)
+      +part('noah',actor('n',{skin:peach,shirt:teal,style:'sweep',glasses:true,left:true,outfit:'jacket'}))
+      +part('reach',at(0,0,flip(arm(teal,peach)),1.44))
+      +part('pulse',at(398,163,flip(attention),.83,-5))
+      +part('thought',at(398,62,flip(R(-73,-24,138,52,paper,23,ink,4)
+        +C(-65,36,7,paper,ink)+C(-78,48,4,paper,ink))+type(5,11,'Again?',28),.95,-3));
+    return print('Noah watches a nature film and then a film with cocaine cues. His expression changes as he notices an urge to use again.',
+      ['Nature film','Cocaine cues'],[
+        'Noah watches birds above the mountains. Researchers used a nature film for comparison. What happens when the film changes?',
+        'The sight of the packet brings back Noah’s urge to use. In the actual study, the film showed people using cocaine.'
+      ],art,(draw,p,t)=>{
+        draw.move('noah',526-24*p,150+17*p,0,1.37);
+        express(draw,'n',t,.18-.68*p,-1+7*p,.93);
+        draw.move('reach',534-19*p,342-8*p,5*p);
+        draw.move('birds',54+40*sin(t*.4),35+5*sin(2*t));
+        draw.move('playhead',42+256*((t/12)%1),204);
+        draw.move('film',0,-188*(1-p));
+        draw.fade('glare',.78+.12*sin(2*t)); draw.fade('pulse',p*(.75+.25*sin(4*t)));
+        draw.fade('thought',p); draw.move('thought',0,4*sin(2*t));
+      });
+  };
+
+  // Flexible sleeve ending at the wrist. The near hand travels with the
+  // object it holds. The other end of the forearm stays planted at the elbow.
+  const sleeve = id => [ink,prune].map((c,i)=>
+    `<path data-part="${id+i}" stroke="${c}" stroke-width="${i?48:56}" fill="none"/>`).join('');
+  function bend(draw,id,x,y,u,v,c) {
+    const path = `M${x} ${y}Q${(x+u)/2} ${(y+v)/2+7} ${u} ${v}`;
+    draw.set(id+0,'d',path); draw.set(id+1,'d',path);
+    draw.set(id+1,'stroke',c);
+  }
+  const grip = skin => solid('M-51-13Q-42-27-23-23L2-22Q21-18 7-5Q19 2 7 11Q12 23-3 25L-29 26Q-49 25-51 8Z',skin)
+    +L('M-19-7H6M-20 9H8',ink,2.7);
+
+  stories.alcohol = () => {
+    const bottle = solid('M-23 0V-83Q-22-99-9-110V-147H9V-110Q22-99 23-83V0Z',teal)
+      +R(-13,-152,26,12,gold,3,ink)+R(-22,-67,44,45,cream,1,ink)+C(0,-45,12,bark)
+      +L('M-12-79v-11',mint,4);
+    const glass = solid('M-39-65H39L32 35H-32Z','#ffe3bd',4)
+      +`<clipPath id="drink-glass"><path d="M-36-62H36L29 32H-29Z"/></clipPath>
+        <g clip-path="url(#drink-glass)">${part('drink',R(-95,-31,190,130,'#d67539')+R(-95,-38,190,12,cream))}</g>`
+      +part('bubbles',C(16,-11,3,gold)+C(7,7,3,cream)+C(20,21,2.5,gold))
+      +L('M-37-64H37M-32 28H32',ink,3.8)+L('M23-53l-4 44',paper,5)
+      +grip(honey);
+    const art = backdrop('#663c51','#e98362')
+      +repeat(9,i=>at(28+i*76,147,bottle,.75+.1*(i%3)))
+      +R(0,142,640,18,brown,1,ink,4)+L('M0 164H640',gold,5)
+      +lamp(315,41,.93)
+      +at(477,162,actor('mia',{left:true,shirt:mint,style:'bun',color:brown,skin:peach}),1.36)
+      +at(137,153,actor('ben',{shirt:lilac,skin:honey,outfit:'jacket',style:'curls'}),1.26)
+      +table(307)+part('miaArm',at(545,317,flip(arm(mint,peach)),.93,6))
+      +at(381,344,L('M0-51V0m-23 0h46',ink,5)+solid('M-33-101Q-45-48 0-48Q45-48 33-101Z',cream)
+        +P('M-31-85Q-34-53 0-51Q34-53 31-85Z',bark)+L('M22-90l-2 17',paper,4))
+      +at(602,353,bottle,1.05)+E(226,346,75,12,prune)
+      +sleeve('benArm')+part('pint',glass)
+      +part('round',at(309,120,chatter('Another?',165),.91,-8))
+      +part('buzz',at(211,144,attention,.59,-24));
+    return print('Two friends have a drink. Ben takes a sip, then asks about another round. Mia is ready to leave.',
+      ['First sip','Another round?'],[
+        'Ben and Mia both like the drink. Ben also feels a burst of energy. Will they want a second round?',
+        'Mia is ready to go home. Ben wants to stay for another. What could that first response tell us about the years ahead?'
+      ],art,(draw,p,t)=>{
+        const lift=(1-p)*(.5-.5*cos(1.48*t))**1.7;
+        const x=225, y=308-98*lift, angle=-42*lift;
+        bend(draw,'benArm',66,307,x-43+10*lift,y+13+lift*16,lilac);
+        draw.move('pint',x,y,angle);
+        draw.move('drink',0,12*p+13*lift,-angle);
+        draw.move('bubbles',0,-5*sin(2*t));
+        draw.move('round',0,3*sin(t*2)); draw.fade('round',p);
+        draw.fade('buzz',p);
+        draw.move('miaArm',38*p,4*p);
+        express(draw,'ben',t,.37+.6*p- .46*lift,-4*lift+2*p,1);
+        express(draw,'mia',t,.67-.53*p,3+6*p,.94-1.6*p,1.6);
+      });
+  };
+
+  function curl(draw,id,t) {
+    for(let i=0;i<2;i++){
+      const drift=sin(1.8*t+2*i);
+      const x=10*i, u=16*drift;
+      draw.set(id+i,'d',`M${x} 0q${-24+u} -19 ${u} -40t${-u} -41t${u+4} -34`);
+      draw.fade(id+i,.48+.19*drift);
+    }
+  }
+  const smoke = id => repeat(2,i=>`<path data-part="${id+i}" fill="none" stroke="${paper}" stroke-width="${i?3:6}"/>`);
+
+  stories.smoking = () => {
+    const balcony = R(0,242,640,142,pine)+repeat(16,i=>R(i*42,243,9,115,ink))
+      +R(0,230,640,22,teal,3,ink,4)+L('M0 235H640',mint,4);
+    const watch = C(0,0,66,ink,ink,4)+C(0,0,56,paper,ink)
+      +repeat(12,i=>at(0,0,R(-2,-50,4,9,teal,2),1,i*30))
+      +part('minute',L('M0 0V-40',bark,5))+part('hour',L('M0 0V-27',ink,8))+C(0,0,6,gold,ink);
+    const tobacco = R(-4,-21,94,12,paper,2,ink)+R(-4,-21,28,12,honey,2,ink)
+      +R(84,-21,10,12,red,1,ink)+part('ember',C(89,-16,9,red));
+    const hand = solid('M-45 24Q-43 8-34-8L-26-26Q-19-43-5-40L12-28Q20-17 8-10L24-1Q33 10 18 15Q30 26 15 31L-8 39Z',amber)
+      +part('cigarette',tobacco)
+      +solid('M-26-8L2-21Q20-27 21-14L16-6L-2 5Q-4 18-21 17',amber)
+      +L('M4 13l15 2M0 25l14 3',ink);
+    const art = backdrop('#574978','#ffa276')+part('dawn',R(0,0,640,249,'#8dcfc8'))
+      +part('sunrise',C(0,0,51,cream)+fade(.22,C(0,0,70,gold)))
+      +at(0,247,skyline)+balcony+at(543,96,watch,.97)
+      +at(155,168,actor('eva',{shirt:gold,skin:amber,style:'bun',glasses:true,outfit:'knit'}),1.48)
+      +part('tension',at(258,161,attention,1,-17))
+      +table(319)+sleeve('evaArm')
+      +part('holding',hand)+part('wisps',smoke('wisps'))
+      +part('coffee',at(351,344,mug(0,0,teal),1.55)
+        +at(346,262,smoke('steam')))+sprig(577,432,1.28,-4);
+    return print('Eva smokes on her balcony, feels tense between cigarettes, and revisits the balcony over coffee weeks after quitting.',
+      ['Smoke break','Later','After quitting'],[
+        'Eva feels calmer during a cigarette break. Did the cigarette solve the stress, or did it ease nicotine withdrawal?',
+        'The tension returns between cigarettes. When nicotine levels fall, withdrawal can feel like anxiety or irritability.',
+        'Weeks after quitting, Eva still takes her morning break here. How might her mood change once withdrawal eases?'
+      ],art,(draw,p,t,weights)=>{
+        const [lit,tense,quit]=weights;
+        const raise=lit*(.5-.5*cos(1.57*t))**1.8;
+        const x=264+47*lit-60*raise,y=309-51*lit-27*raise+3*sin(t*2);
+        draw.move('holding',x,y,-9*lit);
+        bend(draw,'evaArm',82,321,x-30,y+22,gold);
+        draw.fade('cigarette',lit); draw.fade('ember',.34+.23*sin(4*t));
+        draw.move('wisps',x+83,y-33); draw.fade('wisps',lit);
+        curl(draw,'wisps',t); curl(draw,'steam',t);
+        draw.move('minute',0,0,260*tense+480*quit+10*t);
+        draw.move('hour',0,0,66+47*tense+193*quit+.83*t);
+        draw.fade('tension',tense);
+        draw.move('sunrise',382+52*tense,136+48*tense-41*quit);
+        draw.fade('dawn',quit); draw.move('coffee',0,150*(1-quit));
+        draw.fade('coffee',quit);
+        express(draw,'eva',t,.1-.86*tense+.41*quit,4+10*tense,1-.75*quit);
       });
   };
 

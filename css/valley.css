@@ -122,4 +122,42 @@ html.motion .film__twins { width: min(42vw,75svh); }
 .factors__panel { scroll-margin-block-start: calc(var(--bar-h) + .8rem); }
 .factors__hint { pointer-events: none; transition: opacity .22s; }
 .factors__stage.is-explored .factors__hint { opacity: 0; }
-.factors__stage[data-scene="substance-use"] .factors__hint { right: auto; left: 1.8rem; }
+/* Each substance has a story and its own evidence. The underlined selector
+   switches stories, while the buttons below the art change the moment. */
+.factors__topics:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .3rem;
+  margin-bottom: .95rem;
+}
+.factors__topics button {
+  min-height: 44px;
+  position: relative;
+  font-size: clamp(.88rem, 1.1vw, 1.1rem);
+  font-weight: 580;
+  color: #ffe4c3;
+  border-bottom: 2px solid #ffe4c34d;
+}
+.factors__topics button:is([aria-pressed="true"],:hover) {
+  color: #ffda92;
+  border-color: currentColor;
+}
+.factors__topics button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: calc(50% - 5px);
+  border: 5px solid transparent;
+  border-bottom: 0;
+  border-top-color: #ffda92;
+}
+.factors__topics button:focus-visible { outline: 2px solid #fff1cb; outline-offset: 2px; }
+.factor__study { display: grid; gap: .6rem; align-content: start; }
+/* Share one row so the controls stay still when the references wrap. */
+.is-live .factor__study { grid-area: 2 / 1; transition-property: none; }
+.is-live .factor__study:not(.is-current) { visibility: hidden; }
+.factor__study .factor__ref { display: flex; flex-wrap: wrap; gap: .15rem 1.2rem; }
+.factor__study strong { color: #ffdb9c; }
+@media (max-width: 430px) {
+  .factors__topics button { font-size: clamp(.76rem, 3.6vw, .94rem); }
+}

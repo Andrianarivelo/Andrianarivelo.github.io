@@ -439,25 +439,4 @@
       draw.move('riderBike',198+210*p,270);
       pedal(draw,(p*210+distance*185)*180/(PI*66*1.6));
     });
-
-  scenes['substance-use'] = () => {
-    const leaflet = P('M0 0L-11-23L-6-21L-19-51L-12-48L-24-77L-17-72L-23-111L-17-106L-16-131L-12-126L0-192L12-126L16-131L17-106L23-111L17-72L24-77L12-48L19-51L6-21L11-23Z',mint,ink,3)
-      +L('M0 0V-157M0-35L-11-50M0-63L13-78M0-89L-13-106M0-115L9-129',teal,3);
-    return print('A botanical print of a cannabis leaf beside two bars comparing odds of psychosis.',
-      ['No use','Heaviest use'],[
-        'People reporting no cannabis use were the reference group. The line marks one unit of relative odds.',
-        'The heaviest-use group had 3.9 times the odds of psychosis. Odds and probability are different measures.'
-      ],backdrop('#454064','#81526b')+stars+sun(149,158,103)+part('botany',L('M0 0Q-47 60-29 153',mint,8)
-        +repeat(7,i=>at(0,0,leaflet,1-Math.abs(3-i)*.205,(i-3)*34)))
-        +R(304,20,302,326,cream,17,ink,5)+label(455,58,'Relative odds',26)
-        +R(363,251,68,50,teal,0,ink)
-        +part('bar',R(482,106,68,195,red,0,ink))
-        +L('M338 302H575M338 251H575',ink,3)
-        +label(396,235,'1×',31)+part('ratio',label(516,94,'3.9×',29))
-        +label(396,330,'None',23)+label(516,330,'Heaviest',23),
-      ({move,fade},p,t)=>{
-        move('botany',153,242,-6+4*sin(t*1.3)+p*7,.95);
-        fade('bar',.18+.82*p); fade('ratio',p);
-      });
-  };
 }());

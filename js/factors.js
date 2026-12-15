@@ -92,7 +92,7 @@
      * if most of the drawing is off screen, scroll just enough to show it.
      */
     bringIntoView() {
-      const target = this.stage && !this.stage.hidden ? this.stage : this.panel;
+      const target = this.current === 'substance-use' || !this.stage || this.stage.hidden ? this.panel : this.stage;
       const tree = this.section.querySelector('.factors__tree');
       if (!target || !tree) return;
       const box = target.getBoundingClientRect();
@@ -233,6 +233,23 @@
 
     // Each print owns its geometry. Only the visible one needs a clock.
     bindStage() {
+      // Keep the subject picker separate from the moments within a story.
+      // All four summaries and their links are readable without JavaScript.
+      this.topics = this.panel.querySelector('.factors__topics');
+      this.studies = Array.from(this.panel.querySelectorAll('[data-substance]'));
+      this.topic = this.studies[0].dataset.substance;
+      this.studies.forEach((study) => {
+        const name = study.dataset.substance;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = name.charAt(0).toUpperCase() + name.slice(1);
+        button.addEventListener('click', () => {
+          if (this.current !== 'substance-use' || name === this.topic) return;
+          this.topic = name;
+          this.draw(this.current);
+        });
+        this.topics.appendChild(button);
+      });
       this.controls = this.panel.querySelector('.factors__controls');
       this.reading = this.panel.querySelector('.factors__reading');
       this.tick = (now) => {
@@ -301,7 +318,15 @@
 
     draw(slug) {
       if (!this.controls) return;
-      const scene = window.FACTOR_SCENES[slug]();
+      this.topics.hidden = slug !== 'substance-use';
+      if (!this.topics.hidden) {
+        this.studies.forEach((study, i) => {
+          const selected = study.dataset.substance === this.topic;
+          study.classList.toggle('is-current', selected);
+          this.topics.children[i].setAttribute('aria-pressed', selected);
+        });
+      }
+      const scene = window.FACTOR_SCENES[slug](this.topic);
       this.stage.hidden = false;
       this.stage.classList.remove('is-explored');
       this.stage.dataset.scene = slug;
