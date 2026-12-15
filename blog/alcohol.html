@@ -10,8 +10,10 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/main.css?v=empathy-1">
   <link rel="stylesheet" href="story.css?v=harbour-1">
-  <link rel="stylesheet" href="alcohol.css?v=rat-1">
-  <script src="alcohol.js?v=circuit-1" defer></script>
+  <link rel="stylesheet" href="alcohol.css?v=atlas-1">
+  <script src="alcohol.js?v=atlas-1" defer></script>
+  <link rel="stylesheet" href="mechanisms.css?v=1">
+  <script src="mechanisms.js?v=1" defer></script>
   <script src="rat.js?v=1" defer></script>
 </head>
 <body class="alcohol">
@@ -226,126 +228,270 @@
         <div class="spread">
           <div class="mono">03 &nbsp;/&nbsp; A molecule with many targets</div>
           <h2>Why can a depressant <em>liven up a room?</em></h2>
-          <p class="lead">Ethanol is small enough to travel from the gut into the bloodstream and across the blood–brain barrier. It can change the way many proteins work. Which ones matter most depends on the circuit, the concentration and the moment you look. <a href="#a9">[9]</a> <a href="#a10">[10]</a></p>
-          <div class="duet gates" data-animate>
-            <figure class="channels" data-state="ethanol">
-              <svg viewBox="0 0 540 350" role="img" aria-label="Two illustrative receptor channels in different synapses. Ethanol can strengthen inhibition through GABA-A and weaken excitation through NMDA.">
-                <defs>
-                  <g id="mem">
-                    <path d="M8 273V173Q63 161 129 171T254 175V274Z" fill="#92d1b3" stroke="none"/>
-                    <path d="M9 174Q63 161 129 171T253 175M9 199Q63 186 129 196T253 200" stroke-width="4" fill="none"/>
-                    <path d="M24 176v12m15-14v12m15-12v11m16-12v12m134-1v13m14-13v13m14-13v12" stroke="#367164" stroke-width="3"/>
-                    <path d="M34 92Q46 56 122 58Q211 49 231 102Q135 126 34 92Z" fill="#f1b18f"/>
-                    <path d="M69 81q11-10 33-10m50-2 28 5" stroke="#fff1d2" fill="none"/>
-                  </g>
-                  <path id="subunit" d="M-25 34Q-37 14-30-13Q-52-54-29-64Q-19-63-8-50Q0-60 12-55Q28-38 13-16L20 27Q17 50-5 41Z"/>
-                </defs>
-                <rect x="4" y="4" width="532" height="342" rx="26" fill="#fff1d4"/>
-                <g transform="translate(9 0)">
-                  <use href="#mem"/>
-                  <g fill="#8554a2"><circle cx="73" cy="111" r="7"/><circle cx="124" cy="92" r="7"/><circle cx="191" cy="117" r="7"/></g>
-                  <g class="inhibition" fill="#b994d9" transform="translate(130 188)">
-                    <g class="left-half"><use href="#subunit" x="-26"/></g>
-                    <g class="right-half"><use href="#subunit" transform="scale(-1 1)" x="-26"/></g>
-                  </g>
-                  <g class="g-ions" fill="#76549f" stroke-width="2.5">
-                    <circle class="ion" cx="130" cy="183" r="6"/><circle class="ion extra" cx="130" cy="148" r="6"/><circle class="ion extra" cx="130" cy="222" r="6"/>
-                  </g>
-                </g>
-                <g transform="translate(278 0)">
-                  <use href="#mem"/>
-                  <path d="M58 115l7-12 8 12zm79-18 7-12 8 12zm50 27 7-12 8 12z" fill="#f88457"/>
-                  <g class="excitation" fill="#ff9867" transform="translate(130 188)">
-                    <g class="left-half"><use href="#subunit" x="-26"/></g>
-                    <g class="right-half"><use href="#subunit" transform="scale(-1 1)" x="-26"/></g>
-                  </g>
-                  <g class="n-ions" fill="#e97049" stroke-width="2.5">
-                    <circle class="ion" cx="130" cy="183" r="6"/><circle class="ion extra" cx="130" cy="148" r="6"/><circle class="ion extra" cx="130" cy="222" r="6"/>
-                  </g>
-                </g>
-                <path d="M270 25V327" stroke-dasharray="4 10" stroke-width="2"/>
-                <g stroke="none" fill="#191631" text-anchor="middle" class="svg-label">
-                  <text x="139" y="42">GABA-A</text><text x="408" y="42">NMDA</text>
-                  <text x="139" y="315">Inhibition</text><text x="408" y="315">Excitation</text>
-                </g>
-              </svg>
-              <figcaption>
-                <div class="choices compare" role="group" aria-label="Compare two examples of synaptic signalling" hidden>
+          <p class="lead">Ethanol travels from the gut into the bloodstream and crosses into the brain. In one cell it can turn down an electrical signal. In another it can make a neuron fire faster. Pick a target and switch between conditions to see how. <a href="#a9">[9]</a> <a href="#a10">[10]</a></p>
+          <div id="mechanisms" data-animate>
+            <div class="target-nav" hidden>
+              <div role="group" aria-label="Featured mechanisms">
+                <button data-jump="gaba">GABA-A</button>
+                <button data-jump="nmda">NMDA</button>
+                <button data-jump="opioids">Opioids</button>
+                <button data-jump="dopamine">Dopamine</button>
+              </div>
+              <label>All 27 <span aria-hidden="true">⌄</span><select aria-label="Browse all 27 mechanisms"></select></label>
+            </div>
+            <div class="target-layout">
+              <div class="target-stage" hidden>
+                <div class="target-step">
+                  <button aria-label="Previous mechanism">←</button>
+                  <div><small></small><strong></strong></div>
+                  <button aria-label="Next mechanism">→</button>
+                </div>
+                <svg viewBox="0 0 640 404" role="img"></svg>
+                <div class="target-footer">
+                  <div class="target-caption"></div>
+                  <button class="target-pause" aria-label="Pause this illustration"></button>
+                </div>
+              </div>
+              <div class="target-notes">
+                <div class="choices compare" role="group" aria-label="Compare the same system under two conditions" hidden>
                   <button data-state="baseline" aria-pressed="false">Baseline</button>
                   <button data-state="ethanol" aria-pressed="true">With ethanol</button>
                 </div>
-                <div class="channel-text" aria-live="polite">
-                  <p>GABA usually reduces the chance that the next neuron fires. Glutamate acting at NMDA receptors can help it fire and change the strength of a connection.</p>
-                  <p>At some synapses, ethanol strengthens inhibition and reduces NMDA currents. The same incoming message can have a different impact.</p>
+                <div class="target-copy" aria-live="polite" aria-atomic="true">
+                  <section data-target="gaba" data-name="GABA-A">
+                    <h3><span>GABA-A · </span>A stronger brake</h3>
+                    <p>GABA binds to a channel on the receiving cell. In this example, chloride enters through it. That makes it harder for other signals to trigger a spike.</p>
+                    <p>The coral shapes are GABA. The yellow circles are chloride ions. At some GABA-A receptors, ethanol lets the same GABA signal drive a larger current. Here that makes the cell harder to excite.</p>
+                    <p class="small">Cell recordings <a href="#a10">[10]</a></p>
+                  </section>
+                  <section data-target="nmda" data-name="NMDA">
+                    <h3><span>NMDA · </span>A quieter learning signal</h3>
+                    <p>When glutamate and a partner molecule bind and the cell is already excited, the NMDA channel can let calcium enter. That calcium helps change the strength of the connection.</p>
+                    <p>Glutamate can still bind, but ethanol reduces the current through NMDA channels. Less calcium enters here, which can make it harder to strengthen a connection during learning.</p>
+                    <p class="small">Cell recordings <a href="#a10">[10]</a></p>
+                  </section>
+                  <section data-target="opioids" data-name="Opioids">
+                    <h3><span>Opioids · </span>The brain releases its own opioids</h3>
+                    <p>A PET scanner follows a tracer that binds to μ-opioid receptors. The brain’s own opioid peptides can occupy those same sites. Watch which shapes settle into the receptors.</p>
+                    <p>After drinking, less PET tracer bound in the nucleus accumbens and orbitofrontal cortex. The likely explanation is that the brain released its own opioids. Those peptides, shown in coral, compete with the green tracer for the same sites. The scan can’t identify the peptide.</p>
+                    <p class="small">Human PET study <a href="#a15">[15]</a></p>
+                  </section>
+                  <section data-target="dopamine" data-name="Dopamine">
+                    <h3><span>Dopamine · </span>A faster rhythm in the midbrain</h3>
+                    <p>Follow the yellow pulses. A dopamine neuron in the ventral tegmental area (VTA) fires even at rest. Each pulse that reaches its endings in the nucleus accumbens can release dopamine.</p>
+                    <p>Ethanol can speed up some dopamine neurons in the ventral tegmental area (VTA). Follow the pulses to the nucleus accumbens. In one human study, brain scans suggested more dopamine was released there. The scan can’t tell us how that happened.</p>
+                    <p class="small">Animal recordings and human PET <a href="#a10">[10]</a> <a href="#a21">[21]</a></p>
+                  </section>
+                  <section data-target="mu" data-name="Opioids → dopamine">
+                    <h3><span>Opioids → dopamine · </span>Release the brake</h3>
+                    <p>A GABA neuron in the VTA holds a dopamine neuron back. Each violet signal makes it harder for the gold cell to fire. What happens if the first cell goes quiet?</p>
+                    <p>One proposed link starts in the midbrain. An opioid peptide binds to a μ-opioid receptor and quiets a GABA cell. With less inhibition, the dopamine cell can fire more. Human scans alone can’t establish that sequence.</p>
+                    <p class="small">Rat midbrain slices <a href="#a10">[10]</a> <a href="#a22">[22]</a></p>
+                  </section>
+                  <section data-target="adenosine" data-name="Adenosine">
+                    <h3><span>Adenosine · </span>A local limit on dopamine</h3>
+                    <p>An astrocyte, a cell that supports neurons, takes up adenosine through a transporter called ENT1. Less adenosine outside leaves less of a brake on nearby dopamine release.</p>
+                    <p>In mouse tissue, ethanol slowed uptake through ENT1. Extra adenosine acted through A1 receptors to reduce dopamine release. The drawing shows one possible receptor location. How often a neuron fires and how much dopamine it releases per pulse can change independently.</p>
+                    <p class="small">Mouse nucleus accumbens slices <a href="#a23">[23]</a></p>
+                  </section>
+                  <section data-target="delta" data-name="Delta opioids">
+                    <h3><span>Delta opioids · </span>Less GABA leaves the terminal</h3>
+                    <p>A nerve ending in the dorsal striatum releases GABA. The receiving neuron becomes less likely to fire. A delta opioid receptor sits on the sending side.</p>
+                    <p>Ethanol can recruit local opioid signalling. Activation of delta receptors on the terminal reduces GABA release, weakening inhibition. In this experiment the effect outlasted the ethanol exposure.</p>
+                    <p class="small">Mouse striatal slices <a href="#a24">[24]</a></p>
+                  </section>
+                  <section data-target="kappa" data-name="Kappa opioids">
+                    <h3><span>Kappa opioids · </span>A different opioid brake</h3>
+                    <p>Dynorphin, one of the brain’s opioid peptides, can activate kappa receptors on dopamine terminals. This restrains how much dopamine a pulse releases.</p>
+                    <p>During early withdrawal after repeated ethanol exposure, kappa receptors can become more sensitive in animal models. The same inhibitory signal can then suppress dopamine release more strongly.</p>
+                    <p class="small">Animal studies <a href="#a10">[10]</a></p>
+                  </section>
+                  <section data-target="gaba-release" data-name="GABA release">
+                    <h3><span>GABA release · </span>Change the sender</h3>
+                    <p>Tiny sacs called vesicles fuse with a nerve ending and release GABA. The receiving cell’s receptors respond to each packet.</p>
+                    <p>At some cerebellar synapses, ethanol increases the frequency of release. More GABA reaches the next cell even if its receptors stay just as sensitive. Compare this with the GABA-A view.</p>
+                    <p class="small">Animal nerve endings <a href="#a10">[10]</a></p>
+                  </section>
+                  <section data-target="crf" data-name="Stress signals">
+                    <h3><span>Stress signals · </span>A stress peptide joins in</h3>
+                    <p>In the central amygdala, the peptide CRF can act on CRF1 receptors at a nerve ending and encourage it to release GABA.</p>
+                    <p>At some of these connections, ethanol increases GABA release through a pathway that needs CRF1 receptors. Exactly how the peptide contributes varies across cells.</p>
+                    <p class="small">Animal amygdala slices <a href="#a10">[10]</a></p>
+                  </section>
+                  <section data-target="cb1" data-name="Endocannabinoids">
+                    <h3><span>Endocannabinoids · </span>A message travels backwards</h3>
+                    <p>A terminal sends glutamate to the next cell. The receiving cell can send its own chemical message back across the gap to CB1 receptors on the terminal.</p>
+                    <p>In cultured hippocampal neurons, ethanol raised endocannabinoid levels. These returning signals helped turn down glutamate release. Blocking CB1 receptors reversed much of the effect.</p>
+                    <p class="small">Developing neurons in culture <a href="#a25">[25]</a></p>
+                  </section>
+                  <section data-target="steroids" data-name="Neurosteroids">
+                    <h3><span>Neurosteroids · </span>A second way to amplify GABA</h3>
+                    <p>Some steroids made in the brain tune GABA-A receptors. They can make a given amount of GABA more effective at slowing a neuron down.</p>
+                    <p>In some hippocampal experiments ethanol promoted local production of these steroids. Stronger inhibition may help explain why a connection then fails to strengthen. The effect varies with region and conditions.</p>
+                    <p class="small">Animal hippocampal studies <a href="#a10">[10]</a></p>
+                  </section>
+                  <section data-target="glycine" data-name="Glycine">
+                    <h3><span>Glycine · </span>Another way to slow a cell</h3>
+                    <p>Glycine can open its own chloride channel. Here, chloride enters and the neuron becomes less likely to fire. This receptor differs from the site where glycine helps activate NMDA channels.</p>
+                    <p>Ethanol can amplify the response to glycine, including a steady background signal between bursts of activity. The effect depends on which protein parts form the channel.</p>
+                    <p class="small">Cell and animal studies <a href="#a10">[10]</a></p>
+                  </section>
+                  <section data-target="ampa" data-name="AMPA">
+                    <h3><span>AMPA · </span>A smaller first response</h3>
+                    <p>Glutamate opens AMPA channels. Sodium flows in quickly, helping the receiving neuron respond to an incoming message.</p>
+                    <p>Ethanol can reduce AMPA currents at some connections. A smaller first response may also make it harder for nearby NMDA channels to contribute.</p>
+                    <p class="small">Cell recordings <a href="#a10">[10]</a></p>
+                  </section>
+                  <section data-target="kainate" data-name="Kainate">
+                    <h3><span>Kainate · </span>Another glutamate route</h3>
+                    <p>Kainate receptors also respond to glutamate. In the receiving cell shown here, opening them lets positive charge enter.</p>
+                    <p>Ethanol can dampen this current. Some kainate receptors sit on nerve endings instead, so the consequences depend on which side of a connection they occupy.</p>
+                    <p class="small">Cell recordings <a href="#a10">[10]</a></p>
+                  </section>
+                  <section data-target="serotonin" data-name="Serotonin · 5-HT₃">
+                    <h3><span>Serotonin · 5-HT₃ · </span>A signal can get louder</h3>
+                    <p>Most serotonin receptors signal through other proteins. The 5-HT₃ receptor is itself an ion channel. Serotonin opens it and positive charge enters.</p>
+                    <p>Ethanol can amplify this response. That can excite the cell carrying this receptor, even when ethanol is slowing activity in a different circuit.</p>
+                    <p class="small">Cell recordings <a href="#a10">[10]</a></p>
+                  </section>
+                  <section data-target="ach4" data-name="Acetylcholine · α4β2">
+                    <h3><span>Acetylcholine · α4β2 · </span>Same messenger, stronger response</h3>
+                    <p>Acetylcholine opens a nicotinic receptor assembled from α4 and β2 subunits. Sodium enters and helps excite this cell.</p>
+                    <p>In some experiments ethanol amplified the response to acetylcholine at α4β2 receptors. Move to the next view to see what happens when the receptor is built differently.</p>
+                    <p class="small">Receptor and neuron studies <a href="#a26">[26]</a></p>
+                  </section>
+                  <section data-target="ach7" data-name="Acetylcholine · α7">
+                    <h3><span>Acetylcholine · α7 · </span>Same messenger, weaker response</h3>
+                    <p>This nicotinic receptor is built from α7 subunits. Acetylcholine can open its pore, letting calcium and other positive ions enter.</p>
+                    <p>Here ethanol can inhibit the channel. The same messenger can therefore produce opposite changes at two different nicotinic receptors.</p>
+                    <p class="small">Receptor and neuron studies <a href="#a26">[26]</a></p>
+                  </section>
+                  <section data-target="atp" data-name="ATP · P2X4">
+                    <h3><span>ATP · P2X4 · </span>A chemical signal outside the cell</h3>
+                    <p>Cells use ATP for energy. Released outside a cell, ATP can also open P2X4 channels and let positive ions enter.</p>
+                    <p>Ethanol can rapidly reduce the current through these channels in isolated cells. How much this contributes to behaviour in humans remains uncertain.</p>
+                    <p class="small">Receptors expressed in cells <a href="#a27">[27]</a></p>
+                  </section>
+                  <section data-target="calcium" data-name="Calcium channels">
+                    <h3><span>Calcium channels · </span>An electrical trigger</h3>
+                    <p>Here a change in voltage opens a calcium channel. Calcium enters during a spike and can help shape how long the electrical signal lasts.</p>
+                    <p>Ethanol reduced part of the calcium current in a group of rat neurons. Their spikes became shorter. Calcium channels in other cells need to be tested separately.</p>
+                    <p class="small">Rat hypothalamic neurons <a href="#a28">[28]</a></p>
+                  </section>
+                  <section data-target="girk" data-name="Potassium · GIRK">
+                    <h3><span>Potassium · GIRK · </span>Let positive charge out</h3>
+                    <p>At the voltage shown here, potassium can leave through a GIRK channel. Losing positive charge moves the cell farther from firing.</p>
+                    <p>Ethanol can directly promote GIRK channel opening. More potassium leaves in this example. The direction of flow depends on the voltage and potassium gradient.</p>
+                    <p class="small">Channel and animal studies <a href="#a10">[10]</a></p>
+                  </section>
+                  <section data-target="bk" data-name="Potassium · BK">
+                    <h3><span>Potassium · BK · </span>Reset after a spike</h3>
+                    <p>Voltage and calcium together help open BK channels. A rapid outward potassium current helps bring the cell’s voltage back down.</p>
+                    <p>Ethanol can increase the opening probability of some BK channels. Certain forms quickly lose that extra response, an example of tolerance at a single protein.</p>
+                    <p class="small">Cell recordings <a href="#a10">[10]</a></p>
+                  </section>
+                  <section data-target="hcn" data-name="Pacemaker · HCN">
+                    <h3><span>Pacemaker · HCN · </span>A push towards the next spike</h3>
+                    <p>As a dopamine neuron’s voltage becomes more negative, HCN channels open. Sodium and potassium can both pass through. The net inward current helps bring the voltage back up.</p>
+                    <p>Ethanol can boost this inward current, partly through a messenger called cyclic AMP. Blocking HCN channels blunted the increase in firing in some mouse experiments. Rat studies found a smaller role.</p>
+                    <p class="small">Animal midbrain recordings <a href="#a29">[29]</a></p>
+                  </section>
+                  <section data-target="m-current" data-name="Potassium · M current">
+                    <h3><span>Potassium · M current · </span>A tempting explanation falls short</h3>
+                    <p>A steady outward potassium current helps keep a midbrain dopamine neuron from firing repeatedly. It’s called the M current.</p>
+                    <p>Ethanol can reduce the M current. Could that explain faster dopamine cell firing? In brain slices, ethanol still sped up the cells when researchers had already blocked this current. Other mechanisms must contribute.</p>
+                    <p class="small">Animal midbrain recordings <a href="#a29">[29]</a></p>
+                  </section>
+                  <section data-target="sk" data-name="Potassium · SK">
+                    <h3><span>Potassium · SK · </span>Less pause between spikes</h3>
+                    <p>After a spike, calcium activates SK channels. Potassium flows out, helping create a brief pause before the neuron fires again.</p>
+                    <p>After repeated exposure and withdrawal, some neurons show less SK current. The pause can shrink, making another spike easier. This is an adaptation over time.</p>
+                    <p class="small">Animal studies <a href="#a10">[10]</a></p>
+                  </section>
+                  <section data-target="learning-signal" data-name="Plasticity">
+                    <h3><span>Plasticity · </span>When practice leaves a trace</h3>
+                    <p>Give a connection a burst of activity. Later, the same test pulse can evoke a bigger response. This lasting increase is called long-term potentiation.</p>
+                    <p>In some hippocampal slices, ethanol during the burst limits that lasting increase. NMDA receptors and local neurosteroids may both contribute. The result depends on the cells and stimulation pattern.</p>
+                    <p class="small">Animal hippocampal slices <a href="#a10">[10]</a></p>
+                  </section>
+                  <section data-target="rebound" data-name="Glutamate rebound">
+                    <h3><span>Glutamate rebound · </span>The circuit has a history</h3>
+                    <p>Glutamate excites this amygdala neuron. How strongly it responds depends on both the incoming signal and its receptors.</p>
+                    <p>During withdrawal after repeated heavy exposure, excitatory transmission can be stronger in the basolateral amygdala. A stronger response after adaptation can coexist with weaker currents during acute exposure.</p>
+                    <p class="small">Animal amygdala studies <a href="#a10">[10]</a></p>
+                  </section>
                 </div>
-                <p class="small">Two example synapses. Moving dots represent ions. The timing and channel shapes are schematic. <a href="#a10">[10]</a></p>
-              </figcaption>
-            </figure>
+                <div class="target-links" hidden><button class="target-follow"></button><button class="target-detail" hidden>Explore HCN channels →</button></div>
+              </div>
+            </div>
+            <p class="small scope">These examples span channels, chemical messengers and whole circuits. The animations show the direction of a change. Shapes, particle counts and timing are illustrative. Scientists are still discovering targets.</p>
+          </div>
+          <div class="duet gates">
             <div>
               <h3>What if you silence the brakes?</h3>
-              <p>GABA is a messenger that usually makes a neuron less likely to fire. Ethanol can amplify this effect at certain GABA-A receptors. It can also increase GABA release at some connections.</p>
+              <p>Think back to the violet channel. Ethanol can make a cell more responsive to GABA. It can also make a nerve ending release more GABA. Either way, the receiving cell may fire less often.</p>
               <p>Now imagine the cell being quieted usually holds another cell back. What happens to that second cell when you quiet the first?</p>
-              <figure id="brakes" class="inset circuit" data-animate data-mode="active">
-                <svg viewBox="0 0 640 370" role="img" aria-label="A purple inhibitory neuron releases GABA onto a green neuron. When the purple neuron fires less, the green neuron can fire more.">
-                  <defs>
-                    <g id="branching-cell">
-                      <g fill="none" stroke-width="8">
-                        <path d="M-21-19L-45-55L-80-60M-45-55L-42-82M-38-4L-74 11L-95-1M-74 11L-84 30M-24 18L-50 47L-80 51M-50 47L-41 73M5 31L3 68L23 80M3 68L-11 88M23 13L46 47L78 62M46 47L49 76M22-15L53-54L84-49M53-54L52-78M4-24L-1-63L18-83M-1-63L-14-75"/>
-                      </g>
-                      <path d="M-22-21L-38-45Q-13-21-3-34L1-56Q7-19 24-28L42-41Q21-9 48-5L59 3Q19 3 35 33Q10 10 7 39L3 53Q-6 15-37 34Q-15 6-54 4Q-14-4-22-21Z" fill="currentColor"/>
-                      <circle r="13" fill="#fff4d5"/>
-                    </g>
-                    <path id="many-spikes" d="M0 0h12l6-34 7 43 7-9h29l6-34 7 43 7-9h29l6-34 7 43 7-9h29l6-34 7 43 7-9h20" fill="none" stroke-width="4"/>
-                  </defs>
-                  <rect x="4" y="4" width="632" height="362" rx="40" fill="#292143"/>
-                  <g class="draw-type" fill="#fff1d2">
-                    <text x="140" y="46">Inhibitory cell</text>
-                    <text x="460" y="46">Target cell</text>
-                  </g>
-                  <path d="M143 155H301M445 155H601" stroke-width="18"/>
-                  <path d="M143 155H301" stroke="#c6a9ef" stroke-width="10"/>
-                  <path d="M445 155H601" stroke="#82ddbc" stroke-width="10"/>
-                  <g class="brake-cell">
-                    <circle class="aura" cx="139" cy="155" r="52" stroke="none" fill="#cfadff"/>
-                    <g transform="translate(139 155)" color="#c6a9ef"><use href="#branching-cell" stroke="#bea3eb"/></g>
-                    <path d="M280 149Q301 148 311 125Q327 112 327 155Q327 200 311 185Q300 163 280 161" fill="#c6a9ef"/>
-                    <circle class="impulse" cx="188" cy="155" r="9" stroke-width="3" fill="#ffef95"/>
-                    <g fill="#ccafff" stroke-width="2">
-                      <circle class="transmitter" cx="344" cy="148" r="7"/>
-                      <g class="extra-gaba"><circle class="transmitter" cx="353" cy="166" r="7"/><circle class="transmitter" cx="333" cy="172" r="7"/></g>
-                    </g>
-                  </g>
-                  <g class="next-cell">
-                    <circle class="aura" cx="459" cy="155" r="52" stroke="none" fill="#60ffbf"/>
-                    <g transform="translate(459 155)" color="#84ddbe"><use href="#branching-cell" stroke="#84ddbe"/></g>
-                    <circle class="impulse" cx="506" cy="155" r="9" stroke-width="3" fill="#ffef95"/>
-                  </g>
-                  <path d="M335 187L310 213" stroke="#dcc9fa" stroke-width="3"/>
-                  <text x="292" y="239" class="draw-type" fill="#dcc9fa">GABA</text>
-                  <g transform="translate(34 264)">
-                    <rect width="228" height="74" rx="16" fill="#49396a" stroke="none"/>
-                    <g stroke="#dec6ff" class="more-firing"><use href="#many-spikes" x="14" y="48"/></g>
-                    <path class="less-firing" d="M14 48H101l6-34 7 43 7-9H213" fill="none" stroke="#dec6ff" stroke-width="4"/>
-                  </g>
-                  <g transform="translate(347 264)">
-                    <rect width="228" height="74" rx="16" fill="#264950" stroke="none"/>
-                    <g stroke="#a2f5ce" class="less-firing"><use href="#many-spikes" x="14" y="48"/></g>
-                    <path class="more-firing" d="M14 48H101l6-34 7 43 7-9H213" fill="none" stroke="#a2f5ce" stroke-width="4"/>
-                  </g>
-                </svg>
-                <figcaption>
-                  <div class="choices" role="group" aria-label="Change the inhibitory cell’s activity" hidden>
-                    <button data-mode="active" aria-pressed="true">Brake active</button>
-                    <button data-mode="quiet" aria-pressed="false">Quiet the brake</button>
-                  </div>
-                  <div class="finding-copy" aria-live="polite">
-                    <p>Each yellow pulse marks a cell firing. When the purple cell fires, it can release GABA. That holds the green cell back even as other signals urge it to fire.</p>
-                    <p>Less GABA reaches the green cell. With the same incoming excitation, it can now fire more often. This is <strong>disinhibition</strong>.</p>
-                  </div>
-                  <p class="small">Each peak represents one spike. The firing patterns in this example are invented. <a href="#a10">[10]</a></p>
-                </figcaption>
-              </figure>
             </div>
+            <figure id="brakes" class="inset circuit" data-animate data-mode="active">
+              <svg viewBox="0 0 640 370" role="img" aria-label="A purple inhibitory neuron releases GABA onto a green neuron. When the purple neuron fires less, the green neuron can fire more.">
+                <defs>
+                  <g id="branching-cell">
+                    <g fill="none" stroke-width="8">
+                      <path d="M-21-19L-45-55L-80-60M-45-55L-42-82M-38-4L-74 11L-95-1M-74 11L-84 30M-24 18L-50 47L-80 51M-50 47L-41 73M5 31L3 68L23 80M3 68L-11 88M23 13L46 47L78 62M46 47L49 76M22-15L53-54L84-49M53-54L52-78M4-24L-1-63L18-83M-1-63L-14-75"/>
+                    </g>
+                    <path d="M-22-21L-38-45Q-13-21-3-34L1-56Q7-19 24-28L42-41Q21-9 48-5L59 3Q19 3 35 33Q10 10 7 39L3 53Q-6 15-37 34Q-15 6-54 4Q-14-4-22-21Z" fill="currentColor"/>
+                    <circle r="13" fill="#fff4d5"/>
+                  </g>
+                  <path id="many-spikes" d="M0 0h12l6-34 7 43 7-9h29l6-34 7 43 7-9h29l6-34 7 43 7-9h29l6-34 7 43 7-9h20" fill="none" stroke-width="4"/>
+                </defs>
+                <rect x="4" y="4" width="632" height="362" rx="40" fill="#292143"/>
+                <g class="draw-type" fill="#fff1d2">
+                  <text x="140" y="46">Inhibitory cell</text>
+                  <text x="460" y="46">Target cell</text>
+                </g>
+                <path d="M143 155H301M445 155H601" stroke-width="18"/>
+                <path d="M143 155H301" stroke="#c6a9ef" stroke-width="10"/>
+                <path d="M445 155H601" stroke="#82ddbc" stroke-width="10"/>
+                <g class="brake-cell">
+                  <circle class="aura" cx="139" cy="155" r="52" stroke="none" fill="#cfadff"/>
+                  <g transform="translate(139 155)" color="#c6a9ef"><use href="#branching-cell" stroke="#bea3eb"/></g>
+                  <path d="M280 149Q301 148 311 125Q327 112 327 155Q327 200 311 185Q300 163 280 161" fill="#c6a9ef"/>
+                  <circle class="impulse" cx="188" cy="155" r="9" stroke-width="3" fill="#ffef95"/>
+                  <g fill="#ccafff" stroke-width="2">
+                    <circle class="transmitter" cx="344" cy="148" r="7"/>
+                    <g class="extra-gaba"><circle class="transmitter" cx="353" cy="166" r="7"/><circle class="transmitter" cx="333" cy="172" r="7"/></g>
+                  </g>
+                </g>
+                <g class="next-cell">
+                  <circle class="aura" cx="459" cy="155" r="52" stroke="none" fill="#60ffbf"/>
+                  <g transform="translate(459 155)" color="#84ddbe"><use href="#branching-cell" stroke="#84ddbe"/></g>
+                  <circle class="impulse" cx="506" cy="155" r="9" stroke-width="3" fill="#ffef95"/>
+                </g>
+                <path d="M335 187L310 213" stroke="#dcc9fa" stroke-width="3"/>
+                <text x="292" y="239" class="draw-type" fill="#dcc9fa">GABA</text>
+                <g transform="translate(34 264)">
+                  <rect width="228" height="74" rx="16" fill="#49396a" stroke="none"/>
+                  <g stroke="#dec6ff" class="more-firing"><use href="#many-spikes" x="14" y="48"/></g>
+                  <path class="less-firing" d="M14 48H101l6-34 7 43 7-9H213" fill="none" stroke="#dec6ff" stroke-width="4"/>
+                </g>
+                <g transform="translate(347 264)">
+                  <rect width="228" height="74" rx="16" fill="#264950" stroke="none"/>
+                  <g stroke="#a2f5ce" class="less-firing"><use href="#many-spikes" x="14" y="48"/></g>
+                  <path class="more-firing" d="M14 48H101l6-34 7 43 7-9H213" fill="none" stroke="#a2f5ce" stroke-width="4"/>
+                </g>
+              </svg>
+              <figcaption>
+                <div class="choices" role="group" aria-label="Change the inhibitory cell’s activity" hidden>
+                  <button data-mode="active" aria-pressed="true">Brake active</button>
+                  <button data-mode="quiet" aria-pressed="false">Quiet the brake</button>
+                </div>
+                <div class="finding-copy" aria-live="polite">
+                  <p>Each yellow pulse marks a cell firing. When the purple cell fires, it can release GABA. That holds the green cell back even as other signals urge it to fire.</p>
+                  <p>Less GABA reaches the green cell. With the same incoming excitation, it can now fire more often. This is <strong>disinhibition</strong>.</p>
+                </div>
+                <p class="small">Each peak represents one spike. The firing patterns in this example are invented. <a href="#a10">[10]</a></p>
+              </figcaption>
+            </figure>
           </div>
           <div class="duet recollection">
             <div>
@@ -1398,6 +1544,15 @@
               <li id="a18">King et al. (2021), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8222099/">ten years of the Chicago Social Drinking Project</a>.</li>
               <li id="a19">Augier et al. (2018), <a href="https://pubmed.ncbi.nlm.nih.gov/29930131/">GAT-3 and choice of alcohol over another reward</a>.</li>
               <li id="a20">McPheeters et al. (2023), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10630900/">medications for alcohol use disorder</a>. NHS guidance on <a href="https://www.nhs.uk/conditions/alcohol-use-disorder/">dependence and withdrawal</a> and <a href="https://www.nhs.uk/conditions/alcohol-poisoning/">alcohol poisoning</a>. <a href="https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/index_en.htm">EU emergency contacts</a>.</li>
+              <li id="a21">Aalto et al. (2015), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4348378/">ventral striatal dopamine after intravenous ethanol in nine men</a>.</li>
+              <li id="a22">Xiao &amp; Ye (2008), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2424267/">GABA inputs to dopamine neurons and μ-opioid receptors</a>.</li>
+              <li id="a23">Roberts et al. (2022), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8896549/">astrocytes, adenosine and dopamine release in the nucleus accumbens</a>.</li>
+              <li id="a24">Patton et al. (2016), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4869052/">delta opioid receptors and striatal inhibition</a>.</li>
+              <li id="a25">Basavarajappa et al. (2008), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2585363/">endocannabinoid feedback in hippocampal cultures</a>.</li>
+              <li id="a26">Davis &amp; de Fiebre (2006), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6527039/">ethanol and nicotinic acetylcholine receptor subtypes</a>.</li>
+              <li id="a27">Ostrovskaya et al. (2011), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3063738/">inhibition of ATP-gated P2X4 channels</a>.</li>
+              <li id="a28">Widmer et al. (1998), <a href="https://pubmed.ncbi.nlm.nih.gov/9688342/">calcium currents in rat supraoptic neurons</a>.</li>
+              <li id="a29">Morikawa &amp; Morrisett (2010), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2936723/">intrinsic ion channels and synaptic inputs to VTA dopamine neurons</a>.</li>
             </ol>
           </section>
         </div>

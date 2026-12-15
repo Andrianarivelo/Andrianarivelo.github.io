@@ -73,9 +73,6 @@ choices('.periods', null, ({count}, period) => {
 });
 document.querySelector('.town').hidden = false;
 
-choices('.compare', '.channel-text p', ({state}) => {
-  document.querySelector('.channels').dataset.state = state;
-});
 choices('.matches', '.comparison p');
 choices('.moments', '.stories > div', ({time}) => {
   document.querySelector('.learning').dataset.time = time;
