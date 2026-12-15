@@ -85,6 +85,117 @@
       +group('nl-feast',count(5,i=>group('nl-mote',i%2?star:
         path('M0 13C-31-5-9-24 0-10C9-24 31-5 0 13Z','#ff737a',ink,2))));
   }
+  // Four station façades share a platform at y=0. Their drawings and
+  // name boards are children of the same link, so both are tappable.
+  function depot(i){
+    const trim=['#ffd072','#d9bdff','#91e4cc','#ff9678'][i];
+    const stone=['#ba6045','#6a578f','#297879','#b54f52'][i];
+    const shade=['#733c49','#493e73','#22475b','#71374e'][i];
+    const glass=['#ffac4f','#b7c8ff','#81d8df','#ffa66d'][i];
+    const lit='nlGlass'+i;
+    const light=paint(lit);
+    const edge=(d,c=trim)=>path(d,c,ink,5);
+    const wall=(x,y,w,h,c=stone)=>rect(x,y,w,h,c,3,ink,5);
+    const lampPost=(x,y)=>at(x,y,line('M0 0V-72',ink,10)+line('M0 0V-72',trim,4)
+      +rect(-9,-17,18,18,shade,2,ink)+group('nl-lantern',lamp(0,-81,14,gold))
+      +edge('M-13-93H13L8-67H-8Z',paper)+edge('M-17-93L0-108L17-93Z'));
+    const windowAt=(x,y,w=30,h=42)=>at(x,y,
+      rect(-w/2,-h,w,h,light,4,ink,5)+line(`M0 0V${-h}M${-w/2} ${-h*.58}h${w}`,shade,3)
+      +line(`M${-w/2-3} 2h${w+6}`,trim,4));
+    const door=x=>at(x,0,wall(-20,-59,40,59,shade)
+      +rect(-14,-52,28,30,light,2,ink,3)+line('M0-51V-22',ink,3)+dot(11,-12,3,trim));
+    const seat=at(0,-1,line('M-24 0v-22m48 22v-22',ink,6)
+      +rect(-34,-30,68,10,'#da8562',3,ink,3)+rect(-36,-17,72,8,trim,2,ink,3));
+    const canopy=(x,y,w)=>at(x,y,edge(`M0 0L13-24H${w-13}L${w} 0Z`,shade)
+      +line(`M11-17H${w-11}`,trim,4)+rect(0,-4,w,10,trim,3,ink));
+    const platform=path('M-204 0H204L184 18H-178Z',shade,ink,4)
+      +rect(-202,-5,404,13,trim,5,ink,4)+line('M-196-1H196',paper,3)
+      +count(6,k=>line(`M${-149+k*59} 12h28`,ink,3));
+    const trees=forest(-182,0,7,.83,'#2d294e')+forest(54,0,7,.81,'#2d294e');
+    let building;
+    if(i===0){
+      // A fanlight in gilded ribs, with the same star as the dopamine drawing.
+      const fan=edge('M-85-67A85 85 0 0 1 85-67Z',shade)
+        +path('M-73-68A73 73 0 0 1 73-68Z',light,trim,4)
+        +count(7,k=>at(0,-68,line('M0-23V-72',shade,4),1,k*22.5-67.5))
+        +path('M-40-68A40 40 0 0 1 40-68',shade,ink,4)
+        +group('nl-beacon',at(0,-89,glyph(0),1.37))
+        +line('M-87-75A87 87 0 0 1 87-75',trim,5);
+      const wing=wall(-37,-83,74,83)+edge('M-45-84L-26-112H25L45-84Z',shade)
+        +line('M-39-85H39',trim,6)+windowAt(0,-17,39,45);
+      building=lampPost(-179,0)+lampPost(179,0)+at(-106,0,wing)+at(106,0,wing)
+        +wall(-82,-72,164,72)+fan+door(-48)+door(0)+door(48)
+        +rect(-96,-74,192,21,shade,6,ink,5)+count(9,k=>
+          `<circle class="nl-bulb" cx="${k*21-84}" cy="-64" r="5.5" fill="#fff3bc" style="animation-delay:${k*.1}s"/>`)
+        +line('M0-154v-17',trim,5)+group('nl-beacon',lamp(0,-171,8,gold)+at(0,-171,star,1.3));
+    }else if(i===1){
+      // Rain under the eaves. One warm waiting room stays lit.
+      const rain=count(6,k=>`<path class="nl-rain" d="M${42+22*k} ${-127+8*(k%2)}l-6 15" stroke="#90d5ff" stroke-width="5" style="animation-delay:-${.13*k}s"/>`);
+      const cloud=edge('M27-141Q11-154 25-164Q31-172 53-167Q72-205 101-179Q130-193 139-167Q179-171 172-142Z','#9488bd')
+        +line('M38-158Q49-164 63-158Q77-187 94-176','#e9d8fa',5);
+      building=rain+cloud+wall(-120,-78,244,78,shade)
+        +windowAt(59,-27,46,32)+windowAt(103,-27,23,32)
+        +canopy(-37,-66,188)+line('M136-60V-6M6-60H136L116-43',ink,6)
+        +wall(-128,-91,128,91)+edge('M-131-88L-66-158L4-88Z')
+        +wall(-119,-146,22,44,shade)
+        +edge('M-151-85L-67-174L18-86L4-75L-67-145L-136-75Z',shade)
+        +line('M-149-85L-67-172L18-86',trim,6)
+        +dot(-67,-105,18,ink)+group('nl-hearth',dot(-67,-105,12,gold))
+        +line('M-67-118V-92M-80-105H-54',shade,4)
+        +door(-65)+windowAt(-108,-22,19,33)+windowAt(-24,-22,19,33)
+        +at(78,0,seat)+lampPost(-172,0);
+    }else if(i===2){
+      const dial=dot(0,0,39,ink,trim,4)+dot(0,0,31,paper)
+        +count(12,k=>at(0,0,line('M0-27v4',ink,3),1,k*30))
+        +line('M-14-9L0 0',ink,6)+group('nl-hand',line('M0 4V-24',ink,4))+dot(0,0,5,coral);
+      building=wall(-132,-66,264,66,shade)+windowAt(-92,-12,45,46)+windowAt(90,-12,45,46)
+        +canopy(-160,-65,320)+line('M-145-58V-3M145-58V-3M-145-40L-124-60M145-40L124-60',trim,6)
+        +wall(-47,-145,94,145)+door(0)+at(0,-106,dial)
+        +edge('M-61-147L-36-168L0-187L36-168L61-147Z',shade)
+        +line('M-56-146H56M-35-146l35-39 35 39',trim,5)+dot(0,-188,6,trim)
+        +line('M-45-64H45',trim,6)+lampPost(182,0)+at(-96,-1,seat,.93);
+    }else{
+      // The semaphore rises at the junction with the route home.
+      const signal=line('M0 0V-139',ink,15)+line('M0 0V-139',paper,6)
+        +rect(-16,-152,32,63,ink,13,trim,4)+dot(0,-135,9,coral)+dot(0,-106,8,'#39736e')
+        +group('nl-arm',rect(-8,-130,77,18,coral,3,ink,5)+rect(42,-129,12,16,paper)+dot(0,-121,5,ink));
+      building=at(-165,0,signal)+wall(-60,-85,192,85)+door(36)
+        +windowAt(-22,-17)+windowAt(97,-17)+wall(-81,-128,231,69,shade)
+        +count(6,k=>windowAt(-54+k*36,-78,27,34))
+        +line('M-87-61H156',trim,7)+wall(96,-163,23,40,shade)
+        +edge('M-103-125L-66-161H130L165-125Z',stone)
+        +line('M-95-124H160M-69-157H129',trim,5)
+        +line('M-114-2L-64-58M-100-2L-50-58',ink,6)
+        +count(5,k=>line(`M${-118+k*10} ${-6-k*11}h22`,trim,4))
+        +group('nl-beacon',lamp(37,-165,9,coral)+dot(37,-165,5,paper));
+    }
+    return `<svg class="nl-depot" viewBox="-212 -205 424 226" aria-hidden="true" focusable="false">
+      <defs>${grad(lit,paper,glass)}</defs>${trees+building+platform}</svg>`;
+  }
+
+  // The mountains and their reflection share the inner edge of the track.
+  function lake(loop){
+    const ridge=path('M15 338L164 229L211 268L343 169L430 264L477 232L510 266L649 175L797 301L860 257L940 331V380H15Z','#705d87')
+      +path('M248 240L343 169L414 246L338 197L357 236L316 204L299 226L296 211ZM549 241L649 175L736 250L657 207L668 238L631 206L616 229L607 216Z','#ffd4b1')
+      +path('M15 295L194 310L296 256L430 303L479 283L559 304L701 248L802 285L940 246V382H15Z','#403763');
+    const water=rect(0,329,960,230,paint('nlLake'))
+      +path('M144 334L340 444L461 329ZM535 329L639 410L766 330Z','#7f6b8a55')
+      +count(36,k=>rect(106+k*101%740,345+k*11%135,11+k%4*9,3,'#99c9d28c',2))
+      +group('nl-glimmer',count(10,k=>{
+        const w=104-7*k;
+        return rect(484-w/2+17*Math.sin(2*k),335+12*k,w,5,k%3?'#ffc294':'#fff0c8',3);
+      }));
+    const island=path('M0 344Q143 318 345 358Q332 386 0 410Z','#22213e')
+      +path('M625 375Q785 327 960 353V441Q829 419 625 375Z','#292447')
+      +forest(76,353,9,.93,'#221f3e')+forest(667,361,8,1.02,'#27233f');
+    return `<defs>${grad('nlAlps','#312b59','#956c83','#f39773')}${grad('nlLake','#568692','#35536f','#2b294d')}
+      <clipPath id="nlLakeEdge"><path d="${loop}"/></clipPath></defs>`
+      +`<g clip-path="url(#nlLakeEdge)">`+rect(0,130,960,214,paint('nlAlps'))+skyDots(960,292)
+      +lamp(485,249,61,'#ffb869')+dot(485,249,56,paper)
+      +ridge+water+island+'</g>';
+  }
+
+
   // The locomotive has three coupled wheels. The link pin moves on
   // the same circle on all three, keeping the connecting rod level.
   function engine(){
@@ -197,5 +308,5 @@
       +rect(241,456,318,59,ink,27,gold)
       +`<text class="nl-round" x="400" y="494" fill="${paper}" text-anchor="middle" font-weight="650" font-size="27"></text>`;
   }
-  window.NightLine={ink,gold,paper,coral,mint,teal,path,line,rect,dot,oval,at,group,count,word,grad,paint,mouse,star,skyDots,lamp,forest,clock,arch,valley,platform,station,engine,descent,glyph,synapse,tanks,turn};
+  window.NightLine={ink,gold,paper,coral,mint,teal,path,line,rect,dot,oval,at,group,count,word,grad,paint,mouse,star,skyDots,lamp,forest,clock,arch,valley,platform,station,depot,lake,engine,descent,glyph,synapse,tanks,turn};
 })();

@@ -46,30 +46,12 @@
 .guide__pick i { width: 0.72rem; height: 0.72rem; border-radius: 50%; border: 1.5px solid var(--ink); flex: none; }
 
 /* ---------- 4. the cycle ---------------------------------------------------------------------- */
-.guide__print { --stage-ink: #f5c247; }
-.guide__print[data-cycle-active="2"] { --stage-ink: #c4a4ca; }
-.guide__print[data-cycle-active="3"] { --stage-ink: #a7d4ab; }
-.guide__print[data-cycle-active="4"] { --stage-ink: #ef9981; }
-.guide__screen { position: relative; aspect-ratio: 600 / 340; border: 1px solid #e8cfa3; }
-.guide__screen > picture, [data-cycle-cards] picture { display: contents; }
-.guide__frame { display: none; width: 100%; height: 100%; }
-.guide__print[data-cycle-active="1"] .guide__screen > picture:nth-child(1) .guide__frame,
-.guide__print[data-cycle-active="2"] .guide__screen > picture:nth-child(2) .guide__frame,
-.guide__print[data-cycle-active="3"] .guide__screen > picture:nth-child(3) .guide__frame,
-.guide__print[data-cycle-active="4"] .guide__screen > picture:nth-child(4) .guide__frame { display: block; }
-.guide__loop { position: relative; }
 .guide__orbit { display: block; width: 100%; height: auto; overflow: visible; fill: none; }
-.guide__stops { position: absolute; inset: 0; }
 .guide__station { display: block; color: var(--paper); text-decoration: none; }
-.guide__stop { display: flex; align-items: center; gap: .42em; white-space: nowrap; font-family: var(--f-display); }
+.guide__stop { display: flex; align-items: center; white-space: nowrap; font-family: var(--f-display); }
 .guide__stop i { font: 600 .78em/1 var(--f-mono); }
-.guide__station:is(:hover, :focus-visible) .guide__stop { text-decoration: underline; text-underline-offset: .2em; }
-@media (prefers-reduced-motion: no-preference) {
-  .guide__frame { animation: frame-iris .75s cubic-bezier(.3, .7, .2, 1) both; }
-}
-@keyframes frame-iris { from { clip-path: circle(0% at var(--iris, 50% 110%)); } to { clip-path: circle(150% at var(--iris, 50% 110%)); } }
-.guide:not(.is-live) .guide__select-step, .guide:not(.is-live) .guide__ring, .guide.is-live .guide__static-frame { display: none; }
-.guide__static-frame { width: 100%; height: auto; }
+.guide:not(.is-live) .guide__select-step, .guide:not(.is-live) .guide__ring { display: none; }
+.guide:not(.is-live) #addiction-cycle { grid-template-columns: minmax(0,1fr); }
 .guide.is-live .guide__family:not(.is-in-view) * { animation-play-state: paused !important; }
 .guide__intro { max-width: 39em; }
 [data-cycle-cards] .guide__card { scroll-margin-top: calc(var(--bar-h) + 1rem); }

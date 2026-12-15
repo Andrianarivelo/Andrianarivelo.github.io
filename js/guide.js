@@ -6,7 +6,7 @@
   const $=(key,root=document)=>root.querySelector(key);
   const $$=(key,root=document)=>Array.from(root.querySelectorAll(key));
   const gsap=window.gsap;
-  const {ink,paper,gold,mint,teal,coral,path,line,at,dot,rect,word,group,count,engine,forest,skyDots,lamp,grad,paint}=window.NightLine;
+  const {ink,paper,gold,mint,teal,coral,path,line,at,dot,rect,word,group,count,engine,lamp}=window.NightLine;
 
   // Project selected connections onto one sagittal outline. Each curve
   // begins at a cell population and ends at a target, regardless of colour.
@@ -144,38 +144,23 @@
       this.running=false;
       this.progress=0;
       const orbit=$('.guide__orbit',stage);
-      // The locomotive passes in front of the centre print on the near
-      // rail. Separate SVGs keep its driver visible all the way around.
-      const carriage=document.createElementNS(orbit.namespaceURI,'svg');
-      carriage.setAttribute('viewBox',orbit.getAttribute('viewBox'));
-      carriage.setAttribute('aria-hidden','true');
-      carriage.setAttribute('class','nl-carriage');
-      orbit.after(carriage);
+      this.buttons.forEach((b,i)=>b.insertAdjacentHTML('beforeend',window.NightLine.depot(i)));
       const d='M240 160Q480 123 720 160C966 195 965 454 720 493Q480 534 240 493C-5 454-6 195 240 160Z';
       const spur='M240 493C38 464 24 266 204 316Q406 374 563 349';
       const rails=d=>line(d,ink,39)+line(d,paper,30)+line(d,'#412b47',22)
-        +`<path stroke="#b37c64" stroke-width="18" stroke-dasharray="6 12" d="${d}"/>`;
+        +`<path stroke="#b37c64" stroke-width="18" stroke-dasharray="7 11" stroke-linecap="butt" d="${d}"/>`;
       const cabin=rect(-42,-53,84,53,'#75445c',3,ink,5)+rect(17,-80,13,35,ink)
         +path('M-54-49L0-95L54-49Z','#ed7455',ink,5)+line('M-56-50L0-97L56-50',paper,5)
         +rect(-31,-39,18,39,ink,4)+rect(0,-39,29,25,gold,2,ink)+line('M15-38v24M1-26h27',ink);
-      orbit.innerHTML=`<defs>${grad('nlLake','#49315d','#467388','#254862')}</defs>`
-        +skyDots(960,211)+lamp(491,102,60,gold)
-        +path('M55 278L234 98L310 152L395 52L558 143L660 86L928 297V410H55Z','#615884')
-        +path('M321 141L395 52L474 96L406 80L393 119L368 98Z',paper)
-        +path('M57 281Q66 165 490 157Q876 162 901 305L884 406Q811 555 412 538Q65 518 57 354Z',paint('nlLake'),ink,6)
-        +forest(111,304,15,1,ink)+forest(513,305,11,1,ink)
-        +count(34,i=>rect(100+(113*i)%735,336+i*43%152,17+i*11%44,4,'#75a5b9',2))
-        +at(195,309,cabin,1.15)+at(769,324,cabin,.86)+at(721,305,cabin,.63)
-        +forest(137,424,5,.9,ink)+forest(727,445,5,.98,ink)
-        +count(9,i=>at(126+i*80,486,rect(-8,0,20,73,ink)+line('M-4 64V0','#736086',4)))
-        +at(0,20,line(d,ink,48))+line(d,'#824854',48)
-        +`<path data-cycle-path="" stroke="#ffb076" stroke-dasharray="8 12" stroke-width="46" d="${d}"/>`
+      const steps=path('M-42 45H42L68 132H-68Z','#43334c',ink,4)
+        +count(7,i=>{const w=42+i*3;return line(`M${-w} ${57+i*11}h${2*w}`,i===0?paper:'#af8181',4);});
+      orbit.innerHTML=at(240,0,steps)+at(720,0,steps)+window.NightLine.lake(d)
+        +at(0,14,line(d,ink,48))+line(d,'#824854',48)
+        +`<path data-cycle-path="" stroke="#ffb076" stroke-dasharray="7 11" stroke-linecap="butt" stroke-width="46" d="${d}"/>`
         +rails(d)
-        +group('nl-spur',at(470,330,cabin,1.52)+at(356,314,cabin,.93)
-          +rect(322,174,198,46,ink,12,mint)+word(421,206,'Home',paper,30)
+        +group('nl-spur',at(467,335,cabin,1.2)+at(356,314,cabin,.82)
           +`<path data-spur="" d="${spur}"/>`+rails(spur)
-          +at(763,265,`<g transform="scale(-1 1)">${window.NightLine.mouse(0,0,124,false,false)}</g>`))
-        +line('M108 556Q480 596 852 556','#736089',7);
+          +at(748,272,`<g transform="scale(-1 1)">${window.NightLine.mouse(0,0,124,false,false)}</g>`));
       const endView=rect(-42,-81,84,66,'#246f73',8,ink,5)
         +window.NightLine.mouse(-73,-146,134,true,false)
         +rect(-45,-65,90,48,'#185465',7,gold,4)
@@ -186,6 +171,9 @@
         +path('M-34-21H34L46-2H-46Z',coral,ink,4)+line('M-18-15L-22-7M0-15V-7M18-15L22-7',gold,4);
       const rear=rect(-39,-58,78,33,'#276670',4,gold,3)
         +dot(-26,-40,6,coral,ink)+dot(26,-40,6,coral,ink);
+      const carriage=document.createElementNS(orbit.namespaceURI,'g');
+      carriage.setAttribute('class','nl-carriage');
+      orbit.append(carriage);
       carriage.innerHTML=`<g data-cycle-marker=""><g class="nl-facing"><g transform="translate(-96 -140) scale(.60)" data-mouse-anchor="train">${engine()}</g></g>`
         +group('nl-bend',endView+group('nl-front',front)+group('nl-rear',rear))+'</g>';
       this.marker=$('[data-cycle-marker]',carriage);
@@ -212,7 +200,7 @@
         this.go(i);
       }));
       // Travel continuously, including across the join between stop 4
-      // and stop 1. The nearest station owns the caption and illustration.
+      // and stop 1. The nearest station owns the caption and station lights.
       this.advance=(_time,elapsed)=>{
         this.progress=(this.progress+Math.min(elapsed,80)/(1000*CONFIG.lap))%1;
         const distances=this.stops.map(stop=>{
@@ -332,7 +320,7 @@
       if (!still) new IntersectionObserver(([entry]) => map.setActive(entry.isIntersecting), { threshold: .05 }).observe(mapStage);
       Object.assign(parts, { map, places });
     }
-    // Each print starts its gesture on entry and holds it when the reader scrolls past.
+    // Each portrait starts its gesture on entry and holds it when the reader scrolls past.
     if (!still) {
       const familyVisibility = new IntersectionObserver((entries) => {
         entries.forEach((entry) => entry.target.classList.toggle('is-in-view', entry.isIntersecting));

@@ -18,7 +18,7 @@
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/main.css?v=empathy-1">
   <link rel="stylesheet" href="./css/visit.css?v=glass-tip-1">
-  <link rel="stylesheet" href="./css/guide.css?v=night-1">
+  <link rel="stylesheet" href="./css/guide.css?v=night-3">
   <link rel="stylesheet" href="./css/guide-signals.css?v=night-1">
   <link rel="stylesheet" href="./css/guide-acts.css?v=signal-1">
   <link rel="stylesheet" href="./css/guide-reels.css?v=night-1"><!--reel-->
@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="./css/valley.css?v=substances-1">
   <link rel="stylesheet" href="./css/compute.css?v=studio-crt-1">
   <link rel="stylesheet" href="./css/journey.css?v=1">
-  <link rel="stylesheet" href="./css/night-line.css?v=2">
+  <link rel="stylesheet" href="./css/night-line.css?v=3">
   <!-- flag JavaScript support before first paint (the page is fully readable without it) -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
@@ -1312,15 +1312,9 @@
       <div class="guide__scene guide__scene--flip" id="addiction-cycle">
         <div class="guide__picture guide__ring" data-guide-cycle>
           <div class="guide__print">
-            <div class="guide__screen">
-              <picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/img/cycle-intoxication.svg#still"><img class="guide__frame" src="./assets/img/cycle-intoxication.svg" width="600" height="340" alt="A coral cocaine crystal blocks a transporter while gold flecks of dopamine drift between neurons."></picture>
-              <picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/img/cycle-withdrawal.svg#still"><img class="guide__frame" src="./assets/img/cycle-withdrawal.svg" width="600" height="340" alt="A brass gramophone plays a fading note beneath a raincloud."></picture>
-              <picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/img/cycle-anticipation.svg#still"><img class="guide__frame" src="./assets/img/cycle-anticipation.svg" width="600" height="340" alt="An eye turns toward a swinging key in a familiar doorway."></picture>
-              <picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/img/cycle-relapse.svg#still"><img class="guide__frame" src="./assets/img/cycle-relapse.svg" width="600" height="340" alt="A zoetrope brings the doorway and the coral drug crystal back into view."></picture>
-            </div>
             <div class="guide__loop">
-              <!-- The locomotive follows the SVG track drawn by guide-night.js. -->
-              <svg class="guide__orbit" viewBox="0 0 960 630" aria-hidden="true"></svg>
+              <!-- Each outside station and its name board form a single link. -->
+              <svg class="guide__orbit" viewBox="0 0 960 550" aria-hidden="true"></svg>
               <div class="guide__stops">
                 <a class="guide__station guide__station--top" data-station href="#guide-intoxication" aria-label="Stage 1. Binge and intoxication"><span class="guide__stop"><i>1</i>Intoxication</span></a>
                 <a class="guide__station guide__station--top" data-station href="#guide-withdrawal" aria-label="Stage 2. Withdrawal and negative affect"><span class="guide__stop"><i>2</i>Withdrawal</span></a>
@@ -1333,43 +1327,39 @@
         <div class="guide__side">
           <p class="guide__num mono">seven</p>
           <h3 class="guide__name">The addiction cycle</h3>
-          <p class="guide__intro">Three stages can overlap. A fourth stop shows how use can resume. <span class="guide__select-step">Pick a station to stay there.</span></p>
+          <p class="guide__intro">The three stages can overlap. Relapse isn’t inevitable. <span class="guide__select-step">Tap a station to stop.</span></p>
           <div class="nl-choices">
             <button type="button" class="guide__pick nl-loop-toggle">Stop the train</button>
             <button type="button" class="guide__pick nl-branch" aria-pressed="false">Take the branch line</button>
           </div>
           <div class="guide__cards" data-cycle-cards>
             <div class="guide__card" data-stage="1" id="guide-intoxication">
-              <picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/img/cycle-intoxication.svg#still"><img class="guide__static-frame" src="./assets/img/cycle-intoxication.svg" width="600" height="340" alt="A coral cocaine crystal blocks a transporter while gold flecks of dopamine drift between neurons."></picture>
               <b>1. Binge and intoxication</b>
               <span class="mono">basal ganglia</span>
-              <p>The coral crystal represents cocaine. It blocks a transporter that normally clears dopamine, shown in gold, from the space between neurons. The experience can reinforce taking the drug again.</p>
+              <p>Cocaine blocks the transporter that clears dopamine between neurons. This can reinforce repeated use.</p>
             </div>
             <div class="guide__card" data-stage="2" id="guide-withdrawal">
-              <picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/img/cycle-withdrawal.svg#still"><img class="guide__static-frame" src="./assets/img/cycle-withdrawal.svg" width="600" height="340" alt="A brass gramophone plays a fading note beneath a raincloud."></picture>
               <b>2. Withdrawal and negative affect</b>
               <span class="mono">extended amygdala</span>
-              <p>The record keeps turning, but its sound fades. As the drug wears off, ordinary pleasures can feel muted and stress can rise. Seeking relief can motivate further use.</p>
+              <p>As a drug wears off, pleasure can fade and stress can rise. Seeking relief can motivate further use.</p>
             </div>
             <div class="guide__card" data-stage="3" id="guide-anticipation">
-              <picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/img/cycle-anticipation.svg#still"><img class="guide__static-frame" src="./assets/img/cycle-anticipation.svg" width="600" height="340" alt="An eye turns toward a swinging key in a familiar doorway."></picture>
               <b>3. Preoccupation and anticipation</b>
               <span class="mono">prefrontal cortex and insula</span>
-              <p>A key swings outside a familiar door. When a place has become associated with drug use, the sight of it alone can draw attention and bring back craving.</p>
+              <p>After repeated drug use beneath this clock, just seeing the tower could bring back craving.</p>
             </div>
             <div class="guide__card" data-stage="4" id="guide-relapse">
-              <picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/img/cycle-relapse.svg#still"><img class="guide__static-frame" src="./assets/img/cycle-relapse.svg" width="600" height="340" alt="A zoetrope brings the doorway and the coral drug crystal back into view."></picture>
               <b>4. Relapse</b>
               <span class="mono">return to use</span>
-              <p>The drum turns and the familiar door comes back into view. After time away, someone may use again. Craving can also pass, and recovery can continue after a relapse.</p>
+              <p>The signal changes. Someone may use again after time away. Recovery can continue after a relapse.</p>
             </div>
             <div class="guide__card" data-stage="5">
               <b>Another route home</b>
               <span class="mono">recovery and support</span>
-              <p>A familiar cue can bring back craving without leading to use. Friends and treatment can help. Recovery can take many attempts. <a href="https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction/treatment-recovery">NIDA on recovery</a></p>
+              <p>Craving can pass. Friends and treatment can help. Recovery can take many attempts. <a href="https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction/treatment-recovery">NIDA on recovery</a></p>
             </div>
           </div>
-          <p class="guide__ref mono"><a href="https://doi.org/10.1016/S2215-0366(16)00104-8" target="_blank" rel="noopener">Koob &amp; Volkow, 2016</a> · <a href="https://nida.nih.gov/sites/default/files/1141-cocaine.pdf" target="_blank" rel="noopener">NIDA, cocaine and dopamine</a></p>
+          <p class="guide__ref mono"><a href="https://doi.org/10.1016/S2215-0366(16)00104-8" target="_blank" rel="noopener">Koob &amp; Volkow, 2016</a> · <a href="https://nida.nih.gov/sites/default/files/1141-cocaine.pdf" target="_blank" rel="noopener">NIDA, cocaine</a></p>
         </div>
       </div>
 
@@ -2298,10 +2288,10 @@
   <script src="./js/neuron-scene.js?v=field-index-1"></script>
   <script src="./js/compute-scene.js?v=held-out-scale-1"></script>
   <script src="./js/guide-signals.js?v=night-1"></script>
-  <script src="./js/guide-night.js?v=2"></script>
+  <script src="./js/guide-night.js?v=3"></script>
   <script src="./js/guide-mouse.js?v=1"></script>
   <script src="./js/guide-dioramas.js?v=night-2"></script>
-  <script src="./js/guide.js?v=night-2"></script>
+  <script src="./js/guide.js?v=night-3"></script>
   <script src="./js/guide-portraits.js?v=ink-1"></script>
   <script src="./js/guide-stories.js?v=signal-1"></script>
   <script src="./js/guide-acts.js?v=signal-1"></script>
