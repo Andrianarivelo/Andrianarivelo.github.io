@@ -519,6 +519,18 @@
         return;
       }
       timeline.to(track, { x: shift(index + 1), duration: CONFIG.slide });
+      // Distant scenery lags behind the page. Signed distances are percentages
+      // of each illustrated layer, scrubbed on the same clock as the track.
+      if (stop.panel !== next.panel) {
+        for (const panel of [stop.panel, next.panel]) {
+          const entering = panel === next.panel;
+          $$('[data-reel-depth]', panel).forEach(layer => {
+            const depth = Number(layer.dataset.reelDepth);
+            timeline.fromTo(layer, { '--drift': entering ? -depth + '%' : '0%' },
+              { '--drift': entering ? '0%' : depth + '%', duration: CONFIG.slide, immediateRender: false }, at);
+          });
+        }
+      }
       // two screens of ONE panel: the next one is read from its top again
       if (next.panel === stop.panel && stop.over > 0) timeline.to(stop.panel, { y: 0, duration: CONFIG.slide }, at);
       if (stop.leave === 'jump' && traveller) jumps.push({ from: stop.scope, to: next.scope, start: at, a: null, b: null });
@@ -699,6 +711,7 @@
           panel.style.removeProperty('--span');
           const box = $('.reel__fit', panel);
           ['--fit-w', '--fit-s', '--room-h'].forEach((name) => box.style.removeProperty(name));
+          $$('[data-reel-depth]', panel).forEach(layer => layer.style.removeProperty('--drift'));
           $$('[data-reveal-on-zoom]', panel).forEach((el) => gsap.set(el, { clearProps: 'all' }));
           if (panel.dataset.returnFrom) $$(panel.dataset.returnFrom, panel).forEach((el) => { el.style.opacity = ''; });
         });

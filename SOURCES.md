@@ -102,7 +102,7 @@ Four stories explore different kinds of vulnerability. Each comparison belongs t
 <!-- acts-sources:start -->
 ### Schizophrenia: treatments, messengers, proposed pathways
 
-The three everyday scenes depict fictional people. OpenAI image generation created the character illustrations and reinterpreted the site's existing renders for the glass mouse brain and the weighing scale. The animated waveform, petals and memory shapes are illustrative. No audio plays.
+The three everyday scenes depict fictional people. OpenAI image generation created the character illustrations and reinterpreted the site's existing renders for the glass mouse brain and the earlier weighing scale. The animated waveform, petals and memory shapes are illustrative. No audio plays.
 
 The treatment, messenger and pathway scenes combine those backgrounds with Blender models and procedural animation. The branching neurons, dial, shield, terminals and TMS coil are built in `tools/render-guide.py`. The schematic routes follow the original site's coordinates. They summarise figures 2 to 4 of Lim DXE et al. (2026). *Neural Regen Res* 21(3):1089-1103. https://doi.org/10.4103/NRR.NRR-D-24-01375. Nothing was traced from that article. Each figure quoted on the page was read in the abstract of its own reference:
 
@@ -166,7 +166,18 @@ The treatment, messenger and pathway scenes combine those backgrounds with Blend
 <!-- burden-sources:start -->
 ## The weight of schizophrenia, and circuit treatments
 
-Checked on PubMed on 2026-12-02. The illustrations in `assets/img/burden/` combine Blender models with the generated scale described above. The figures are animated by `js/guide-burden.js`. The captions give exact values where the number of pieces is rounded.
+The three final scenes of the schizophrenia reel use original SVG drawings of the glass bell, books, flowers, eight objects and two hotels, alongside the site’s black mouse and train. OpenAI image generation created the alpine backdrop and fictional passenger in `assets/img/treatment/`. The questions on the ticket are invented examples of a conversation with a care team.
+
+The balance and metronome are metaphors. The objects do not measure severity or simulate a patient. The two buildings show the acute response rates reported by Leucht and colleagues. Each has 100 windows, one per percentage point. Moving the train selects one of two definitions of improvement. The train’s intermediate positions have no clinical meaning. The maintenance trials, CATIE discontinuation study, prevalence estimates and Finnish observational cohort describe distinct groups and outcomes.
+
+- Clinical descriptions, differences between drugs, monitoring, akathisia, parkinsonism, dystonia, tardive dyskinesia, sedation, metabolic and anticholinergic effects, prolactin, sexual effects, cardiac effects, neutropenia and neuroleptic malignant syndrome. Stroup TS & Gray N (2018). *World Psychiatry* 17:341–356. https://doi.org/10.1002/wps.20567
+- Shared choice, side effects, physical health checks, ECG indications, withdrawing treatment and clozapine after inadequate response to two antipsychotics. NICE CG178, sections 1.3.5–1.3.6, 1.4.6 and 1.5.7. https://www.nice.org.uk/guidance/cg178/chapter/recommendations
+- Histamine H1 receptors, sedation and overlap with negative symptoms. Miller DD (2004). *Prim Care Companion J Clin Psychiatry* 6(Suppl 2):3–7. https://pmc.ncbi.nlm.nih.gov/articles/PMC487011/
+- Slower thinking and emotional numbing are experiences reported in a self-selected online sample. The study cannot establish causation or population rates. Read J & Williams J (2019). *Curr Drug Saf* 14:173–181. https://doi.org/10.2174/1574886314666190301152734
+- Sexual difficulties can have several mechanisms. Park YW et al. (2012). *World J Mens Health* 30:153–159. https://doi.org/10.5534/wjmh.2012.30.3.153
+- Clozapine, constipation and the risk of bowel obstruction. MHRA (2017). https://www.gov.uk/drug-safety-update/clozapine-reminder-of-potentially-fatal-risk-of-intestinal-obstruction-faecal-impaction-and-paralytic-ileus
+- Clozapine, white cell monitoring, infection symptoms, seizures and cardiac warning signs. US National Library of Medicine, MedlinePlus. https://medlineplus.gov/druginfo/meds/a691001.html
+- Relapse at 7 to 12 months in maintenance trials, 24% on antipsychotics vs 61% on placebo, 30 trials and 4,249 participants. Ceraso A et al. (2020). *Cochrane Database Syst Rev* 8:CD008016. https://doi.org/10.1002/14651858.CD008016.pub3
 
 OpenAI image generation created the backgrounds in `assets/img/stories/`, including the fictional people and the illustrative brain cutaway. The coil was modelled in Blender. Canvas animations supply the traces, dials, city windows, clock, leaves, globe, stimulation effects and simulated lab display. The effects use a shared linear scale. The trial bars compare only the two arms within each study.
 
@@ -174,11 +185,11 @@ The globe uses simplified coastlines from [Natural Earth, 1:110m land](https://w
 
 - 14.5 years of potential life lost (95 % CI 11.2 to 17.8; 11 studies, up to 247,603 patients), average life expectancy 64.7 years: Hjorthøj C et al. (2017). *Lancet Psychiatry* 4:295-301. https://doi.org/10.1016/S2215-0366(17)30078-0
 - 23.6 million people in 2019, 14.2 million in 1990: Solmi M et al. (2023). *Mol Psychiatry* 28:5319-5327. https://doi.org/10.1038/s41380-023-02138-4
-- Weight against placebo, 100 trials, 25,952 people, median 6 weeks: Pillinger T et al. (2020). *Lancet Psychiatry* 7:64-77. https://doi.org/10.1016/S2215-0366(19)30416-X
+- Mean weight change against placebo in a review of 100 trials, 25,952 people, median 6 weeks. Haloperidol −0.23 kg (95% CI −0.83 to +0.36), clozapine +3.01 kg (95% CI +1.78 to +4.24). Pillinger T et al. (2020). *Lancet Psychiatry* 7:64-77. https://doi.org/10.1016/S2215-0366(19)30416-X
 - Tardive dyskinesia on rating scales, 25.3 % over 41 studies: Carbon M et al. (2017). *J Clin Psychiatry* 78:e264-e278. https://doi.org/10.4088/JCP.16r10832
 - 74 % stopped the assigned medicine before 18 months (1,432 people): Lieberman JA et al. (2005). *N Engl J Med* 353:1209-1223. https://doi.org/10.1056/NEJMoa051688
-- Death rate with and without antipsychotic use, 62,250 people, observational: Taipale H et al. (2020). *World Psychiatry* 19:61-68. https://doi.org/10.1002/wps.20699
-- Response against placebo, and negative against positive symptoms: Leucht S et al. (2017). *Am J Psychiatry* 174:927-942. https://doi.org/10.1176/appi.ajp.2017.16121358
+- All-cause mortality during use compared with non-use, adjusted hazard ratio 0.48 (95% CI 0.46–0.51), 62,250 people, observational. Taipale H et al. (2020). *World Psychiatry* 19:61-68. https://doi.org/10.1002/wps.20699
+- Acute response in schizophrenia, 167 trials overall with 28,102 people. At least minimal response 51% vs 30%, good response 23% vs 14%. Standardised mean difference 0.45 for positive and 0.35 for negative symptoms. Leucht S et al. (2017). *Am J Psychiatry* 174:927-942. https://doi.org/10.1176/appi.ajp.2017.16121358
 - Treatment resistance after a first episode: Siskind D et al. (2022). *Br J Psychiatry* 220:115-120. https://doi.org/10.1192/bjp.2021.61
 - TMS for hallucinations, 25 trials: Slotema CW et al. (2014). *Biol Psychiatry* 76:101-110. https://doi.org/10.1016/j.biopsych.2013.09.038
 - A trial of 62 people, no better than sham: Slotema CW et al. (2011). *Biol Psychiatry* 69:450-456. https://doi.org/10.1016/j.biopsych.2010.09.051

@@ -1,162 +1,243 @@
-/* ==========================================================================
-   guide-burden.css - the screens on the weight of schizophrenia, its treatments, and circuit treatments
-   (markup: tools/patches/p90_burden.py, drawings: js/guide-burden.js)
-
-     1. tokens (change colours and sizes here)
-     2. the head of a screen, choices, cards, keys, references
-     3. stages: a Blender picture and the layers laid over it
-     4. the screens one by one
-     5. wide windows
-   Without JavaScript every still picture and every card is shown.
-   ========================================================================== */
-
-/* ---------- 1. tokens ------------------------------------------------------------------- */
-.bdx {
-  --bdx-sun: #ffc531;
-  --bdx-sky: #8fd0ff;
-  --bdx-rose: #ff9ec4;
-  --bdx-lilac: #b7a4ff;
-  --bdx-dim: #6d6190;
-  --bdx-line: rgba(246, 239, 226, 0.28);
-  --bdx-picture: 40vh;               /* tallest a picture may be, so that a screen fits a window */
-  display: grid; gap: clamp(0.9rem, 2.4vh, 1.7rem); align-content: start; min-width: 0;
+/* Final three spreads of the schizophrenia reel. Switches share one grid
+   cell so the measured scroll distance is independent of every choice. */
+.rx {
+  --gold: #ffd17d;
+  --mist: #d7d1e6;
+  --rule: #e2cdef48;
+  --gap: clamp(.85rem, 2.4vh, 1.65rem);
+  margin: auto;
+  display: grid;
+  max-width: 98rem;
+  grid-template-columns: minmax(0,1.08fr) minmax(0,1fr);
+  grid-template-areas: 'plate heading' 'plate notes' 'plate foot';
+  gap: var(--gap) clamp(2rem,4vw,5rem);
+  align-content: center;
+  font-size: clamp(1rem, 1.25vw, 1.35rem);
+  line-height: 1.42;
+  text-wrap: pretty;
+  scroll-margin-top: calc(var(--bar-h) + 1rem);
 }
+.rx > * { min-width: 0; }
+.rx header { grid-area: heading; display: grid; align-content: end; gap: .67em; }
+.rx-art { grid-area: plate; place-self: center; width: min(100%, 82vh); text-align: center; }
+.rx > :is(.rx-notes,.rx-evidence) { grid-area: notes; }
+.rx footer { grid-area: foot; align-self: start; }
+.rx-folio { color: #e4beae; display: flex; align-items: center; gap: .65em; }
+.rx-folio::before { content: ''; width: 1rem; height: 1.25rem; background: var(--gold); clip-path: polygon(50% 0,62% 39%,100% 50%,62% 61%,50% 100%,38% 61%,0 50%,38% 39%); }
+.rx h3, .rx h4, .rx--life figcaption, .rx--need footer {
+  font: 560 clamp(2.4rem,4.2vw,5rem)/1 var(--f-display);
+  letter-spacing: -.038em;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  text-wrap: balance;
+  margin: 0;
+}
+.rx h3 em { color: var(--sun); }
+.rx h4 { font-size: 1.4em; line-height: 1.1; color: var(--gold); letter-spacing: -.02em; }
+.rx b { color: var(--gold); }
+.rx-small, .rx--life footer { color: #ebe0e8; font-size: max(.93rem, .91em); }
+.rx .rx-ref { color: var(--mist); font: 440 clamp(.75rem,.89vw,.94rem)/1.55 var(--f-mono); }
+.rx a { text-underline-offset: .21em; text-decoration-color: #cabeda9c; }
+.rx a:hover { color: var(--gold); }
+.rx-notes, .rx-notes > div, .rx-evidence { display: grid; align-content: start; gap: .6em; }
+.rx-notes { gap: 1.5em; }
+.rx.is-ready .rx-notes > div { grid-area: 1 / 1; visibility: hidden; }
+.rx.is-ready .rx-notes > div.is-shown { visibility: visible; }
+.rx-evidence p + h4 { margin-top: .32em; }
+.rx-evidence .rx-small { margin-top: .3em; }
+.rx--effects > .rx-notes, .rx--life footer, .rx--need footer { border-top: 1px solid var(--rule); padding-top: var(--gap); }
+.rx--effects footer { margin-top: -.5em; }
+.rx-weights { display:grid; grid-template-columns: repeat(2, 1fr); gap: .55rem; margin: 0; }
+.rx-weights dt { color: var(--mist); font-size: .93em; }
+.rx-weights dd { margin: .15em 0; font: 570 1.75em/1.05 var(--f-display); white-space: nowrap; letter-spacing: -.03em; }
+.rx-weights small { display: block; margin-top: .36em; font: 500 .49em/1.25 var(--f-body); letter-spacing: 0; color: var(--mist); }
+
+/* The existing night village crosses the lower lines as long pages scroll. */
+.journey #reel-schizophrenia .reel__pin:has(.reel__dot:nth-last-child(-n+3).is-on) .j-night .j-pan { opacity: .38; }
+
+/* Plates have a shared perspective. Dark edge, sky, apparatus, specimens, plants. */
+.rx-scene { position: relative; aspect-ratio: 800/540; isolation: isolate; overflow: hidden; border-radius: 48% 48% 6% 6% / 29% 29% 6% 6%; background: #232140; }
+.rx-scene :is(img,svg) { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; user-select: none; }
+.rx-scene::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: url(../assets/img/sky-grain.svg); opacity: .25; mix-blend-mode: soft-light;
+}
+.rx [data-reel-depth] { translate: var(--drift,0%) 0; }
+.rx-scene .rx-distance { object-fit: cover; transform: scale(1.105); }
+.rx-scene .rx-keeper { left: 3%; top: auto; bottom: 24%; width: 41%; height: auto; transform-origin: 60% 100%; }
+.rx-scene .rx-specimen { left: 43.125%; top: 18.52%; width: 37.5%; height: auto; overflow: visible; }
+.rx-piece:not(.is-shown) { display:none; }
+.rx-switch, .rx-instruction, .rx-lever, .rx-village { display: none; }
+.rx.is-ready .rx-instruction { display: inline; }
+.rx--effects .rx-instruction { color: var(--gold); }
+.rx.is-ready .rx-stops { display: grid; grid-template-columns: repeat(4,1fr); margin-top: .65em; }
+.rx-switch button {
+  position: relative; min-height: 46px; padding: .5em .2em;
+  font-weight: 600; font-size: max(.94rem, .93em); line-height: 1.2;
+}
+.rx-stops button { padding: 1.28em .1em .45em; color: var(--mist); }
+.rx-stops button::before, .rx-stops button::after { content: ''; position:absolute; top:.58em; }
+.rx-stops button::before { left: 0; right: 0; border-top: 1px solid #dcb4ab85; }
+.rx-stops button:nth-child(4n+1)::before { left: 50%; }
+.rx-stops button:nth-child(4n)::before { right: 50%; }
+.rx-stops button::after {
+  left: 50%; width: .56em; height: .56em; background: #302347; border: 1.5px solid #e2bdad;
+  transform: translate(-50%,-50%) rotate(45deg); border-radius: 1px;
+}
+.rx-stops button[aria-pressed=true], .rx-stops button:hover { color: var(--gold); }
+.rx-stops button[aria-pressed=true]::after {
+  transform: translate(-50%,-50%) rotate(45deg) scale(1.43); background: var(--gold);
+  border-color: var(--gold); box-shadow: 0 0 .65em #ffae4bc2, 0 0 0 3px #ffd27b44;
+}
+.rx-switch button:focus-visible { z-index: 1; outline: 2px solid var(--gold); outline-offset: 0; }
+
+/* An interlude on the train */
+.rx--life { grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); grid-template-areas: 'heading plate' 'notes plate' 'foot plate'; }
+.rx--life .rx-art { width: 100%; }
+.rx-carriage { aspect-ratio: 1.5; border-radius: 1.3em 1.3em .35em .35em; }
+.rx-carriage::after { display:none; }
+.rx--life figcaption { font-size: 1.35em; font-style: italic; line-height: 1.17; }
+.rx-steam path { opacity: 0; }
+
+/* Two groups of 100. The train moves with the two-position control. */
+.rx--need .rx-art { width: min(100%,67vh); }
+.rx.is-ready .rx-threshold {
+  display: inline-flex; gap: .27em; padding: .2em; border: 1px solid var(--rule); border-radius: 3em;
+  margin-bottom: .78em; background: #1b1534;
+}
+.rx-threshold button { padding-inline: 1.1em; border-radius: 2em; min-height: 42px; }
+.rx-threshold button:hover { background: #ddc5ff28; }
+.rx-threshold button[aria-pressed=true] { background: var(--gold); color: var(--ink); }
+.rx.is-ready :is(.rx-village,.rx-lever) { display: block; }
+.rx-village { border-radius: 1.3em 1.3em .4em .4em; }
+.rx-village .rx-distance { transform: scaleX(-1.105) scaleY(1.105); }
+.rx-hotel use { opacity: 0; }
+.rx-hotel .is-lit { opacity: 1; }
+.rx-village .rx-express {
+  inset: auto auto 8.7% 3%; width: 43%; height: auto; transform: translateX(calc(var(--journey,0) * 128%));
+}
+.rx-lever { position:absolute; bottom:0; left:0; height:max(44px,20%); width:100%; margin:0; opacity:0; cursor: grab; touch-action:pan-y; }
+.rx-village:has(:focus-visible) { outline: 3px solid var(--gold); outline-offset: 3px; }
+.rx-village.is-dragging .rx-lever { cursor: grabbing; }
+.rx--need.is-ready .rx-art .rx-instruction { display: block; color: var(--mist); font-size: max(.88rem,.88em); margin: .62em auto; }
+.rx-counts { display:grid; grid-template-columns: 1fr 1fr; gap: 0; font-size: .94em; }
+.rx-counts strong { display:block; color:var(--gold); font: 580 1.44em/1.05 var(--f-display); letter-spacing: -.03em; }
+.rx-counts b { font-size: 1.56em; font-weight: inherit; }
+.rx-counts span + span { border-left: 1px solid var(--rule); }
+.rx--need .rx-art > .rx-ref { margin-top: .5em; }
+.rx--need footer { color: #a7e5d7; font-size: 1.34em; line-height: 1.21; letter-spacing: -.02em; }
+
+@media (max-width: 899px) {
+  .rx, .rx--life {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: 'heading' 'plate' 'notes' 'foot';
+    max-width: 36rem; --gap: 1rem;
+  }
+  .rx h3 { font-size: clamp(2rem, 8.2vw, 2.95rem); }
+  .rx header { gap: .5em; }
+  .rx-stops button { font-size: clamp(.8rem,3.8vw,1.02rem); }
+  .rx-weights small { font-size: clamp(.69rem,3.55vw,.9rem); }
+  .rx-art, .rx--need .rx-art { width:100%; }
+  .rx--need .rx-art { max-width: 30rem; }
+  .rx--need footer { font-size:1.26em; }
+  .rx-threshold button { padding-inline: .78em; font-size: clamp(.84rem,3.95vw,1rem); }
+  .rx--life figcaption { font-size: 1.24em; }
+}
+@media (max-width: 365px) {
+  .rx-weights dd { font-size: 1.5em; }
+  .rx-folio { font-size:.69rem; letter-spacing:0; }
+  #reel-schizophrenia .reel__dots { gap: 0; }
+}
+
+.rx-next, .rx-ticket:not(.is-ready) button { display: none; }
+.rx.is-ready .rx-next { display: block; position: absolute; inset: 0; width: 100%; }
+.rx-cabinet:has(:focus-visible) { outline: 3px solid var(--gold); outline-offset: 3px; }
+.rx a.rx-ref { white-space: nowrap; }
+.rx-weights > div + div { padding-left: 1.1em; border-left: 1px solid var(--rule); }
+.rx--life .rx-ticket {
+  margin: .55em auto 0;
+  display: grid; grid-template-columns: 1fr auto; align-items: stretch;
+  background: #ffe1af url(../assets/img/sky-grain.svg); background-blend-mode: soft-light;
+  color: #281836; text-align: left; position: relative; border-radius: .24em; isolation: isolate;
+  mask: radial-gradient(circle .3em at 0 50%,transparent 98%, black),
+        radial-gradient(circle .3em at 100% 50%,transparent 98%, black);
+  mask-composite: intersect;
+}
+.rx-prompts { display: grid; align-items: center; padding: .78em 1em; }
+#guide .rx-ticket p { text-shadow:none; }
+.rx-ticket.is-ready p { grid-area: 1 / 1; visibility: hidden; }
+.rx-ticket.is-ready p.is-shown { visibility: visible; }
+.rx-ticket button {
+  width: 3.8em; padding: .5em .05em; background: #ffc274; color: var(--ink);
+  border-left: 2px dashed #613b45b3; font: 590 .95em/1 var(--f-body);
+}
+.rx-ticket button::after { content: ''; position: absolute; inset: 0; }
+.rx-ticket button:focus-visible { outline-offset: -6px; }
+.rx-ticket button span { display: block; }
+.rx-ticket button .mono { font-size: max(.72rem,.56em); }
+.rx-ticket button span + span { font-size: 1.4em; }
+.rx-ticket button:hover { background: #ffaf59; }
+@media (max-width: 430px) {
+  .rx-weights > div + div { padding-left: .4em; }
+  .rx-prompts { padding: .6em .8em; }
+  .rx--life .rx-ticket { font-size: 1.1em; }
+}
+
+/* Everything at rest is a complete print. Let the individual mechanisms
+   run only while the scene is visible, including in the sideways reel. */
+@media (prefers-reduced-motion:no-preference) {
+  .rx-scene.is-seen .rx-piece.is-shown { transform-origin: 150px 255px; animation: rx-settle .56s var(--ease); }
+  @keyframes rx-settle {
+    from { transform: translateY(28px) scale(.65) rotate(-12deg); opacity: 0; }
+    55% { opacity: 1; transform: translateY(-6px) scale(1.025) rotate(2deg); }
+    to { transform: none; }
+  }
+  .rx-cabinet .rx-specimen { transition: scale .28s var(--ease); }
+  .rx-cabinet:active .rx-specimen { scale: .94; }
+
+  .rx-stops button::after { transition: transform .36s var(--ease), background .28s; }
+  .rx.is-ready .rx-notes .is-shown { animation: rx-ink .32s ease-out; }
+  @keyframes rx-ink { from { opacity:.28; transform:translateY(.32em); } }
+  .rx-cabinet.is-seen .rx-piece.is-shown .rx-beam { transform-origin: 150px 68px; animation: rx-weigh 5s ease-in-out infinite alternate; }
+  .rx-cabinet.is-seen .rx-piece.is-shown .rx-pan { transform-origin: 0 0; animation: rx-balance 5s ease-in-out infinite alternate; }
+  @keyframes rx-weigh { from {transform:rotate(-3deg)} to {transform:rotate(15deg)} }
+  @keyframes rx-balance { from {transform:rotate(3deg)} to {transform:rotate(-15deg)} }
+  .rx-cabinet.is-seen .rx-piece.is-shown .rx-pendulum { transform-origin:149px 208px; animation:rx-tick .92s ease-in-out infinite alternate; }
+  @keyframes rx-tick { to {transform:rotate(-55deg)} }
+  .rx-cabinet.is-seen .rx-piece.is-shown .rx-cloud { animation:rx-drift 4s ease-in-out infinite alternate; }
+  @keyframes rx-drift { to {transform:translate(-28px, -7px)} }
+  .rx-cabinet.is-seen .rx-piece.is-shown .rx-gland { transform-origin:107px 211px; animation:rx-glow 2s ease-out infinite; }
+  @keyframes rx-glow { 45% {transform:scale(1.32);fill:#fffdbc} }
+  .rx-cabinet.is-seen .rx-piece.is-shown .rx-pulse { stroke-dasharray: 500; animation:rx-trace 2.45s ease-out infinite; }
+  @keyframes rx-trace { from {stroke-dashoffset:480} 65% {stroke-dashoffset:0} }
+  .rx-cabinet.is-seen .rx-piece.is-shown .rx-bubble { animation:rx-rise 2.9s ease-out infinite; }
+  .rx-cabinet.is-seen .rx-piece.is-shown .rx-bubble + .rx-bubble { animation-delay: -1.45s; }
+  @keyframes rx-rise { from {transform:translateY(16px); opacity:0} 35% {opacity:1} to {transform:translateY(-42px); opacity:0} }
+  .rx-cabinet.is-seen #plate-blood.is-shown use { animation:rx-float 2.5s ease-in-out infinite alternate; }
+  .rx-cabinet.is-seen #plate-blood.is-shown use:nth-child(even) { animation-direction:alternate-reverse; }
+  @keyframes rx-float { to {translate:9px 16px} }
+  .rx-cabinet.is-seen .rx-piece.is-shown .rx-mercury { animation:rx-temperature 3.5s ease-in-out infinite alternate; }
+  @keyframes rx-temperature { from {clip-path:inset(43% 0 0)} to {clip-path:inset(20% 0 0)} }
+  .rx-carriage.is-seen .rx-steam path { stroke-dasharray:92 230; animation: rx-steam 4.8s linear infinite; }
+  .rx-carriage.is-seen .rx-steam path:nth-child(2) { animation-delay:-2.7s; }
+  .rx-carriage.is-seen .rx-steam path:last-child { animation-delay:-1.6s; }
+  @keyframes rx-steam { from {stroke-dashoffset:92} 25% {opacity:.5} 80% {opacity:0} to {stroke-dashoffset:-220} }
+  .rx-carriage.is-seen::before {
+    content:''; position:absolute; z-index:1; pointer-events:none; inset:0;
+    background: radial-gradient(ellipse at 86% 16%,#ffb74258,transparent 24%);
+    animation: rx-light 3s ease-in-out infinite alternate;
+  }
+  @keyframes rx-light { from {opacity:.2} to {opacity:.9} }
+  .rx-ticket .is-shown { animation: rx-print .48s var(--ease); }
+  @keyframes rx-print { from {transform:translateX(-1em) rotate(-2deg);opacity:0} }
+  .rx-ticket button:active span + span { transform:translateX(.13em); }
+  .rx-village:not(.is-dragging) .rx-express { transition:transform 1.05s cubic-bezier(.39,.02,.17,1); }
+  .rx-village.is-seen .rx-hotel use { transition: opacity .32s ease-in calc(.5s - var(--delay)); }
+  .rx-village.is-seen .rx-hotel use.is-lit { transition:opacity .42s ease-out var(--delay); }
+  .rx-village:not(.is-seen) .rx-hotel use { opacity:0; }
+  .journey #reel-schizophrenia .j-night .j-pan { transition:opacity .55s; }
+}
+
 .circuits { margin-top: clamp(3rem, 9vh, 7rem); }
-
-/* ---------- 2. head, choices, cards ------------------------------------------------------ */
-.bdx__head { display: grid; gap: 0.55rem; max-width: 62rem; }
-.bdx__num { margin: 0; opacity: 0.6; }
-.bdx__title {
-  margin: 0; font-family: var(--f-display); font-size: clamp(1.75rem, 3vw, 3.1rem);
-  font-weight: 560; line-height: 1.02; letter-spacing: -0.03em;
-  font-variation-settings: "SOFT" 100, "WONK" 1; text-wrap: balance;
-}
-.bdx__title em { font-style: italic; color: var(--bdx-sun); }
-.bdx__lede { margin: 0; max-width: 46em; font-size: clamp(1rem, 1.15vw, 1.25rem); line-height: 1.4; text-wrap: pretty; }
-.bdx p, .bdx figure, .bdx ul { margin: 0; }
-.bdx ul { padding: 0; list-style: none; }
-.bdx a { text-decoration: underline; text-underline-offset: 3px; }
-.bdx .mono { text-transform: none; }
-.bdx__ref { font-size: clamp(0.74rem, 0.7vw, 0.86rem); opacity: 0.72; }
-.bdx__fine { font-size: clamp(0.82rem, 0.8vw, 0.98rem); line-height: 1.45; opacity: 0.74; max-width: 62em; text-wrap: pretty; }
-.bdx__text { font-size: clamp(0.95rem, 0.96vw, 1.18rem); line-height: 1.42; text-wrap: pretty; }
-.bdx__h { margin: 0; font: 600 clamp(1.15rem, 1.4vw, 1.5rem)/1.1 var(--f-display); letter-spacing: -0.015em; }
-.bdx__big { display: block; font: 560 clamp(2rem, 3.1vw, 3.3rem)/1 var(--f-display); letter-spacing: -0.035em; white-space: nowrap; }
-
-.bd__picks { display: flex; flex-wrap: wrap; gap: 0.45rem 0.55rem; }
-.bd:not(.is-live) .bd__picks { display: none; }
-.bd__pick {
-  font: 500 0.92rem/1 var(--f-body); padding: 0.6em 1em; border: 1px solid var(--bdx-line); border-radius: 999px;
-  background: transparent; color: inherit; cursor: pointer; transition: background-color 0.25s, color 0.25s, border-color 0.25s;
-}
-.bd__pick:hover { border-color: var(--paper); }
-.bd__pick:focus-visible { outline: 2px solid var(--bdx-sun); outline-offset: 3px; }
-.bd__pick.is-on { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-
-/* cards: all shown in the static page; one at a time in one grid cell when live (the height never changes) */
-.bd__cards { display: grid; gap: 0.7rem; }
-.bd.is-live .bd__cards { gap: 0; }
-.bd.is-live .bd__card { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.15s, visibility 0.15s; }
-/* the new card waits until the old one is gone: two texts are never read through each other */
-.bd.is-live .bd__card.is-on { opacity: 1; visibility: visible; transition: opacity 0.3s 0.16s, visibility 0s 0.16s; }
-
-.bdx__key { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 1.2rem; font-size: clamp(0.85rem, 0.82vw, 1rem); }
-.bdx__key li { display: flex; align-items: center; gap: 0.5em; }
-.bdx__dot { display: inline-block; flex: none; width: 0.8em; height: 0.8em; border-radius: 50%; background: var(--tint, var(--paper)); }
-.bdx__dot--square { border-radius: 0.2em; }
-.t-sun { --tint: var(--bdx-sun); }
-.t-sky { --tint: var(--bdx-sky); }
-.t-rose { --tint: var(--bdx-rose); }
-.t-lilac { --tint: var(--bdx-lilac); }
-.t-dim { --tint: var(--bdx-dim); }
-
-/* ---------- 3. stages -------------------------------------------------------------------- */
-.bd { display: grid; gap: 0.7rem; align-content: start; min-width: 0; }
-.bd__stage { position: relative; width: min(100%, calc(var(--bdx-picture) * var(--ratio, 1))); justify-self: center; }
-.bd__still { display: block; width: 100%; height: auto; }
-.bd__layers { position: absolute; inset: 0; visibility: hidden; pointer-events: none; user-select: none; }
-.bd__stage.is-drawn > .bd__layers { visibility: visible; }
-.bd__stage.is-drawn > .bd__still { opacity: 0; }
-.bd__layers img { position: absolute; display: block; max-width: none; height: auto; }
-.bd__layers img.bd__base { left: 0; top: 0; width: 100%; height: 100%; }
-.bd__half-later.is-half { clip-path: inset(0 50% 0 0); }
-.bd__tag { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 600 0.78rem/1 var(--f-body); }
-.bd__tag--dial { color: var(--ink); font-size: clamp(0.6rem, 0.8vw, 0.85rem); }
-.bd__tag--post { color: var(--paper); font-weight: 500; }
-.bd__tag--ball {
-  margin-top: -3.1em; padding: 0.34em 0.6em; border-radius: 999px; background: var(--ink); color: var(--tint);
-  opacity: 0; transition: opacity 0.35s; z-index: 2;
-}
-.bd__tag--ball.is-on { opacity: 1; }
-.bd__tag--sun { --tint: #ffc531; }
-.bd__tag--sky { --tint: #8fd0ff; }
-.bd__tag--rose { --tint: #ff9ec4; }
-.bd__tag--station {
-  padding: 0.42em 0.8em; border-radius: 999px; background: var(--ink); color: var(--paper);
-  text-transform: lowercase; transition: background-color 0.3s, color 0.3s, transform 0.3s; z-index: 3;
-}
-.bd__tag--station.is-on { background: var(--bdx-sun, #ffc531); color: var(--ink); transform: translate(-50%, -50%) scale(1.14); }
-.bd__ring, .bd__glow { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none; }
-.bd__ring { width: 9%; aspect-ratio: 1; border: 3px solid #ffc531; opacity: 0; z-index: 2; box-shadow: 0 0 12px rgba(255, 197, 49, 0.7); }
-.bd__glow { width: 17%; aspect-ratio: 1; background: radial-gradient(circle, rgba(255, 236, 150, 0.95) 0%, rgba(255, 197, 49, 0.45) 38%, rgba(255, 197, 49, 0) 70%); mix-blend-mode: screen; z-index: 1; }
-.bd__layers img.bd__coil { z-index: 3; }
-.bd__fill { will-change: clip-path; }
-
-/* ---------- 4. the screens --------------------------------------------------------------- */
-/* the weight: a life in squares (the "numbers" screen) */
-.bdx--burden .bd__stage { --ratio: 1.3; --bdx-picture: 54vh; }
-/* the four figures: the selectors are long on purpose, they must beat the rules of guide-reels.css for this screen */
-.guide .reel__panel[data-panel="numbers"] .bdx--burden .acts__notes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem 1.6rem; max-width: none; border-top: 0; padding-top: 0.3rem; font-size: clamp(0.9rem, 0.95vw, 1.15rem); }
-.guide .reel__panel[data-panel="numbers"] .bdx--burden .acts__notes b { display: block; margin: 0 0 0.18em; font-size: clamp(1.9rem, 3vw, 4.4rem); }
-
-/* what the medicines cost */
-.bdx__three { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 2.4rem; }
-.bdx__three .bd { grid-template-rows: auto auto auto auto 1fr; }
-.bdx__three .bd__stage { --bdx-picture: 33vh; align-self: end; }
-.bdx__three .bd__stage[data-shape="scale"] { --ratio: 1.093; }
-.bdx__three .bd__stage[data-shape="tray"] { --ratio: 0.949; }
-.bdx__three .bd__stage[data-shape="bench"] { --ratio: 2.1; }      /* four clay people side by side */
-/* a row of ten clay people: wide and low. Two rows to compare are stacked, so that each keeps the full width */
-.bd__stage[data-shape="row"], .bdx__three .bd__stage[data-shape="row"], .bdx__pair .bd__stage[data-shape="row"], .bdx__proof .bdx__pair .bd__stage[data-shape="row"] { --ratio: 4.84; --bdx-picture: 15vh; }
-.bdx__pair:has(.bd__stage[data-shape="row"]) { grid-template-columns: minmax(0, 1fr); }
-.bdx__other { display: grid; gap: 0.35rem; padding: 0.85rem 1.1rem; border: 1px dashed var(--bdx-line); border-radius: 0.6rem; }
-.bdx__other b { color: var(--bdx-sky); }
-
-/* why the search goes on */
-.bdx__split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem 3rem; }
-.bdx__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.2rem; }
-.bdx__pair .bd__stage { --ratio: 0.949; --bdx-picture: 38vh; }
-.bdx__tally { font-size: clamp(0.92rem, 0.92vw, 1.1rem); text-align: center; line-height: 1.3; }
-.bdx__tally b { display: block; font: 560 clamp(1.8rem, 2.6vw, 2.8rem)/1 var(--f-display); letter-spacing: -0.03em; }
-.bdx__tally .bdx__dot { margin-right: 0.4em; }
-.bdx__notes { display: grid; gap: 1.05rem; align-content: center; }
-.bdx__notes > li { display: grid; gap: 0.25rem; padding-top: 0.85rem; border-top: 1px solid var(--bdx-line); }
-
-/* the head and the coil */
-.bdx--tms .bd__stage { --ratio: 1.045; --bdx-picture: 64vh; }
-.bdx--tms .bd__picks { margin-bottom: 0.2rem; }
-
-/* where circuit treatments work */
-.bdx__proof { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 3rem; }
-.bdx__proof .bd__pair-title { display: grid; gap: 0.3rem; }
-.bdx__proof .bdx__pair .bd__stage { --bdx-picture: 31vh; }
-.bdx__proof .bdx__gauges .bd__stage { --ratio: 0.493; --bdx-picture: 31vh; }
-.bdx__implant { padding-top: 0.85rem; border-top: 1px solid var(--bdx-line); }
-
-/* the ruler */
-.bdx--ruler .bd__stage { --ratio: 2.616; --bdx-picture: 36vh; width: min(100%, 68rem, calc(var(--bdx-picture) * var(--ratio))); }
-.bdx__legend { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem 1.8rem; }
-.bdx__legend > li { display: grid; gap: 0.3rem; align-content: start; padding-top: 0.7rem; border-top: 3px solid var(--tint); }
-.bdx__legend .bdx__big { color: var(--tint); }
-
-/* the loop */
-.bdx--loop .bd__stage { --ratio: 1.28; --bdx-picture: 52vh; }
-.bdx__focus {
-  font: italic 560 clamp(1.35rem, 2.1vw, 2.2rem)/1.15 var(--f-display); letter-spacing: -0.02em; color: var(--bdx-sun);
-  font-variation-settings: "SOFT" 100, "WONK" 1; text-wrap: balance;
-}
-.bdx__open { display: grid; gap: 0.3rem; }
-.bdx__open li::before { content: "? "; color: var(--bdx-sun); font-weight: 700; }
 .bdx__note { margin: 1.2rem 0 0; }
 
 /* the way into the circuit screens from the chapter index */
@@ -167,24 +248,3 @@
 .index__strip b { font: 560 clamp(1.13rem, 1.85vw, 1.6rem)/1.07 var(--f-display); letter-spacing: -.03em; }
 .index__strip:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 .index__strip:hover b { text-decoration: underline; text-underline-offset: .12em; }
-
-/* ---------- 5. wide windows -------------------------------------------------------------- */
-@media (min-width: 900px) {
-  .bdx--burden { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: clamp(1.6rem, 3.4vw, 4rem); grid-template-rows: auto auto auto; align-content: center; }
-  .bdx--burden > .bd { grid-column: 1; grid-row: 1 / span 3; align-self: center; }
-  .bdx--burden > :not(.bd) { grid-column: 2; }
-  .bdx__three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .bdx__split { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
-  .bdx--tms, .bdx--loop { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: clamp(1.6rem, 3.6vw, 4.5rem); align-items: center; }
-  .bdx__proof { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
-  .bdx__legend { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 899px) {
-  .bdx { --bdx-picture: 70vh; }
-  .bdx .bd__stage { width: 100%; }
-  .bdx__proof .bdx__gauges .bd__stage, .bdx__gauges .bd__stage { width: min(100%, 11rem); }
-  .bdx__pair { gap: 0.5rem 0.6rem; }
-  .bd__tag--station, .bd__tag--post { font-size: 0.68rem; }
-  .bd__tag--ball { display: none; }               /* no room on the ruler: the figures stand under it, in the same colours */
-  .bdx--burden .acts__notes { gap: 0.9rem 1rem; }
-}

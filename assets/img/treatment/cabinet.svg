@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" stroke-linecap="round" stroke-linejoin="round">
+ <title>A travelling naturalist’s bell jar, two books and a silk bookmark</title>
+ <defs>
+  <linearGradient id="glass" x2=".92" y2=".24">
+   <stop stop-color="#fff5c8"/><stop offset=".08" stop-color="#88cecf"/><stop offset=".3" stop-color="#476089"/>
+   <stop offset=".62" stop-color="#343564"/><stop offset=".94" stop-color="#386081"/><stop offset="1" stop-color="#a7e4dc"/>
+  </linearGradient>
+  <radialGradient id="sky">
+   <stop stop-color="#ffd993"/><stop offset=".46" stop-color="#f39578"/><stop offset="1" stop-color="#672852" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="brass">
+   <stop stop-color="#bb5d39"/><stop offset=".16" stop-color="#ffbf5d"/><stop offset=".25" stop-color="#fff0b0"/>
+   <stop offset=".48" stop-color="#ffbd58"/><stop offset=".88" stop-color="#bb5433"/><stop offset="1" stop-color="#ffbf65"/>
+  </linearGradient>
+  <linearGradient id="pages" x2="0" y2="1">
+   <stop stop-color="#c16850"/><stop offset=".32" stop-color="#ffe2a8"/><stop offset=".8" stop-color="#ffbb74"/><stop offset="1" stop-color="#bd684e"/>
+  </linearGradient>
+  <linearGradient id="spine" x2="0" y2="1">
+   <stop stop-color="#ffbb77"/><stop offset=".2" stop-color="#ff6341"/><stop offset="1" stop-color="#862644"/>
+  </linearGradient>
+  <linearGradient id="jade" x2="0" y2="1">
+   <stop stop-color="#89d5b9"/><stop offset=".22" stop-color="#158185"/><stop offset=".9" stop-color="#10344d"/>
+  </linearGradient>
+  <pattern id="carved" width="12" height="9" patternUnits="userSpaceOnUse"><path d="M0 9L5 0M5 9L11 0" stroke="#1b1638" opacity=".55" stroke-width="2"/></pattern>
+  <pattern id="fluting" width="12" height="15" patternUnits="userSpaceOnUse">
+   <path d="M0 0V15M5 1V12" stroke="#26203b" stroke-width="3"/><path d="M9 0V11" stroke="#ffe0a2" stroke-width="2"/>
+  </pattern>
+  <path id="star" d="M0-15Q2-2 12 0Q2 2 0 15Q-2 2-12 0Q-2-2 0-15" fill="#ffefb6"/>
+  <path id="jar" d="M317 402V240C317 16 671 16 671 240V402Q497 450 317 402Z"/>
+  <g id="engraving" stroke-width="2.5">
+   <path d="M-25 0Q0-25 25 0Q0 24-25 0Z" fill="#18203a" stroke="#ffba6c"/>
+   <use href="#star" transform="scale(.67)"/>
+  </g>
+ </defs>
+ <!-- Pine shelf -->
+ <path fill="#191634" d="M0 466L83 427L196 421L272 398L648 411L800 443V540H0Z"/>
+ <path fill="#624058" d="M0 485L226 440L667 452L800 480V515H0Z"/>
+ <path fill="#c17760" d="M611 476L788 491L466 492L716 499L657 502L793 508H6L321 496L0 502Z"/>
+ <!-- Turned foot, copper rings and the brass finial -->
+ <g stroke="#191330" stroke-width="6">
+  <path fill="#cd6545" d="M314 392H677L699 454Q710 493 497 493Q277 493 292 454Z"/>
+  <ellipse cx="495" cy="454" rx="211" ry="29" fill="url(#brass)"/>
+  <ellipse cx="495" cy="449" rx="195" ry="23" fill="#582440"/>
+  <path fill="url(#jade)" d="M306 407H685V442C680 477 310 477 306 442Z"/>
+  <path fill="url(#brass)" d="M299 398H691V418C690 449 300 449 299 418Z"/>
+  <path fill="url(#fluting)" stroke="none" d="M300 402H690V417Q493 459 300 417Z"/>
+  <ellipse cx="495" cy="400" rx="206" ry="34" fill="url(#brass)"/>
+  <ellipse cx="495" cy="397" rx="187" ry="27" fill="#131e3d" stroke-width="3"/>
+  <path fill="url(#brass)" d="M477 76L484 58Q461 44 480 26Q494 14 509 27Q525 43 504 58L511 76Z"/>
+  <path fill="url(#brass)" d="M460 80Q464 61 494 61Q525 61 529 80Z"/>
+ </g>
+ <path d="M316 432Q488 472 677 432M320 459Q488 497 671 459" stroke="#ffd988" stroke-width="2" fill="none"/>
+ <use href="#engraving" x="494" y="454"/><use href="#engraving" transform="translate(604 448) rotate(-6) scale(.8)"/>
+ <use href="#engraving" transform="translate(384 448) rotate(6) scale(.8)"/>
+ <use href="#star" transform="translate(487 36) scale(.56)"/>
+ <use href="#jar" fill="url(#glass)" fill-opacity=".92" stroke="#17142f" stroke-width="10"/>
+ <ellipse cx="495" cy="265" rx="178" ry="186" fill="url(#sky)"/>
+ <use href="#jar" fill="none" stroke="#fff1ce" stroke-width="4"/>
+ <ellipse cx="494" cy="392" rx="166" ry="20" fill="#17132e" opacity=".64"/>
+ <ellipse cx="494" cy="389" rx="130" ry="12" fill="#ffce88" opacity=".36"/>
+ <g fill="none" stroke="#fffbd2">
+  <path d="M331 367V241Q330 152 404 114M417 107L432 100" stroke-width="8" opacity=".77"/>
+  <path d="M345 275V219Q352 155 405 125M643 151Q667 198 661 322M659 363V345" stroke-width="3"/>
+  <path d="M362 170Q396 114 473 101Q387 109 362 170" fill="#ffebce"/>
+  <path d="M557 100Q645 136 646 214Q626 148 557 100" fill="#a2ece1" stroke="none" opacity=".43"/>
+  <path d="M325 404Q449 436 633 409" stroke-width="3"/>
+ </g>
+ <use href="#star" x="369" y="212"/><use href="#star" transform="translate(544 121) scale(.62)"/>
+ <use href="#star" transform="translate(638 319) scale(.6)"/><use href="#star" x="625" y="170"/>
+ <use href="#star" transform="translate(387 357) scale(.7)"/>
+ <!-- A stack of field notebooks -->
+ <g stroke="#1b1534" stroke-width="6">
+  <g transform="translate(29 455) rotate(-2)">
+   <path d="M40 1H350V51H40Q14 51 18 24Q19 2 40 1Z" fill="url(#spine)"/>
+   <path d="M56 11H345Q333 25 345 41H56Z" fill="url(#pages)" stroke-width="3"/>
+   <path d="M101 23H323M59 32H204M148 17H264M258 35H323" stroke="#b05847" stroke-width="2"/>
+   <path d="M38 1V51M47 1V51" stroke="#ffd076" stroke-width="4"/>
+  </g>
+  <g transform="translate(97 396) rotate(2)">
+   <path d="M23 1H297Q328 25 297 51H23Z" fill="url(#jade)"/>
+   <path d="M28 10H275V42H28Q40 26 28 10Z" fill="url(#pages)" stroke-width="3"/>
+   <path d="M39 31H250M68 19H234M41 25H148M213 25H272" stroke="#b05847" stroke-width="2"/>
+   <path d="M287 3V48M296 3V48" stroke="#ffda86" stroke-width="4"/>
+   <path d="M137 28H175L166 107L146 87L121 103Z" stroke-width="4" fill="url(#spine)"/>
+   <path d="M143 41L130 91M167 47L161 95" stroke="#ffbd69" stroke-width="2"/>
+   <use href="#star" transform="translate(151 66) scale(.65)" stroke="none"/>
+  </g>
+ </g>
+ <path d="M30 512H746V534H30Z" fill="url(#carved)" opacity=".8"/>
+</svg>

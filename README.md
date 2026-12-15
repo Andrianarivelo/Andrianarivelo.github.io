@@ -27,6 +27,7 @@ Open http://localhost:8000/. Any static file server works.
 | `js/toy-model.js` | Same rain, different risks. Stress and support shift water levels in three jars and update the count across 100 fictional people. The illustration uses inline SVG and `assets/img/rain-garden.svg`. |
 | `js/guide-acts.js` | Messenger map and circuit. Signal routes and levels are stored in the markup in `index.html`. |
 | `js/guide-stories.js`, `css/guide-stories.css` | The radio, population scenes and four research panels. Their canvas clocks run only in view. Each illustration pairs printed artwork with a procedural overlay. |
+| `js/guide-burden.js`, `css/guide-burden.css` | The travelling cabinet, passenger and two hotels. The clinical text, eight SVG objects and response rates live in `index.html`. The landscape, glass, flowers, passenger and hotel fronts are in `assets/img/treatment/`. |
 | `js/guide-portraits.js` | Silent canvas effects over the three illustrated symptom examples. The animation clock runs only for visible scenes when motion is enabled. |
 | `tools/render-guide.py` | Blender source for the TMS coil, boat, branching neurons, signal gauge, shield, sockets, year tiles, stands and figures. The WebP assets are served directly. |
 | `css/arrival.css`, `js/main.js` | Opening flight. The mouse in `assets/img/sky-pilot.svg` floats above the lake. The train and viaduct share the view of `assets/img/twilight.svg`. The button around the balloon lights the constellation in `index.html`. |
@@ -80,10 +81,18 @@ See `SOURCES.md` for the references and for what is and is not simulated.
 
 ### Schizophrenia illustrations
 
-Open `/#schizophrenia-symptoms` to review all seven panels. Use the same hash with reduced motion enabled to check the static positions and controls.
+Open `/#schizophrenia-symptoms` to review all eight panels. Use the same hash with reduced motion enabled to check the static positions and controls.
 
 To re-render the 3D pieces with Blender 4.3, run `blender -b -t 4 -P tools/render-guide.py -- /tmp/pieces` from the repository root. Append a function name such as `neurons` to render just one set. Convert the transparent PNGs to WebP without trimming them. The boat, circuit and cast pieces go in `assets/acts/`. The rest go in `assets/img/burden/`. Join the nine intermediate views with `magick /tmp/pieces/turn-[1-9].png +append -quality 91 assets/img/burden/turn.webp`.
 
 For the TMS illustration, render the `stimulator` set and encode the entire transparent frame as `assets/img/stories/stimulator.webp`. The radio, population scenes, and research chapter start at `/#schizophrenia-treatment`, `/#schizophrenia-numbers`, and `/#circuit-treatments`.
 
-Each `still-*.webp` in `assets/img/stories/` is the transparent canvas layer at its reduced-motion position. To refresh one, open its panel in reduced motion, wait for the fonts and images to load, and export the corresponding canvas with `canvas.toDataURL('image/webp', 0.92)`. Keep its native dimensions. The outcome stills in `assets/img/burden/` show the default reduced-motion layouts at a width of 960 pixels.
+Each `still-*.webp` in `assets/img/stories/` is the transparent canvas layer at its reduced-motion position. To refresh one, open its panel in reduced motion, wait for the fonts and images to load, and export the corresponding canvas with `canvas.toDataURL('image/webp', 0.92)`. Keep its native dimensions. The former Blender outcome stills in `assets/img/burden/` are no longer loaded by the guide.
+
+### Antipsychotics
+
+- At `/#antipsychotic-burden`, tap the glass to change the object or choose one of eight topics. Each button’s `aria-controls` points to a note. The corresponding SVG group uses the same name with the prefix `plate-` in place of `rx-`.
+- At `/#antipsychotics-daily-life`, turn the ticket to read four example questions. The trial reports stay visible underneath or beside the scene.
+- At `/#why-more-research`, choose a response threshold with either button, drag the train or use the arrow keys. Each inn has 100 windows. The script reads both counts from the active note’s `.rx-counts b` elements. The two comparisons are 51 vs 30 and 23 vs 14. Check the difference in the prose whenever changing a rate.
+- `data-reel-depth` gives a layer’s signed horizontal travel as a percentage of its width during a slide. The glass, mountains and plants share the reel’s scroll timeline. Test tall screens as well as short ones. The selected note must never change the measured height of the reel.
+- With reduced motion all controls remain available. With scripting off the document shows all eight notes, all four questions and both comparisons in reading order.

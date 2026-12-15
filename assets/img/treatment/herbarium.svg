@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" stroke="#181534" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <title>Alpine wildflowers at the edge of the shelf</title>
+ <defs>
+  <g id="leaf">
+   <path d="M0 0Q-43-32-14-90Q29-42 0 0Z" fill="currentColor"/>
+   <path d="M0-3Q-11-40-13-67Q-14-28 0-3" stroke="#ffe597" stroke-width="2"/>
+   <path d="M-8-28L-20-45M-5-20L5-42M-10-47L-16-56" stroke-width="2" fill="none"/>
+  </g>
+  <g id="branch">
+    <path d="M0 0Q-14-83 0-197" stroke-width="9" fill="none"/>
+    <path d="M0 0Q-14-83 0-197" stroke="#5aa98a" stroke-width="4" fill="none"/>
+    <use href="#leaf" transform="translate(-7 -61) rotate(-52)"/>
+    <use href="#leaf" transform="translate(-6 -84) rotate(54) scale(.87)"/>
+    <use href="#leaf" transform="translate(-5 -121) rotate(-37) scale(.7)"/>
+    <use href="#leaf" transform="translate(-6 -151) rotate(43) scale(.54)"/>
+    <use href="#leaf" transform="translate(-2 -173) rotate(-20) scale(.52)"/>
+  </g>
+  <path id="petal" fill="currentColor" d="M0 0C-65-57-14-53-10-49Q14-65 19-43Q22-27 0 0Z"/>
+  <g id="flower">
+   <use href="#petal"/><use href="#petal" transform="rotate(72)"/>
+   <use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/>
+   <use href="#petal" transform="rotate(288)"/>
+   <path d="M-23-16L20 16M-12 23L13-26M0-6V-32M-9 4L-30 6M10 0L32-6M6 4L12 27" stroke-width="2.5"/>
+   <circle r="16" fill="#ffb935"/>
+   <circle r="7" fill="#46203e"/>
+  </g>
+  <g id="cluster">
+   <use href="#branch" color="#206273" transform="rotate(-18)"/>
+   <use href="#branch" color="#328779" transform="rotate(43) scale(.84)"/>
+   <use href="#branch" color="#52ae8b" transform="rotate(-56) scale(.92)"/>
+   <use href="#flower" color="#ff794d" transform="translate(-59 -129) scale(.73)"/>
+   <use href="#flower" color="#ffbe67" transform="translate(-91 -69) rotate(-20) scale(.42)"/>
+   <use href="#flower" color="#ffe7b0" transform="translate(22 -69) rotate(40) scale(.54)"/>
+   <use href="#flower" color="#ff5944" transform="translate(-37 -45) rotate(-12) scale(.9)"/>
+  </g>
+ </defs>
+ <use href="#branch" color="#16636f" transform="translate(727 473) rotate(19) scale(1.4)"/>
+ <use href="#branch" color="#71aa82" transform="translate(726 470) rotate(-6)"/>
+ <use href="#flower" color="#ff9570" transform="translate(737 308) scale(.67) rotate(12)"/>
+ <use href="#flower" color="#ffcf67" transform="translate(778 243) scale(.39) rotate(-33)"/>
+ <use href="#cluster" transform="translate(743 551) scale(1.12)"/>
+ <use href="#leaf" color="#427477" transform="translate(600 554) rotate(-43)"/>
+ <use href="#leaf" color="#1e6d6f" transform="translate(620 561) rotate(-82)"/>
+ <use href="#branch" color="#3b7d76" transform="translate(29 512) rotate(-11)"/>
+ <use href="#cluster" transform="translate(17 548) scale(-.87 .9)"/>
+</svg>
