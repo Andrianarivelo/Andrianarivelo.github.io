@@ -1,0 +1,112 @@
+/* The three illustrations at the end of the passenger's journey. */
+.rx--life { grid-template-areas: 'heading plate' 'notes plate' 'fit fit' 'foot foot'; }
+.rx--need { grid-template-areas: 'plate heading' 'land land' 'foot foot'; }
+.rx--need > header { align-content: center; }
+.rx-fit, .rx-landscapes {
+  display: grid;
+  gap: var(--gap) clamp(2rem,4vw,5rem);
+  margin-top: var(--gap);
+  padding-top: calc(1.4 * var(--gap));
+  border-top: 1px solid var(--rule);
+}
+.rx [data-reel-focus] { scroll-margin-top: calc(var(--bar-h) + 1rem); }
+.rx-fit {
+  grid-area: fit;
+  grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
+  grid-template-areas: 'shop intro' 'shop result';
+}
+.rx-fit > :first-child { grid-area: intro; align-self: end; }
+.rx-florist { grid-area: shop; align-self: center; }
+.rx-fit-text { grid-area: result; }
+.rx-landscapes { grid-area: land; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rx-landscapes section { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: .78em; }
+.rx [data-reel-focus] .rx-scene { aspect-ratio: 3/2; border-radius: 1.15em 1.15em .3em .3em; }
+.rx [data-reel-focus] h4 { font-size: clamp(1.42rem,2.4vw,2.55rem); }
+.out-hint, .out-controls { display: none; }
+.out-ready .out-hint { display: inline; color: var(--gold); }
+.out-ready .out-controls {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); align-content: center;
+  font-size: max(.92rem, .94em); border-block: 1px solid var(--rule);
+}
+.out-controls button {
+  position: relative; display: flex; justify-content: center; align-items: center;
+  gap: .45em; min-height: 50px; padding: .6em .2em;
+  font-weight: 610; line-height: 1.15; color: var(--mist); touch-action: manipulation;
+}
+.out-controls button + button { border-left: 1px solid var(--rule); }
+.out-controls button:focus-visible { z-index: 1; outline: 2px solid var(--gold); outline-offset: -2px; }
+.out-controls button:is(:hover,[aria-pressed=true],[aria-checked=true]) { color: var(--gold); }
+.out-story { color: #ffebc8; }
+.out-ready .out-story { display: grid; }
+.out-ready .out-story p { grid-area: 1/1; visibility: hidden; }
+.out-ready .out-story .is-current { visibility: visible; }
+
+/* Two switches can change independently. The voice is a pen stroke above the flowers. */
+.rx-shop { background: #101935; }
+.rx-shop img + img, .rx-shop .rx-voice, .rx-shop.is-loud .rx-whisper { opacity: 0; }
+.rx-shop.is-alert img + img, .rx-shop.is-loud .rx-voice { opacity: 1; }
+.rx-toggles { margin-top: .52em; }
+.rx-toggles button { --lever: #d3c6d9; }
+.rx-toggles button[aria-checked=true] { --lever: #ffcf7e; }
+.rx-toggles span {
+  position:relative; width: 2.45em; height: 1.4em; border: 1px solid var(--lever);
+  flex-shrink: 0; border-radius: 2em; background: #181330;
+}
+.rx-toggles span::after {
+  content: ''; position: absolute; width: .96em; height: .96em;
+  top: 50%; left: .18em; margin-top: -.48em; border-radius: 50%; background: var(--lever);
+  box-shadow: inset 0 -.16em .08em #461f5333;
+}
+.rx-toggles button[aria-checked=true] span::after { transform: translateX(1em); }
+
+/* The cabins carry their readings. Their resting positions live in SVG
+   user space so the backdrop, scale and distances resize together. */
+.rx-valley { background: #ffcb92; }
+.rx-scale { font: 670 30px var(--f-mono); text-anchor: middle; stroke: none; fill: #211a35; }
+.rx-car .rx-scale { font-size: 34px; font-weight: 750; }
+.rx-rides button { --paint: #ffca56; }
+.rx-rides button:last-child { --paint: #ff9baa; }
+.rx-rides button::before {
+  content: ''; width: .88em; height: .92em; border-radius: .24em;
+  background: linear-gradient(var(--paint) 20%, #282244 20% 46%, var(--paint) 46%);
+  border: 2px solid var(--paint);
+}
+.rx-rides button b, .rx-rides button[aria-pressed=true] { color: var(--paint); }
+.rx-rides button[aria-pressed=true], .rx-trials button[aria-pressed=true] { box-shadow: inset 0 -3px currentColor; }
+.rx-rides b { font: 600 1.15em var(--f-display); }
+.out-ready :is(.rx-valley,.rx-crossing) { cursor: pointer; touch-action: manipulation; }
+.rx-signal { color: #782f47; }
+.rx-signal.is-lit { color: #fff5a8; filter: drop-shadow(0 0 9px #ffa53b); }
+.rx-through { transform: translateX(var(--travel,0px)); }
+.rx-echo { filter: drop-shadow(0 2px 3px #1c1433); }
+.rx-trials button[aria-pressed=true]::before {
+  content: ''; width: .56em; height: .56em; background: currentColor;
+  border-radius: 50%; box-shadow: 0 0 .58em #ff924a;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .rx-shop img + img { transition: opacity .55s; }
+  .rx-shop path, .rx-signal { transition: opacity .35s, color .38s; }
+  .rx-toggles span::after { transition: transform .3s var(--ease), background .25s; }
+  .rx-through { transition: transform 1.45s cubic-bezier(.42,0,.24,1); }
+  .rx-shop.is-seen.is-loud .rx-voice, .rx-crossing.is-seen .rx-echo {
+    animation: rx-phrase 1.4s ease-in-out infinite alternate;
+  }
+  .rx-shop.is-seen circle { animation: rx-warm 3s ease-in-out alternate infinite; }
+  .out-ready .out-story .is-current { animation: rx-unfold .4s ease-out; }
+  @keyframes rx-phrase { from { scale: 1 .65; } to { scale: 1 1.3; } }
+  .rx-echo { transform-origin: 74px 326px; }
+  @keyframes rx-warm { to { opacity:.9; } }
+  @keyframes rx-unfold { from { opacity:.2; transform:translateY(.32em); } }
+}
+@media (max-width:899px) {
+  .rx--life { grid-template-areas: 'heading' 'plate' 'notes' 'fit' 'foot'; }
+  .rx--need { grid-template-areas: 'heading' 'plate' 'land' 'foot'; }
+  .rx-fit, .rx-landscapes { grid-template-columns: minmax(0,1fr); }
+  .rx-fit { grid-template-areas: 'intro' 'shop' 'result'; }
+  .rx-landscapes section { grid-row: auto; grid-template-rows: auto; }
+  .rx-landscapes section + section { padding-top:1.55em; margin-top:.4em; border-top: 1px solid var(--rule); }
+}
+@media (max-width: 375px) {
+  .out-ready .out-controls { font-size: .83rem; }
+  .out-controls button { gap: .28em; }
+}

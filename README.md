@@ -25,9 +25,10 @@ Open http://localhost:8000/. Any static file server works.
 | `js/factor-scenes.js`, `js/factor-stories.js` | Interactive SVG scenes for twenty tree nodes. Six leaves tell human stories and the Substance use leaf switches between four more, each with its own artwork, captions and studies. Use tap, drag, arrow keys or the labelled buttons. |
 | `js/guide.js` | Field guide controls for the brain pathways, the addiction railway and its recovery branch. The captions are in `index.html`. |
 | `js/toy-model.js` | Same rain, different risks. Stress and support shift water levels in three jars and update the count across 100 fictional people. The illustration uses inline SVG and `assets/img/rain-garden.svg`. |
-| `js/guide-acts.js` | Messenger map and circuit. Signal routes and levels are stored in the markup in `index.html`. |
+| `js/guide-acts.js` | Human and mouse messenger maps and the circuit. The human brain uses inline SVG routes. The mouse and cell animations use sampled coordinates in `index.html`. |
 | `js/guide-stories.js`, `css/guide-stories.css` | The radio, population scenes and four research panels. Their canvas clocks run only in view. Each illustration pairs printed artwork with a procedural overlay. |
 | `js/guide-burden.js`, `css/guide-burden.css` | The station platform, train passenger and two hotels. The clinical text, articulated passenger, eight sign illustrations and response rates live in `index.html`. The landscape, platform, flowers, morning train illustrations and hotel fronts are in `assets/img/treatment/`. |
+| `js/guide-outcomes.js`, `css/guide-outcomes.css` | Two switches at the flower shop, the cable cars comparing symptom scales and the train through two treatment trials. Each uses illustrations in `assets/img/treatment/` and inline SVG. |
 | `js/guide-portraits.js` | Silent canvas effects over the three illustrated symptom examples. The animation clock runs only for visible scenes when motion is enabled. |
 | `tools/render-guide.py` | Blender source for the TMS coil, boat, branching neurons, signal gauge, shield, sockets, year tiles, stands and figures. The WebP assets are served directly. |
 | `css/arrival.css`, `js/main.js` | Opening flight. The mouse in `assets/img/sky-pilot.svg` floats above the lake. The train and viaduct share the view of `assets/img/twilight.svg`. The button around the balloon lights the constellation in `index.html`. |
@@ -81,7 +82,7 @@ See `SOURCES.md` for the references and for what is and is not simulated.
 
 ### Schizophrenia illustrations
 
-Open `/#schizophrenia-symptoms` to review all eight panels. Use the same hash with reduced motion enabled to check the static positions and controls.
+Open `/#schizophrenia-symptoms` to review all eight panels. Compare the human and mouse views at `/#schizophrenia-messengers`. Links to `/#finding-a-treatment`, `/#beyond-the-voices` and `/#when-symptoms-persist` open the illustrated sections within the two longer panels. Use the same hash with reduced motion enabled to check the static positions and controls.
 
 To re-render the 3D pieces with Blender 4.3, run `blender -b -t 4 -P tools/render-guide.py -- /tmp/pieces` from the repository root. Append a function name such as `neurons` to render just one set. Convert the transparent PNGs to WebP without trimming them. The boat, circuit and cast pieces go in `assets/acts/`. The rest go in `assets/img/burden/`. Join the nine intermediate views with `magick /tmp/pieces/turn-[1-9].png +append -quality 91 assets/img/burden/turn.webp`.
 

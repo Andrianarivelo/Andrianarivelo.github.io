@@ -188,11 +188,45 @@
 .rig--circuit .rig__base {
   background: radial-gradient(ellipse at 50% 54%, #090e29c9, transparent 70%);
 }
-/* Center the glass in the space left by the stand. */
-.rig--cast { translate: 0 6%; background: var(--night); }
-.rig--cast .rig__base { mix-blend-mode: lighten; }
-/* Follow the lower silhouette of the glass so the original stand stays out of view. */
-.rig--cast .rig__base {
+/* Small silhouettes share the bottom of the map with its caption. */
+.cast-atlas { min-width: 0; width: min(100%, 48rem); justify-self: center; }
+.cast-key { display: flex; align-items: center; gap: .45rem; }
+.cast-caption {
+  flex: 1; display: grid; color: #ecd8ba; font-size: clamp(.85rem,2.1vw,.94rem);
+  line-height: 1.35; text-wrap: balance;
+}
+.cast-icons { display: none; }
+.acts.is-live .cast-icons { display: flex; flex: none; }
+.cast-icons button {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  background: none; border: 0; box-shadow: none; color: #b7aecb; cursor: pointer;
+}
+.cast-icons button[aria-pressed=true] { color: #ffce75; }
+.cast-icons button:focus-visible { outline: 2px solid #fff9d2; outline-offset: -3px; border-radius: 50%; }
+.cast-icons svg { height: 22px; width: auto; fill: currentColor; }
+.cast-caption p { grid-area: 1/1; align-self: center; }
+.cast-caption p:not(.is-current) { visibility: hidden; }
+.rig--cast { background: var(--night); overflow: hidden; }
+.cast-model { position: absolute; width: 100%; inset: 0; }
+.cast-model[hidden] { display: none; }
+.cast-model .rig__base { mix-blend-mode: lighten; }
+.cast-lines { filter: drop-shadow(0 1px 2px #03031e) drop-shadow(0 0 4px #070d29); }
+.cast-lines [data-lines] { filter: drop-shadow(0 0 8px #08152d); }
+.cast-model .rig__name { font-size: clamp(.62rem, 2.45cqw, .97rem); letter-spacing: -.03em; }
+#cast-human .rig__bead { width: clamp(5px,1.12cqw,10px); }
+#cast-mouse { top: 7%; bottom: auto; aspect-ratio: 2000/1267; }
+@media (max-width: 400px) {
+  .cast-model .rig__name { padding: .29em .5em; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .cast-icons button { transition: color .25s; }
+  .cast-icons svg { transition: transform .25s; }
+  @media (hover:hover) { .cast-icons button:hover svg { transform: translateY(-2px); } }
+  .cast-model:not([hidden]) { animation: cast-unveil .48s ease-out; }
+  @keyframes cast-unveil { from {opacity:0; transform: translateY(.45rem);} }
+}
+/* Follow the lower silhouette of the mouse to hide the original stand. */
+#cast-mouse .rig__base {
   clip-path: polygon(0 0, 100% 0, 100% 64%, 96.5% 64.5%, 95% 66%, 92.4% 67.5%, 90% 68.6%,
     87% 69.5%, 82% 70.5%, 73% 71%, 64% 70.8%, 59% 70.2%, 55% 68.3%,
     53% 66%, 48% 66.8%, 42% 66.7%, 37% 65.7%, 29% 64.5%, 0 64.5%);

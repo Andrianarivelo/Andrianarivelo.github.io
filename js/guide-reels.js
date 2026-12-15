@@ -308,7 +308,8 @@
           const heights = columnHeights(box, mine.length);
           mine.forEach((stop, k) => { stop.over = Math.max(0, Math.round(heights[k] - roomH)); });
         } else {
-          if (compact) {                                       // a phone: full width, never scaled; what is too tall scrolls
+          // Read long, illustrated spreads at full size, just as on a phone.
+          if (compact || panel.hasAttribute('data-read-through')) {
             box.style.setProperty('--fit-w', `${Math.round(roomW)}px`);
             box.style.setProperty('--fit-s', '1');
           } else fit(box, roomW, roomH);
@@ -647,9 +648,17 @@
     });
 
     /** Scroll the page to one screen of this reel. */
-    function goTo(index, immediate) {
+    function goTo(index, immediate, target) {
       const label = labels[Math.max(0, Math.min(labels.length - 1, index))];
-      const y = trigger.start + (label + CONFIG.hold * 0.4) / timeline.duration() * (trigger.end - trigger.start);
+      const stop = stops[index];
+      let offset = CONFIG.hold * .4;
+      if (target?.hasAttribute('data-reel-focus') && stop.over) {
+        // After the opening hold the panel travels one pixel per scroll pixel.
+        const box = $('.reel__fit', stop.panel);
+        const top = target.getBoundingClientRect().top - box.getBoundingClientRect().top;
+        offset = CONFIG.hold + Math.min(stop.over, Math.max(0, top)) / perUnit();
+      }
+      const y = trigger.start + (label + offset) / timeline.duration() * (trigger.end - trigger.start);
       // A dot press or swipe between stations gives the whole leap time
       // to play. Wheel and touch scrolling remain directly scrubbable.
       const hop=flight&&index>=hops[0].column&&shown>=hops[0].column&&Math.abs(shown-index)===1;
@@ -753,7 +762,7 @@
     if (!target || !target.closest || !target.closest('.reel__panel')) return false;
     for (const owner of live) {
       const index = owner.stopOf(target);
-      if (index >= 0) { owner.goTo(index, immediate); return true; }
+      if (index >= 0) { owner.goTo(index, immediate, target); return true; }
     }
     return false;
   }

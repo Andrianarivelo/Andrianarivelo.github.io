@@ -6,7 +6,7 @@
  *   pictures and paths. This script animates the drawings and updates their controls.
  *
  *     act one is the radio in guide-stories.js.
- *     act two   "A cast of five"     a glass model brain, five places, and the fibres of
+ *     act two   "A cast of five"     human and mouse brains, five places, and the fibres of
  *                                    five chemical messengers; glossy beads travel along them and
  *                                    a button lights one messenger alone.
  *     act three "Four places"        a circuit of branching neurons; each hypothesis changes the
@@ -88,7 +88,9 @@
     const data = JSON.parse($('[data-rig-data]', stage).textContent);
     const rest = stage.dataset.rest;
     const order = Object.keys(states);
-    const ratio = stage.clientWidth / Math.max(1, stage.clientHeight);
+    const models = $$('[data-model]', stage);
+    const icons = $$('[data-species]', act);
+    const captions = $$('.cast-caption p', act);
     const links = Object.keys(data.links).map((id) => ({ id, level: 1, beads: [], tweens: [], ...data.links[id] }));
     const byId = Object.fromEntries(links.map((link) => [link.id, link]));
     const layers = $$('[data-lines]', stage).map((el) => ({ el, ids: el.dataset.lines.split(' ') }));
@@ -209,6 +211,37 @@
     // the tour also stops as soon as the reader points at, touches or tabs into the act
     ['pointerenter', 'touchstart', 'focusin'].forEach((type) => act.addEventListener(type, () => { api.touched = true; }, { passive: true }));
 
+    // Both species share the messenger state and controls. Each has its own
+    // projection, so keep its animation paused while the other one is visible.
+    const loops = [];
+    const runners = new Map();
+    function syncMotion() {
+      loops.forEach(tween => tween.paused(!api.visible));
+      runners.forEach((list, model) => {
+        list.forEach(tween => tween.paused(!api.visible || model.hidden));
+      });
+    }
+    function selectModel(index) {
+      api.touched = true;
+      icons.forEach((button, i) => {
+        button.setAttribute('aria-pressed', String(i === index));
+        models[i].hidden = i !== index;
+        captions[i].classList.toggle('is-current', i === index);
+        captions[i].setAttribute('aria-hidden', String(i !== index));
+      });
+      syncMotion();
+    }
+    icons.forEach((button, index) => {
+      button.addEventListener('click', () => selectModel(index));
+      button.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        const to = event.key === 'Home' ? 0 : event.key === 'End' ? 1 : 1 - index;
+        icons[to].focus({preventScroll:true});
+        selectModel(to);
+      });
+    });
+
     // first picture: the resting state, without waiting
     for (const link of links) link.level = levelOf(rest, link.id);
     stage.dataset.state = rest;
@@ -218,18 +251,30 @@
     if (!moving) return api;
 
     // ---- moving: beads, throbbing cells, a turning ring on every slip mark ----
-    const holder = $('[data-beads]', stage);
-    const loops = [];                           // every endless tween, paused while the rig is out of the window
-    for (const link of links) {
+    // Sample the human SVG directly, so the beads and their lines cannot
+    // drift apart. The mouse and cell paths use the original Blender samples.
+    function sample(path) {
+      const length = path.getTotalLength();
+      const {width, height} = path.ownerSVGElement.viewBox.baseVal;
+      return Array.from({length: 41}, (_, i) => {
+        const {x, y} = path.getPointAtLength(length * i / 40);
+        return [100 * x / width, 100 * y / height];
+      });
+    }
+    function addBeads(link, model, list) {
+      const holder = $('[data-beads]', model);
+      const path = $(`[data-route="${link.id}"]`, model);
+      const points = path ? sample(path) : link.line;
+      const ratio = model.dataset.model === 'mouse' ? 2000 / 1267 : stage.clientWidth / Math.max(1, stage.clientHeight);
       // length of the line in units of picture width, to give every bead the same speed
       let length = 0;
-      for (let i = 1; i < link.line.length; i += 1) {
-        length += Math.hypot(link.line[i][0] - link.line[i - 1][0], (link.line[i][1] - link.line[i - 1][1]) / ratio);
+      for (let i = 1; i < points.length; i += 1) {
+        length += Math.hypot(points[i][0] - points[i - 1][0], (points[i][1] - points[i - 1][1]) / ratio);
       }
       length /= 100; // exported coordinates are percentages of the picture
       const count = Math.max(2, Math.min(R.maxBeads, Math.round(length / R.spacing)));
-      const lefts = link.line.map((point) => `${point[0]}%`);
-      const tops = link.line.map((point) => `${point[1]}%`);
+      const lefts = points.map((point) => `${point[0]}%`);
+      const tops = points.map((point) => `${point[1]}%`);
       for (let i = 0; i < count; i += 1) {
         const bead = document.createElement('span');
         bead.className = `rig__bead rig__bead--${link.tint}`;
@@ -240,8 +285,13 @@
           duration: length / R.speed, ease: 'none', repeat: -1, paused: true,
         }).progress(i / count);
         link.tweens.push(tween);
-        loops.push(tween);
+        list.push(tween);
       }
+    }
+    for (const model of models.length ? models : [stage]) {
+      const list = [];
+      runners.set(model, list);
+      links.forEach(link => addBeads(link, model, list));
     }
     cells.forEach((cell, index) => {
       // a soft halo on the body of the cell (the picture itself stays still: its dendrites lie on their shadows)
@@ -260,12 +310,12 @@
     paint();
 
     // the entrance, once: the base rises, the lines appear, the cells pop one after the other
-    const base = $('.rig__base', stage);
+    const bases = $$('.rig__base', stage);
     const lineImages = layers.map((layer) => layer.el);
-    const foundation = [base, ...$$('.rig__top', stage)];  // glass and sockets arrive together
+    const foundation = [...bases, ...$$('.rig__top', stage)];  // glass and sockets arrive together
     const others = $$('.rig__dial, .rig__needle', stage);
     const names = $$('.rig__name:not(.rig__word):not(.rig__name--shield)', stage);
-    gsap.set([...foundation, ...others, holder, ...names], { autoAlpha: 0 });
+    gsap.set([...foundation, ...others, ...$$('[data-beads]', stage), ...names], { autoAlpha: 0 });
     gsap.set(lineImages, { autoAlpha: 0 });
     if (cells.length) gsap.set(cells.map((cell) => cell.el), { autoAlpha: 0 });
     function enter() {
@@ -276,7 +326,7 @@
       if (cells.length) story.fromTo(cells.map((cell) => cell.el), { autoAlpha: 0, scale: .35 },
           { autoAlpha: 1, scale: 1, duration: 0.8, stagger: 0.09, ease: 'back.out(1.25)' }, '-=0.5');
       if (others.length) story.to(others, { autoAlpha: 1, duration: 0.5, clearProps: 'opacity' }, '-=0.4');
-      story.to([holder, ...names], { autoAlpha: 1, duration: 0.5, stagger: 0.03 }, '-=0.3');
+      story.to([...$$('[data-beads]', stage), ...names], { autoAlpha: 1, duration: 0.5, stagger: 0.03 }, '-=0.3');
     }
 
     // the automatic tour of the states, until the reader chooses
@@ -289,7 +339,7 @@
     const watcher = new IntersectionObserver((entries) => {
       const entry = entries[entries.length - 1];
       api.visible = entry.isIntersecting;
-      loops.forEach((tween) => tween.paused(!api.visible));
+      syncMotion();
       if (api.visible && !started && entry.intersectionRatio >= R.startRatio) { started = true; enter(); }
     }, { threshold: [0, R.startRatio, 0.6] });
     watcher.observe(stage);
