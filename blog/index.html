@@ -11,14 +11,15 @@
   <script>
     // The first story used to live at /blog/. Preserve its section links.
     function oldStory() {
-      if (location.hash) location.replace('empathy.html' + location.hash);
+      if (location.hash && location.hash !== '#research') location.replace('empathy.html' + location.hash);
     }
     oldStory();
     window.addEventListener('hashchange', oldStory);
   </script>
   <link rel="stylesheet" href="../css/main.css?v=empathy-1">
   <link rel="stylesheet" href="story.css?v=synapse-1">
-  <link rel="stylesheet" href="records.css?v=orchard-1">
+  <link rel="stylesheet" href="records.css?v=trails-1">
+  <script src="animals.js?v=1" defer></script>
 </head>
 <body class="library">
   <header class="mast">
@@ -29,6 +30,7 @@
     <header>
       <p class="mono">Blog &nbsp;/&nbsp; Interactive essays</p>
       <h1>Neuroscience <em>stories</em></h1>
+      <a class="trails-link" href="#research">Explore by research question ↓</a>
     </header>
     <ol class="shelf-list" reversed>
       <li><a href="alcohol.html">
@@ -66,6 +68,81 @@
         <p>A message crosses the rooftops. Does feeling closer help us understand the person on the other end?</p>
       </a></li>
     </ol>
+    <section class="research-trails" id="research" aria-labelledby="trails-title">
+      <header>
+        <div>
+          <p class="mono">Across the four essays</p>
+          <h2 id="trails-title">Questions I keep <em>coming back to</em></h2>
+          <p>Why does the same experience draw one animal towards a companion and another back to a drug? I’m interested in the experiments that could tell those motives apart, and in what a treatment should leave intact.</p>
+        </div>
+        <svg viewBox="0 0 540 330" fill="none" stroke="#191631" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="279" cy="158" r="151" fill="#ffda91" stroke="none"/>
+          <path d="M253 286q6-59 30-92l21-42-21 42q69-6 101-83m-104 88q-42-19-64-56" stroke="#945a54" stroke-width="8"/>
+          <path d="M270 218q-98 8-118-60 92-8 118 60Zm44-40q23-80 120-57-32 58-120 57Zm-62-4q-3-92 82-105-8 89-82 105Z" fill="#74b098"/>
+          <path d="M273 136l30-37m65 52 35-12m-181 59-39-24" stroke="#ffedc8"/>
+          <g transform="translate(372 96) rotate(37)">
+            <rect x="-13" y="52" width="26" height="141" rx="8" fill="#e47754"/>
+            <circle r="82" fill="#94c2d1" fill-opacity=".72"/>
+            <circle r="68" stroke-width="9"/>
+            <path d="M-50 13q-4-31 16-48" stroke="#fff4dd" stroke-width="12"/>
+            <path d="M-9-56Q-4 0 25 8l33-6" stroke="#916756" stroke-width="6"/>
+          </g>
+          <path d="M49 288H505" stroke-width="7"/>
+          <g transform="translate(197 286) scale(1.34)" color="#fff4d6">
+            <use href="animals.svg#tail" transform="scale(.84 1)"/><use href="animals.svg#body"/>
+            <use href="animals.svg#face" transform="rotate(-16 14 -63)"/>
+          </g>
+          <use href="animals.svg#rushes" x="431" y="286" color="#50a38e"/>
+          <use href="animals.svg#star" x="116" y="93"/><use href="animals.svg#star" x="477" y="157"/>
+        </svg>
+      </header>
+      <div class="choices animal-controls" role="group" aria-label="Choose a research theme" hidden>
+        <button data-frame="0">Social behaviour</button>
+        <button data-frame="1">Addiction</button>
+        <button data-frame="2">Mechanisms</button>
+        <button data-frame="3">Treatment</button>
+      </div>
+      <div class="animal-result" aria-live="polite">
+        <div>
+          <h3>What does company change?</h3>
+          <p>Follow the partner as well as the animal taking the drug. An approach, a preference and an act of care each have a different witness.</p>
+          <a href="empathy.html#consolation"><b>Empathy</b>Does grooming help a distressed partner?</a>
+          <a href="desire.html#pacing"><b>Desire</b>How much does the timing of contact matter?</a>
+          <a href="alcohol.html#pair-bond"><b>Alcohol</b>Does alcohol change a preference for a familiar partner?</a>
+        </div>
+        <div>
+          <h3>When does a reward become hard to refuse?</h3>
+          <p>Learning a cue, waiting for another option and persisting despite a cost can look similar from outside. Which one best predicts vulnerability?</p>
+          <a href="empathy.html#approach"><b>Empathy</b>Can social approach come apart from drug reward?</a>
+          <a href="desire.html#social-choice"><b>Desire</b>Can immediate company displace a drug choice?</a>
+          <a href="smarter.html#effort-task"><b>Cognition</b>Is an early response the same as a risky choice?</a>
+          <a href="alcohol.html#cost"><b>Alcohol</b>Is a warning losing its influence?</a>
+        </div>
+        <div>
+          <h3>One brain region, several jobs</h3>
+          <p>The nucleus accumbens keeps turning up. Would a signal measured there tell us which of these four things the animal is doing?</p>
+          <a href="empathy.html#social-learning"><b>Empathy</b>Learning a social cue after a drug has worn off</a>
+          <a href="desire.html#pacing"><b>Desire</b>Returning to a partner at a preferred interval</a>
+          <a href="smarter.html#arousal"><b>Cognition</b>Staying awake after caffeine</a>
+          <a href="alcohol.html#glp1"><b>Alcohol</b>Responding to alcohol after a GLP-1 treatment</a>
+        </div>
+        <div>
+          <h3>What should improve, and what should stay?</h3>
+          <p>A change in the lab may miss the benefit a person wants. Compare the animal finding with a clinical result and an outcome worth measuring next.</p>
+          <a href="empathy.html#translation"><b>Empathy</b>PTSD symptoms and lasting social learning</a>
+          <a href="desire.html#translation"><b>Desire</b>Less unwanted drug use and satisfying intimacy</a>
+          <a href="smarter.html#translation"><b>Cognition</b>ADHD treatment and everyday functioning</a>
+          <a href="alcohol.html#translation"><b>Alcohol</b>Fewer heavy drinking days and everyday pleasure</a>
+        </div>
+      </div>
+      <nav aria-label="Open research questions">
+        <strong>What would I test next?</strong>
+        <a href="empathy.html#animal-questions">Empathy</a>
+        <a href="desire.html#animal-questions">Desire</a>
+        <a href="smarter.html#animal-questions">Cognition</a>
+        <a href="alcohol.html#animal-questions">Alcohol</a>
+      </nav>
+    </section>
   </main>
 </body>
 </html>

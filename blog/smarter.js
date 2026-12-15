@@ -151,3 +151,66 @@ for (const scene of document.querySelectorAll('.study-art')) {
     }
   }, tabs.findIndex(tab => tab.dataset.view === scene.dataset.view));
 }
+
+// An optional, untimed response to a short or long cue. Keep the flash in the
+// visual example above independent of the playable version.
+const lightTask = document.querySelector('#light-task');
+const lamps = [...lightTask.querySelectorAll('.cue-buttons button')];
+const offers = [...lightTask.querySelectorAll('[data-points]')];
+const message = lightTask.querySelector('.cue-feedback');
+let cueTimer, target = -1, reward = 0, totalPoints = 0, rounds = 0;
+
+function clearTrial() {
+  clearTimeout(cueTimer);
+  lamps.forEach(lamp => lamp.classList.remove('lit'));
+  offers.forEach(offer => { offer.disabled = false; });
+  target = -1;
+  reward = 0;
+}
+function recordScore() {
+  lightTask.querySelector('.cue-record').textContent =
+    totalPoints + (totalPoints === 1 ? ' point' : ' points') + ' · ' + rounds + (rounds === 1 ? ' round' : ' rounds');
+}
+function startTrial(offer) {
+  reward = Number(offer.dataset.points);
+  offers.forEach(item => { item.disabled = true; });
+  lamps[0].focus({preventScroll:true});
+  message.textContent = 'Wait for the light…';
+  cueTimer = setTimeout(() => {
+    target = Math.floor(Math.random() * lamps.length);
+    lamps[target].classList.add('lit');
+    message.innerHTML = '<span class="cue-spoken">Light ' + (target + 1) + '.</span>Which light flashed?';
+    if (!document.body.classList.contains('paused')) {
+      cueTimer = setTimeout(() => lamps[target].classList.remove('lit'), reward === 1 ? 1000 : 200);
+    }
+  }, 750 + Math.random() * 850);
+}
+function pickLamp(index) {
+  if (!reward) return;
+  if (target === -1) message.textContent = 'Too soon. The light hadn’t flashed yet.';
+  else if (target === index) {
+    totalPoints += reward;
+    message.textContent = 'Right light! You earned ' + (reward === 1 ? 'one point.' : 'two points.');
+  } else message.textContent = 'It was light ' + (target + 1) + '. Try another round.';
+  rounds++;
+  recordScore();
+  clearTrial();
+}
+offers.forEach(offer => offer.addEventListener('click', () => startTrial(offer)));
+lamps.forEach((lamp, index) => lamp.addEventListener('click', () => pickLamp(index)));
+lightTask.addEventListener('keydown', event => {
+  if (/^[1-5]$/.test(event.key) && !event.repeat && !event.altKey && !event.ctrlKey && !event.metaKey) pickLamp(Number(event.key)-1);
+});
+lightTask.querySelector('.cue-reset').addEventListener('click', () => {
+  totalPoints = rounds = 0;
+  clearTrial();
+  recordScore();
+  message.textContent = 'Choose a round to start.';
+});
+lightTask.addEventListener('toggle', () => {
+  if (!lightTask.open && reward) {
+    clearTrial();
+    message.textContent = 'Choose a round to start.';
+  }
+});
+lightTask.hidden = false;

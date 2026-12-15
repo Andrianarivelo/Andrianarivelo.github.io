@@ -171,3 +171,32 @@ body:not(.ready) .bars button { pointer-events:none; }
     .albums figcaption { grid-row:span 4; }
   }
 }
+
+/* Browse by a scientific question as well as by an essay. */
+.library h1 { margin-bottom:.16em; }
+.trails-link { display:inline-block; text-underline-offset:.2em; font-weight:700; font-size:clamp(1rem,1.52vw,1.24rem); margin-bottom:2.5em; }
+.research-trails { margin-top:3em; padding:clamp(1rem,4vw,3rem); color:var(--ink); background:#c1dfd2; border-radius:.4em 2em .4em .4em; }
+.research-trails header { display:grid; grid-template-columns:1.55fr 1fr; align-items:center; gap:4%; }
+.research-trails h2 { font-size:clamp(2.1rem,4.2vw,3.8rem); margin-block:.3em; }
+.research-trails h2 em { color:#843549; }
+.research-trails svg { width:100%; }
+.research-trails .choices { margin-block:1.5em 0; }
+.research-trails .animal-result > div { background:#fff1d7; border:2px solid; padding:clamp(1rem,2.4vw,2rem); box-shadow:0 .2rem; border-radius:1em; margin-top:1.3em; }
+.research-trails h3 { font:580 clamp(1.7rem,2.7vw,2.6rem)/1.08 var(--f-display); letter-spacing:-.04em; margin-bottom:.48em; }
+.research-trails p:not(.mono),.research-trails a { font-size:clamp(1rem,1.54vw,1.24rem); line-height:1.5; }
+.research-trails .animal-result p { max-width:67ch; margin-bottom:1em; }
+.research-trails .animal-result a { display:grid; grid-template-columns:7em 1fr; gap:.3em; border-top:1px solid #19163144; padding:.7em 1.5em .7em 0; text-decoration:none; position:relative; }
+.research-trails .animal-result a::after { content:'→'; position:absolute; right:.42em; top:.7em; transform:rotate(-35deg); }
+.research-trails a:hover { text-decoration:underline; text-underline-offset:.2em; }
+.research-trails b { color:#843549; }
+.research-trails nav { display:flex; flex-wrap:wrap; gap:.45em 1em; align-items:baseline; margin-top:1.5em; }
+.research-trails nav a { text-underline-offset:.2em; }
+@media (max-width:730px) {
+  .research-trails header { display:block; }
+  .research-trails svg { display:block; width:80%; margin:1em auto 0; }
+  .research-trails .choices { display:grid; grid-template-columns:1.3fr 1fr; gap:.3rem; margin-top:.6em; }
+  .research-trails .choices button { font-size:clamp(.8rem,3.76vw,1rem); padding-inline:.18em; }
+  .research-trails .animal-result a { display:block; padding-right:1em; }
+  .research-trails b { display:block; }
+  .research-trails nav strong { width:100%; }
+}
