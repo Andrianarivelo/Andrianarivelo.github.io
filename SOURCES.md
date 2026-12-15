@@ -249,7 +249,7 @@ The [research guide](blog/index.html#research) groups existing essays by questio
 
 ## Social context and addiction
 
-[The company we keep](blog/company.html) links each claim to the paper in its numbered bibliography. Noé and Inès, their dialogue, the street and the Friday plans are original illustrations. Timing, apparatus, postures, colours, cell locations and pulses are schematic.
+[How do friends shape drug use?](blog/company.html) links each claim to the paper in its numbered bibliography. Noé and Inès, their dialogue, the street and the Friday plans are original illustrations. Timing, apparatus, postures, colours, cell locations and pulses are schematic.
 
 - The bar experiment [1] measures consumption during a session. The [vole display](blog/company.html#voles) uses the categories in Anacker and Ryabinin [2], Results and Figure 3. Of 32 high drinkers, 15 changed category and 17 stayed in that category. The order of the icons has no meaning.
 - [The door and the cue](blog/company.html#animals) compare contingent access to a peer or a sock [3], independent peer presence [4], opioid acquisition [5] and tests of seeking [6, 7]. The third door condition comes from a different study with its own comparison group.

@@ -1,6 +1,6 @@
 body.company { background:#ffda9d; --rose:#922540; }
 .company .opening { grid-template-columns:45% 52%; gap:3%; padding-block:clamp(2rem,4vw,4rem) 2rem; }
-.company h1 { font-size:clamp(3.2rem,7.6vw,7.9rem); }
+.company h1 { font-size:clamp(3.2rem,7vw,7.35rem); text-wrap:balance; }
 .company .co-invite { font-size:clamp(1.02rem,1.3vw,1.24rem); font-weight:650; margin-top:1.15em; }
 .company .opening-art svg { border-radius:.4em 2em .4em .4em; }
 .company .opening-art .animal-result { font:italic 550 clamp(1.2rem,1.65vw,1.64rem)/1.26 var(--f-display); min-height:2.6em; }
