@@ -642,3 +642,9 @@ body .cab-specimen { min-height: 44px; min-width: 44px; }
 :where(.portrait,.panel__prop,.print,.guide__portrait,.rx-scene) img[loading="lazy"] {
   background-image: radial-gradient(ellipse at center, #ffcc8514, transparent 70%);
 }
+.glance__stamp { margin-left:auto; width:clamp(10rem,19vw,17rem); color:#814050; }
+@media (max-width:760px) { .glance__stamp { display:none; } }
+html body .bar:focus-within { transform: none !important; }
+.js .chapter:not([data-ready]) :is(.bead,.route-station,.route-skip,.shelf a) {
+  display:inline-flex; min-width:44px; min-height:44px; align-items:center;
+}

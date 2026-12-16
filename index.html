@@ -2,6 +2,9 @@
 <html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NRvwRAPLWsJJ+LxJiAHwCJFeG9Ygv+Fuv5omEanXGyg=' 'strict-dynamic'; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Andry Andrianarivelo | Neuroscience of vulnerability</title>
   <meta name="description" content="Andry Andrianarivelo, neuroscientist and Maître de conférences at Université Paris Cité. Why does the same experience leave one brain vulnerable and another resilient? Addiction, schizophrenia, dopamine, circuits and behavior.">
@@ -16,7 +19,7 @@
   <link rel="preload" href="./assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/main.css?v=10">
-  <script defer src="./js/arrival.js?v=10"></script>
+  <script defer src="./js/arrival.js?v=351bf04403cb" integrity="sha256-NRvwRAPLWsJJ+LxJiAHwCJFeG9Ygv+Fuv5omEanXGyg="></script>
   <noscript>
     <link rel="stylesheet" href="./css/question.css">
     <link rel="stylesheet" href="./css/valley.css">
@@ -323,6 +326,15 @@
         <div class="glance__links">
           <a class="btn btn--solid" href="./assets/Andry_Andrianarivelo_CV.pdf">CV <span class="mono">(PDF)</span></a>
           <a href="mailto:andry.andrianarivelo@u-pariscite.fr">andry.andrianarivelo@u-pariscite.fr</a>
+          <svg class="glance__stamp" aria-hidden="true" viewBox="0 0 300 88" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 50q33-22 66 0t66 0 66 0M4 59q33-22 66 0t66 0 66 0M4 68q33-22 66 0t66 0 66 0"/>
+            <g transform="rotate(-9 246 44)">
+              <circle cx="246" cy="44" r="41"/><circle cx="246" cy="44" r="36" stroke-dasharray="1 4"/>
+              <path d="m216 53 18-21 7 9 11-16 22 28zm11-13 9 1 4-2m4-2 9-2 10 4M224 59h44m-38 6h32"/>
+              <path d="m229 23 1 5 5 1-5 1-1 5-1-5-5-1 5-1Z" fill="currentColor" stroke="none"/>
+              <path d="M264 18a7 7 0 1 0 7 10 9 9 0 0 1-7-10Z" fill="currentColor" stroke="none"/>
+            </g>
+          </svg>
         </div>
       </div>
     </aside>
@@ -603,7 +615,7 @@
       </div>
 
       <div class="model__picture">
-        <button class="model__storm" aria-label="Tap the cloud to add rain" type="button" disabled aria-describedby="model-levels">
+        <button class="model__storm" aria-label="Threshold in the rain model" type="button" disabled aria-describedby="model-levels">
           <svg viewBox="0 0 800 610" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round">
             <defs>
               <linearGradient id="jar-glass">
@@ -965,7 +977,7 @@
             <figure class="molecules__figure">
               <div class="molecules__stage">
                 <canvas class="molecules__protein" aria-hidden="true"></canvas>
-                <canvas class="molecules__canvas" data-live-canvas role="img" tabindex="0" aria-describedby="molecule-help molecule-target"></canvas>
+                <canvas class="molecules__canvas" data-live-canvas role="img" aria-label="Molecule and protein viewer" tabindex="0" aria-describedby="molecule-help molecule-target"></canvas>
               </div>
               <figcaption class="molecules__keyline">
                 <span id="molecule-target" class="molecules__key"><span data-ligand-name></span>
@@ -1797,7 +1809,7 @@
       </div>
       <footer class="foot mono">
         <p><a href="./blog/">Blog</a> · © 2026 Andry Andrianarivelo · Paris, France</p>
-        <p>No cookies, no trackers. 3D illustrations rendered for this site. <a href="https://github.com/Andrianarivelo/Andrianarivelo.github.io/blob/main/SOURCES.md" target="_blank" rel="noopener">Sources and credits</a></p>
+        <p>No cookies, no trackers. 3D illustrations rendered for this site. <a href="/SOURCES.md">Sources and credits (SOURCES.md)</a> · <a href="/LICENSE">License</a></p>
       </footer>
     </section>
   </main>

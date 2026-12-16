@@ -5,7 +5,10 @@
   'use strict';
   const ns='http://www.w3.org/2000/svg';
   const drawing=fetch('./assets/img/night-mouse.svg?v=2')
-    .then(r=>r.ok?r.text():null).catch(()=>null);
+    .then(r=>r.ok?r.text():null)
+    // The standalone SVG styles its own cap. The jointed version poses it
+    // directly, so discard that stylesheet before the XML parser sees it.
+    .then(text=>text?.replace(/<style>[\s\S]*?<\/style>/g,'')).catch(()=>null);
   const clamp=x=>Math.min(1,Math.max(0,x));
   const ease=x=>{x=clamp(x);return x*x*(3-2*x);};
   const up=(t,a,b)=>ease((t-a)/(b-a));
@@ -51,7 +54,6 @@
       const source=new DOMParser().parseFromString(text,'image/svg+xml');
       const root=source.querySelector('[data-joint="root"]');
       if(!root)return;
-      source.querySelector('style')?.remove();
       source.querySelector('#captain')?.removeAttribute('id');
       source.querySelectorAll('[id]').forEach(node=>node.id=prefix+node.id);
       source.querySelectorAll('use,[fill],[stroke]').forEach(el=>{

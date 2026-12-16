@@ -119,3 +119,7 @@ Each `still-*.webp` in `assets/img/stories/` is the transparent canvas layer at 
 - At `/#why-more-research`, choose a response threshold with either button, drag the train or use the arrow keys. Each inn has 100 windows. The script reads both counts from the active note’s `.rx-counts b` elements. The two comparisons are 51 vs 30 and 23 vs 14. Check the difference in the prose whenever changing a rate.
 - `data-reel-depth` gives a layer’s signed horizontal travel as a percentage of its width during a slide. The mountains and plants share the reel’s scroll timeline. Test tall screens as well as short ones. The selected note must never change the measured height of the reel.
 - With reduced motion each topic shows its final pose immediately and replay is hidden. With scripting off the document shows a resting pose, all eight notes, all three moments of the commute and both comparisons in reading order.
+
+## Script integrity
+
+After changing a script referenced directly from an HTML page, run `python3 tools/page-policy.py` and commit the updated HTML with it. The script refreshes the integrity attributes, versioned script URLs and the Content Security Policy hashes. The local chapter loader fetches its own dependencies. There is no remote build. Inline event handlers and inline executable scripts are blocked. The drawings use inline style properties for their coordinates and colours.

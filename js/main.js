@@ -782,7 +782,8 @@
     ScrollTrigger.create({
       start: 0, end: 'max',
       onUpdate: (self) => {
-        const hide = self.direction > 0 && self.scroll() > window.innerHeight * 0.5 && !pinnedScene && !chapterIndex?.open;
+        const hide = self.direction > 0 && self.scroll() > window.innerHeight * 0.5
+          && !pinnedScene && !chapterIndex?.open && !document.activeElement?.matches(':focus-visible');
         if (hide === barHidden) return;
         barHidden = hide;
         gsap.to(bar, { yPercent: hide ? -110 : 0, duration: 0.45, ease: 'power3.out', overwrite: 'auto' });

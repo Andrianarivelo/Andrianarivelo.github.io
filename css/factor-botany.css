@@ -210,3 +210,9 @@
   #factors .is-tree .family .botanical-leaf { width: 2.45vw; }
   #factors .is-tree .family__leaves .bead { font-size: .94rem; }
 }
+
+/* Only the illustrated leaves sway under a finger. Keep link boxes still. */
+@media (hover:none), (pointer:coarse) {
+  html.motion #factors .has-breeze .family { animation: none; }
+}
+html.motion #factors .has-breeze .family:focus-within { animation-play-state: paused; }
