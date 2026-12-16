@@ -810,10 +810,17 @@
       else factors.panel.scrollIntoView({ block: 'center' });
       return;
     }
-    if (!target || !target.matches('.chapter, .guide__third, .reel, .reel__panel, .reel__panel *')) return;
+    if (!target || !target.matches('#molecules, .chapter, .guide__third, .reel, .reel__panel, .reel__panel *')) return;
     // A deep link needs final pin positions after the fonts and images settle.
     ScrollTrigger.refresh();
     lenis?.resize();
+    if (target.id === 'molecules') {
+      const travel = ScrollTrigger.getAll().find(entry => entry.trigger === $('.scales__pin'));
+      const destination = travel ? travel.start + target.offsetLeft : target.getBoundingClientRect().top + scrollY;
+      if (lenis) lenis.scrollTo(destination, { immediate: true, force: true });
+      else window.scrollTo(0, destination);
+      return;
+    }
     if (window.GuideReels?.goTo(target, true)) return;
     if (!target.matches('.chapter, .guide__third, .reel')) return;
     if (lenis) lenis.scrollTo(target, { immediate: true, force: true });

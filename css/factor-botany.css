@@ -163,3 +163,50 @@
   #factors .is-tree .family .botanical-leaf { width: 1.7rem; }
   #factors .family__name { font-size: clamp(1rem, 3.3vw, 1.15rem); }
 }
+
+/* Scale the botanical plate and the field illustration together. The SVG wood
+   follows the measured leaf stems, even when a longer name wraps. */
+@media (min-width: 1150px) {
+  #factors {
+    --spread: minmax(0, 1.29fr) minmax(0, 1fr);
+    --gutter: clamp(1.75rem, 2.45vw, 4rem);
+    grid-template-columns: var(--spread);
+    gap: clamp(2rem, 2.4vw, 4rem) var(--gutter);
+    padding-inline: max(3.2vw, (100vw - 165rem) / 2);
+  }
+  #factors .factors__head { grid-template-columns: var(--spread); column-gap: var(--gutter); }
+  #factors .factors__title { font-size: clamp(2.7rem, 4.12vw, 7rem); }
+  #factors .factors__lede { font-size: clamp(1.1rem, 1.23vw, 2rem); }
+  #factors .factors__cards { max-width: none; align-self: start; }
+  #factors .is-tree {
+    align-self: start;
+    margin-top: clamp(1.2rem, 1.9vw, 3rem);
+    position: sticky;
+    top: calc(var(--bar-h) + 2rem);
+  }
+  #factors .is-tree .factors__families {
+    grid-template-columns: .79fr 1.22fr 1.1fr .89fr;
+    margin-bottom: clamp(5.4rem, 5.4vw, 9rem);
+    column-gap: .4vw;
+  }
+  #factors .is-tree .family:nth-child(2),
+  #factors .is-tree .family:nth-child(3) { margin-bottom: clamp(3rem, 3.8vw, 6.2rem); }
+  #factors .is-tree .bead { min-height: clamp(2.75rem, 3.15vw, 5rem); gap: .28vw; }
+  #factors .is-tree .family__leaves .bead { font-size: clamp(.98rem, 1.1vw, 1.85rem); }
+  #factors .bead--ghost small { font-size: .73em; }
+  #factors .is-tree .family__name { font-size: clamp(1.13rem, 1.55vw, 2.6rem); }
+  #factors .is-tree .bead--root { font-size: clamp(.9rem, 1.03vw, 1.65rem); }
+  #factors .is-tree .botanical-leaf { width: clamp(2rem, 3vw, 5rem); }
+  #factors .is-tree .bead--family .botanical-leaf,
+  #factors .is-tree .bead--root .botanical-leaf { width: clamp(2.2rem, 3.4vw, 5.6rem); }
+  #factors .factors__controls button,
+  #factors .factors__reading { font-size: clamp(1rem, 1.07vw, 1.7rem); }
+  #factors .factor__text { font-size: clamp(1.04rem, 1.13vw, 1.86rem); }
+  #factors .factor__name { font-size: clamp(1.9rem, 2.42vw, 4rem); }
+  #factors .factor__ref, #factors .factors__hint { font-size: clamp(.8rem, .84vw, 1.36rem); }
+}
+@media (min-width: 1150px) and (max-width: 1399px) {
+  #factors .is-tree .factors__families { grid-template-columns: .9fr 1.1fr 1.1fr .9fr; }
+  #factors .is-tree .family .botanical-leaf { width: 2.45vw; }
+  #factors .is-tree .family__leaves .bead { font-size: .94rem; }
+}

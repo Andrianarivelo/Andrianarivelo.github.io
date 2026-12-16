@@ -7,96 +7,28 @@ The ligand is used only to register the view. The viewer draws it separately.
 """
 import json
 import math
-import os
+import sys
 import tempfile
 import traceback
 from pathlib import Path
-from urllib.request import urlretrieve
 
 import bpy
 import numpy as np
 from mathutils import Vector
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from binding_data import OUTPUT, TARGETS, coordinates, orient, unit
 
-SITE = Path(__file__).resolve().parents[1]
-OUTPUT = SITE / "assets" / "binding"
-CACHE = Path(os.environ.get("BINDING_PDB_DIR", Path(tempfile.gettempdir()) / "binding-pdb"))
+
 LOG = Path(tempfile.gettempdir()) / "site-binding-render.log"
 RESOLUTION = 768
 ANCHOR = (0.50, 0.36)
-# The last column changes the silk and lining hues between individual casts.
-TARGETS = {
-    "d2": ("8TZQ", "R", "LDP", 501, ("99B4AA", "D2E0B9", "536F76", "EE9A69")),
-    "5ht": ("7E2Y", "R", "SRO", 501, ("A9B6D1", "E2DAD1", "61788B", "EDAC79")),
-    "adh": ("1HSZ", "A", "ZN", 1376, ("BBA994", "E6D1AA", "887666", "E4A350")),
-    "dat": ("9EO4", "B", "COC", 707, ("B9B8C2", "D6D9B6", "687588", "E9AD77")),
-    "sert": ("7MGW", "A", "SRO", 712, ("B1ABA3", "E7CDBD", "747687", "ECA26F")),
-}
 
 
 def log(message):
     """Keep feedback available with the silent Windows Store launcher."""
     with LOG.open("a", encoding="utf8") as handle:
         handle.write(str(message) + "\n")
-
-
-def unit(v):
-    """Safely normalize a three-vector."""
-    return v / max(np.linalg.norm(v), 1e-10)
-
-
-def coordinates(key, accession, chain, name, number):
-    """Read one chain and the actual observed ligand, excluding alternate sites."""
-    CACHE.mkdir(parents=True, exist_ok=True)
-    path = CACHE / (key + ".pdb")
-    if not path.exists():
-        path = CACHE / (accession + ".pdb")
-    if not path.exists():
-        urlretrieve(f"https://files.rcsb.org/download/{accession}.pdb", path)
-    residues = {}
-    ligand = []
-    for row in path.read_text().splitlines():
-        if not row.startswith(("ATOM  ", "HETATM")) or row[16] not in " A" or row[21] != chain:
-            continue
-        atom = row[12:16].strip()
-        xyz = np.array([float(row[a:a+8]) for a in (30, 38, 46)])
-        if row.startswith("ATOM"):
-            residues.setdefault(row[22:27], {})[atom] = xyz
-        elif row[17:20].strip() == name and int(row[22:26]) == number:
-            ligand.append(xyz)
-    if not ligand or not residues:
-        raise ValueError(f"{key}: incomplete coordinates in {path}")
-    return [res for res in residues.values() if "CA" in res], np.array(ligand)
-
-
-def orient(ca, center):
-    """Search viewing directions for an unobstructed view into the pocket.
-
-    Roll the model until its projected mass falls below the ligand, then choose
-    an orthographic scale that includes all backbone coordinates around ANCHOR.
-    """
-    offsets = ca - center
-    outward = unit(-offsets.mean(axis=0))
-    best = None
-    for i in range(520):
-        z = 1 - 2 * (i + .5) / 520
-        r = math.sqrt(1 - z*z)
-        longitude = i * 2.39996323
-        view = np.array([r*math.cos(longitude), r*math.sin(longitude), z])
-        depth = offsets @ view
-        lateral2 = np.maximum(0, (offsets*offsets).sum(axis=1) - depth**2)
-        # A three-angstrom central corridor carries more weight than the periphery.
-        score = np.exp(-lateral2[depth > 0] / 24).sum() - 0.9 * (view @ outward)
-        if best is None or score < best[0]:
-            best = (score, view)
-    view = best[1]
-    vertical = unit(outward - view * (view @ outward))
-    right = unit(np.cross(vertical, view))
-    basis = np.stack((right, vertical, view), axis=1)
-    local = offsets @ basis
-    span = max((np.abs(local[:,0]).max()+3)/.47, (local[:,1].max()+3)/.33,
-               (-local[:,1].min()+3)/.61)
-    return basis, span
 
 
 def material(name, colour):
@@ -201,7 +133,7 @@ def lamp(name, position, energy, size, colour):
 def render(key, spec):
     """Frame the registered scene and render the product with alpha."""
     accession,chain,ligand_name,number,swatches=spec
-    residues,ligand=coordinates(key,accession,chain,ligand_name,number)
+    residues,ligand,_=coordinates(key,accession,chain,ligand_name,number)
     center=ligand.mean(axis=0)
     ca=np.array([res["CA"] for res in residues])
     basis,span=orient(ca,center)

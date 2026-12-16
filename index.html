@@ -202,7 +202,7 @@
 
     <!-- Only the two cover stylesheets above block the opening illustration.
          The remaining chapters keep their stylesheet order and static fallback. -->
-    <link rel="stylesheet" href="./css/visit.css?v=glass-tip-1">
+    <link rel="stylesheet" href="./css/visit.css?v=fold-1">
     <link rel="stylesheet" href="./css/guide.css?v=on-air-1">
     <link rel="stylesheet" href="./css/guide-signals.css?v=night-1">
     <link rel="stylesheet" href="./css/guide-acts.css?v=species-2">
@@ -211,7 +211,7 @@
     <link rel="stylesheet" href="./css/guide-outcomes.css?v=lantern-1">
     <link rel="stylesheet" href="./css/guide-stories.css?v=on-air-1">
     <link rel="stylesheet" href="./css/factors.css?v=autumn-gust-1">
-    <link rel="stylesheet" href="./css/factor-botany.css?v=balance-2">
+    <link rel="stylesheet" href="./css/factor-botany.css?v=fold-1">
     <link rel="stylesheet" href="./css/valley.css?v=substances-1">
     <link rel="stylesheet" href="./css/compute.css?v=studio-crt-1">
     <link rel="stylesheet" href="./css/journey.css?v=arrival-1">
@@ -845,68 +845,89 @@
           <p class="panel__go mono" aria-hidden="true">keep scrolling <i></i></p>
         </article>
 
-        <article class="panel">
+        <article class="panel panel--molecules" id="molecules">
           <div class="panel__prop molecules" data-molecules>
             <canvas class="seq" data-seq="dopamine" data-frames="1" width="600" height="600" role="img" aria-label="Ball-and-stick model of the dopamine molecule"></canvas>
             <figure class="molecules__figure">
-              <canvas class="molecules__canvas" data-live-canvas role="img" aria-describedby="molecule-target" aria-label="The molecule starts in the foreground with its target protein in the distance. Watch it shrink as it approaches the binding pocket. Drag to rotate or select an atom to highlight its element."></canvas>
+              <div class="molecules__stage">
+                <canvas class="molecules__protein" aria-hidden="true"></canvas>
+                <canvas class="molecules__canvas" data-live-canvas role="img" tabindex="0" aria-describedby="molecule-help molecule-target"></canvas>
+              </div>
               <figcaption class="molecules__keyline">
-                <span class="molecules__key" id="molecule-target">
-                  <svg width="26" height="19" viewBox="0 0 26 19" fill="none" aria-hidden="true">
-                    <path d="M3 16C11 15 20 9 21 5C22 1 11 4 9 8C7 13 19 13 23 10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-                    <path d="M3 15.5C9 15 18.5 9.5 20.5 5.5M9 8.5C8 12 17 12.5 22.5 10" stroke="#d2dfbd" stroke-width="2.2" stroke-linecap="round"/>
-                  </svg>
+                <span id="molecule-target" class="molecules__key"><span data-ligand-name></span>
+                  <svg width="37" height="16" viewBox="0 0 37 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 8H34M27 2L34 8L27 14"/><circle cx="6" cy="8" r="4" fill="var(--sun)"/></svg>
                   <span data-target-name></span>
                 </span>
-                <span class="molecules__count mono" data-molecule-count aria-live="polite"></span>
+                <span class="molecules__count" data-molecule-count aria-live="polite"></span>
               </figcaption>
+              <div class="molecules__tools" role="group" aria-label="Explore the models">
+                <button type="button" data-join>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="4"/><circle cx="18" cy="12" r="4"/><path d="M10 12h4"/></svg>
+                  <span>Bring together</span>
+                </button>
+                <button type="button" data-lens aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6.5 10h7M10 6.5v7"/></svg>
+                  <span>Pocket view</span>
+                </button>
+                <button type="button" data-pause aria-label="Pause rotation" title="Pause rotation">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></svg>
+                </button>
+                <button type="button" data-reset aria-label="Reset view" title="Reset view">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
+                </button>
+              </div>
+              <span class="molecules__keys" id="molecule-help">Arrow keys turn the molecule. Enter selects atoms. Hold Shift with the same keys to turn the protein or select its folds.</span>
             </figure>
+          </div>
+          <div class="panel__body">
+            <div class="molecules__intro">
+              <p class="panel__num mono">scale 1</p>
+              <h3 class="panel__title">Molecules</h3>
+              <p>Where does a molecule fit on a protein? Drag either model to turn it. Tap an atom or a fold to explore.</p>
+            </div>
             <div class="molecules__tabs" role="tablist" aria-label="Choose a molecule"></div>
             <ul class="molecules__list">
               <li class="molecule" data-molecule="dopamine" data-label="Dopamine">
-                <p class="molecule__head"><strong class="molecule__name">Dopamine</strong> <span class="molecule__formula mono">C<sub>8</sub>H<sub>11</sub>NO<sub>2</sub></span></p>
+                <p class="molecule__head"><strong class="molecule__name">Dopamine</strong> <a class="molecule__formula mono" href="https://pubchem.ncbi.nlm.nih.gov/compound/681" target="_blank" rel="noopener" title="View the molecule on PubChem">C<sub>8</sub>H<sub>11</sub>NO<sub>2</sub></a></p>
                 <p class="molecule__tag">Dopamine D2 receptor</p>
                 <p class="molecule__text">Dopamine slips into a pocket between the helices of the receptor. That contact lets the receptor pass the signal into the cell.</p>
                 <p class="molecule__src mono"><a href="https://www.rcsb.org/structure/8TZQ" target="_blank" rel="noopener">Protein structure &middot; 8TZQ</a></p>
               </li>
               <li class="molecule" data-molecule="serotonin" data-label="Serotonin">
-                <p class="molecule__head"><strong class="molecule__name">Serotonin</strong> <span class="molecule__formula mono">C<sub>10</sub>H<sub>12</sub>N<sub>2</sub>O</span></p>
+                <p class="molecule__head"><strong class="molecule__name">Serotonin</strong> <a class="molecule__formula mono" href="https://pubchem.ncbi.nlm.nih.gov/compound/5202" target="_blank" rel="noopener" title="View the molecule on PubChem">C<sub>10</sub>H<sub>12</sub>N<sub>2</sub>O</a></p>
                 <p class="molecule__tag">Serotonin 1A receptor</p>
                 <p class="molecule__text">Serotonin fits between seven helices. Its arrival changes the shape of the receptor and starts a signal inside the cell.</p>
                 <p class="molecule__src mono"><a href="https://www.rcsb.org/structure/7E2Y" target="_blank" rel="noopener">Protein structure &middot; 7E2Y</a></p>
               </li>
               <li class="molecule" data-molecule="ethanol" data-label="Alcohol">
-                <p class="molecule__head"><strong class="molecule__name">Alcohol</strong> <span class="molecule__note mono">ethanol</span> <span class="molecule__formula mono">C<sub>2</sub>H<sub>6</sub>O</span></p>
+                <p class="molecule__head"><strong class="molecule__name">Alcohol</strong> <span class="molecule__note mono">ethanol</span> <a class="molecule__formula mono" href="https://pubchem.ncbi.nlm.nih.gov/compound/702" target="_blank" rel="noopener" title="View the molecule on PubChem">C<sub>2</sub>H<sub>6</sub>O</a></p>
                 <p class="molecule__tag">Alcohol dehydrogenase</p>
                 <p class="molecule__text">In the liver, ethanol meets zinc in the active site. Here the enzyme converts ethanol to acetaldehyde.</p>
                 <p class="molecule__src mono"><a href="https://www.rcsb.org/structure/1HSZ" target="_blank" rel="noopener">Enzyme structure with illustrative ethanol placement &middot; 1HSZ</a></p>
               </li>
               <li class="molecule" data-molecule="cocaine" data-label="Cocaine">
-                <p class="molecule__head"><strong class="molecule__name">Cocaine</strong> <span class="molecule__formula mono">C<sub>17</sub>H<sub>21</sub>NO<sub>4</sub></span></p>
+                <p class="molecule__head"><strong class="molecule__name">Cocaine</strong> <a class="molecule__formula mono" href="https://pubchem.ncbi.nlm.nih.gov/compound/446220" target="_blank" rel="noopener" title="View the molecule on PubChem">C<sub>17</sub>H<sub>21</sub>NO<sub>4</sub></a></p>
                 <p class="molecule__tag">Dopamine transporter</p>
                 <p class="molecule__text">Cocaine occupies the pocket that normally carries dopamine back into a neuron. With the return route blocked, dopamine lingers outside.</p>
                 <p class="molecule__src mono"><a href="https://www.rcsb.org/structure/9EO4" target="_blank" rel="noopener">Protein structure &middot; 9EO4</a></p>
               </li>
               <li class="molecule" data-molecule="mdma" data-label="MDMA">
-                <p class="molecule__head"><strong class="molecule__name">MDMA</strong> <span class="molecule__formula mono">C<sub>11</sub>H<sub>15</sub>NO<sub>2</sub></span></p>
+                <p class="molecule__head"><strong class="molecule__name">MDMA</strong> <a class="molecule__formula mono" href="https://pubchem.ncbi.nlm.nih.gov/compound/1615" target="_blank" rel="noopener" title="View the molecule on PubChem">C<sub>11</sub>H<sub>15</sub>NO<sub>2</sub></a></p>
                 <p class="molecule__tag">Serotonin transporter</p>
                 <p class="molecule__text">This transporter usually brings serotonin back into the cell. It also carries MDMA, which can drive serotonin outward.</p>
                 <p class="molecule__src mono"><a href="https://www.rcsb.org/structure/7MGW" target="_blank" rel="noopener">MDMA illustrated on a serotonin-bound template &middot; 7MGW</a> &middot; <a href="https://doi.org/10.1073/pnas.89.5.1817" target="_blank" rel="noopener">Rudnick &amp; Wall, 1992</a></p>
               </li>
               <li class="molecule" data-molecule="mephedrone" data-label="Mephedrone">
-                <p class="molecule__head"><strong class="molecule__name">Mephedrone</strong> <span class="molecule__note mono">a cathinone</span> <span class="molecule__formula mono">C<sub>11</sub>H<sub>15</sub>NO</span></p>
+                <p class="molecule__head"><strong class="molecule__name">Mephedrone</strong> <span class="molecule__note mono">a cathinone</span> <a class="molecule__formula mono" href="https://pubchem.ncbi.nlm.nih.gov/compound/45266826" target="_blank" rel="noopener" title="View the molecule on PubChem">C<sub>11</sub>H<sub>15</sub>NO</a></p>
                 <p class="molecule__tag">Dopamine transporter</p>
                 <p class="molecule__text">The transporter can carry mephedrone into a neuron. As a substrate, mephedrone can also drive dopamine release.</p>
                 <p class="molecule__src mono"><a href="https://www.rcsb.org/structure/9EO4" target="_blank" rel="noopener">Mephedrone illustrated on a cocaine-bound template &middot; 9EO4</a> &middot; <a href="https://doi.org/10.1038/npp.2011.304" target="_blank" rel="noopener">Baumann et al., 2012</a></p>
               </li>
             </ul>
-          </div>
-          <div class="panel__body">
-            <p class="panel__num mono">scale 1</p>
-            <h3 class="panel__title">Molecules</h3>
-            <p>Six small molecules meet the proteins that sense, carry or break them down. In mice, we found that cocaine promotes pairing between dopamine and NMDA receptors in the nucleus accumbens. Disrupting the pairs altered responses to cocaine while leaving responses to natural rewards intact in our tests.</p>
-            <p class="panel__link"><a href="https://doi.org/10.1126/sciadv.abg5970" target="_blank" rel="noopener" data-cursor="read">Science Advances, 2021</a></p>
-            <ul class="tags mono"><li>dopamine</li><li>glutamate</li><li>receptor heteromers</li><li>signaling</li></ul>
+            <div class="molecules__research">
+              <p>In mice, we found that cocaine promotes pairing between dopamine and NMDA receptors in the nucleus accumbens. Disrupting the pairs altered responses to cocaine while leaving responses to natural rewards intact in our tests.</p>
+              <p class="panel__link"><a href="https://doi.org/10.1126/sciadv.abg5970" target="_blank" rel="noopener" data-cursor="read">Science Advances, 2021</a></p>
+            </div>
           </div>
         </article>
 
@@ -3179,7 +3200,7 @@
   <script src="./js/vendor/lenis.min.js"></script>
   <script src="./js/sequence.js?v=blend-1"></script>
   <script src="./js/molecules-data.js?v=30"></script>
-  <script src="./js/molecule-viewer.js?v=approach-depth-1"></script>
+  <script src="./js/molecule-viewer.js?v=fold-1"></script>
   <script src="./js/toy-model.js?v=rain-1"></script>
   <script src="./js/factor-stories.js?v=substances-1"></script>
   <script src="./js/factor-scenes.js?v=substances-1"></script>
@@ -3202,6 +3223,6 @@
   <script src="./js/guide-outcomes.js?v=lantern-1"></script>
   <script src="./js/visit.js?v=journey-1"></script>
   <script src="./js/journey.js?v=arrival-1"></script>
-  <script src="./js/main.js?v=departure-1"></script>
+  <script src="./js/main.js?v=fold-1"></script>
 </body>
 </html>
