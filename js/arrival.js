@@ -165,7 +165,7 @@
     const rev = ++revision;
     seeking = true;
     const id = hash.slice(1);
-    const section = byId(id)?.closest('.chapter') || byId('guide');
+    const section = byId(id)?.closest('.chapter') || byId(id) || byId('guide');
     window.chapterIndex.close();
     await prepare(section);
     await document.fonts.ready;
