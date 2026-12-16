@@ -8,6 +8,12 @@
   });
   flight.disabled = false;
 
+  const notes = document.querySelector('.notes-switch');
+  notes.hidden = false;
+  notes.addEventListener('click', () => {
+    const active = menu.classList.toggle('show-notes');
+    notes.setAttribute('aria-pressed',String(active));
+  });
   const button = document.querySelector('.bar__index');
   const menu = document.getElementById('index');
   const main = document.getElementById('main');
@@ -92,8 +98,9 @@
     const template = document.createElement('template');
     template.innerHTML = await response.text();
     const content = template.content.querySelector('main');
-    content.querySelectorAll(':scope > h1, :scope > h2').forEach(heading => heading.remove());
+    content.querySelectorAll(':scope > h1, :scope > h2, :scope > .reader-note').forEach(heading => heading.remove());
     section.append(...content.childNodes);
+    byId('circuit-treatments').setAttribute('aria-describedby','note-circuit-treatments');
     for (const link of document.querySelectorAll('a[href^="./guide.html#"]')) link.setAttribute('href', link.hash);
   }
 
@@ -107,6 +114,11 @@
     }
     const [css,js] = assets[section.id] || [];
     section.setAttribute('aria-busy','true');
+    const status = document.createElement('span');
+    status.className = 'chapter-loading';
+    status.setAttribute('role','status');
+    status.textContent = 'Loading ' + section.dataset.label.split(' / ').pop() + '…';
+    section.append(status);
     const markup = section.id === 'guide' ? readGuide(section) : Promise.resolve();
     const task = Promise.all([core, load('css',css), markup.then(() => load('js',js))])
       .then(() => {
@@ -125,6 +137,10 @@
       .catch(error => {
         console.warn(error);
         section.classList.add('static-view');
+        const message = document.createElement('p');
+        message.className = 'reader-note';
+        message.textContent = 'The interactive view could not load. The text is still available.';
+        section.prepend(message);
         if (section.id === 'guide') {
           for (const link of section.querySelectorAll('a[data-route]')) link.href = './guide.html' + link.hash;
         }
@@ -132,6 +148,7 @@
       .finally(() => {
         section.setAttribute('data-ready','');
         section.removeAttribute('aria-busy');
+        status.remove();
       });
     pending.set(section, task);
     return task;
@@ -167,7 +184,14 @@
     const id = hash.slice(1);
     const section = byId(id)?.closest('.chapter') || byId(id) || byId('guide');
     window.chapterIndex.close();
-    if (section.matches('.chapter')) await prepare(section);
+    if (section.matches('.chapter')) {
+      const waiting = setTimeout(() => {
+        if (rev === revision) document.getElementById('wait').textContent = 'Loading ' + section.dataset.label.split(' / ').pop() + '…';
+      }, 240);
+      await prepare(section);
+      clearTimeout(waiting);
+    }
+    if (rev === revision) document.getElementById('wait').textContent = '';
     await document.fonts.ready;
     if (rev !== revision) return;
     seeking = false;
@@ -179,6 +203,7 @@
     requestAnimationFrame(start);
     if (push && hash !== location.hash) history.pushState(null,'',hash);
     if (section.id === 'guide' && window.GuideRoute) return window.GuideRoute.visit(target);
+    if (section.id === 'factors' && id.startsWith('factor-')) window.__factors?.select(id.slice(7));
     const pin = id === 'molecules' && window.ScrollTrigger?.getAll().find(entry => entry.trigger === target.closest('.scales__pin'));
     const destination = pin ? pin.start + target.offsetLeft : target;
     if (window.__lenis) {

@@ -115,58 +115,73 @@
 
   <!-- ====================== INDEX OVERLAY ====================== -->
   <nav class="index" id="index" aria-label="Site index" data-lenis-prevent hidden>
-    <h2 class="index__heading">Chapter index</h2>
-    <ol class="index__list">
+    <div class="index__toolbar">
+      <h2 class="index__heading">Chapter index</h2>
+      <button class="notes-switch" type="button" aria-pressed="false" aria-controls="chapter-cards" hidden>Field notes</button>
+    </div>
+    <ol class="index__list" id="chapter-cards">
       <li><a href="#question">
         <span class="index__folio mono" aria-hidden="true">01</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#question"/></svg>
         <span class="index__title">Why vulnerability?</span><span class="index__summary">How can the same experience lead to different outcomes?</span>
+        <span class="index__note" id="note-question">People can share an experience, or even a genome, and have different outcomes.</span>
       </a></li>
       <li><a href="#model">
         <span class="index__folio mono" aria-hidden="true">02</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#model"/></svg>
         <span class="index__title">Same rain, different risks</span>
+        <span class="index__note" id="note-model">The same rain can push one jar over the line and leave another below it.</span>
       </a></li>
       <li><a href="#factors">
         <span class="index__folio mono" aria-hidden="true">03</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#factors"/></svg>
         <span class="index__title">Branches of risk</span>
+        <span class="index__note" id="note-factors">Genes, development and living conditions can all shape vulnerability.</span>
       </a></li>
       <li><a href="#approach">
         <span class="index__folio mono" aria-hidden="true">04</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#approach"/></svg>
         <span class="index__title">Inside the experiments</span>
+        <span class="index__note" id="note-approach">I follow a question from molecules to circuits to behavior, then test what the measurements can predict.</span>
       </a></li>
       <li><a href="#guide">
         <span class="index__folio mono" aria-hidden="true">05</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#guide"/></svg>
         <span class="index__title">Field guide</span>
+        <span class="index__note" id="note-guide">A signal in a mouse brain and a symptom in a person call for different kinds of evidence.</span>
       </a></li>
-      <li><a href="./guide.html#circuit-treatments"><span class="index__folio mono" aria-hidden="true">06</span><svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#treat"/></svg><span class="index__title">Research to treat</span></a></li><!--burden-->
+      <li><a href="./guide.html#circuit-treatments"><span class="index__folio mono" aria-hidden="true">06</span><svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#treat"/></svg><span class="index__title">Research to treat</span>
+        <span class="index__note" id="note-circuit-treatments">Changing a circuit is only part of the test. Does the person feel better?</span>
+      </a></li><!--burden-->
       <li><a href="#path">
         <span class="index__folio mono" aria-hidden="true">07</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#path"/></svg>
         <span class="index__title">Research path</span>
+        <span class="index__note" id="note-path">I started with pairs of receptors and went on to study how whole animals learn.</span>
       </a></li>
       <li><a href="#papers">
         <span class="index__folio mono" aria-hidden="true">08</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#papers"/></svg>
         <span class="index__title">Published work</span>
+        <span class="index__note" id="note-papers">Two threads run through my papers. How does the brain adapt to a drug or learn a movement?</span>
       </a></li>
       <li><a href="#tools">
         <span class="index__folio mono" aria-hidden="true">09</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#tools"/></svg>
         <span class="index__title">Research software</span>
+        <span class="index__note" id="note-tools">I build software to turn recordings of neural activity and behavior into measurements.</span>
       </a></li>
       <li><a href="#about">
         <span class="index__folio mono" aria-hidden="true">10</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#about"/></svg>
         <span class="index__title">About Andry</span>
+        <span class="index__note" id="note-about">In the lab and the classroom, I teach students to ask what an experiment can tell us.</span>
       </a></li>
       <li><a href="#paris">
         <span class="index__folio mono" aria-hidden="true">11</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#paris"/></svg>
         <span class="index__title">Find us in Paris</span>
+        <span class="index__note" id="note-paris">You’ll find our unit on the left bank of the Seine, in the 6th arrondissement.</span>
       </a></li>
       <li><a href="#faculty">
         <span class="index__folio mono" aria-hidden="true">12</span>
@@ -179,6 +194,7 @@
           </g>
         </svg>
         <span class="index__title">Faculty and garden</span>
+        <span class="index__note" id="note-faculty">Behind the Faculty of Pharmacy on avenue de l’Observatoire lies a botanical garden.</span>
       </a></li>
       <li class="index__blog"><a href="./blog/">
         <span class="index__folio mono" aria-hidden="true">blog</span>
@@ -190,11 +206,13 @@
         <span class="index__folio mono" aria-hidden="true">13</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#contact"/></svg>
         <span class="index__title">Get in touch</span>
+        <span class="index__note" id="note-contact">A research project or collaboration can start with one question in an email.</span>
       </a></li>
     </ol>
     <p class="index__foot mono"><span>Paris, France</span><a href="mailto:andry.andrianarivelo@u-pariscite.fr">andry.andrianarivelo@u-pariscite.fr</a><a href="https://www.linkedin.com/in/andry-andrianarivelo-641432154" target="_blank" rel="noopener">LinkedIn</a></p>
   </nav>
 
+  <p id="wait" role="status"></p>
   <main id="main">
 
     <!-- ====================== 00 HERO ====================== -->
@@ -280,6 +298,7 @@
 
 
 
+    <noscript><p class="reader-note">The illustrations are still. You can read the studies, compare the captions and follow each route without JavaScript.</p></noscript>
     <aside id="glance" class="glance" tabindex="-1" aria-labelledby="glance-title">
       <div class="glance__print">
         <div class="glance__profile">
@@ -308,7 +327,7 @@
       </div>
     </aside>
 
-    <section class="film chapter" id="question" data-bg="#15102e" data-fg="#f6efe2" data-label="01 / the question">
+    <section class="film chapter" id="question" aria-describedby="note-question" data-bg="#15102e" data-fg="#f6efe2" data-label="01 / the question">
       <div class="film__stage">
         <h2 class="visually-hidden">The question</h2>
         <div class="valley" aria-hidden="true">
@@ -576,11 +595,11 @@
     </section>
 
     <!-- ====================== 02 A TOY MODEL ====================== -->
-    <section class="model chapter" id="model" data-bg="#f6efe2" data-fg="#15102e" data-label="02 / a toy model" aria-labelledby="model-title">
+    <section class="model chapter" id="model" aria-describedby="note-model" data-bg="#f6efe2" data-fg="#15102e" data-label="02 / a toy model" aria-labelledby="model-title">
       <div class="model__intro">
         <p class="kicker mono">02 / a toy model</p>
         <h2 class="display" id="model-title">Same rain.<br><em>Different risks.</em></h2>
-        <p>Each jar shows one of 100 people. Genes and past experiences set the starting level. Stress adds rain. Support lets water out.</p>
+        <p>Each jar stands for one of 100 fictional people. In this model, genes and past experiences set the starting level. Stress adds rain. Support lets water out.</p>
       </div>
 
       <div class="model__picture">
@@ -728,6 +747,10 @@
           </button>
           <span class="visually-hidden" role="status" data-model-status></span>
         </div>
+        <div class="rain-compare" hidden>
+          <button type="button" class="btn" data-mark>Mark this result</button>
+          <span data-difference>Change the rain or support and compare the same 100 people.</span>
+        </div>
       </div>
 
       <div class="model__note">
@@ -739,11 +762,11 @@
     <!-- factors:start  ====================== 02 VULNERABILITY FACTORS (a tree: every node can be picked) ======================
          The four families and their factors are the author's own tree. Each factor card rests on one reference
          (see SOURCES.md). The drawings are in js/factor-scenes.js. tools/scan.sh treats this block separately. -->
-    <section class="factors chapter" id="factors" data-bg="#632f2b" data-fg="#f6efe2" data-label="03 / vulnerability factors">
+    <section class="factors chapter" id="factors" aria-describedby="note-factors" data-bg="#632f2b" data-fg="#f6efe2" data-label="03 / vulnerability factors">
       <div class="factors__head">
         <p class="kicker mono">03 / vulnerability factors</p>
         <h2 class="factors__title" data-reveal>The branches of vulnerability.</h2>
-        <p class="factors__lede" data-reveal>Pick a leaf to explore one influence on mental health.</p>
+        <p class="factors__lede" data-reveal>A risk factor changes the odds. Pick a leaf to see what the studies found and where the evidence stops.</p>
       </div>
 
       <div class="factors__tree" data-factors>
@@ -924,19 +947,20 @@
     </section>
     <!-- factors:end -->
     <!-- ====================== 03 WHERE I LOOK: THREE SCALES AND COMPUTATION (horizontal scroll) ====================== -->
-    <section class="scales chapter" id="approach" data-bg="#88d9c0" data-fg="#15102e" data-label="04 / where I look">
+    <section class="scales chapter" id="approach" aria-describedby="note-approach" data-bg="#88d9c0" data-fg="#15102e" data-label="04 / where I look">
       <div class="scales__pin">
       <div class="scales__track">
 
         <article class="panel panel--intro">
           <p class="kicker mono">04 / where I look</p>
           <h2 class="display">Where I look, what I model.</h2>
-          <p class="panel__lede">I study vulnerability at three scales, from molecules to circuits to behavior. In animal models of addiction and schizophrenia, I use computation to ask which measurements help explain why individuals respond differently.</p>
+          <p class="panel__lede">I study molecules, circuits and behavior in animal models of addiction and schizophrenia. Which measurements help explain why individuals respond differently?</p>
           <p class="panel__go mono" aria-hidden="true">keep scrolling <i></i></p>
         </article>
 
         <article class="panel panel--molecules" id="molecules">
           <div class="panel__prop molecules" data-molecules>
+            <noscript><img class="seq" src="./assets/seq/dopamine/000.webp" width="600" height="600" alt="Ball-and-stick model of dopamine" loading="lazy"></noscript>
             <canvas class="seq" data-seq="dopamine" data-frames="1" width="600" height="600" role="img" aria-label="Ball-and-stick model of the dopamine molecule"></canvas>
             <figure class="molecules__figure">
               <div class="molecules__stage">
@@ -948,7 +972,7 @@
                   <svg width="37" height="16" viewBox="0 0 37 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 8H34M27 2L34 8L27 14"/><circle cx="6" cy="8" r="4" fill="var(--sun)"/></svg>
                   <span data-target-name></span>
                 </span>
-                <span class="molecules__count" data-molecule-count aria-live="polite"></span>
+                <span class="molecules__count" data-molecule-count aria-live="polite">Loading the molecular model…</span>
               </figcaption>
               <div class="molecules__tools" role="group" aria-label="Explore the models">
                 <button type="button" data-join>
@@ -1144,12 +1168,12 @@
          Purely informative, pictures first. Every line rests on one reference whose abstract was read
          (see SOURCES.md): nothing here comes from unpublished work. The brain is a toy, not an atlas,
          and the travelling marbles stand for signalling, not for a measured quantity. -->
-    <section class="guide chapter" id="guide" aria-labelledby="route-title" data-bg="#1b1333" data-fg="#f6efe2" data-label="05 / field guide">
+    <section class="guide chapter" id="guide" aria-describedby="note-guide" aria-labelledby="route-title" data-bg="#1b1333" data-fg="#f6efe2" data-label="05 / field guide">
       <div class="guide__head">
         <div class="route-intro">
           <p class="kicker mono">05 / field guide</p>
           <h2 class="display" id="route-title">Choose your <em>route.</em></h2>
-          <p class="guide__lede">Tap a station for one topic, or take the train through all four.</p>
+          <p class="guide__lede">From a signal in a mouse brain to a person’s daily life, what can each experiment tell us? Pick a stop or take the whole tour.</p>
         </div>
 
         <nav class="route-map" aria-label="Field guide stations">
@@ -1222,7 +1246,7 @@
     <!-- guide:end -->
 
     <!-- ====================== 04 THE PATH ====================== -->
-    <section class="path chapter" id="path" data-bg="#3a1e6e" data-fg="#f6efe2" data-label="07 / the path">
+    <section class="path chapter" id="path" aria-describedby="note-path" data-bg="#3a1e6e" data-fg="#f6efe2" data-label="07 / the path">
       <header class="path__head">
         <p class="kicker mono">07 / the path</p>
         <h2 class="display" data-reveal>From receptors to whole animals.</h2>
@@ -1268,10 +1292,11 @@
     </section>
 
     <!-- ====================== 05 PAPERS ====================== -->
-    <section class="papers chapter" id="papers" data-bg="#f6efe2" data-fg="#15102e" data-label="08 / papers">
+    <section class="papers chapter" id="papers" aria-describedby="note-papers" data-bg="#f6efe2" data-fg="#15102e" data-label="08 / papers">
       <header class="papers__head">
         <p class="kicker mono">08 / papers</p>
         <h2 class="display" data-reveal>Published work.</h2>
+        <p class="papers__intro">How does the brain adapt to cocaine or learn a new movement? Here are the studies and reviews behind those questions.</p>
         <div class="filters" role="group" aria-label="Filter publications">
           <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All <sup data-count="all"></sup></button>
           <button type="button" class="chip" data-filter="original" aria-pressed="false">Original research <sup data-count="original"></sup></button>
@@ -1365,7 +1390,7 @@
     </section>
 
     <!-- ====================== 06 TOOLS ====================== -->
-    <section class="tools chapter" id="tools" data-bg="#ffc9d6" data-fg="#15102e" data-label="09 / tools">
+    <section class="tools chapter" id="tools" aria-describedby="note-tools" data-bg="#ffc9d6" data-fg="#15102e" data-label="09 / tools">
       <header class="tools__head">
         <p class="kicker mono">09 / tools</p>
         <h2 class="display" data-reveal>I build the instruments I need.</h2>
@@ -1418,7 +1443,7 @@
     </section>
 
     <!-- ====================== 07 ABOUT ====================== -->
-    <section class="about chapter" id="about" data-bg="#c8b8ff" data-fg="#15102e" data-label="10 / about">
+    <section class="about chapter" id="about" aria-describedby="note-about" data-bg="#c8b8ff" data-fg="#15102e" data-label="10 / about">
       <figure class="about__portrait portrait-wrap" data-portrait-wrap>
         <div class="portrait" data-portrait>
           <picture><source type="image/avif" srcset="./assets/img/portrait-560.avif 560w, ./assets/img/portrait.avif 800w" sizes="(max-width: 899px) 94vw, 46vw"><img srcset="./assets/img/portrait-560.webp 560w, ./assets/img/portrait.webp 800w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/portrait.webp" width="800" height="800" alt="Portrait of Andry Andrianarivelo in a laboratory" loading="lazy"></picture>
@@ -1453,7 +1478,7 @@
     </section>
 
     <!-- ====================== 08 COME VISIT: WHERE (pinned maps) ====================== -->
-    <section class="place chapter" id="paris" data-bg="#15102e" data-fg="#f6efe2" data-label="11 / come visit">
+    <section class="place chapter" id="paris" aria-describedby="note-paris" data-bg="#15102e" data-fg="#f6efe2" data-label="11 / come visit">
       <div class="place__stage">
         <div class="place__text">
           <p class="kicker mono">11 / come visit</p>
@@ -1687,7 +1712,7 @@
     </section>
 
     <!-- ====================== 08 COME VISIT: THE FACULTY AND ITS GARDEN ====================== -->
-    <section class="faculty chapter" id="faculty" data-bg="#a8dcff" data-fg="#15102e" data-label="12 / faculty and garden">
+    <section class="faculty chapter" id="faculty" aria-describedby="note-faculty" data-bg="#a8dcff" data-fg="#15102e" data-label="12 / faculty and garden">
       <header class="faculty__head">
         <p class="kicker mono">12 / faculty and garden</p>
         <h2 class="display" data-reveal>Faculty of Pharmacy, Université Paris Cité.</h2>
@@ -1755,7 +1780,7 @@
     </section>
 
     <!-- ====================== 09 CONTACT ====================== -->
-    <section class="contact chapter" id="contact" data-bg="#ff9970" data-fg="#15102e" data-label="13 / contact">
+    <section class="contact chapter" id="contact" aria-describedby="note-contact" data-bg="#ff9970" data-fg="#15102e" data-label="13 / contact">
       <div class="marquee" aria-hidden="true" data-marquee>
         <div class="marquee__row"><span>Let’s talk</span><i></i><span>Parlons-en</span><i></i><span>Let’s talk</span><i></i><span>Parlons-en</span><i></i></div>
       </div>

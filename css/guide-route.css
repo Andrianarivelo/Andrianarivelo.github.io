@@ -243,3 +243,10 @@ html:not(.motion) .route-nav::before {
   min-width: calc(44.5px / var(--fit-s, 1));
 }
 #guide [data-say] a { display:inline-flex; min-height:44px; align-items:center; }
+.js #guide:not(.static-view) .still-overlay { display: none; }
+.no-js main#guide { padding: calc(var(--bar-h) + 1rem) var(--pad) 5rem; }
+.no-js main#guide .reader-note a { display:inline-flex; min-height:44px; align-items:center; }
+.no-js main#guide button { display:none; }
+.no-js main#guide [data-say] { display:block; }
+.static-view#guide:not([data-route]) > :not(.guide__head) { display:revert; }
+#guide p a[href^="https:"] { display:inline-flex; min-height:44px; align-items:center; max-width:100%; overflow-wrap:anywhere; }

@@ -351,3 +351,12 @@ body .sources a, body .co-nav a, body a[href^="https://"], body a[href^="#"]:not
   display: inline-flex; min-height: 44px; min-width: 44px; align-items: center;
   max-width: 100%; overflow-wrap: anywhere;
 }
+.story-load { display:none; }
+@media (scripting:enabled) {
+  .story-load { position:fixed; z-index:12; left:1rem; bottom:1rem; display:block; padding:.7rem;
+    color:var(--paper); background:var(--ink); border-radius:.6rem; font-size:1rem; }
+}
+@media (scripting:none) {
+  button, input[type="range"] { display:none !important; }
+  .reader-note { font-size:1rem; }
+}

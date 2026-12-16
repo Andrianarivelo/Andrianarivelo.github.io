@@ -671,7 +671,10 @@
       draw();
       edges();
     };
-  } else notebooks();
+  } else {
+    notebooks();
+    document.querySelector('.story-load')?.remove();
+  }
   addEventListener('scroll',schedule,{passive:true});
   addEventListener('resize',schedule);
   motion.addEventListener('change',schedule);

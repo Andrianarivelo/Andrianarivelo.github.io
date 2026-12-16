@@ -600,3 +600,45 @@ body .cab-specimen { min-height: 44px; min-width: 44px; }
   .motion .scales .arena.is-live { width: min(94%, 56svh); }
   .motion .scales .cellscene.is-live { width: min(94%, 54svh); }
 }
+
+.index__toolbar { display:flex; flex-wrap:wrap; gap:.3rem 1rem; justify-content:space-between; align-items:center; margin-bottom:.75rem; }
+.index__toolbar .index__heading { margin:0; }
+.notes-switch { border:1.5px solid #ffdc9e; padding:.45rem 1rem; border-radius:3rem; font-size:1rem; color:#ffdc9e; font-weight:650; }
+.notes-switch[aria-pressed=true] { color:var(--ink); background:#ffdc9e; }
+.index__note { display:none; }
+:is(.show-notes,.no-js) .index__list li:not(.index__blog) a {
+  justify-content:flex-start; height:auto; min-height:100%; padding:2.1rem 1.05rem 1.25rem;
+  background-image:linear-gradient(transparent 1.65rem,#15102e42 1.65rem calc(1.65rem + 1px),transparent calc(1.65rem + 1px));
+}
+:is(.show-notes,.no-js) li:not(.index__blog) :is(.index__art,.index__summary) { display:none; }
+:is(.show-notes,.no-js) .index__list li:not(.index__blog) .index__title { font-size:1.35rem; width:auto; }
+:is(.show-notes,.no-js) .index__note { display:block; font-size:1rem; line-height:1.33; margin-top:.5rem; }
+@media (max-width:560px) {
+  :is(.show-notes,.no-js) .index__list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  :is(.show-notes,.no-js) .index__list li { grid-column:1/-1; }
+  .index__heading { font-size:1.55rem; }
+}
+.reader-note { padding:1rem var(--pad); color:var(--paper); background:var(--ink); text-align:center; }
+.chapter-loading, #wait:not(:empty) {
+  position:absolute; z-index:20; top:calc(var(--bar-h) + 1rem); left:50%; transform:translateX(-50%);
+  background:var(--paper); color:var(--ink); border-radius:1rem; padding:.55rem 1rem; font: .9rem var(--f-mono);
+}
+#wait:not(:empty) { position:fixed; z-index:120; }
+#wait:empty, .no-js .filters, .no-js canvas.seq, .static-view .filters, .static-view canvas.seq { display:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .chapter-loading { animation:load-note .22s .25s backwards; }
+  @keyframes load-note { from { opacity:0; } }
+}
+.no-js .reader-note { padding-top:calc(var(--bar-h) + 1rem); }
+@media (scripting:none) {
+  .no-js :is(.flight, .model__storm) { cursor: auto; }
+  .no-js .bar__actions noscript { display:flex; }
+}
+/* A keyboard jump can precede a scroll reveal. */
+:is([data-reveal],.panel__body > *,.panel__prop,.paper,.card,.shelf li):has(:focus-visible) {
+  opacity: 1 !important; visibility: visible !important;
+}
+/* Reserve the drawing until its interactive layer takes over. */
+:where(.portrait,.panel__prop,.print,.guide__portrait,.rx-scene) img[loading="lazy"] {
+  background-image: radial-gradient(ellipse at center, #ffcc8514, transparent 70%);
+}

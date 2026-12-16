@@ -150,6 +150,7 @@
 
     async loadTarget() {
       const id = this.currentId;
+      this.count.textContent = 'Loading the protein…';
       const [key,tint] = targets[id];
       try {
         if (!this.cache.has(key)) {

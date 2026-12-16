@@ -61,14 +61,34 @@
     if (total.textContent !== String(count)) total.textContent = count;
   }
 
+  const comparison = find('.rain-compare');
+  const mark = find('[data-mark]');
+  const difference = find('[data-difference]');
+  const instruction = difference.textContent;
+  let saved;
+  comparison.hidden = false;
+  mark.addEventListener('click', () => {
+    firstVisit = false;
+    update();
+    saved = saved ? null : { count, stress: stress.value, support: support.value };
+    mark.textContent = saved ? 'Clear mark' : 'Mark this result';
+    describe(true);
+    window.ScrollTrigger?.refresh();
+  });
+
   function describe(announce) {
+    if (saved) {
+      const change = count - saved.count;
+      const delta = change ? Math.abs(change) + (change > 0 ? ' more' : ' fewer') + ' at or above the line.' : 'The count is unchanged.';
+      difference.textContent = 'Marked ' + saved.count + ' of 100 at stress ' + saved.stress + ' and support ' + saved.support + '. ' + delta;
+    } else difference.textContent = instruction;
     const positions = ['Left', 'Middle', 'Right'];
     const levels = examples.map((person, i) =>
       positions[i] + ' jar ' + (baseline[person] + offset >= threshold ? 'at or above' : 'below') + ' the line.');
     find('#model-levels').textContent = levels.join(' ');
     if (announce) {
       announcement = setTimeout(() => {
-        status.textContent = count + ' of 100 at or above the line. ' + levels.join(' ');
+        status.textContent = count + ' of 100 at or above the line. ' + levels.join(' ') + (saved ? ' ' + difference.textContent : '');
       }, 180);
     }
   }

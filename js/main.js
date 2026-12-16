@@ -67,7 +67,7 @@
         if (show) visible.push(paper);
       });
       if (gsap && !reducedMotion) {
-        gsap.fromTo(visible, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.04, ease: 'power3.out', overwrite: true });
+        gsap.fromTo(visible, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.04, ease: 'power3.out', overwrite: true });
         if (window.ScrollTrigger) window.ScrollTrigger.refresh();   // the page height changed
       }
     }));
@@ -157,7 +157,7 @@
         onComplete: (seconds) => {
           $('[data-ethogram-result]', arenaElement).textContent = `All 13 behaviors in ${clock(seconds)}.`;
           done.hidden = false;
-          gsap.fromTo(done, { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.6, ease: 'back.out(2.2)' });
+          gsap.fromTo(done, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(2.2)' });
           gsap.fromTo(chips, { y: 0 }, { y: -7, duration: 0.25, yoyo: true, repeat: 1, stagger: 0.04, ease: 'power2.out' });
         },
       });
@@ -288,6 +288,7 @@
   const themeMeta = $('meta[name="theme-color"]');
   const cursor = $('.cursor');
   let currentLabel = '';
+  let labelMotion;
   function setTheme(section) {
     const { bg, fg, label } = section.dataset;
     gsap.to(document.body, { backgroundColor: bg, color: fg, duration: CONFIG.theme.duration, ease: 'power2.out', overwrite: 'auto' });
@@ -297,7 +298,8 @@
     if (cursor) gsap.to(cursor, { backgroundColor: section.id === 'contact' ? '#15102e' : '#ff5436', color: section.id === 'contact' ? '#f6efe2' : '#15102e', duration: 0.4 });
     if (label !== currentLabel && chapterLabel) {
       currentLabel = label;
-      gsap.timeline()
+      labelMotion?.kill();
+      labelMotion = gsap.timeline()
         .to(chapterLabel, { yPercent: -110, duration: 0.25, ease: 'power2.in' })
         .add(() => { chapterLabel.textContent = label; })
         .fromTo(chapterLabel, { yPercent: 110 }, { yPercent: 0, duration: 0.4, ease: 'power3.out' });
@@ -400,13 +402,13 @@
         SplitText.create(element, {
           type: 'words', aria: 'auto',
           onSplit: (self) => gsap.from(self.words, {
-            yPercent: 70, autoAlpha: 0, rotation: 5, duration: 0.9, stagger: 0.06, ease: 'power4.out',
+            yPercent: 70, opacity: 0, rotation: 5, duration: 0.9, stagger: 0.06, ease: 'power4.out',
             scrollTrigger: { trigger: element, start: 'top 86%', once: true },
           }),
         });
       } else {
         gsap.from(element, {
-          y: 44, autoAlpha: 0, duration: 0.9, ease: 'power3.out',
+          y: 44, opacity: 0, duration: 0.9, ease: 'power3.out',
           scrollTrigger: { trigger: element, start: 'top 90%', once: true },
         });
       }
@@ -592,9 +594,9 @@
 
     if (!isDesktop) {
       panels.forEach((panel) => {
-        gsap.from($$('.panel__body > *, .panel--intro > *', panel), { y: 40, autoAlpha: 0, duration: 0.8, stagger: 0.07, ease: 'power3.out', scrollTrigger: { trigger: panel, start: 'top 75%', once: true } });
+        gsap.from($$('.panel__body > *, .panel--intro > *', panel), { y: 40, opacity: 0, duration: 0.8, stagger: 0.07, ease: 'power3.out', scrollTrigger: { trigger: panel, start: 'top 75%', once: true } });
         const prop = $('.panel__prop', panel);
-        if (prop) gsap.from(prop, { scale: 0.7, rotation: -10, autoAlpha: 0, duration: 1, ease: 'back.out(1.6)', scrollTrigger: { trigger: prop, start: 'top 85%', once: true } });
+        if (prop) gsap.from(prop, { scale: 0.7, rotation: -10, opacity: 0, duration: 1, ease: 'back.out(1.6)', scrollTrigger: { trigger: prop, start: 'top 85%', once: true } });
       });
       if (dopamine) ScrollTrigger.create({ trigger: dopamine.canvas, start: 'top bottom', end: 'bottom top', onUpdate: (self) => dopamine.setProgress(self.progress) });
       return;
@@ -606,11 +608,11 @@
       scrollTrigger: { trigger: $('.scales__pin', section), start: 'top top', end: () => `+=${distance()}`, pin: true, scrub: 0.29, anticipatePin: 1, invalidateOnRefresh: true, onToggle: (self) => { pinnedScene = self.isActive; } },
     });
 
-    gsap.from($$('.panel--intro > *', section), { y: 50, autoAlpha: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: section, start: 'top 60%', once: true } });
+    gsap.from($$('.panel--intro > *', section), { y: 50, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: section, start: 'top 60%', once: true } });
     panels.slice(1).forEach((panel) => {
       const prop = $('.panel__prop', panel);
       gsap.from($$('.panel__body > *', panel), {
-        y: 70, autoAlpha: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out',
+        y: 70, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out',
         scrollTrigger: { containerAnimation: travel, trigger: panel, start: 'left 62%', toggleActions: 'play none none reverse' },
       });
       // a living scene (canvas) stays level: only still images tumble while they cross the screen
@@ -650,7 +652,7 @@
     ScrollTrigger.addEventListener('refreshInit', drawLine);
     gsap.fromTo(pathLine, { drawSVG: '0%' }, { drawSVG: '100%', ease: 'none', scrollTrigger: { trigger: body, start: 'top 72%', end: 'bottom 62%', scrub: 0.5 } });
     $$('[data-stop]', section).forEach((stop) => {
-      gsap.from(stop, { x: 70, autoAlpha: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: stop, start: 'top 82%', toggleActions: 'play none none reverse' } });
+      gsap.from(stop, { x: 70, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: stop, start: 'top 82%', toggleActions: 'play none none reverse' } });
     });
     return () => ScrollTrigger.removeEventListener('refreshInit', drawLine);
   }
@@ -660,13 +662,13 @@
     reveals($('.papers'));
     ScrollTrigger.batch('.paper', {
       start: 'top 92%', once: true,
-      onEnter: (batch) => gsap.from(batch, { y: 36, autoAlpha: 0, duration: 0.7, stagger: 0.07, ease: 'power3.out' }),
+      onEnter: (batch) => gsap.from(batch, { y: 36, opacity: 0, duration: 0.7, stagger: 0.07, ease: 'power3.out' }),
     });
   }
   function sceneTools() {
     reveals($('.tools'));
-    gsap.from('.card', { y: 90, autoAlpha: 0, rotation: (index) => [-6, 4, -3, 6][index % 4], duration: 1, stagger: 0.1, ease: 'back.out(1.5)', scrollTrigger: { trigger: '.cards', start: 'top 82%', once: true } });
-    ScrollTrigger.batch('.shelf li', { start: 'top 94%', once: true, onEnter: (batch) => gsap.from(batch, { x: -40, autoAlpha: 0, duration: 0.6, stagger: 0.06, ease: 'power3.out' }) });
+    gsap.from('.card', { y: 90, opacity: 0, rotation: (index) => [-6, 4, -3, 6][index % 4], duration: 1, stagger: 0.1, ease: 'back.out(1.5)', scrollTrigger: { trigger: '.cards', start: 'top 82%', once: true } });
+    ScrollTrigger.batch('.shelf li', { start: 'top 94%', once: true, onEnter: (batch) => gsap.from(batch, { x: -40, opacity: 0, duration: 0.6, stagger: 0.06, ease: 'power3.out' }) });
   }
   function sceneAbout() {
     reveals($('.about'));
@@ -678,7 +680,7 @@
       onEnter: () => portrait.assemble(),
       onToggle: (self) => portrait.setActive(self.isActive),
     });
-    gsap.from('.portrait__hint', { autoAlpha: 0, y: 16, duration: 0.8, scrollTrigger: { trigger: portraitElement, start: 'top 60%', once: true } });
+    gsap.from('.portrait__hint', { opacity: 0, y: 16, duration: 0.8, scrollTrigger: { trigger: portraitElement, start: 'top 60%', once: true } });
   }
 
   // ---- 08 contact: marquee that speeds up and changes direction with the scroll -----------------------------------------

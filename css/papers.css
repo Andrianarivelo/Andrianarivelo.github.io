@@ -26,3 +26,4 @@
   .paper a { grid-template-columns: 3.4rem minmax(0, 1fr) 1.4rem; gap: 0.7rem; padding: 1.2rem 0.3rem; }
 }
 @media (max-height:640px) { .papers { padding-top: calc(var(--bar-h) + 1.25rem); } }
+.papers__intro { max-width: 46ch; font-size: 1.09em; line-height:1.36; }
