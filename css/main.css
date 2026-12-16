@@ -539,3 +539,14 @@ main :where(a, button, input, select, [tabindex]):focus-visible { scroll-margin-
   .glance__links { font-size: .92rem; }
   .glance__links a { max-width: 100%; }
 }
+.bar__brand, .bar__link, .bar__index { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+@media (max-width: 560px) {
+  .bar, .bar__actions { gap: .45rem; }
+  .bar__actions { font-size: .96rem; }
+  .bar__index { padding-inline: .85rem; }
+  .bar__brand { justify-content: flex-start; }
+}
+@media (min-width: 821px) {
+  .index__list li:last-child { grid-column: span 1; }
+  .index__list li:last-child .index__art { position: static; width: 100%; height: auto; }
+}

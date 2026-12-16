@@ -304,6 +304,12 @@
     }
   }
 
+  // A direct link can open a pin in the middle of a chapter.
+  document.addEventListener('focusin', event => {
+    const chapter = event.target.closest('[data-subchapter], .chapter');
+    if (chapter && chapter.dataset.label !== currentLabel) setTheme(chapter);
+  });
+
   // ---- custom cursor ------------------------------------------------------------------
   if (cursor && finePointer) {
     const label = $('.cursor__label', cursor);

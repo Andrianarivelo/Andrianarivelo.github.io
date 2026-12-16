@@ -167,7 +167,7 @@
     const id = hash.slice(1);
     const section = byId(id)?.closest('.chapter') || byId(id) || byId('guide');
     window.chapterIndex.close();
-    await prepare(section);
+    if (section.matches('.chapter')) await prepare(section);
     await document.fonts.ready;
     if (rev !== revision) return;
     seeking = false;
