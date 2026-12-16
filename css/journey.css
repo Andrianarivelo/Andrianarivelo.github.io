@@ -105,7 +105,7 @@
 .j-seine .j-sky { opacity: .54; }
 .journey .faculty { padding-bottom: max(14.5vw,7.5rem); }
 .j-campus { background: linear-gradient(#a8dcff 34%,#ffedcb 75%,#ffbd91); }
-.journey main .contact { background: linear-gradient(#ff9970,#ff8863 55%,#ffbe81); padding-top: 5vh; }
+.journey main .contact { background: linear-gradient(#ff9970,#ff8863 55%,#ffbe81); padding-top: max(5vh,calc(var(--bar-h) + 1rem)); }
 .journey .marquee__row { font-size: clamp(4.5rem,14vw,16rem); }
 .journey .contact__body { padding-bottom: 1.5vh; }
 .j-goodbye { position: relative; height: max(24vw,13.3rem); overflow: clip; }

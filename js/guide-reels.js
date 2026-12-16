@@ -634,6 +634,11 @@
         labels.forEach((label, index) => { if (time >= label - 0.25) current = index; });
         shown = current;
         dots.forEach((dot, index) => dot.classList.toggle('is-on', index === current));
+        const active = dots[current];
+        if (active) {
+          const rail = active.parentElement;
+          rail.scrollLeft = active.offsetLeft - (rail.clientWidth - active.offsetWidth) / 2;
+        }
         // a panel with steps: press the button of the step the scroll has reached
         steps.forEach((item) => {
           if (time < item.start - 0.05 || time > item.start + item.count * CONFIG.stepHold + 0.05) { item.current = -1; return; }

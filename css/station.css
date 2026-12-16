@@ -13,3 +13,4 @@
 .station-page .btn:hover { background: #ffe193; color: var(--ink); }
 .station-page nav { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.8rem; margin-top: 1.5rem; }
 .station-page img { width: min(28vw,12rem); float: right; margin: 0 0 1rem 1rem; }
+.station-page nav a { min-width: 44px; }

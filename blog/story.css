@@ -339,3 +339,15 @@ html:not(.motion) #entry :is(#empathogens,#everyday,#reply) { scroll-margin-bloc
   }
   @keyframes transmit { to { stroke-dashoffset:524; } }
 }
+
+/* Inline citations keep a compact typographic mark within a larger link. */
+body p a[href^="#"], body small a[href^="#"], body .sections a,
+body .library-link, .library nav a, .library .trails-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; max-width: 100%;
+}
+body .brand, body .read { min-height: 44px; }
+body .sources a, body .co-nav a, body a[href^="https://"], body a[href^="#"]:not(.read) {
+  display: inline-flex; min-height: 44px; min-width: 44px; align-items: center;
+  max-width: 100%; overflow-wrap: anywhere;
+}

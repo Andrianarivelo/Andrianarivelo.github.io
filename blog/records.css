@@ -106,7 +106,7 @@
   @keyframes level { 0%,38% { stroke-dashoffset:30; } 23%,62% { stroke-dashoffset:12; } 100% { stroke-dashoffset:0; } }
   @keyframes fire { from { opacity:.76; transform:scale(.91); } to { opacity:1; transform:scale(1.12); } }
   @keyframes couple { to { stroke-dashoffset:-32; } }
-  @keyframes reveal-text { from { opacity:.3; transform:translateY(.37em); } }
+  @keyframes reveal-text { from { transform:translateY(.37em); } }
 }
 .action-strip { margin-bottom:1.1em; }
 .action-strip svg { width:100%; display:block; background:#e4daf6; border-radius:.45em 1.2em .45em .45em; }

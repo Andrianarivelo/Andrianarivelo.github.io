@@ -201,3 +201,7 @@
   .panel--molecules .molecules__tab { padding-block: .45em; }
   .molecules__research { padding-top: .5em; font-size: .88em; }
 }
+/* The prop moves from 90% to full size on the horizontal track. */
+@media (min-width: 900px) {
+  html.motion .panel__prop button { min-width: 49px; min-height: 49px; }
+}

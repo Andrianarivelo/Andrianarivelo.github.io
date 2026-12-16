@@ -228,3 +228,18 @@ html:not(.motion) .route-nav::before {
 @media (prefers-reduced-motion: reduce) {
   html.motion .pin-spacer { transition: none !important; }
 }
+/* A row of large, individually tappable stops between the two corner links. */
+#guide.has-reels .reel__dots {
+  padding: 0; gap: 0; width: max-content; max-width: calc(100vw - 7rem);
+  overflow-x: auto; overscroll-behavior: contain; scrollbar-width: thin;
+}
+#guide.has-reels .reel__dot { flex: 0 0 44px; min-height: 44px; }
+#guide.has-reels .reel__dot:focus-visible { outline: 2px solid #ffdc7f; outline-offset: -3px; }
+#guide .cab-legend label { min-width: 44px; min-height: 44px; }
+#guide .cab-legend input { width: 1.15rem; height: 1.15rem; }
+/* Counter the reel's fit transform on hit areas, leaving the artwork alone. */
+#guide .reel__fit :is(button, a, input[type="range"], .cab-specimen, .cab-legend label) {
+  min-height: calc(44.5px / var(--fit-s, 1));
+  min-width: calc(44.5px / var(--fit-s, 1));
+}
+#guide [data-say] a { display:inline-flex; min-height:44px; align-items:center; }

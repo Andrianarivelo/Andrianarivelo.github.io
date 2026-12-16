@@ -21,7 +21,7 @@
 .nl-pin {cursor:pointer;}
 .nl-pin:hover text {text-decoration:underline;}
 #guide .guide__pick:focus-visible,#guide .nl-tabs button:focus-visible {outline:3px solid #ffc96c;outline-offset:3px;}
-#guide [data-guide-places] .guide__pick,#guide [data-run] {min-height:41px;font-size:clamp(.88rem,1.05vw,1.05rem);}
+#guide [data-guide-places] .guide__pick,#guide [data-run] {min-height:44px;font-size:clamp(.88rem,1.05vw,1.05rem);}
 #guide [data-run]:disabled {opacity:.65;}
 #guide .signal {align-items:center;}
 #guide .signal__stage {align-self:center;}
