@@ -85,12 +85,9 @@
 
   // ---- static start: these never depend on animation libraries ----------------
   const staticMode = reducedMotion || !gsap || !window.ScrollTrigger;
-  // The illustration is a toggle. A still sky has the same two states.
-  const flight = $('.flight');
-  flight.disabled = false;
-  flight.addEventListener('click', () => {
-    flight.setAttribute('aria-pressed', String(flight.getAttribute('aria-pressed') !== 'true'));
-  });
+  // The menu and balloon are already interactive (js/arrival.js).
+  const chapterIndex = window.chapterIndex;
+  let lenis = null;
   initFilters();
   const sequences = initSequences();
   // the "to know more" explorer: beads to pick, one card at a time (js/factors.js). It works without animation too.
@@ -108,41 +105,6 @@
     window.__molecules = molecules;
   }
 
-  // One disclosure for touch, keyboard and reduced motion. A click changes state
-  // immediately, so an interrupted closing animation cannot hide a reopened index.
-  const indexButton = $('.bar__index');
-  const indexPanel = $('#index');
-  const mainContent = $('#main');
-  let lenis = null;
-  let indexOpen = false;
-  function setIndexOpen(open) {
-    if (open === indexOpen) return;
-    indexOpen = open;
-    indexPanel.hidden = !open;
-    indexButton.setAttribute('aria-expanded', String(open));
-    indexButton.setAttribute('aria-label', open ? 'Close chapter index' : 'Open chapter index');
-    $('span', indexButton).textContent = open ? 'close index' : 'index';
-    mainContent.inert = open;
-    root.classList.toggle('index-open', open);
-    if (open) {
-      lenis?.stop();
-      indexPanel.scrollTop = 0;
-      $('.index__list a', indexPanel).focus({ preventScroll: true });
-    } else {
-      lenis?.start();
-      indexButton.focus({ preventScroll: true });
-    }
-  }
-  // The standalone blog links back to the open chapter index.
-  if (location.hash === '#index') {
-    setIndexOpen(true);
-    history.replaceState(history.state, '', location.pathname + location.search);
-  }
-  indexButton.addEventListener('click', () => setIndexOpen(!indexOpen));
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && indexOpen) setIndexOpen(false);
-  });
-
   if (staticMode) {
     Object.values(sequences).forEach((sequence) => sequence.loadFirst());
     if (factors && location.hash === '#factor-' + factors.current) {
@@ -151,18 +113,6 @@
       }), { once: true });
     }
     window.GuideScenes?.buildStill();
-    document.addEventListener('click', (event) => {
-      const link = event.target.closest('a');
-      if (!indexOpen || !link) return;
-      setIndexOpen(false);
-      if (link.hash && link.origin === location.origin) {
-        const target = document.getElementById(link.hash.slice(1));
-        if (target) {
-          if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-          target.focus({ preventScroll: true });
-        }
-      }
-    });
     return;
   }
 
@@ -171,6 +121,9 @@
   // --------------------------------------------------------------------------
   const { ScrollTrigger, SplitText, DrawSVGPlugin } = window;
   gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin);
+  // Pinned scenes already schedule a refresh when built. Re-measuring every
+  // chapter again on DOMContentLoaded and on load blocks input on phones.
+  ScrollTrigger.config({ autoRefreshEvents: 'visibilitychange,resize' });
   root.classList.add('motion');
   if (factors) factors.animate = true;
 
@@ -180,7 +133,7 @@
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
-    if (indexOpen) lenis.stop();
+    if (chapterIndex?.open) lenis.stop();
     window.__lenis = lenis;   // used by the screenshot harness in tools/
   }
   // top bar: hidden while reading downwards (see the scroll scenes), shown again on demand
@@ -288,7 +241,7 @@
     const target = document.getElementById(hash.slice(1));
     if (!target) return;
     event.preventDefault();
-    setIndexOpen(false);
+    chapterIndex?.close();
     scrollToTarget(target);
     if (location.hash !== hash) history.pushState(null, '', hash);
   }));
@@ -782,17 +735,56 @@
       faculty: () => (window.VisitScenes ? window.VisitScenes.faculty(isDesktop, visitApi) : undefined),
       contact: () => sceneContact(),
     };
-    $$('.chapter').forEach((section) => {
-      const cleanup = scenes[section.id] && scenes[section.id]();
+    // Build pins in reading order. On a fresh visit only the opening chapters
+    // are needed. Start the field guide several screens ahead of its first
+    // panel, or immediately for a deep link, restored scroll or index jump.
+    const chapters = $$('.chapter');
+    const later = chapters.splice(chapters.findIndex(section => section.id === 'guide'));
+    function mount(section) {
+      const cleanup = scenes[section.id]?.();
       if (typeof cleanup === 'function') cleanups.push(cleanup);
       themeTrigger(section);
-      $$('[data-subchapter]', section).forEach((part) => subThemeTrigger(part, section));
+      $$('[data-subchapter]', section).forEach(part => subThemeTrigger(part, section));
+    }
+    chapters.forEach(mount);
+    let watch;
+    function disconnect() {
+      watch?.disconnect();
+      document.removeEventListener('click', onJump, true);
+      window.removeEventListener('hashchange', onJump);
+    }
+    function onJump(event) {
+      const hash = event.type === 'hashchange' ? location.hash : event.target.closest('a[href^="#"]')?.hash;
+      const section = hash && document.getElementById(hash.slice(1))?.closest('.chapter');
+      if (later.includes(section)) context.mountLater();
+    }
+    // Register the delayed work in this media context so resizes still
+    // revert its timelines, event handlers and pin spacers together.
+    context.add('mountLater', () => {
+      if (!later.length) return;
+      disconnect();
+      later.splice(0).forEach(mount);
+      lenis?.resize();
     });
+    const entry = document.getElementById(location.hash.slice(1))?.closest('.chapter');
+    if (later.includes(entry) || window.scrollY > innerHeight || !window.IntersectionObserver) {
+      context.mountLater();
+    } else {
+      watch = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) context.mountLater();
+      }, { rootMargin: '150% 0px' });
+      // The approach chapter spans multiple screens. Watch subsequent
+      // sections too, for readers who jump by dragging the scroll thumb.
+      [$('#approach'), ...later].forEach(section => watch.observe(section));
+      document.addEventListener('click', onJump, true);
+      window.addEventListener('hashchange', onJump);
+      cleanups.push(disconnect);
+    }
     // the top bar slides away while reading downwards and returns when scrolling up
     ScrollTrigger.create({
       start: 0, end: 'max',
       onUpdate: (self) => {
-        const hide = self.direction > 0 && self.scroll() > window.innerHeight * 0.5 && !pinnedScene && !indexOpen;
+        const hide = self.direction > 0 && self.scroll() > window.innerHeight * 0.5 && !pinnedScene && !chapterIndex?.open;
         if (hide === barHidden) return;
         barHidden = hide;
         gsap.to(bar, { yPercent: hide ? -110 : 0, duration: 0.45, ease: 'power3.out', overwrite: 'auto' });
@@ -802,11 +794,13 @@
   });
 
   // --------------------------------------------------------------------------
-  // 6. ENTRY LINKS AND INTRO
+  // 6. ENTRY LINKS
   // --------------------------------------------------------------------------
   // Native fragment navigation runs before the pinned chapters have their
   // final heights. Revisit the requested section once the layout is measured.
   const entryHash = location.hash;
+  // A visit to the cover needs no scroll correction. In particular a late
+  // image load must never pull a reader who has started scrolling back to #top.
   function alignEntry() {
     if (!entryHash || entryHash !== location.hash) return;
     const target = document.getElementById(entryHash.slice(1));
@@ -817,6 +811,7 @@
       return;
     }
     if (!target || !target.matches('.chapter, .guide__third, .reel, .reel__panel, .reel__panel *')) return;
+    // A deep link needs final pin positions after the fonts and images settle.
     ScrollTrigger.refresh();
     lenis?.resize();
     if (window.GuideReels?.goTo(target, true)) return;
@@ -825,18 +820,12 @@
     else target.scrollIntoView();
   }
 
-  // Render the scene immediately. The name remains legible while the
-  // balloon rises, even before the display font is available.
-  if (!entryHash && !indexOpen && window.scrollY < innerHeight) {
-    gsap.timeline({ defaults: { ease: 'power3.out' } })
-      .from('.flight', { yPercent: 14, rotation: -6, duration: 1.65, clearProps: 'transform' }, 0)
-      .from('.hero__word', { yPercent: 12, duration: .98, stagger: .08 }, 0)
-      .from('.hero__constellation', { opacity: 0, duration: 1.1 }, .38);
-  }
   sequences.dopamine?.loadFirst();
+  const deepLink = entryHash && entryHash !== '#top';
+  const fontsPending = document.fonts.status === 'loading';
   document.fonts.ready.then(() => {
-    ScrollTrigger.refresh();
-    if (!entryHash) return;
+    if (fontsPending && !deepLink) ScrollTrigger.refresh();
+    if (!deepLink) return;
     if (document.readyState === 'complete') alignEntry();
     else window.addEventListener('load', alignEntry, { once: true });
   });

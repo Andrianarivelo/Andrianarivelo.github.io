@@ -31,7 +31,7 @@ Open http://localhost:8000/. Any static file server works.
 | `js/guide-outcomes.js`, `css/guide-outcomes.css` | Lanterns over the lake, seven paths through the valley, two switches at the flower shop, the evenings on the balcony and the train through two treatment trials. Illustrations are in `assets/img/treatment/` and inline SVG. The first two scenes use `css/guide-stories.css`. |
 | `js/guide-portraits.js`, `css/guide.css` | A riverside listening comparison, a garden scene and a self-paced working memory exercise. The animation clock runs only for visible scenes when motion is enabled. |
 | `tools/render-guide.py` | Blender source for the TMS coil, boat, branching neurons, signal gauge, shield, sockets, year tiles, stands and figures. The WebP assets are served directly. |
-| `css/arrival.css`, `js/main.js` | Opening flight. The mouse in `assets/img/sky-pilot.svg` floats above the lake. The train and viaduct share the view of `assets/img/twilight.svg`. The button around the balloon lights the constellation in `index.html`. |
+| `css/arrival.css`, `js/arrival.js` | Opening flight and chapter index. The mouse in `assets/img/sky-pilot.svg` floats above the lake. The train and viaduct share the view of `assets/img/twilight.svg`. The button around the balloon lights the constellation in `index.html`. |
 | `js/sequence.js` | Plays pre-rendered 3D turntables on a canvas. Use `data-blend` to interpolate adjacent frames, including across the loop boundary. |
 | `assets/img/guide-persona-{listen,garden,sort}.webp` | Three scenes with the same fictional passenger in the schizophrenia chapter. |
 | `js/molecule-viewer.js`, `js/molecules-data.js` | The Molecules panel: six molecules to turn by hand. The texts are in `index.html` (one `<li data-molecule>` each); the 3D data file is generated from PubChem records and must not be edited by hand. |
@@ -56,6 +56,12 @@ Open http://localhost:8000/. Any static file server works.
 - **Change a colour**: edit the tokens at the top of `css/main.css` and the matching `data-bg` / `data-fg` attributes of the chapter in `index.html`.
 - **Change the pacing of an animation**: edit `CONFIG` in `js/main.js` (or in `js/visit.js` for the visit chapters).
 - **Maps, facade and garden drawings**: the four inline SVG blocks between `<!-- gen:...:start -->` and `<!-- gen:...:end -->` in `index.html` are generated. Do not edit them by hand: they are rewritten by the generator kept with the project tooling.
+
+## Checking the first visit
+
+At `/` or `/#top`, the header and the sky share the midnight background from the first paint. The cover styles and controls load before the remaining chapters. For a cold-load check, disable the browser cache and delay `gsap.min.js`. The train should already be moving, and the balloon and index should respond to taps. The reduced-motion version keeps the controls and holds the train still.
+
+`js/main.js` builds the field guide and the following scroll scenes as the experiments approach. Test both a jump from the index and a direct visit to `/#schizophrenia-treatment`. Both need the final positions of earlier pinned chapters.
 
 ## Accessibility and robustness
 

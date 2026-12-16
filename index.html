@@ -16,22 +16,9 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/main.css?v=arrival-1">
-  <link rel="stylesheet" href="./css/visit.css?v=glass-tip-1">
-  <link rel="stylesheet" href="./css/guide.css?v=on-air-1">
-  <link rel="stylesheet" href="./css/guide-signals.css?v=night-1">
-  <link rel="stylesheet" href="./css/guide-acts.css?v=species-2">
-  <link rel="stylesheet" href="./css/guide-reels.css?v=night-1"><!--reel-->
-  <link rel="stylesheet" href="./css/guide-burden.css?v=commute-1"><!--burden-->
-  <link rel="stylesheet" href="./css/guide-outcomes.css?v=lantern-1">
-  <link rel="stylesheet" href="./css/guide-stories.css?v=on-air-1">
-  <link rel="stylesheet" href="./css/factors.css?v=autumn-gust-1">
-  <link rel="stylesheet" href="./css/factor-botany.css?v=balance-2">
-  <link rel="stylesheet" href="./css/valley.css?v=substances-1">
-  <link rel="stylesheet" href="./css/compute.css?v=studio-crt-1">
-  <link rel="stylesheet" href="./css/journey.css?v=arrival-1">
-  <link rel="stylesheet" href="./css/arrival.css?v=1">
-  <link rel="stylesheet" href="./css/night-line.css?v=3">
+  <link rel="stylesheet" href="./css/main.css?v=departure-1">
+  <link rel="stylesheet" href="./css/arrival.css?v=departure-1">
+  <link rel="preload" href="./js/arrival.js?v=departure-1" as="script">
   <!-- flag JavaScript support before first paint (the page is fully readable without it) -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
@@ -44,7 +31,7 @@
   <!-- ====================== TOP BAR ====================== -->
   <header class="bar">
     <a class="bar__brand" href="#top" aria-label="Andry Andrianarivelo, back to top">
-      <img src="./assets/img/marble-coral.webp" alt="" width="40" height="40">
+      <img src="./assets/img/marble-coral.webp" fetchpriority="high" alt="" width="40" height="40">
       <span>A. Andrianarivelo</span>
     </a>
     <p class="bar__chapter mono" aria-hidden="true"><span data-chapter-label>00 / departure</span></p>
@@ -139,9 +126,9 @@
         <div class="hero__moon"></div>
         <img class="hero__range" src="./assets/img/twilight.svg" width="1800" height="600" alt="" fetchpriority="high">
         <div class="hero__rail">
-          <img class="hero__train" src="./assets/img/night-express.svg" width="480" height="74" alt="">
+          <img class="hero__train" src="./assets/img/night-express.svg" fetchpriority="high" width="480" height="74" alt="">
         </div>
-        <img class="hero__bridge" src="./assets/img/night-bridge.svg" width="1800" height="600" alt="">
+        <img class="hero__bridge" src="./assets/img/night-bridge.svg" fetchpriority="high" width="1800" height="600" alt="">
       </div>
       <div class="hero__dusk" aria-hidden="true"></div>
       <div class="hero__copy">
@@ -210,6 +197,25 @@
       </div>
     </section>
 
+
+    <script src="./js/arrival.js?v=departure-1"></script>
+
+    <!-- Only the two cover stylesheets above block the opening illustration.
+         The remaining chapters keep their stylesheet order and static fallback. -->
+    <link rel="stylesheet" href="./css/visit.css?v=glass-tip-1">
+    <link rel="stylesheet" href="./css/guide.css?v=on-air-1">
+    <link rel="stylesheet" href="./css/guide-signals.css?v=night-1">
+    <link rel="stylesheet" href="./css/guide-acts.css?v=species-2">
+    <link rel="stylesheet" href="./css/guide-reels.css?v=departure-1"><!--reel-->
+    <link rel="stylesheet" href="./css/guide-burden.css?v=commute-1"><!--burden-->
+    <link rel="stylesheet" href="./css/guide-outcomes.css?v=lantern-1">
+    <link rel="stylesheet" href="./css/guide-stories.css?v=on-air-1">
+    <link rel="stylesheet" href="./css/factors.css?v=autumn-gust-1">
+    <link rel="stylesheet" href="./css/factor-botany.css?v=balance-2">
+    <link rel="stylesheet" href="./css/valley.css?v=substances-1">
+    <link rel="stylesheet" href="./css/compute.css?v=studio-crt-1">
+    <link rel="stylesheet" href="./css/journey.css?v=arrival-1">
+    <link rel="stylesheet" href="./css/night-line.css?v=3">
 
     <!-- ====================== 01 THE QUESTION (scroll film) ====================== -->
     <section class="film chapter" id="question" data-bg="#15102e" data-fg="#f6efe2" data-label="01 / the question">
@@ -1214,7 +1220,7 @@
           <p class="guide__ref mono">Reward prediction error &middot; <a href="https://doi.org/10.1126/science.275.5306.1593" target="_blank" rel="noopener">Schultz, Dayan &amp; Montague, 1997</a> &middot; The histogram sums simulated spikes from twelve neurons. His expressions are part of the story.</p>
         </div>
         <figure class="signal__stage">
-          <img class="signal__still" src="./assets/img/rail-rpe.webp" alt="The black mouse at the station bell. A histogram and twelve rows of simulated spikes follow the trial.">
+          <img class="signal__still" loading="lazy" decoding="async" src="./assets/img/rail-rpe.webp" alt="The black mouse at the station bell. A histogram and twelve rows of simulated spikes follow the trial.">
           <svg class="signal__svg" data-signal-svg role="img" aria-label="The black mouse at the station bell. A histogram and twelve rows of simulated spikes follow the trial."></svg>
         </figure>
       </section>
@@ -1244,7 +1250,7 @@
           <p class="guide__ref mono">A prospective code for value &middot; <a href="https://doi.org/10.1038/s41586-025-08731-7" target="_blank" rel="noopener">Harkin et al., 2025</a> &middot; model and settings from <a href="https://efharkin.com/blog/2025-03-value/" target="_blank" rel="noopener">the first author's summary</a> &middot; recordings it accounts for include <a href="https://doi.org/10.7554/eLife.06346" target="_blank" rel="noopener">Cohen et al., 2015</a>.</p>
         </div>
         <figure class="signal__stage">
-          <img class="signal__still" src="./assets/img/rail-value.webp" alt="The sky changes as the drop approaches. Two model traces show outlook and firing.">
+          <img class="signal__still" loading="lazy" decoding="async" src="./assets/img/rail-value.webp" alt="The sky changes as the drop approaches. Two model traces show outlook and firing.">
           <svg class="signal__svg" data-signal-svg role="img" aria-label="The sky changes as the drop approaches. Two model traces show outlook and firing."></svg>
         </figure>
       </section>
@@ -1295,7 +1301,7 @@
           <div class="hijack__half">
             <h4>Dopamine and a persistent surprise</h4>
             <figure class="signal__stage">
-              <img class="signal__still" src="./assets/img/rail-jars.webp" alt="Two water towers represent learned expectations for juice and a drug in a model.">
+              <img class="signal__still" loading="lazy" decoding="async" src="./assets/img/rail-jars.webp" alt="Two water towers represent learned expectations for juice and a drug in a model.">
           <svg class="signal__svg" data-signal-svg role="img" aria-label="Two water towers represent learned expectations for juice and a drug in a model."></svg>
             </figure>
             <div class="signal__says" aria-live="polite">
@@ -1313,7 +1319,7 @@
           <div class="hijack__half">
             <h4>Can serotonin slow the train?</h4>
             <figure class="signal__stage">
-              <img class="signal__still" src="./assets/img/rail-brake.webp" alt="The conductor slows at the signal. Without the serotonin rise, his train goes farther.">
+              <img class="signal__still" loading="lazy" decoding="async" src="./assets/img/rail-brake.webp" alt="The conductor slows at the signal. Without the serotonin rise, his train goes farther.">
           <svg class="signal__svg" data-brake-svg role="img" aria-label="The conductor slows at the signal. Without the serotonin rise, his train goes farther."></svg>
             </figure>
             <div class="signal__says" aria-live="polite">
@@ -3186,16 +3192,16 @@
   <script src="./js/guide-signals.js?v=night-1"></script>
   <script src="./js/guide-night.js?v=3"></script>
   <script src="./js/guide-mouse.js?v=1"></script>
-  <script src="./js/guide-dioramas.js?v=night-2"></script>
+  <script src="./js/guide-dioramas.js?v=departure-1"></script>
   <script src="./js/guide.js?v=night-3"></script>
   <script src="./js/guide-portraits.js?v=on-air-1"></script>
-  <script src="./js/guide-stories.js?v=on-air-1"></script>
-  <script src="./js/guide-acts.js?v=species-2"></script>
-  <script src="./js/guide-reels.js?v=alpine-1"></script><!--reel-->
+  <script src="./js/guide-stories.js?v=departure-1"></script>
+  <script src="./js/guide-acts.js?v=departure-1"></script>
+  <script src="./js/guide-reels.js?v=departure-1"></script><!--reel-->
   <script src="./js/guide-burden.js?v=commute-1"></script><!--burden-->
   <script src="./js/guide-outcomes.js?v=lantern-1"></script>
   <script src="./js/visit.js?v=journey-1"></script>
   <script src="./js/journey.js?v=arrival-1"></script>
-  <script src="./js/main.js?v=arrival-1"></script>
+  <script src="./js/main.js?v=departure-1"></script>
 </body>
 </html>

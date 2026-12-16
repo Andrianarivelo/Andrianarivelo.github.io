@@ -69,7 +69,7 @@
    idea on the first, the serotonin idea on the second. Each idea has its picture beside its text. */
 .guide.has-reels .reel__panel[data-panel="drug"] { padding-inline: 0; }
 .guide.has-reels .reel__panel[data-panel="drug"] .reel__fit { width: 100%; }
-.guide.has-reels .hijack { grid-template-columns: repeat(2, var(--reel-w)); column-gap: 0; row-gap: clamp(0.8rem, 2.4vh, 1.8rem); align-items: center; }
+.guide.has-reels .hijack { grid-template-columns: repeat(2, var(--reel-w, 100vw)); column-gap: 0; row-gap: clamp(0.8rem, 2.4vh, 1.8rem); align-items: center; }
 .guide.has-reels .hijack > * { box-sizing: border-box; padding-inline: var(--pad); }
 .guide.has-reels .hijack > .hijack__pair { display: contents; }
 .guide.has-reels .hijack > .signal__words { grid-column: 1; grid-row: 1; max-width: 60rem; }

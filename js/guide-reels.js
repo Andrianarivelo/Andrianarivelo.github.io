@@ -276,7 +276,7 @@
     panels.forEach((panel) => {
       const span = Math.max(1, Number(panel.dataset.span || 1));
       const parts = span > 1 && panel.dataset.parts ? $$(panel.dataset.parts, panel) : [];
-      panel.style.setProperty('--span', String(span));
+      if (span > 1) panel.style.setProperty('--span', String(span));
       for (let k = 0; k < span; k += 1) {
         stops.push({
           panel, scope: parts[k] || panel, name: span > 1 ? `${panel.dataset.panel}-${k + 1}` : panel.dataset.panel,
@@ -292,34 +292,32 @@
     function layout() {
       size.w = pin.clientWidth;
       size.h = pin.clientHeight;
-      reel.style.setProperty('--reel-w', `${size.w}px`);
+      // A mobile track already has a 100vw fallback. Only override it
+      // when scrollbars or a constrained layout change the available width.
+      if (size.w === innerWidth) reel.style.removeProperty('--reel-w');
+      else reel.style.setProperty('--reel-w', `${size.w}px`);
       const style = getComputedStyle(panels[0]);
       const roomW = size.w - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
       const roomH = size.h - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
       const slack = 1;  // Round-off only. Oversized content must start below the bar.
-      panels.forEach((panel) => {
+      // Set all widths before reading heights. On a phone every panel is
+      // full width, so this needs only one layout pass for the entire reel.
+      const columns = panels.map(panel => {
         const box = $('.reel__fit', panel);
-        const mine = stops.filter((stop) => stop.panel === panel);
-        panel.classList.remove('is-tall');
-        if (mine.length > 1) {                                 // several screens: its own stylesheet rules lay it out
-          box.style.setProperty('--fit-w', `${Math.round(roomW)}px`);
-          box.style.setProperty('--fit-s', '1');
-          box.style.setProperty('--room-h', `${Math.round(roomH)}px`);
-          const heights = columnHeights(box, mine.length);
-          mine.forEach((stop, k) => { stop.over = Math.max(0, Math.round(heights[k] - roomH)); });
-        } else {
-          // Read long, illustrated spreads at full size, just as on a phone.
-          if (compact || panel.hasAttribute('data-read-through')) {
-            box.style.setProperty('--fit-w', `${Math.round(roomW)}px`);
-            box.style.setProperty('--fit-s', '1');
-          } else fit(box, roomW, roomH);
-          const scale = Number(box.style.getPropertyValue('--fit-s') || 1);
-          mine[0].over = Math.max(0, Math.round(box.offsetHeight * scale - roomH));
-        }
-        // A part exceeding the available height is tall.
-        // it starts at the top of the window and is read by scrolling down inside its screen
-        if (mine.some((stop) => stop.over > slack)) panel.classList.add('is-tall');
-        else mine.forEach((stop) => { stop.over = 0; });
+        const mine = stops.filter(stop => stop.panel === panel);
+        if (mine.length > 1) box.style.setProperty('--room-h', `${Math.round(roomH)}px`);
+        else if (!compact && !panel.hasAttribute('data-read-through')) fit(box, roomW, roomH);
+        return {panel, box, mine};
+      });
+      columns.forEach(({box, mine}) => {
+        const scale = Number(box.style.getPropertyValue('--fit-s') || 1);
+        const heights = mine.length > 1 ? columnHeights(box, mine.length) : [box.offsetHeight * scale];
+        mine.forEach((stop, k) => { stop.over = Math.max(0, Math.round(heights[k] - roomH)); });
+      });
+      columns.forEach(({panel, mine}) => {
+        const tall = mine.some(stop => stop.over > slack);
+        panel.classList.toggle('is-tall', tall);
+        if (!tall) mine.forEach(stop => { stop.over = 0; });
       });
     }
 

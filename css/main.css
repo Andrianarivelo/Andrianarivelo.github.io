@@ -178,9 +178,9 @@ html.motion .chapter { background: transparent; color: inherit; }
 .bar__index[aria-expanded="true"] i::before { transform: translateY(3px) rotate(45deg); }
 .bar__index[aria-expanded="true"] i::after { transform: translateY(-3px) rotate(-45deg); }
 .no-js .bar__index, .no-js .bar__chapter { display: none; }
-/* the bar sits on changing backgrounds: without motion give it a neutral plate */
+/* Keep the night sky continuous before scroll themes start and in the still layout. */
 html:not(.motion) #schizophrenia-symptoms { scroll-margin-top: calc(var(--bar-h) + 1rem); }
-html:not(.motion) .bar { background: var(--paper); color: var(--ink); }
+html:not(.motion) .bar { background: var(--ink); color: var(--paper); }
 html:not(.motion) .bar__chapter { display: none; }
 html:not(.motion) .index { clip-path: none; }
 html:not(.motion) .bar__index[aria-expanded="true"] { background: var(--coral); color: var(--ink); }

@@ -349,7 +349,6 @@
       sequence.wanted = middle;
       /** Load the frame that faces the reader; the still <img> stays in place until it is painted. */
       const face = () => { if (!tile.classList.contains('is-drawn')) sequence.loadFrame(middle).then((ok) => { if (ok) tile.classList.add('is-drawn'); }); };
-      face();
       return { tile, sequence, state, show, middle, face, input: document.getElementById(tile.closest('label').getAttribute('for')) };
     });
     if (still || !gsap) return tiles;
@@ -357,7 +356,7 @@
     /** The picked molecule rocks for as long as the tray is on screen; the others rest facing the reader. */
     const update = () => {
       tiles.forEach((item) => {
-        item.face();                                       // a download that failed at page load is tried again
+        if (inView) item.face();  // the lazy image covers the tray until it enters view
         item.rock?.kill();
         item.rock = null;
         if (item.input.checked && inView && !pause.checked) {

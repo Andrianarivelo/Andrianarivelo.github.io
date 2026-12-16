@@ -420,7 +420,7 @@
   function start() {
     const moving=document.documentElement.classList.contains('motion') && 'IntersectionObserver' in window;
     const coil=new Image();
-    coil.src='./assets/img/stories/stimulator.webp';
+
     const book={ radio, clock, leaves, windows, lab, ocd, depression, parkinson };
     const bars=document.querySelectorAll('.benchmark');
     if(moving) {
@@ -454,7 +454,10 @@
       }
       if(name==='head') {
         draw=(ctx,t,key)=>head(ctx,t,key,prior,coil);
-        coil.addEventListener('load',()=>paint(),{once:true});
+        load=()=>{
+          coil.addEventListener('load',paint,{once:true});
+          coil.src='./assets/img/stories/stimulator.webp';
+        };
       }
       if(canvas.dataset.effect) draw=(ctx,t)=>effect(ctx,t,color,Number(canvas.dataset.effect));
 

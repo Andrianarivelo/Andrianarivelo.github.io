@@ -72,7 +72,7 @@
    *   [data-fault="a"]     a mark shown only in the state a
    *   [data-flow-pick], [data-flow-card], [data-blocker]   buttons and cards of the act
    *
-   * What GSAP does: glossy beads travel along every link (one endless keyframe tween per bead,
+   * What GSAP does: glossy beads travel along every link (one looping clock per path,
    * whose timeScale follows the level of the link), cells throb, the needle swings, the shield
    * drops in, and a state change runs down the chain link after link.
    *
@@ -273,20 +273,32 @@
       }
       length /= 100; // exported coordinates are percentages of the picture
       const count = Math.max(2, Math.min(R.maxBeads, Math.round(length / R.spacing)));
-      const lefts = points.map((point) => `${point[0]}%`);
-      const tops = points.map((point) => `${point[1]}%`);
-      for (let i = 0; i < count; i += 1) {
+      // A single phase drives all the evenly spaced beads on this path.
+      // Avoid creating and measuring a CSS tween for every sampled point.
+      const beads = Array.from({length: count}, () => {
         const bead = document.createElement('span');
         bead.className = `rig__bead rig__bead--${link.tint}`;
         holder.appendChild(bead);
         link.beads.push(bead);
-        const tween = gsap.to(bead, {
-          keyframes: { left: lefts, top: tops, easeEach: 'none' },
-          duration: length / R.speed, ease: 'none', repeat: -1, paused: true,
-        }).progress(i / count);
-        link.tweens.push(tween);
-        list.push(tween);
+        return bead;
+      });
+      const clock = { phase: 0 };
+      function placeBeads() {
+        beads.forEach((bead, i) => {
+          const t = ((clock.phase + i / count) % 1) * (points.length - 1);
+          const j = Math.floor(t);
+          const [x, y] = points[j], [x1, y1] = points[j + 1];
+          bead.style.left = `${x + (x1 - x) * (t - j)}%`;
+          bead.style.top = `${y + (y1 - y) * (t - j)}%`;
+        });
       }
+      placeBeads();
+      const tween = gsap.to(clock, {
+        phase: 1, duration: length / R.speed, ease: 'none',
+        repeat: -1, paused: true, onUpdate: placeBeads,
+      });
+      link.tweens.push(tween);
+      list.push(tween);
     }
     for (const model of models.length ? models : [stage]) {
       const list = [];
