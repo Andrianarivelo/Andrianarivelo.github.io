@@ -388,5 +388,5 @@
       }).observe(stage);
     });
   }
-  document.addEventListener('DOMContentLoaded', start);
+  start();
 })();

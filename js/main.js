@@ -88,39 +88,176 @@
   // The menu and balloon are already interactive (js/arrival.js).
   const chapterIndex = window.chapterIndex;
   let lenis = null;
-  initFilters();
-  const sequences = initSequences();
-  // the "to know more" explorer: beads to pick, one card at a time (js/factors.js). It works without animation too.
-  const factorsSection = $('#factors');
-  const factors = factorsSection && window.FactorExplorer ? new window.FactorExplorer(factorsSection) : null;
-  if (factors && location.hash.startsWith('#factor-')) factors.select(location.hash.slice(8));
-  window.__factors = factors;   // used by the tests in tools/
 
-  // The target gallery can show still binding poses without the animation libraries.
-  const moleculesElement = $('[data-molecules]');
-  let molecules = null;
-  if (moleculesElement && window.MoleculeViewer && window.MOLECULES) {
-    moleculesElement.classList.add('is-live');
-    molecules = new window.MoleculeViewer(moleculesElement, { still: staticMode });
-    window.__molecules = molecules;
-  }
-
-  if (staticMode) {
-    Object.values(sequences).forEach((sequence) => sequence.loadFirst());
-    if (factors && location.hash === '#factor-' + factors.current) {
-      window.addEventListener('load', () => requestAnimationFrame(() => {
-        factors.panel.scrollIntoView({ block: 'start' });
-      }), { once: true });
+  const ready = new Set();
+  const sequences = {};
+  const portraitElement = $('[data-portrait]');
+  let portrait;
+  let mountMotion;
+  function startExperiments() {
+    Object.assign(sequences, initSequences());
+    Object.values(sequences).forEach(sequence => sequence.loadFirst());
+    // The target gallery can show still binding poses without the animation libraries.
+    const moleculesElement = $('[data-molecules]');
+    let molecules = null;
+    if (moleculesElement && window.MoleculeViewer && window.MOLECULES) {
+      moleculesElement.classList.add('is-live');
+      molecules = new window.MoleculeViewer(moleculesElement, { still: staticMode });
+      window.__molecules = molecules;
     }
-    const setup = () => { if (window.GuideRoute.open) window.GuideScenes?.buildStill(); };
-    setup();
-    window.GuideRoute.connect({ mount: setup });
-    const target = document.getElementById(location.hash.slice(1));
-    if (window.GuideRoute.open && target) window.addEventListener('load', () => {
-      if (target.id === location.hash.slice(1)) window.GuideRoute.land(target);
-    }, { once:true });
-    return;
+    if (staticMode) return;
+    // ---- living scenes of the "where I look" chapter (molecules, circuits, behavior, computation): they run only while they are on screen ---------------
+    /**
+     * Draw a scene while its element is on screen (works in the horizontal track too) and
+     * start its story only once the visitor can really see it (60 % visible), so that the
+     * first moments are not played to an empty seat.
+     */
+    const runWhileVisible = (element, scene) => {
+      const panel = element.closest('.panel');
+      if (panel) panel.classList.add('has-live');
+      new IntersectionObserver((entries) => {
+        const entry = entries[entries.length - 1];
+        const frame = entry.boundingClientRect;
+        const view = entry.rootBounds;
+        const visible = entry.intersectionRect;
+        // A tall panel in landscape can fill the window without exposing most of its own area.
+        const available = Math.min(frame.width, view?.width ?? innerWidth) * Math.min(frame.height, view?.height ?? innerHeight);
+        const fraction = available > 0 ? visible.width * visible.height / available : 0;
+        scene.setActive(fraction >= 0.12);
+        if (fraction >= 0.6) scene.begin();
+      }, { threshold: Array.from({ length: 41 }, (_, i) => i / 40) }).observe(element);
+    };
+    // the fourth panel, "Computation": the scene builds its own step buttons and options (js/compute-scene.js)
+    const computeElement = $('[data-compute]');
+    if (computeElement && window.ComputeScene) {
+      computeElement.classList.add('is-live');
+      const compute = new window.ComputeScene(computeElement);
+      runWhileVisible(computeElement, compute);
+      window.__compute = compute;   // used by the tests in tools/
+    }
+    const arenaElement = $('[data-arena]');
+    if (arenaElement && window.BehaviorScene) {
+      arenaElement.classList.add('is-live');
+      // the game around the enclosure: checklist of behaviours, score, tools
+      const chips = $$('.arena__ethogram [data-state]', arenaElement);
+      const seenCount = $('[data-ethogram-count]', arenaElement);
+      const seenTime = $('[data-ethogram-time]', arenaElement);
+      const done = $('[data-ethogram-done]', arenaElement);
+      const clock = (seconds) => `${Math.floor(seconds / 60)} min ${String(Math.floor(seconds % 60)).padStart(2, '0')} s`;
+      const arena = new window.BehaviorScene(arenaElement, {
+        onStates: (now, seen, seconds) => {
+          chips.forEach((chip) => {
+            chip.classList.toggle('is-now', now.has(chip.dataset.state));
+            chip.classList.toggle('is-seen', seen.has(chip.dataset.state));
+          });
+          if (seenCount.textContent !== String(seen.size)) seenCount.textContent = String(seen.size);
+          const elapsed = seconds > 1 && seen.size < chips.length ? `· ${clock(seconds)}` : '';
+          if (seenTime.textContent !== elapsed) seenTime.textContent = elapsed;
+        },
+        onComplete: (seconds) => {
+          $('[data-ethogram-result]', arenaElement).textContent = `All 13 behaviors in ${clock(seconds)}.`;
+          done.hidden = false;
+          gsap.fromTo(done, { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.6, ease: 'back.out(2.2)' });
+          gsap.fromTo(chips, { y: 0 }, { y: -7, duration: 0.25, yoyo: true, repeat: 1, stagger: 0.04, ease: 'power2.out' });
+        },
+      });
+      const tools = $$('[data-tool]', arenaElement);
+      tools.forEach((button) => button.addEventListener('click', () => {
+        arena.setTool(button.dataset.tool);
+        tools.forEach((other) => {
+          other.classList.toggle('is-on', other === button);
+          other.setAttribute('aria-pressed', String(other === button));
+        });
+      }));
+      $('[data-action="clap"]', arenaElement).addEventListener('click', () => arena.clap());
+      const lightButton = $('[data-action="light"]', arenaElement);
+      lightButton.addEventListener('click', () => { lightButton.textContent = arena.toggleLight() ? 'lights on' : 'lights off'; });
+      $('[data-action="again"]', arenaElement).addEventListener('click', () => { done.hidden = true; arena.resetGame(); });
+      // one more animal in, or one back home (never fewer than one, never more than the enclosure can hold)
+      const addFriend = $('[data-action="add-friend"]', arenaElement);
+      const removeFriend = $('[data-action="remove-friend"]', arenaElement);
+      const friendLimits = () => {
+        const count = arena.headcount();
+        addFriend.disabled = count >= arena.limits().max;
+        removeFriend.disabled = count <= arena.limits().min;
+      };
+      addFriend.addEventListener('click', () => { arena.addFriend(); friendLimits(); });
+      removeFriend.addEventListener('click', () => { arena.removeFriend(); friendLimits(); });
+      runWhileVisible(arenaElement, arena);
+      window.__arena = arena;   // used by the tests in tools/
+    }
+    if (molecules) runWhileVisible(moleculesElement, molecules);
+    const neuronElement = $('[data-neuron]');
+    if (neuronElement && window.NeuronScene) {
+      neuronElement.classList.add('is-live');
+      // the line under the recording: level of the view, which neuron is recorded, how many spikes it has fired
+      const zoomIn = $('[data-neuron-zoom="in"]', neuronElement);
+      const zoomOut = $('[data-neuron-zoom="out"]', neuronElement);
+      const firedText = $('[data-neuron-fired]', neuronElement);
+      const levelText = $('[data-neuron-level]', neuronElement);
+      const nameText = $('[data-neuron-name]', neuronElement);
+      const whereText = $('[data-neuron-where]', neuronElement);
+      const dot = $('[data-neuron-dot]', neuronElement);
+      const techniqueButtons = $$('[data-neuron-technique]', neuronElement);
+      let recorded = -1;
+      const neuron = new window.NeuronScene(neuronElement, {
+        onState: ({ level, levelName, last, selected, name, where, colour, spikes, technique }) => {
+          techniqueButtons.forEach((button) => {
+            const on = button.dataset.neuronTechnique === technique;
+            button.classList.toggle('is-on', on);
+            button.setAttribute('aria-pressed', String(on));
+          });
+          if (firedText.textContent !== String(spikes)) {
+            firedText.textContent = String(spikes);
+            // the number jumps when the same neuron fires, not when another neuron is selected
+            if (selected === recorded) gsap.fromTo(firedText, { scale: 1.9 }, { scale: 1, duration: 0.5, ease: 'back.out(3)' });
+          }
+          recorded = selected;
+          if (levelText.textContent !== levelName) levelText.textContent = levelName;
+          if (nameText.textContent !== name) nameText.textContent = name;
+          if (whereText.textContent !== `(${where})`) whereText.textContent = `(${where})`;
+          dot.style.backgroundColor = colour;
+          zoomIn.disabled = level >= last;
+          zoomOut.disabled = level <= 0;
+        },
+      });
+      zoomIn.addEventListener('click', () => neuron.zoomIn());
+      zoomOut.addEventListener('click', () => neuron.zoomOut());
+      techniqueButtons.forEach((button) => button.addEventListener('click', () => neuron.setTechnique(button.dataset.neuronTechnique)));
+      runWhileVisible(neuronElement, neuron);
+      window.__neuron = neuron;
+    }
   }
+
+  window.mountChapter = section => {
+    const id = section.id;
+    if (ready.has(section)) return;
+    window.drawChapter(id);
+    if (id === 'papers') initFilters();
+    if (id === 'approach') startExperiments();
+    if (id === 'factors') {
+      const explorer = new window.FactorExplorer(section);
+      explorer.animate = !staticMode;
+      if (location.hash.startsWith('#factor-')) explorer.select(location.hash.slice(8));
+      window.__factors = explorer;
+    }
+    if (id === 'about' && !staticMode) {
+      if (portraitElement && window.MarblePortrait) {
+        const modeLabel = $('[data-portrait-mode]');
+        portrait = new window.MarblePortrait(portraitElement, { onMode: (label) => { if (modeLabel) modeLabel.textContent = label; } });
+        portraitElement.classList.add('is-live');
+        $('[data-portrait-wrap]').classList.add('is-live');
+      }
+    }
+    if (id === 'guide' && staticMode) {
+      const mount = () => { if (window.GuideRoute.open) window.GuideScenes.buildStill(); };
+      window.GuideRoute.connect({ mount });
+      mount();
+    }
+    ready.add(section);
+    mountMotion?.(section);
+  };
+  if (staticMode) return;
 
   // --------------------------------------------------------------------------
   // 4. MOTION WIDGETS
@@ -131,7 +268,6 @@
   // chapter again on DOMContentLoaded and on load blocks input on phones.
   ScrollTrigger.config({ autoRefreshEvents: 'visibilitychange,resize' });
   root.classList.add('motion');
-  if (factors) factors.animate = true;
 
   // ---- smooth scrolling (Lenis) kept in sync with ScrollTrigger -----------------
   if (window.Lenis) {
@@ -145,22 +281,6 @@
   // top bar: hidden while reading downwards (see the scroll scenes), shown again on demand
   const bar = $('.bar');
   let barHidden = false;
-  const showBar = () => {
-    barHidden = false;
-    gsap.to('.bar', { yPercent: 0, duration: 0.45, ease: 'power3.out', overwrite: 'auto' });
-  };
-  function scrollToTarget(target) {
-    // A long jump crosses several pinned scenes. Land directly in the requested chapter.
-    const distance = Math.abs(target.getBoundingClientRect().top);
-    if (lenis) {
-      lenis.scrollTo(target, { immediate: distance > innerHeight * 1.5, duration: .55, onComplete: showBar });
-    } else {
-      target.scrollIntoView();
-      showBar();
-    }
-    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-    target.focus({ preventScroll: true });
-  }
   let pinnedScene = false;      // true while the film or the horizontal chapter is pinned
 
   // ---- chapter theme: background and text colour morph ----------------------------
@@ -239,151 +359,6 @@
       card.addEventListener('pointerleave', () => { rotateX(0); rotateY(0); });
     });
   }
-
-  // Local selectors that operate a figure handle their own clicks.
-  $$('a[href^="#"]:not([data-factor], .guide__station)').forEach((link) => link.addEventListener('click', (event) => {
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const hash = link.getAttribute('href');
-    const target = document.getElementById(hash.slice(1));
-    if (!target) return;
-    event.preventDefault();
-    chapterIndex?.close();
-    scrollToTarget(target);
-    if (location.hash !== hash) history.pushState(null, '', hash);
-  }));
-
-  // ---- portrait made of marbles (js/portrait.js) ----------------------------------------------------
-  let portrait = null;
-  const portraitElement = $('[data-portrait]');
-  if (portraitElement && window.MarblePortrait) {
-    const modeLabel = $('[data-portrait-mode]');
-    portrait = new window.MarblePortrait(portraitElement, { onMode: (label) => { if (modeLabel) modeLabel.textContent = label; } });
-    portraitElement.classList.add('is-live');
-    $('[data-portrait-wrap]').classList.add('is-live');
-  }
-
-  // ---- living scenes of the "where I look" chapter (molecules, circuits, behavior, computation): they run only while they are on screen ---------------
-  /**
-   * Draw a scene while its element is on screen (works in the horizontal track too) and
-   * start its story only once the visitor can really see it (60 % visible), so that the
-   * first moments are not played to an empty seat.
-   */
-  const runWhileVisible = (element, scene) => {
-    const panel = element.closest('.panel');
-    if (panel) panel.classList.add('has-live');
-    new IntersectionObserver((entries) => {
-      const entry = entries[entries.length - 1];
-      const frame = entry.boundingClientRect;
-      const view = entry.rootBounds;
-      const visible = entry.intersectionRect;
-      // A tall panel in landscape can fill the window without exposing most of its own area.
-      const available = Math.min(frame.width, view?.width ?? innerWidth) * Math.min(frame.height, view?.height ?? innerHeight);
-      const fraction = available > 0 ? visible.width * visible.height / available : 0;
-      scene.setActive(fraction >= 0.12);
-      if (fraction >= 0.6) scene.begin();
-    }, { threshold: Array.from({ length: 41 }, (_, i) => i / 40) }).observe(element);
-  };
-  // the fourth panel, "Computation": the scene builds its own step buttons and options (js/compute-scene.js)
-  const computeElement = $('[data-compute]');
-  if (computeElement && window.ComputeScene) {
-    computeElement.classList.add('is-live');
-    const compute = new window.ComputeScene(computeElement);
-    runWhileVisible(computeElement, compute);
-    window.__compute = compute;   // used by the tests in tools/
-  }
-  const arenaElement = $('[data-arena]');
-  if (arenaElement && window.BehaviorScene) {
-    arenaElement.classList.add('is-live');
-    // the game around the enclosure: checklist of behaviours, score, tools
-    const chips = $$('.arena__ethogram [data-state]', arenaElement);
-    const seenCount = $('[data-ethogram-count]', arenaElement);
-    const seenTime = $('[data-ethogram-time]', arenaElement);
-    const done = $('[data-ethogram-done]', arenaElement);
-    const clock = (seconds) => `${Math.floor(seconds / 60)} min ${String(Math.floor(seconds % 60)).padStart(2, '0')} s`;
-    const arena = new window.BehaviorScene(arenaElement, {
-      onStates: (now, seen, seconds) => {
-        chips.forEach((chip) => {
-          chip.classList.toggle('is-now', now.has(chip.dataset.state));
-          chip.classList.toggle('is-seen', seen.has(chip.dataset.state));
-        });
-        if (seenCount.textContent !== String(seen.size)) seenCount.textContent = String(seen.size);
-        const elapsed = seconds > 1 && seen.size < chips.length ? `· ${clock(seconds)}` : '';
-        if (seenTime.textContent !== elapsed) seenTime.textContent = elapsed;
-      },
-      onComplete: (seconds) => {
-        $('[data-ethogram-result]', arenaElement).textContent = `All 13 behaviors in ${clock(seconds)}.`;
-        done.hidden = false;
-        gsap.fromTo(done, { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.6, ease: 'back.out(2.2)' });
-        gsap.fromTo(chips, { y: 0 }, { y: -7, duration: 0.25, yoyo: true, repeat: 1, stagger: 0.04, ease: 'power2.out' });
-      },
-    });
-    const tools = $$('[data-tool]', arenaElement);
-    tools.forEach((button) => button.addEventListener('click', () => {
-      arena.setTool(button.dataset.tool);
-      tools.forEach((other) => {
-        other.classList.toggle('is-on', other === button);
-        other.setAttribute('aria-pressed', String(other === button));
-      });
-    }));
-    $('[data-action="clap"]', arenaElement).addEventListener('click', () => arena.clap());
-    const lightButton = $('[data-action="light"]', arenaElement);
-    lightButton.addEventListener('click', () => { lightButton.textContent = arena.toggleLight() ? 'lights on' : 'lights off'; });
-    $('[data-action="again"]', arenaElement).addEventListener('click', () => { done.hidden = true; arena.resetGame(); });
-    // one more animal in, or one back home (never fewer than one, never more than the enclosure can hold)
-    const addFriend = $('[data-action="add-friend"]', arenaElement);
-    const removeFriend = $('[data-action="remove-friend"]', arenaElement);
-    const friendLimits = () => {
-      const count = arena.headcount();
-      addFriend.disabled = count >= arena.limits().max;
-      removeFriend.disabled = count <= arena.limits().min;
-    };
-    addFriend.addEventListener('click', () => { arena.addFriend(); friendLimits(); });
-    removeFriend.addEventListener('click', () => { arena.removeFriend(); friendLimits(); });
-    runWhileVisible(arenaElement, arena);
-    window.__arena = arena;   // used by the tests in tools/
-  }
-  if (molecules) runWhileVisible(moleculesElement, molecules);
-  const neuronElement = $('[data-neuron]');
-  if (neuronElement && window.NeuronScene) {
-    neuronElement.classList.add('is-live');
-    // the line under the recording: level of the view, which neuron is recorded, how many spikes it has fired
-    const zoomIn = $('[data-neuron-zoom="in"]', neuronElement);
-    const zoomOut = $('[data-neuron-zoom="out"]', neuronElement);
-    const firedText = $('[data-neuron-fired]', neuronElement);
-    const levelText = $('[data-neuron-level]', neuronElement);
-    const nameText = $('[data-neuron-name]', neuronElement);
-    const whereText = $('[data-neuron-where]', neuronElement);
-    const dot = $('[data-neuron-dot]', neuronElement);
-    const techniqueButtons = $$('[data-neuron-technique]', neuronElement);
-    let recorded = -1;
-    const neuron = new window.NeuronScene(neuronElement, {
-      onState: ({ level, levelName, last, selected, name, where, colour, spikes, technique }) => {
-        techniqueButtons.forEach((button) => {
-          const on = button.dataset.neuronTechnique === technique;
-          button.classList.toggle('is-on', on);
-          button.setAttribute('aria-pressed', String(on));
-        });
-        if (firedText.textContent !== String(spikes)) {
-          firedText.textContent = String(spikes);
-          // the number jumps when the same neuron fires, not when another neuron is selected
-          if (selected === recorded) gsap.fromTo(firedText, { scale: 1.9 }, { scale: 1, duration: 0.5, ease: 'back.out(3)' });
-        }
-        recorded = selected;
-        if (levelText.textContent !== levelName) levelText.textContent = levelName;
-        if (nameText.textContent !== name) nameText.textContent = name;
-        if (whereText.textContent !== `(${where})`) whereText.textContent = `(${where})`;
-        dot.style.backgroundColor = colour;
-        zoomIn.disabled = level >= last;
-        zoomOut.disabled = level <= 0;
-      },
-    });
-    zoomIn.addEventListener('click', () => neuron.zoomIn());
-    zoomOut.addEventListener('click', () => neuron.zoomOut());
-    techniqueButtons.forEach((button) => button.addEventListener('click', () => neuron.setTechnique(button.dataset.neuronTechnique)));
-    runWhileVisible(neuronElement, neuron);
-    window.__neuron = neuron;
-  }
-
   // --------------------------------------------------------------------------
   // 5. SCROLL SCENES (rebuilt as a whole when the layout changes)
   // --------------------------------------------------------------------------
@@ -587,8 +562,7 @@
 
   // ---- 02 model: preload the next chapter ------------------------------------------
   function sceneModel() {
-    // the molecule of the next chapter: fetch its turntable frames one chapter ahead
-    if (sequences.dopamine) ScrollTrigger.create({ trigger: '.model', start: 'top bottom', once: true, onEnter: () => sequences.dopamine.loadRest() });
+
   }
 
   // The canopy appears from its roots. The labels stay still once they can be picked.
@@ -710,7 +684,9 @@
       row.dataset.doubled = '1';
     }
     const loop = gsap.to(row, { xPercent: -50, ease: 'none', duration: CONFIG.marquee.duration, repeat: -1 });
+    loop.pause();
     ScrollTrigger.create({
+      onToggle: self => loop.paused(!self.isActive),
       trigger: '.contact', start: 'top bottom', end: 'bottom top',
       onUpdate: (self) => {
         const boost = gsap.utils.clamp(-5, 5, self.getVelocity() / 350);
@@ -745,8 +721,8 @@
     };
     // A changed itinerary only replaces the guide pins. In particular,
     // the journey, publication filters and portrait keep their state.
-    const route = window.GuideRoute;
     const guide = $('#guide');
+    let route;
     let guideMounted = false;
     let undoGuide;
     function buildGuide() {
@@ -773,57 +749,27 @@
       lenis?.resize();
       pinnedScene = false;
     }
-    // Build pins in reading order. On a fresh visit only the opening chapters
-    // are needed. Start the remaining chapters ahead of the field guide
-    // map, or immediately for a deep link, restored scroll or index jump.
-    const chapters = $$('.chapter');
-    const later = chapters.splice(chapters.findIndex(section => section.id === 'guide'));
-    function mount(section) {
+
+    // Rebuild the visited scenes on breakpoint changes. Later arrivals join
+    // this same context so that matchMedia owns their pins and listeners.
+    context.add('attach', section => {
+      if (section === guide) {
+        route = window.GuideRoute;
+        route.connect({ unmount: clearGuide, mount: replaceGuide });
+        cleanups.push(() => { clearGuide(); route.connect(null); });
+      }
       const cleanup = scenes[section.id]?.();
       if (typeof cleanup === 'function') cleanups.push(cleanup);
       themeTrigger(section);
-      if (section !== guide) $$('[data-subchapter]', section).forEach(part => subThemeTrigger(part, section));
-    }
-    chapters.forEach(mount);
-    let watch;
-    function disconnect() {
-      watch?.disconnect();
-      document.removeEventListener('click', onJump, true);
-      window.removeEventListener('hashchange', onJump);
-    }
-    function onJump(event) {
-      const hash = event.type === 'hashchange' ? location.hash : event.target.closest('a[href^="#"]')?.hash;
-      const section = hash && document.getElementById(hash.slice(1))?.closest('.chapter');
-      if (later.includes(section)) context.mountLater();
-    }
-    // Register the delayed work in this media context so resizes still
-    // revert its timelines, event handlers and pin spacers together.
-    context.add('mountLater', () => {
-      if (!later.length) return;
-      disconnect();
-      later.splice(0).forEach(mount);
+    });
+    $$('.chapter').filter(section => ready.has(section)).forEach(section => context.attach(section));
+    mountMotion = section => {
+      context.attach(section);
+      // A direct jump may mount a later pin before an earlier one.
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
       lenis?.resize();
-    });
-    route.connect({
-      prepare: () => { if (later.length) context.mountLater(); },
-      unmount: clearGuide,
-      mount: replaceGuide,
-    });
-    cleanups.push(() => { clearGuide(); route.connect(null); });
-    const entry = document.getElementById(location.hash.slice(1))?.closest('.chapter');
-    if (later.includes(entry) || window.scrollY > innerHeight || !window.IntersectionObserver) {
-      context.mountLater();
-    } else {
-      watch = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) context.mountLater();
-      }, { rootMargin: '150% 0px' });
-      // The approach chapter spans multiple screens. Watch subsequent
-      // sections too, for readers who jump by dragging the scroll thumb.
-      [$('#approach'), ...later].forEach(section => watch.observe(section));
-      document.addEventListener('click', onJump, true);
-      window.addEventListener('hashchange', onJump);
-      cleanups.push(disconnect);
-    }
+    };
     // the top bar slides away while reading downwards and returns when scrolling up
     ScrollTrigger.create({
       start: 0, end: 'max',
@@ -836,51 +782,5 @@
     });
     return () => cleanups.forEach((cleanup) => cleanup());
   });
-
-  // --------------------------------------------------------------------------
-  // 6. ENTRY LINKS
-  // --------------------------------------------------------------------------
-  // Native fragment navigation runs before the pinned chapters have their
-  // final heights. Revisit the requested section once the layout is measured.
-  const entryHash = location.hash;
-  // A visit to the cover needs no scroll correction. In particular a late
-  // image load must never pull a reader who has started scrolling back to #top.
-  function alignEntry() {
-    if (!entryHash || entryHash !== location.hash) return;
-    const target = document.getElementById(entryHash.slice(1));
-    if (factors && target?.matches('#factors .factor')) {
-      lenis?.resize();
-      if (lenis) lenis.scrollTo(factors.panel, { immediate: true, force: true });
-      else factors.panel.scrollIntoView({ block: 'center' });
-      return;
-    }
-    if (!target || !target.matches('#molecules, .chapter, #guide *')) return;
-    // A deep link needs final pin positions after the fonts and images settle.
-    ScrollTrigger.refresh();
-    lenis?.resize();
-    if (target.id === 'molecules') {
-      const travel = ScrollTrigger.getAll().find(entry => entry.trigger === $('.scales__pin'));
-      const destination = travel ? travel.start + target.offsetLeft : target.getBoundingClientRect().top + scrollY;
-      if (lenis) lenis.scrollTo(destination, { immediate: true, force: true });
-      else window.scrollTo(0, destination);
-      return;
-    }
-    if (window.GuideRoute.open && target.closest('#guide')) {
-      window.GuideRoute.land(target);
-      return;
-    }
-    if (!target.matches('.chapter, .guide__third, .reel')) return;
-    if (lenis) lenis.scrollTo(target, { immediate: true, force: true });
-    else target.scrollIntoView();
-  }
-
-  sequences.dopamine?.loadFirst();
-  const deepLink = entryHash && entryHash !== '#top';
-  const fontsPending = document.fonts.status === 'loading';
-  document.fonts.ready.then(() => {
-    if (fontsPending && !deepLink) ScrollTrigger.refresh();
-    if (!deepLink) return;
-    if (document.readyState === 'complete') alignEntry();
-    else window.addEventListener('load', alignEntry, { once: true });
-  });
+  document.fonts.ready.then(() => ScrollTrigger.refresh());
 }());

@@ -12,6 +12,12 @@ python -m http.server 8000
 
 Open http://localhost:8000/. Any static file server works.
 
+## Loading the chapters
+
+The cover uses `css/main.css` and the deferred entry `js/arrival.js`. The latter maps chapter IDs to styles and scripts and prepares the nearby chapters on scroll, focus or fragment navigation. The field guide map stays in `index.html`. Edit the optional chapters in `guide.html`, which also works as a standalone reading page. Keep the static stylesheet list in the homepage noscript block in sync with chapter styles. No generated bundle or Pages workflow is needed.
+
+The responsive prints use AVIF and WebP. Preserve the aspect ratio and registration of transparent layers when updating them. Check for letters outside the subset in `assets/fonts/` when adding other languages.
+
 ## Where things are
 
 | File | Role |
@@ -24,15 +30,15 @@ Open http://localhost:8000/. Any static file server works.
 | `js/factors.js` | The "vulnerability factors" explorer: a tree of four families (its wood is drawn by `js/factors-tree.js`); every node (root, families, factors) has a card and a drawing. The text of the cards is in `index.html`. |
 | `js/factor-scenes.js`, `js/factor-stories.js` | Interactive SVG scenes for twenty tree nodes. Six leaves tell human stories and the Substance use leaf switches between four more, each with its own artwork, captions and studies. Use tap, drag, arrow keys or the labelled buttons. |
 | `js/guide-route.js`, `css/guide-route.css` | The optional field guide map. `assets/img/field-railway.svg` is the landscape. The track, train and station links are in `index.html`. |
-| `js/guide.js` | Field guide controls for the brain pathways, the addiction railway and its recovery branch. The captions are in `index.html`. |
+| `js/guide.js` | Field guide controls for the brain pathways, the addiction railway and its recovery branch. The captions are in `guide.html`. |
 | `js/toy-model.js` | Same rain, different risks. Stress and support shift water levels in three jars and update the count across 100 fictional people. The illustration uses inline SVG and `assets/img/rain-garden.svg`. |
-| `js/guide-acts.js` | Human and mouse messenger maps and the circuit. The human brain uses inline SVG routes. The mouse and cell animations use sampled coordinates in `index.html`. |
+| `js/guide-acts.js` | Human and mouse messenger maps and the circuit. The human brain uses inline SVG routes. The mouse and cell animations use sampled coordinates in `guide.html`. |
 | `js/guide-stories.js`, `css/guide-stories.css` | The radio, population scenes and four research panels. Their canvas clocks run only in view. Each illustration pairs printed artwork with a procedural overlay. |
-| `js/guide-burden.js`, `css/guide-burden.css` | The station platform, train passenger and two hotels. The clinical text, articulated passenger, eight sign illustrations and response rates live in `index.html`. The landscape, platform, flowers, morning train illustrations and hotel fronts are in `assets/img/treatment/`. |
+| `js/guide-burden.js`, `css/guide-burden.css` | The station platform, train passenger and two hotels. The clinical text, articulated passenger, eight sign illustrations and response rates live in `guide.html`. The landscape, platform, flowers, morning train illustrations and hotel fronts are in `assets/img/treatment/`. |
 | `js/guide-outcomes.js`, `css/guide-outcomes.css` | Lanterns over the lake, seven paths through the valley, two switches at the flower shop, the evenings on the balcony and the train through two treatment trials. Illustrations are in `assets/img/treatment/` and inline SVG. The first two scenes use `css/guide-stories.css`. |
 | `js/guide-portraits.js`, `css/guide.css` | A riverside listening comparison, a garden scene and a self-paced working memory exercise. The animation clock runs only for visible scenes when motion is enabled. |
 | `tools/render-guide.py` | Blender source for the TMS coil, boat, branching neurons, signal gauge, shield, sockets, year tiles, stands and figures. The WebP assets are served directly. |
-| `css/arrival.css`, `js/arrival.js` | Opening flight and chapter index. The mouse in `assets/img/sky-pilot.svg` floats above the lake. The train and viaduct share the view of `assets/img/twilight.svg`. The button around the balloon lights the constellation in `index.html`. |
+| `css/main.css`, `js/arrival.js` | Opening flight and chapter index. The mouse in `assets/img/sky-pilot.svg` floats above the lake. The train and viaduct share the view of `assets/img/twilight.svg`. The button around the balloon lights the constellation in `index.html`. |
 | `js/sequence.js` | Plays pre-rendered 3D turntables on a canvas. Use `data-blend` to interpolate adjacent frames, including across the loop boundary. |
 | `assets/img/guide-persona-{listen,garden,sort}.webp` | Three scenes with the same fictional passenger in the schizophrenia chapter. |
 | `js/molecule-viewer.js`, `js/molecules-data.js`, `js/protein-ribbon.js` | [Molecules](https://andrianarivelo.com/#molecules) pairs six PubChem conformers with five protein targets. Each model rotates independently until the reader joins them. The viewer loads the ribbon module and selected protein on demand. WebGL and Canvas share the same coordinates. |

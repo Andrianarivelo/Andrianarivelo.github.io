@@ -208,7 +208,7 @@
 
   window.GuideRoute = {
     connect(api) { controls = api; },
-    land, updateNav,
+    visit, land, updateNav,
     get open() { return guide.dataset.route !== 'map'; }
   };
 })();

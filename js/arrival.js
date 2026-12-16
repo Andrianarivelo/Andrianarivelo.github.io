@@ -51,3 +51,157 @@
   }
   window.chapterIndex = { get open() { return !menu.hidden; }, close: () => setOpen(false) };
 })();
+
+/* Only the cover is needed for a first paint. Start watching the next spread
+   as soon as the reader moves, tabs into the page or requests a fragment. */
+(() => {
+  'use strict';
+  document.documentElement.classList.replace('no-js','js');
+  const sections = [...document.querySelectorAll('main > .chapter')];
+  const byId = id => document.getElementById(id);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const assets = {
+    question: ['question valley'],
+    model: ['model', 'toy-model'],
+    factors: ['factors factor-botany valley', 'factor-stories factor-scenes factors factors-tree'],
+    approach: ['approach compute', 'sequence molecules-data molecule-viewer behavior-scene neuron-scene compute-scene'],
+    guide: ['guide guide-signals guide-acts guide-reels guide-burden guide-outcomes guide-stories night-line guide-route',
+      'guide-route guide-signals guide-night guide-mouse guide-dioramas guide guide-portraits guide-stories guide-acts guide-reels guide-burden guide-outcomes'],
+    path: ['path'], papers: ['papers'], tools: ['tools'], about: ['about', 'portrait'],
+    paris: ['visit','visit'], faculty: ['visit','visit'], contact: ['contact'],
+  };
+  const resources = new Map();
+  function load(type, names = '') {
+    return Promise.all(names.split(' ').filter(Boolean).map(name => {
+      const url = './' + type + '/' + name + '.' + type + '?v=10';
+      if (!resources.has(url)) resources.set(url, new Promise((resolve, reject) => {
+        const node = document.createElement(type === 'css' ? 'link' : 'script');
+        // Ordered classic scripts can download in parallel, including dependencies.
+        if (type === 'css') { node.rel = 'stylesheet'; node.href = url; }
+        else { node.async = false; node.src = url; }
+        node.onload = resolve;
+        node.onerror = () => reject(new Error('Unavailable resource ' + url));
+        document.head.append(node);
+      }));
+      return resources.get(url);
+    }));
+  }
+  async function readGuide(section) {
+    const response = await fetch('./guide.html');
+    if (!response.ok) throw new Error('Field guide unavailable');
+    const template = document.createElement('template');
+    template.innerHTML = await response.text();
+    const content = template.content.querySelector('main');
+    content.querySelector('h1').remove();
+    section.append(...content.childNodes);
+    for (const link of document.querySelectorAll('a[href^="./guide.html#"]')) link.setAttribute('href', link.hash);
+  }
+
+  let core;
+  const pending = new Map();
+  function prepare(section) {
+    if (pending.has(section)) return pending.get(section);
+    if (!core) {
+      const libraries = reduced ? '' : 'vendor/gsap.min vendor/ScrollTrigger.min vendor/SplitText.min vendor/DrawSVGPlugin.min vendor/lenis.min';
+      core = Promise.all([load('css', 'journey'), load('js', libraries + ' journey main')]);
+    }
+    const [css,js] = assets[section.id] || [];
+    section.setAttribute('aria-busy','true');
+    const markup = section.id === 'guide' ? readGuide(section) : Promise.resolve();
+    const task = Promise.all([core, load('css',css), markup.then(() => load('js',js))])
+      .then(() => {
+        // Keep the same line in view when a spread *above* a deep link
+        // replaces its placeholder, including the space added by pinning.
+        const next = section.nextElementSibling;
+        const before = next?.getBoundingClientRect().top;
+        section.setAttribute('data-ready','');
+        window.mountChapter(section);
+        if (before <= 1 && !seeking) {
+          const delta = next.getBoundingClientRect().top - before;
+          if (window.__lenis) window.__lenis.scrollTo(scrollY + delta, {immediate:true,force:true});
+          else scrollBy(0,delta);
+        }
+      })
+      .catch(error => {
+        console.warn(error);
+        section.classList.add('static-view');
+        if (section.id === 'guide') {
+          for (const link of section.querySelectorAll('a[data-route]')) link.href = './guide.html' + link.hash;
+        }
+      })
+      .finally(() => {
+        section.setAttribute('data-ready','');
+        section.removeAttribute('aria-busy');
+      });
+    pending.set(section, task);
+    return task;
+  }
+
+  const visible = new IntersectionObserver(entries => {
+    for (const e of entries) e.target.classList.toggle('is-away', !e.isIntersecting);
+  });
+  sections.forEach(section => visible.observe(section));
+  let watch;
+  let seeking = false;
+  function start() {
+    if (watch || seeking) return;
+    watch = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) {
+        watch.unobserve(e.target);
+        prepare(e.target);
+      }
+    }, {rootMargin:'90% 0px'});
+    sections.forEach(section => watch.observe(section));
+  }
+  for (const event of ['scroll','wheel','touchmove']) addEventListener(event, start, {once:true, passive:true});
+  document.addEventListener('focusin', e => {
+    const section = e.target.closest('.chapter');
+    if (section && section.id !== 'top') { start(); prepare(section); }
+  });
+
+  // Preserve old field guide URLs, including hashes inside the optional reels.
+  let revision = 0;
+  async function jump(hash, push) {
+    const rev = ++revision;
+    seeking = true;
+    const id = hash.slice(1);
+    const section = byId(id)?.closest('.chapter') || byId('guide');
+    window.chapterIndex.close();
+    await prepare(section);
+    await document.fonts.ready;
+    if (rev !== revision) return;
+    seeking = false;
+    const target = byId(id);
+    if (!target) {
+      if (section.classList.contains('static-view')) location.href = './guide.html' + hash;
+      return;
+    }
+    requestAnimationFrame(start);
+    if (push && hash !== location.hash) history.pushState(null,'',hash);
+    if (section.id === 'guide' && window.GuideRoute) return window.GuideRoute.visit(target);
+    const pin = id === 'molecules' && window.ScrollTrigger?.getAll().find(entry => entry.trigger === target.closest('.scales__pin'));
+    const destination = pin ? pin.start + target.offsetLeft : target;
+    if (window.__lenis) {
+      window.__lenis.resize();
+      window.__lenis.scrollTo(destination, { immediate:true, force:true });
+    } else target.scrollIntoView({behavior:'instant'});
+    if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+    target.focus({preventScroll:true});
+  }
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"], a[href^="./guide.html#"]');
+    if (!link || link.matches('[data-factor], .guide__station') || !link.hash || link.hash === '#main') return;
+    if (window.GuideRoute && link.matches('[data-route],[data-leave-guide],[href="#guide"],[href="#circuit-treatments"]')) return;
+    event.preventDefault();
+    jump(link.hash,true);
+  },true);
+  function restore() {
+    const hash = location.hash;
+    if (hash && !['#top','#main','#index'].includes(hash)) jump(hash,false);
+    else if (scrollY) start();
+  }
+  addEventListener('hashchange',restore);
+  addEventListener('pageshow',() => { if (scrollY) start(); });
+  restore();
+})();

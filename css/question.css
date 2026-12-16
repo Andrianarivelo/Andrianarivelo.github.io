@@ -1,0 +1,51 @@
+/* ---------- 5b. FILM (the question) -------------------------------------------------------- */
+/* Without motion each study is a complete spread, including its source. */
+.film__stage { position: relative; padding: 12vh var(--pad); display: grid; gap: 12vh; }
+.film__panel { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 5vw; align-items: center; }
+.film__lines { display: grid; gap: 1rem; font: 500 clamp(1.9rem, 4.3vw, 5rem)/1.03 var(--f-display);
+  letter-spacing: -0.035em; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.film__line { text-wrap: pretty; }
+.film__line em { font-weight: 640; }
+.film__source { max-width: 46ch; font-size: .82rem; line-height: 1.45; text-transform: none; }
+.film__crowd, .film__twins, .film__balance { width: min(100%, 34rem); justify-self: center; }
+.film__crowd {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  align-items: center;
+  aspect-ratio: 1;
+  gap: .9%;
+  color: #ebdcc7;
+}
+.sitter { width: 100%; height: auto; overflow: visible; }
+.sitter[data-ill] { color: #ff765e; }
+.ink-circle { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
+.film__twins { display: grid; gap: .75rem; }
+.twin { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; position: relative; align-items: end;
+  border-bottom: 1px solid rgba(246,239,226,.22); }
+.twin::before { content: ""; position: absolute; left: 49%; top: 54%; width: 2%; height: 1px; background: #afa194; }
+.impression { width: 100%; color: #9bd9c3; }
+.impression[data-affected] { color: #ff8168; }
+.proof-mark { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.film__balance { overflow: visible; }
+.film__balance text { font: italic 550 22px var(--f-display); }
+.mobile-wire, .mobile-cut { fill: none; stroke: #ead9bd; stroke-width: 1.9; stroke-linecap: round; }
+.mobile-cut { stroke: #27203a; stroke-width: 1.4; }
+
+/* ---------- 6. MOTION LAYOUTS (html.motion) ---------------------------------------------------------------------- */
+html.motion .film__stage { height: 100vh; height: 100svh; padding: 0; display: block; overflow: clip; }
+html.motion .film__panel { display: contents; }
+html.motion .film__lines { position: absolute; left: var(--pad); top: 49%; width: 44%; display: block; }
+html.motion .film__line { position: absolute; inset: 0 auto auto 0; width: 100%; visibility: hidden; }
+html.motion .film__crowd, html.motion .film__twins, html.motion .film__balance {
+  position: absolute; right: 6vw; top: 51%; width: min(40vw, 71svh); transform: translateY(-50%); }
+html.motion .film__twins, html.motion .film__balance { visibility: hidden; }
+html.motion .film__source { position: absolute; left: var(--pad); bottom: 5svh; width: 42%; visibility: hidden; }
+
+@media (max-width: 899px) {
+  .film__panel { grid-template-columns: 1fr; }
+  html.motion .film__lines { top: max(4.5rem, 12svh); width: calc(100% - var(--pad) * 2); }
+  html.motion .film__crowd, html.motion .film__twins, html.motion .film__balance {
+    left: 50%; right: auto; top: 56%; width: min(78vw, 44svh); transform: translate(-50%, -50%); }
+  html.motion .film__source { bottom: max(1rem, 4svh); width: calc(100% - var(--pad) * 2); }
+}
+@media (max-height:640px) { html:not(.motion) .film__stage { padding-top: calc(var(--bar-h) + 1.25rem); } }

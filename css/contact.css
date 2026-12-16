@@ -1,0 +1,16 @@
+/* ---------- 5i. CONTACT -------------------------------------------------------------------------------------- */
+.contact { min-height: 100svh; display: flex; flex-direction: column; padding: 16vh 0 0; overflow: clip; }
+.marquee { overflow: hidden; white-space: nowrap; }
+.marquee__row { display: inline-flex; align-items: center; gap: 0.35em; font-family: var(--f-display); font-size: clamp(4.5rem, 19vw, 21rem); line-height: 1; letter-spacing: -0.05em; font-weight: 640; font-variation-settings: "SOFT" 100, "WONK" 1; padding-bottom: 0.12em; will-change: transform; }
+.marquee__row span:nth-of-type(even) { font-style: italic; font-weight: 380; }
+.marquee__row i { width: 0.34em; height: 0.34em; border-radius: 50%; background: url("../assets/img/marble-ink.webp") center / cover; flex: none; }
+.contact__body { padding: 5vh var(--pad) 12vh; display: grid; gap: 1.6rem; }
+.contact__lede { max-width: 34rem; font-size: 1.2em; font-weight: 520; }
+.contact__mail { font-family: var(--f-display); font-size: clamp(1.35rem, 4.6vw, 4.6rem); letter-spacing: -0.03em; font-weight: 560; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em; overflow-wrap: anywhere; }
+.contact__mail:hover { font-style: italic; }
+.contact__links { display: flex; flex-wrap: wrap; gap: 1.4rem; }
+.contact__links a { font-weight: 700; font-size: 1rem; }
+.foot { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 2rem; padding: 1.3rem var(--pad); border-top: 2px solid currentColor; text-transform: none; }
+
+
+@media (max-height:640px) { .contact { padding-top: calc(var(--bar-h) + 1.25rem); } }

@@ -1,0 +1,1601 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field guide | Andry Andrianarivelo</title>
+  <meta name="description" content="Follow the black mouse through brain signals, addiction, schizophrenia and research on treatment.">
+  <link rel="canonical" href="https://andrianarivelo.com/guide.html">
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/guide.css">
+    <link rel="stylesheet" href="./css/guide-signals.css">
+    <link rel="stylesheet" href="./css/guide-acts.css">
+    <link rel="stylesheet" href="./css/guide-reels.css">
+    <link rel="stylesheet" href="./css/guide-burden.css">
+    <link rel="stylesheet" href="./css/guide-outcomes.css">
+    <link rel="stylesheet" href="./css/guide-stories.css">
+    <link rel="stylesheet" href="./css/night-line.css">
+    <link rel="stylesheet" href="./css/guide-route.css">
+</head>
+<body>
+  <header class="bar"><a href="./#guide">Back to the route map</a><a href="./#path">Research path</a></header>
+  <main class="guide chapter" id="guide">
+    <h1 class="display">Field guide</h1>
+      <div class="reel" data-reel="brain" id="reel-brain" aria-label="Follow the black mouse"><!--reel-->
+      <div class="reel__pin"><!--reel-->
+      <div class="reel__track"><!--reel-->
+      <section class="reel__panel reel__panel--meet" data-panel="mouse" data-leave="zoom-in" aria-labelledby="meet-heading"><div class="reel__fit"><div class="meet"><figure class="meet__figure">
+        <img class="meet__mouse" src="./assets/img/night-mouse.svg" width="600" height="414" alt="A black mouse with a red scarf looks up at the station bell." loading="lazy" decoding="async">
+        <img class="meet__brain" data-reveal-on-zoom src="./assets/img/night-brain.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <span class="meet__focus" data-focus></span>
+        </figure><div class="meet__words"><p class="meet__kicker mono">the night train</p>
+        <h3 class="guide__name" id="meet-heading">Follow the <em>black mouse.</em></h3>
+        <p class="meet__text">A little mouse has one night to learn the railway. Under the station clock, a bell sometimes announces a drop of juice. What will he learn to listen for?</p>
+        <button type="button" class="guide__pick nl-listen">Ring the bell</button>
+        <p class="meet__how mono">Scroll into his brain to meet three messengers.</p></div></div></div></section><!--reel-->
+      <div class="reel__panel" data-panel="synapses" data-leave="zoom-out"><div class="reel__fit"><!--reel-->
+      <!-- ---------- one: what the drugs do at the synapse ---------- -->
+      <section id="dopamine-transporter" class="cabinet" aria-labelledby="cab-heading">
+        <p class="guide__num mono">one</p>
+        <h3 class="guide__name" id="cab-heading">Three synapses under glass</h3>
+        <p class="cab-intro">Follow a star, a petal or a spark. Which signals get taken back up? Pick a substance to see what changes.</p>
+        <fieldset class="cab-instrument">
+          <legend class="visually-hidden">Choose a substance for all three synapses</legend>
+          <input type="radio" name="dat-condition" class="cab-choice" id="dat-normal" value="normal" checked>
+          <input type="radio" name="dat-condition" class="cab-choice" id="dat-cocaine" value="cocaine">
+          <input type="radio" name="dat-condition" class="cab-choice" id="dat-amphetamine" value="amphetamine">
+          <input type="radio" name="dat-condition" class="cab-choice" id="dat-mdma" value="mdma">
+          <input type="radio" name="dat-condition" class="cab-choice" id="dat-mdpv" value="mdpv">
+          <input type="radio" name="dat-condition" class="cab-choice" id="dat-mephedrone" value="mephedrone">
+          <div class="cab-tray">
+            <!-- The molecules are Blender renders of PubChem 3D records (blender/scripts/guide_molecules.py);
+                 each canvas plays nine frames of a rocking movement, the <img> is the frame that faces the reader. -->
+            <label class="cab-specimen" for="dat-normal"><span class="cab-mol"><img src="./assets/seq/mol-normal/004.webp" width="320" height="240" alt="" loading="lazy"><canvas data-seq="mol-normal" data-frames="9" aria-hidden="true"></canvas></span><span>No drug</span></label>
+            <label class="cab-specimen" for="dat-cocaine"><span class="cab-mol"><img src="./assets/seq/mol-cocaine/004.webp" width="320" height="240" alt="" loading="lazy"><canvas data-seq="mol-cocaine" data-frames="9" aria-hidden="true"></canvas></span><span>Cocaine</span></label>
+            <label class="cab-specimen" for="dat-amphetamine"><span class="cab-mol"><img src="./assets/seq/mol-amphetamine/004.webp" width="320" height="240" alt="" loading="lazy"><canvas data-seq="mol-amphetamine" data-frames="9" aria-hidden="true"></canvas></span><span>Amphetamine</span></label>
+            <label class="cab-specimen" for="dat-mdma"><span class="cab-mol"><img src="./assets/seq/mol-mdma/004.webp" width="320" height="240" alt="" loading="lazy"><canvas data-seq="mol-mdma" data-frames="9" aria-hidden="true"></canvas></span><span>MDMA</span></label>
+            <label class="cab-specimen" for="dat-mdpv"><span class="cab-mol"><img src="./assets/seq/mol-mdpv/004.webp" width="320" height="240" alt="" loading="lazy"><canvas data-seq="mol-mdpv" data-frames="9" aria-hidden="true"></canvas></span><span>MDPV</span></label>
+            <label class="cab-specimen" for="dat-mephedrone"><span class="cab-mol"><img src="./assets/seq/mol-mephedrone/004.webp" width="320" height="240" alt="" loading="lazy"><canvas data-seq="mol-mephedrone" data-frames="9" aria-hidden="true"></canvas></span><span>Mephedrone</span></label>
+          </div>
+          <div class="cab-plates">
+            <figure class="cab-plate cab-da">
+              <h4>Dopamine</h4>
+              <svg class="cab-art" viewBox="0 0 420 300" role="img" aria-label="Dopamine moving between a nerve ending and a synaptic gap"></svg>
+              <figcaption class="cab-notes" aria-live="polite" aria-atomic="true"><div class="cab-note cab-note-normal"><strong>Reuptake and storage</strong><p>DAT retrieves dopamine from the cleft. Inside the nerve ending, VMAT2 packs it into vesicles for later release.</p></div>
+            <div class="cab-note cab-note-cocaine"><strong>Dopamine lingers outside</strong><p>Cocaine blocks DAT. Dopamine already released into the cleft clears more slowly.</p></div>
+            <div class="cab-note cab-note-amphetamine"><strong>From vesicle to cytosol to cleft</strong><p>Dextroamphetamine enters via DAT and can redistribute dopamine from vesicles into the cytosol. DAT can then carry that dopamine outward. The vesicle stays inside.</p></div>
+            <div class="cab-note cab-note-mdma"><strong>DAT can carry dopamine outward</strong><p>MDMA is a DAT substrate and can release cytosolic dopamine through DAT.</p></div>
+            <div class="cab-note cab-note-mdpv"><strong>A cathinone that blocks DAT</strong><p>MDPV potently inhibits dopamine uptake. Released dopamine accumulates outside while the vesicles retain their stores in this illustration.</p></div>
+            <div class="cab-note cab-note-mephedrone"><strong>Dopamine flows out</strong><p>Mephedrone is a DAT substrate. The outward trail starts in the cytosol, where dopamine is available for transport.</p></div></figcaption>
+            </figure>
+            <figure class="cab-plate cab-ht">
+              <h4>Serotonin</h4>
+              <svg class="cab-art" viewBox="0 0 420 300" role="img" aria-label="Serotonin moving between a nerve ending and a synaptic gap"></svg>
+              <figcaption class="cab-notes" aria-live="polite" aria-atomic="true"><div class="cab-note cab-note-normal"><strong>Reuptake and storage</strong><p>SERT retrieves serotonin. The same vesicular transporter, VMAT2, stores it inside the vesicle.</p></div>
+            <div class="cab-note cab-note-cocaine"><strong>Serotonin lingers outside</strong><p>Cocaine also blocks SERT, slowing the return of released serotonin to the nerve ending.</p></div>
+            <div class="cab-note cab-note-amphetamine"><strong>A weaker releasing action</strong><p>Dextroamphetamine is much less potent at releasing serotonin through SERT than dopamine through DAT. Serotonin efflux can occur at higher concentrations.</p></div>
+            <div class="cab-note cab-note-mdma"><strong>Serotonin flows out</strong><p>MDMA enters through SERT. Vesicular stores can supply serotonin to the cytosol, and SERT can carry it outward into the cleft.</p></div>
+            <div class="cab-note cab-note-mdpv"><strong>Uptake is relatively spared</strong><p>MDPV is a much weaker inhibitor of SERT than DAT. The drawing shows ongoing serotonin uptake for comparison.</p></div>
+            <div class="cab-note cab-note-mephedrone"><strong>SERT can carry serotonin outward</strong><p>Mephedrone also promotes serotonin release through SERT. Evidence for direct mobilization of vesicular stores is weaker, so the trail starts outside the vesicle.</p></div></figcaption>
+            </figure>
+            <figure class="cab-plate cab-na">
+              <h4>Noradrenaline</h4>
+              <svg class="cab-art" viewBox="0 0 420 300" role="img" aria-label="Noradrenaline transport at a nerve ending"></svg>
+              <figcaption class="cab-notes" aria-live="polite" aria-atomic="true"><div class="cab-note cab-note-normal"><strong>Reuptake and storage</strong><p>NET retrieves noradrenaline. Inside the nerve ending, VMAT2 packs it into vesicles for later release.</p></div>
+              <div class="cab-note cab-note-cocaine"><strong>A blocked return route</strong><p>Cocaine blocks NET too. Noradrenaline that has already been released can linger outside.</p></div>
+              <div class="cab-note cab-note-amphetamine"><strong>Reversing the flow</strong><p>Dextroamphetamine enters via NET and can drive noradrenaline out through the same transporter.</p></div>
+              <div class="cab-note cab-note-mdma"><strong>A third target for MDMA</strong><p>MDMA can also enter via NET and promote noradrenaline release. This is one reason to look beyond serotonin.</p></div>
+              <div class="cab-note cab-note-mdpv"><strong>Uptake slows</strong><p>MDPV potently blocks NET as well as DAT. The spark stays outside longer.</p></div>
+              <div class="cab-note cab-note-mephedrone"><strong>An outward journey</strong><p>Mephedrone can act as a NET substrate and drive noradrenaline out of the nerve ending.</p></div>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="cab-legend"><span>DAT, SERT and NET sit in the outer membrane. VMAT2 loads vesicles. Arrows show direction. Timing and amounts are illustrative.</span><label><input type="checkbox" class="cab-pause"> Pause motion</label></div>
+        </fieldset>
+        <p class="guide__ref mono"><a href="https://doi.org/10.1111/j.1476-5381.2012.02145.x" target="_blank" rel="noopener">Simmler et al., 2013</a> · <a href="https://doi.org/10.1126/science.2820058" target="_blank" rel="noopener">Ritz et al., 1987</a> · <a href="https://doi.org/10.1016/j.pneurobio.2005.04.003" target="_blank" rel="noopener">Sulzer et al., 2005</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/1347426/" target="_blank" rel="noopener">Rudnick &amp; Wall, 1992</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3692398/" target="_blank" rel="noopener">Eshleman et al., 2013</a> · <a href="https://doi.org/10.1007/164_2018_178" target="_blank" rel="noopener">Baumann et al., 2018</a> · <a href="#approach">Rotate the molecules in chapter 03</a>.</p>
+      </section>
+
+      </div></div><!--reel-->
+      <div class="reel__panel" data-panel="circuit" data-leave="return" data-return-from=".guide__brain"><div class="reel__fit"><!--reel-->
+      <section class="guide__scene nl-atlas" id="brain-circuits" aria-labelledby="circuit-heading">
+        <h3 class="guide__name" id="circuit-heading">Where the signals go</h3>
+        <div class="nl-systems" role="group" aria-label="Choose a signalling system">
+          <button type="button" data-pick="vta" aria-pressed="true">Dopamine</button>
+          <button type="button" data-pick="raphe" aria-pressed="false">Serotonin</button>
+          <button type="button" data-pick="lc" aria-pressed="false">Noradrenaline</button>
+        </div>
+        <div class="guide__picture guide__map" data-guide-map>
+          <div class="guide__float">
+            <img class="guide__brain" src="./assets/img/night-brain.svg" width="800" height="510" alt="Mouse brain from the side. The nose points right. Lines show selected projections schematically." loading="lazy" decoding="async">
+            <svg class="nl-routes" viewBox="0 0 800 510" aria-hidden="true"></svg>
+          </div>
+        </div>
+        <div class="nl-destinations">
+          <p class="nl-hint">Trace a projection in the mouse brain</p>
+          <div class="guide__picks" data-guide-places role="group" aria-label="Highlight a destination"></div>
+        </div>
+        <div class="guide__cards" aria-live="polite">
+          <div class="guide__card" data-place="vta">
+            <b>Two starting points in the midbrain</b>
+            <p>Dopamine neurons in the ventral tegmental area (VTA) reach the accumbens and prefrontal cortex. Many that reach the dorsal striatum start in the substantia nigra (SN).</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.7554/eLife.10032">Menegas et al., 2015</a></p>
+          </div>
+          <div class="guide__card" data-place="nac">
+            <b>VTA to nucleus accumbens</b>
+            <p>In freely moving rats, several drugs, including nicotine and cocaine, raised extracellular dopamine more here than in the dorsal caudate.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1073/pnas.85.14.5274">Di Chiara &amp; Imperato, 1988</a></p>
+          </div>
+          <div class="guide__card" data-place="mpfc">
+            <b>VTA to medial prefrontal cortex</b>
+            <p>Dopamine reaches a region that helps regulate attention and behaviour. Addiction can disrupt prefrontal control over drug seeking.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1016/S2215-0366(16)00104-8">Koob &amp; Volkow, 2016</a></p>
+          </div>
+          <div class="guide__card" data-place="striatum">
+            <b>Substantia nigra to dorsal striatum</b>
+            <p>Dopamine helps shape action and habit learning here. In humans, one hypothesis links psychosis to increased striatal dopamine synthesis and release.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1093/schbul/sbp006">Howes &amp; Kapur, 2009</a></p>
+          </div>
+          <div class="guide__card" data-place="raphe">
+            <b>One nucleus, different messages</b>
+            <p>Follow serotonin out of the dorsal raphe. In mice, two groups of neurons here responded in opposite ways to the same unpleasant event. Where did their axons go?</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1016/j.cell.2018.07.043">Ren et al., 2018</a></p>
+          </div>
+          <div class="guide__card" data-place="ofc">
+            <b>Dorsal raphe to orbitofrontal cortex</b>
+            <p>In mice, serotonin neurons projecting here quieted during a foot shock. Experiments implicated this group in active coping. Compare the route to the amygdala.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1016/j.cell.2018.07.043">Ren et al., 2018</a></p>
+          </div>
+          <div class="guide__card" data-place="cea">
+            <b>Dorsal raphe to central amygdala</b>
+            <p>These serotonin neurons became more active during a foot shock. Changing their activity also changed anxiety-like behaviour in mice.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1016/j.cell.2018.07.043">Ren et al., 2018</a></p>
+          </div>
+          <div class="guide__card" data-place="social">
+            <b>Dorsal raphe to nucleus accumbens</b>
+            <p>The accumbens also receives serotonin. In one mouse study, increasing release here encouraged social interaction. Reducing release had the opposite effect.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1038/s41586-018-0416-4">Walsh et al., 2018</a></p>
+          </div>
+          <div class="guide__card" data-place="lc">
+            <b>A small nucleus with a long reach</b>
+            <p>Noradrenaline travels from the locus coeruleus (LC) in the pons. Some neurons send branches to several regions. Which might help our mouse notice a new visitor?</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1038/nature14600">Schwarz et al., 2015</a></p>
+          </div>
+          <div class="guide__card" data-place="attention">
+            <b>LC to medial prefrontal cortex</b>
+            <p>In mice, activating LC fibres in the dorsomedial prefrontal cortex helped the animals stay focused on a task in the presence of distractions.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1073/pnas.2015635117">Bari et al., 2020</a></p>
+          </div>
+          <div class="guide__card" data-place="memory">
+            <b>LC to hippocampus</b>
+            <p>A new experience helped mice remember an earlier event. Activating LC neurons mimicked this effect. A twist in the hippocampus implicated dopamine receptors too.</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1038/nature19325">Takeuchi et al., 2016</a></p>
+          </div>
+          <div class="guide__card" data-place="sound">
+            <b>LC to auditory cortex</b>
+            <p>Researchers traced LC axons to a region that processes sound in mice. What would these fibres do the first time our mouse hears the bell? What about the tenth?</p>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1038/nature14600">Schwarz et al., 2015</a></p>
+          </div>
+        </div>
+      </section>
+      </div></div><!--reel-->
+      <!-- signals:start  The model traces are calculated by js/guide-signals.js. -->
+      <div class="reel__panel" data-panel="dopamine" data-leave="jump"><div class="reel__fit"><!--reel-->
+      <section class="signal" id="dopamine-signal" data-signal="rpe" aria-labelledby="rpe-heading">
+        <div class="signal__words">
+          <p class="guide__num mono">three</p>
+          <h3 class="guide__name" id="rpe-heading">What dopamine says</h3>
+          <p class="signal__lede">Pair the bell with juice, then leave the drop out. <em>Where does the surprise go?</em></p>
+          <p class="signal__picks" role="group" aria-label="Choose what happens next">
+            <button type="button" class="guide__pick" data-run="surprise" aria-pressed="false">Juice alone</button>
+            <button type="button" class="guide__pick" data-run="pair" aria-pressed="false">Bell and juice</button>
+            <button type="button" class="guide__pick" data-run="omit" aria-pressed="false">Bell alone</button>
+            <button type="button" class="guide__pick guide__pick--quiet" data-run="forget" aria-pressed="false">Start over</button>
+            <button type="button" class="guide__pick" data-run="train" aria-pressed="false">Train 10 times</button>
+          </p>
+          <div class="signal__says" aria-live="polite">
+            <p data-say="surprise"><b>Better than expected.</b> Juice arrives without warning. Watch the neurons burst when the drop lands.</p>
+            <p data-say="early" class="signal__say--live"><b>The bell means nothing yet.</b> The drop is still a surprise, so the burst comes at the drop. Ring again.</p>
+            <p data-say="moving" class="signal__say--live"><b>The burst is moving.</b> A burst grows at the bell and fades at the drop. Pair them again.</p>
+            <p data-say="learned"><b>As expected.</b> Once the bell reliably announces the drop, the burst comes at the bell. He still enjoys the juice. The model registers no new surprise at the drop.</p>
+            <p data-say="omission"><b>Worse than expected.</b> At the moment the juice was due, the model firing rate dips below the dashed resting line.</p>
+            <p data-say="nothing" class="signal__say--live"><b>Nothing was expected.</b> He misses the juice. In this model, the bell hasn’t predicted enough juice to produce a clear dip.</p>
+            <p data-say="forgot" class="signal__say--live"><b>A fresh start.</b> The bell means nothing again. Try pairing it with juice.</p>
+          </div>
+          <p class="guide__ref mono">Reward prediction error &middot; <a href="https://doi.org/10.1126/science.275.5306.1593" target="_blank" rel="noopener">Schultz, Dayan &amp; Montague, 1997</a> &middot; The histogram sums simulated spikes from twelve neurons. His expressions are part of the story.</p>
+        </div>
+        <figure class="signal__stage">
+          <picture><source type="image/avif" srcset="./assets/img/rail-rpe-560.avif 560w, ./assets/img/rail-rpe.avif 1024w" sizes="(max-width: 899px) 94vw, 46vw"><img class="signal__still" loading="lazy" decoding="async" srcset="./assets/img/rail-rpe-560.webp 560w, ./assets/img/rail-rpe.webp 1024w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/rail-rpe.webp" alt="The black mouse at the station bell. A histogram and twelve rows of simulated spikes follow the trial."></picture>
+          <svg class="signal__svg" data-signal-svg role="img" aria-label="The black mouse at the station bell. A histogram and twelve rows of simulated spikes follow the trial."></svg>
+        </figure>
+      </section>
+
+      <!-- ---------- four: what serotonin says ---------- -->
+      </div></div><!--reel-->
+      <div class="reel__panel" data-panel="serotonin" data-leave="jump"><div class="reel__fit"><!--reel-->
+      <section class="signal" id="serotonin-signal" data-signal="value" aria-labelledby="value-heading">
+        <div class="signal__words">
+          <p class="guide__num mono">four</p>
+          <h3 class="guide__name" id="value-heading">What serotonin says</h3>
+          <p class="signal__lede">As he waits, <em>how good does the near future look?</em> In one model the firing rate rises as the outlook improves.</p>
+          <p class="signal__picks" role="group" aria-label="Choose what happens">
+            <button type="button" class="guide__pick" data-run="ramp" aria-pressed="false">Juice is coming</button>
+            <button type="button" class="guide__pick" data-run="bell" aria-pressed="false">Bell and juice</button>
+            <button type="button" class="guide__pick" data-run="omit" aria-pressed="false">Bell alone</button>
+            <button type="button" class="guide__pick" data-run="surprise" aria-pressed="false">Juice alone</button>
+            <button type="button" class="guide__pick" data-run="unpleasant" aria-pressed="false">Puff of air</button>
+          </p>
+          <div class="signal__says" aria-live="polite">
+            <p data-say="ramp"><b>Closer, better.</b> A drop is on its way. The nearer it gets, the better the near future looks, and the neuron ramps up.</p>
+            <p data-say="bell"><b>A burst, then a plateau.</b> The bell lifts the outlook at once and the neuron bursts. Then it adapts, and holds a plateau until the drop.</p>
+            <p data-say="omit"><b>A pause in this model.</b> The pale curve shows the expected drop. Without it, our simulation dips. <a href="https://doi.org/10.1523/JNEUROSCI.3714-10.2011">One rat study</a> found no clear omission response. <a href="https://doi.org/10.7554/eLife.20552">A mouse study</a> saw activity rise after worse outcomes.</p>
+            <p data-say="surprise"><b>Stronger when unannounced.</b> With no bell, the outlook jumps only when the drop lands. The response is larger than for the announced drop, shown as the pale trace.</p>
+            <p data-say="unpleasant"><b>Active for bad news too.</b> A bell predicts a puff of air. The outlook sinks and the model neuron falls silent. As the moment passes, the outlook recovers and firing resumes.</p>
+          </div>
+          <p class="guide__ref mono">A prospective code for value &middot; <a href="https://doi.org/10.1038/s41586-025-08731-7" target="_blank" rel="noopener">Harkin et al., 2025</a> &middot; model and settings from <a href="https://efharkin.com/blog/2025-03-value/" target="_blank" rel="noopener">the first author's summary</a> &middot; recordings it accounts for include <a href="https://doi.org/10.7554/eLife.06346" target="_blank" rel="noopener">Cohen et al., 2015</a>.</p>
+        </div>
+        <figure class="signal__stage">
+          <picture><source type="image/avif" srcset="./assets/img/rail-value-560.avif 560w, ./assets/img/rail-value.avif 1024w" sizes="(max-width: 899px) 94vw, 46vw"><img class="signal__still" loading="lazy" decoding="async" srcset="./assets/img/rail-value-560.webp 560w, ./assets/img/rail-value.webp 1024w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/rail-value.webp" alt="The sky changes as the drop approaches. Two model traces show outlook and firing."></picture>
+          <svg class="signal__svg" data-signal-svg role="img" aria-label="The sky changes as the drop approaches. Two model traces show outlook and firing."></svg>
+        </figure>
+      </section>
+
+      </div></div><!--reel-->
+      <div class="reel__panel" data-panel="noradrenaline"><div class="reel__fit">
+        <section class="signal" id="noradrenaline-signal" data-signal="lc" aria-labelledby="lc-heading">
+          <div class="signal__words">
+            <p class="guide__num mono">five</p>
+            <h3 class="guide__name" id="lc-heading">A flash of noradrenaline</h3>
+            <p class="signal__lede">He’s earned his cap. Then something changes. <em>Who put a bird on his platform?</em></p>
+            <p class="signal__picks">
+              <button type="button" class="guide__pick" data-run="novel">First visit</button>
+              <button type="button" class="guide__pick" data-run="repeat">Same bird again</button>
+              <button type="button" class="guide__pick" data-run="change">New arrival</button>
+            </p>
+            <div class="signal__says" aria-live="polite">
+              <p data-say="novel"><b>Something changed.</b> In exploring rats, many locus coeruleus neurons briefly increased firing when the animal first encountered something new.</p>
+              <p data-say="repeat"><b>Already familiar.</b> Responses often faded after just one or two encounters. This rapid change is called habituation.</p>
+              <p data-say="change"><b>Worth another look?</b> A different visitor might draw a fresh response. How would we separate novelty from a change in attention, movement or arousal?</p>
+            </div>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1111/j.1460-9568.1995.tb01108.x">Vankov, Hervé-Minvielle &amp; Sara, 1995</a> · The rats explored objects. Birds and traces illustrate the idea. The study measured firing. How closely does release follow?</p>
+          </div>
+          <figure class="signal__stage">
+            <img class="signal__still" src="./assets/img/night-mouse.svg#captain" width="600" height="414" alt="The little conductor watches a new arrival." loading="lazy" decoding="async">
+            <svg class="signal__svg" data-signal-svg role="img" aria-label="A bird visits the station. A schematic burst in locus coeruleus firing gets smaller with repetition."></svg>
+          </figure>
+        </section>
+      </div></div><!--reel-->
+      </div><!--reel-->
+      <img class="reel__brain" src="./assets/img/night-brain.svg" alt="" aria-hidden="true" loading="lazy" decoding="async"><!--reel-->
+      <div class="reel__mouse" aria-hidden="true"><img src="./assets/img/night-mouse.svg" alt="" loading="lazy" decoding="async"></div><!--reel-->
+      <img class="reel__guide" src="./assets/img/night-mouse.svg" width="600" height="414" alt="" aria-hidden="true" loading="lazy" decoding="async"><!--reel-->
+      <p class="reel__dots"><button type="button" class="reel__dot" aria-label="Meet the black mouse"></button><button type="button" class="reel__dot" aria-label="Synapses"></button><button type="button" class="reel__dot" aria-label="Brain pathways"></button><button type="button" class="reel__dot" aria-label="Dopamine"></button><button type="button" class="reel__dot" aria-label="Serotonin"></button><button type="button" class="reel__dot" aria-label="Noradrenaline"></button></p><!--reel-->
+      </div><!--reel-->
+      </div><!--reel-->
+      <div class="reel" data-reel="addiction" id="reel-addiction" aria-label="Addiction"><!--reel-->
+      <div class="reel__pin"><!--reel-->
+      <div class="reel__track"><!--reel-->
+      <div class="reel__panel" data-panel="drug" data-leave="jump" data-span="2" data-parts=".hijack__half" data-inner-leave="jump"><div class="reel__fit"><!--reel-->
+      <section class="hijack" id="hijack" data-signal="hijack" aria-labelledby="hijack-heading">
+        <div class="signal__words">
+          <p class="guide__num mono">six</p>
+          <h3 class="guide__name" id="hijack-heading">When a drug cuts in</h3>
+          <p class="signal__lede">Two water towers track learned expectations. <em>What if one keeps filling?</em></p>
+        </div>
+        <div class="hijack__pair">
+          <div class="hijack__half">
+            <h4>Dopamine and a persistent surprise</h4>
+            <figure class="signal__stage">
+              <picture><source type="image/avif" srcset="./assets/img/rail-jars-560.avif 560w, ./assets/img/rail-jars.avif 1024w" sizes="(max-width: 899px) 94vw, 46vw"><img class="signal__still" loading="lazy" decoding="async" srcset="./assets/img/rail-jars-560.webp 560w, ./assets/img/rail-jars.webp 1024w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/rail-jars.webp" alt="Two water towers represent learned expectations for juice and a drug in a model."></picture>
+          <svg class="signal__svg" data-signal-svg role="img" aria-label="Two water towers represent learned expectations for juice and a drug in a model."></svg>
+            </figure>
+            <div class="signal__says" aria-live="polite">
+              <p data-say="start"><b>A drop of juice surprises less and less.</b> The expectation climbs to what the drop is worth, then stops. The surprise is gone.</p>
+              <p data-say="apart"><b>The second tank keeps filling.</b> In this model, the drug adds a burst that no expectation can cancel. Drag the slider back to the round when the red tank crosses the line.</p>
+            </div>
+            <p class="signal__picks"><button type="button" class="guide__pick" data-run="again">Refill the tanks</button><button type="button" class="guide__pick" data-run="hold" aria-pressed="false">Pause</button></p>
+            <ul class="hijack__catch">
+              <li>In rats, a tone already paired with cocaine still blocked learning about a new light. The model said it could not. <a class="guide__ref" href="https://doi.org/10.1016/j.pbb.2007.03.005" target="_blank" rel="noopener">Panlilio et al., 2007</a></li>
+              <li>As rats took more and more cocaine, the brief dopamine release in their striatum went down, not up. <a class="guide__ref" href="https://doi.org/10.1038/nn.3694" target="_blank" rel="noopener">Willuhn et al., 2014</a></li>
+              <li>Whether these dopamine errors cause addiction had not been tested directly when this review was written. <a class="guide__ref" href="https://doi.org/10.1016/j.neuron.2015.08.037" target="_blank" rel="noopener">Keiflin &amp; Janak, 2015</a></li>
+            </ul>
+            <p class="guide__ref mono">A model &middot; <a href="https://doi.org/10.1126/science.1102384" target="_blank" rel="noopener">Redish, 2004</a></p>
+          </div>
+          <div class="hijack__half">
+            <h4>Can serotonin slow the train?</h4>
+            <figure class="signal__stage">
+              <picture><source type="image/avif" srcset="./assets/img/rail-brake-560.avif 560w, ./assets/img/rail-brake.avif 1024w" sizes="(max-width: 899px) 94vw, 46vw"><img class="signal__still" loading="lazy" decoding="async" srcset="./assets/img/rail-brake-560.webp 560w, ./assets/img/rail-brake.webp 1024w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/rail-brake.webp" alt="The conductor slows at the signal. Without the serotonin rise, his train goes farther."></picture>
+          <svg class="signal__svg" data-brake-svg role="img" aria-label="The conductor slows at the signal. Without the serotonin rise, his train goes farther."></svg>
+            </figure>
+            <div class="signal__says" aria-live="polite">
+              <p data-brake-say="on" class="is-on"><b>A brake on the line.</b> Cocaine also raises serotonin. In one mouse study, that rise reduced the likelihood of developing compulsive cocaine seeking.</p>
+              <p data-brake-say="off"><b>Without the rise, the brake is gone.</b> In mice whose serotonin transporter no longer binds cocaine, more animals moved on to compulsive use. In mice that stimulated their own dopamine neurons, raising serotonin did the opposite.</p>
+            </div>
+            <p class="signal__picks"><button type="button" class="guide__pick" data-run="brake" aria-pressed="false">Remove the serotonin rise</button></p>
+            <ul class="hijack__catch">
+              <li>The train illustrates a difference between groups of mice. The outlook model used drug-free experiments. How cocaine changes that signal is still open.</li>
+            </ul>
+            <p class="guide__ref mono">In mice &middot; <a href="https://doi.org/10.1126/science.abi9086" target="_blank" rel="noopener">Li et al., 2021</a></p>
+          </div>
+        </div>
+        <p class="hijack__next"><a href="#addiction-cycle">Ride the loop →</a></p>
+      </section>
+      <!-- signals:end -->
+
+      <!-- ---------- six: the cycle ---------- -->
+      </div></div><!--reel-->
+      <div class="reel__panel" data-panel="cycle"><div class="reel__fit"><!--reel-->
+      <div class="guide__scene guide__scene--flip" id="addiction-cycle">
+        <div class="guide__picture guide__ring" data-guide-cycle>
+          <div class="guide__print">
+            <div class="guide__loop">
+              <!-- Each outside station and its name board form a single link. -->
+              <svg class="guide__orbit" viewBox="0 0 960 550" aria-hidden="true"></svg>
+              <div class="guide__stops">
+                <a class="guide__station guide__station--top" data-station href="#guide-intoxication" aria-label="Stage 1. Binge and intoxication"><span class="guide__stop"><i>1</i>Intoxication</span></a>
+                <a class="guide__station guide__station--top" data-station href="#guide-withdrawal" aria-label="Stage 2. Withdrawal and negative affect"><span class="guide__stop"><i>2</i>Withdrawal</span></a>
+                <a class="guide__station guide__station--low" data-station href="#guide-anticipation" aria-label="Stage 3. Preoccupation and anticipation"><span class="guide__stop"><i>3</i>Anticipation</span></a>
+                <a class="guide__station guide__station--low" data-station href="#guide-relapse" aria-label="Step 4. Relapse"><span class="guide__stop"><i>4</i>Relapse</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="guide__side">
+          <p class="guide__num mono">seven</p>
+          <h3 class="guide__name">The addiction cycle</h3>
+          <p class="guide__intro">The three stages can overlap. Relapse isn’t inevitable. <span class="guide__select-step">Tap a station to stop.</span></p>
+          <div class="nl-choices">
+            <button type="button" class="guide__pick nl-loop-toggle">Stop the train</button>
+            <button type="button" class="guide__pick nl-branch" aria-pressed="false">Take the branch line</button>
+          </div>
+          <div class="guide__cards" data-cycle-cards>
+            <div class="guide__card" data-stage="1" id="guide-intoxication">
+              <b>1. Binge and intoxication</b>
+              <span class="mono">basal ganglia</span>
+              <p>Cocaine blocks the transporter that clears dopamine between neurons. This can reinforce repeated use.</p>
+            </div>
+            <div class="guide__card" data-stage="2" id="guide-withdrawal">
+              <b>2. Withdrawal and negative affect</b>
+              <span class="mono">extended amygdala</span>
+              <p>As a drug wears off, pleasure can fade and stress can rise. Seeking relief can motivate further use.</p>
+            </div>
+            <div class="guide__card" data-stage="3" id="guide-anticipation">
+              <b>3. Preoccupation and anticipation</b>
+              <span class="mono">prefrontal cortex and insula</span>
+              <p>After repeated drug use beneath this clock, just seeing the tower could bring back craving.</p>
+            </div>
+            <div class="guide__card" data-stage="4" id="guide-relapse">
+              <b>4. Relapse</b>
+              <span class="mono">return to use</span>
+              <p>The signal changes. Someone may use again after time away. Recovery can continue after a relapse.</p>
+            </div>
+            <div class="guide__card" data-stage="5">
+              <b>Another route home</b>
+              <span class="mono">recovery and support</span>
+              <p>Craving can pass. Friends and treatment can help. Recovery can take many attempts. <a href="https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction/treatment-recovery">NIDA on recovery</a></p>
+            </div>
+          </div>
+          <p class="guide__ref mono"><a href="https://doi.org/10.1016/S2215-0366(16)00104-8" target="_blank" rel="noopener">Koob &amp; Volkow, 2016</a> · <a href="https://nida.nih.gov/sites/default/files/1141-cocaine.pdf" target="_blank" rel="noopener">NIDA, cocaine</a></p>
+        </div>
+      </div>
+
+      <!-- ---------- eight: schizophrenia ---------- -->
+      </div></div><!--reel-->
+      </div><!--reel-->
+      <div class="reel__mouse" aria-hidden="true"><img src="./assets/img/night-mouse.svg" alt="" loading="lazy" decoding="async"></div><!--reel-->
+      <img class="reel__guide" src="./assets/img/night-mouse.svg#captain" width="600" height="414" alt="" aria-hidden="true" loading="lazy" decoding="async"><!--reel-->
+      <p class="reel__dots"><button type="button" class="reel__dot" aria-label="Part 1 of 3"></button><button type="button" class="reel__dot" aria-label="Part 2 of 3"></button><button type="button" class="reel__dot" aria-label="Part 3 of 3"></button></p><!--reel-->
+      </div><!--reel-->
+      </div><!--reel-->
+      <div class="guide__third" id="schizophrenia-symptoms">
+      <div class="reel" data-reel="schizophrenia" id="reel-schizophrenia" aria-label="Schizophrenia"><!--reel-->
+      <div class="reel__pin"><!--reel-->
+      <div class="reel__track"><!--reel-->
+      <div class="reel__panel" data-panel="symptoms"><div class="reel__fit"><!--reel-->
+        <div class="guide__side">
+          <p class="guide__num mono">eight</p>
+          <h3 class="guide__name">Schizophrenia, three families of symptoms</h3>
+          <p class="guide__intro">Follow the woman in the red sweater through three moments in her life. Her story is fictional. Everyone’s experience of schizophrenia is different.</p>
+        </div>
+        <div class="guide__families">
+          <figure class="guide__family" id="hearing-a-voice" data-reel-focus>
+            <div class="vignette">
+              <div class="guide__portrait" data-vignette="listen">
+                <picture><source type="image/avif" srcset="./assets/img/guide-persona-listen-560.avif 560w, ./assets/img/guide-persona-listen.avif 1080w" sizes="(max-width: 899px) 94vw, 46vw"><img class="guide__drawing" srcset="./assets/img/guide-persona-listen-560.webp 560w, ./assets/img/guide-persona-listen.webp 1080w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/guide-persona-listen.webp?v=quiet-2" width="1080" height="720" loading="lazy" decoding="async" alt="She cups her ear beside the river in the rain. The street is quiet."></picture>
+              </div>
+              <div class="scene-bar" role="group" aria-label="Compare what each person hears">
+                <button type="button" aria-pressed="true">
+                  <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M1 12h4l3-6 4 14 4-18 4 20 4-14 3 4h4"/></svg>
+                  What she hears
+                </button>
+                <button type="button" aria-pressed="false">
+                  <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M7 2 4 8m11-6-4 9m11-7-2 4m9-7-3 7M7 15c-10 2-4 6 6 6 15 1 24-5 12-6m-15 1q5 2 11 0"/></svg>
+                  A passer-by
+                </button>
+              </div>
+            </div>
+            <figcaption><h4>Positive symptoms</h4>
+              <div class="scene-lines" aria-live="polite">
+                <p class="is-current">On her walk home, she hears a voice over the rain. Nobody nearby is speaking. This is one kind of <strong>hallucination</strong>.</p>
+                <p>A passer-by hears the rain and the river. They don’t hear the voice. To her, it sounds as real as the rain.</p>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="guide__family" id="rooftop-garden" data-reel-focus>
+            <div class="vignette">
+              <div class="guide__portrait" data-vignette="garden">
+                <picture><source type="image/avif" srcset="./assets/img/guide-persona-garden-560.avif 560w, ./assets/img/guide-persona-garden.avif 1080w" sizes="(max-width: 899px) 94vw, 46vw"><img class="guide__drawing" srcset="./assets/img/guide-persona-garden-560.webp 560w, ./assets/img/guide-persona-garden.webp 1080w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/guide-persona-garden.webp?v=quiet-2" width="1080" height="720" loading="lazy" decoding="async" alt="In her rooftop garden, she looks down at the watering can, her expression still as petals drift past."></picture>
+              </div>
+              <div class="scene-bar" role="group" aria-label="Explore the two parts of her morning">
+                <button type="button" aria-pressed="true">
+                  <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M14 9C5 1 21-1 18 8 26-1 30 12 20 12 31 16 19 24 17 15 12 26 3 15 12 13 1 13 6 2 14 9Z"/><circle cx="16" cy="11.5" r="3" fill="currentColor"/><path d="m16 17-2 6"/></svg>
+                  The flowers
+                </button>
+                <button type="button" aria-pressed="false">
+                  <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M6 9h13l-1 12H7ZM7 9C7 0 18 0 18 9M6 11C0 8 0 21 7 19M19 13l7-6 2 2-10 10M24 5l6 5M27 5l2-2m0 4 2-1M7 17h11"/></svg>
+                  The watering can
+                </button>
+              </div>
+            </div>
+            <figcaption><h4>Negative symptoms</h4>
+              <div class="scene-lines" aria-live="polite">
+                <p class="is-current">She loves these flowers, though little of that pleasure shows on her face. This is called <strong>blunted affect</strong>.</p>
+                <p>She imagines watering the flowers. The can stays on the table. When <strong>motivation</strong> is low, even reaching for it can take a huge effort.</p>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="guide__family" id="working-memory" data-reel-focus>
+            <div class="vignette">
+              <div class="guide__portrait" data-vignette="sort">
+                <picture><source type="image/avif" srcset="./assets/img/guide-persona-sort-560.avif 560w, ./assets/img/guide-persona-sort.avif 1080w" sizes="(max-width: 899px) 94vw, 46vw"><img class="guide__drawing" srcset="./assets/img/guide-persona-sort-560.webp 560w, ./assets/img/guide-persona-sort.webp 1080w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/guide-persona-sort.webp?v=quiet-2" width="1080" height="720" loading="lazy" decoding="async" alt="She studies a wooden triangle, cube and ball on the library table."></picture>
+                <div class="memory-pieces" role="group" aria-label="Wooden shapes on the table">
+                  <button type="button" aria-label="Triangle" disabled></button>
+                  <button type="button" aria-label="Cube" disabled></button>
+                  <button type="button" aria-label="Ball" disabled></button>
+                </div>
+              </div>
+              <div class="scene-bar memory-bar">
+                <span role="status" aria-atomic="true"><span class="memory-prompt">Remember the order</span><span class="visually-hidden"></span></span>
+                <button type="button">Hide shapes</button>
+              </div>
+            </div>
+            <figcaption><h4>Cognitive symptoms</h4>
+              <p>As she reaches for a piece, the order slips away. Holding the sequence in mind while she picks up the shapes takes <strong>working memory</strong>.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="guide__ref mono"><a href="https://doi.org/10.1001/jamapsychiatry.2019.3360" target="_blank" rel="noopener">McCutcheon, Reis Marques &amp; Howes, 2020</a> &middot; <a href="https://doi.org/10.2147/NDT.S225643" target="_blank" rel="noopener">Correll &amp; Schooler, 2020</a> &middot; <a href="https://www.nimh.nih.gov/health/publications/schizophrenia" target="_blank" rel="noopener">National Institute of Mental Health</a></p>
+
+      </div></div><!--reel-->
+        <!-- acts:start  Original path data from tools/build_acts.py.
+             Animated drawings on what the treatments change, which chemical messengers are
+             involved and which pathways are proposed. Every figure was read in the abstract of the
+             reference beside it (see SOURCES.md). The radio is a schematic. -->
+        <div class="acts" data-acts>
+          <div class="reel__panel" data-panel="treatment" data-read-through><div class="reel__fit">
+        <section class="story story--radio" id="schizophrenia-treatment" aria-labelledby="radio-title">
+          <div class="spread">
+            <header>
+              <p class="mono">8.1 / treatment</p>
+              <h3 id="radio-title">Which symptoms <em>ease?</em></h3>
+              <p class="radio-hint">Tap a dial to follow one symptom. Switch on <b>Antipsychotics</b> to see how her symptoms might change over time.</p>
+            </header>
+            <div class="radio-face">
+              <figure class="print print--radio" data-print="radio">
+                <picture><source type="image/avif" srcset="./assets/img/stories/radio-560.avif 560w, ./assets/img/stories/radio.avif 1200w" sizes="(max-width: 899px) 94vw, 46vw"><img width="1200" height="800" loading="lazy" decoding="async" srcset="./assets/img/stories/radio-560.webp 560w, ./assets/img/stories/radio.webp 1200w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/radio.webp" alt="An orange tabletop radio with three coloured signals. Taller waves mean stronger symptoms."></picture>
+                <canvas aria-hidden="true"></canvas>
+                <noscript><picture><source type="image/avif" srcset="./assets/img/stories/still-radio-560.avif 560w, ./assets/img/stories/still-radio.avif 1200w" sizes="(max-width: 899px) 94vw, 46vw"><img class="still-overlay" loading="lazy" srcset="./assets/img/stories/still-radio-560.webp 560w, ./assets/img/stories/still-radio.webp 1200w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/still-radio.webp?v=on-air-1" alt=""></picture></noscript>
+                <div class="radio-dials" role="group" aria-label="Focus on a signal. Press again to see all three.">
+                  <button type="button" aria-label="Positive symptoms, hearing a voice" aria-pressed="false"></button>
+                  <button type="button" aria-label="Negative symptoms, getting started" aria-pressed="false"></button>
+                  <button type="button" aria-label="Cognitive symptoms, remembering the order" aria-pressed="false"></button>
+                </div>
+                <button class="radio-power" type="button" role="switch" aria-checked="false" aria-label="Antipsychotics" aria-controls="radio-outcomes">
+                  <svg viewBox="0 0 240 86" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="tuner-edge" x2="0" y2="1">
+                        <stop stop-color="#fff3c9"/><stop offset=".37" stop-color="#eeb27c"/><stop offset="1" stop-color="#ae5137"/>
+                      </linearGradient>
+                      <linearGradient id="tuner-lever" x2="0" y2="1">
+                        <stop stop-color="#fffdf3"/><stop offset=".35" stop-color="#ffeac1"/><stop offset=".72" stop-color="#eaba83"/><stop offset=".74" stop-color="#a76446"/><stop offset="1" stop-color="#d69664"/>
+                      </linearGradient>
+                      <g id="radio-rivet">
+                        <circle r="5.2" fill="url(#tuner-edge)" stroke="#17142e" stroke-width="1.5"/>
+                        <path d="M-3 3l6-6" stroke="#48344a" stroke-width="1.8"/>
+                      </g>
+                    </defs>
+                    <rect x="2" y="4" width="236" height="81" rx="14" fill="#6c2829"/>
+                    <rect x="2" y="1" width="236" height="80" rx="14" fill="url(#tuner-edge)" stroke="#23162d" stroke-width="2.6"/>
+                    <rect x="7" y="6" width="226" height="69" rx="10" fill="#221d38" stroke="#6b3b40" stroke-width="2"/>
+                    <use href="#radio-rivet" x="19" y="23"/><use href="#radio-rivet" x="221" y="23"/>
+                    <text x="120" y="32" fill="#fff1d2" font-size="24">Antipsychotics</text>
+                    <text class="radio-off" x="44" y="63" font-size="21">OFF</text>
+                    <text class="radio-on" x="196" y="63" font-size="21">ON</text>
+                    <rect x="77" y="42" width="86" height="24" rx="12" fill="#0b0c21" stroke="#b37c55" stroke-width="2"/>
+                    <path d="M85 54h70" stroke-width="3" stroke="#573c43"/>
+                    <g class="tuner-handle">
+                      <rect x="75" y="42" width="46" height="30" rx="6" fill="#05041c"/>
+                      <rect x="74" y="39" width="46" height="29" rx="6" fill="url(#tuner-lever)" stroke="#17132c" stroke-width="2"/>
+                      <path d="M87 44v16m5-16v16m5-16v16m5-16v16m5-16v16" stroke="#764439" stroke-width="2"/>
+                    </g>
+                  </svg>
+                </button>
+              </figure>
+              <div class="print-caption radio-key" aria-live="polite">
+                <p class="active">Taller waves mean stronger symptoms. The radio is silent.</p>
+                <p><b>Positive</b> · She hears a voice on the walk home.</p>
+                <p><b>Negative</b> · She finds it hard to start watering the flowers.</p>
+                <p><b>Cognitive</b> · She loses the order of the shapes.</p>
+                <p>The dashed line marks the start of treatment. Read from left to right.</p>
+              </div>
+            </div>
+            <div id="radio-outcomes">
+              <div class="radio-before">
+                <h4>Before treatment</h4>
+                <p>Each colour follows a moment from her day. Tap the same dial again to see all three together.</p>
+                <ul>
+                  <li><b>Positive</b> Hearing a voice</li>
+                  <li><b>Negative</b> Losing motivation</li>
+                  <li><b>Cognitive</b> Losing track of the shapes</li>
+                </ul>
+              </div>
+              <div class="radio-results">
+                <div class="story-choices" role="group" aria-label="Compare possible responses to treatment">
+                  <button type="button" data-choice="responds">Voice fades</button>
+                  <button type="button" data-choice="early">Little change</button>
+                  <button type="button" data-choice="later">Voice returns</button>
+                  <button type="button" data-choice="trials">Trial findings</button>
+                </div>
+                <div class="story-notes" aria-live="polite" aria-atomic="true">
+                  <p data-note="responds"><b>The yellow wave gets smaller.</b> The voice may grow quieter. Getting started and remembering the shapes can still be difficult. <span class="story-ref"><a href="https://doi.org/10.4103/NRR.NRR-D-24-01375" target="_blank" rel="noopener">Lim et al., 2026</a></span></p>
+                  <p data-note="early"><b>The voice persists.</b> Two medicines have brought little relief. In a ten-year study, 23 in 100 people had treatment resistance. For most of them it was present from the start. <span class="story-ref"><a href="https://doi.org/10.1017/S0033291717000435" target="_blank" rel="noopener">Demjaha et al., 2017</a></span></p>
+                  <p data-note="later"><b>The voice quiets, then returns.</b> Treatment can help at first and become less effective later. In one five-year study, about 3 in 10 people with treatment resistance developed it later. <span class="story-ref"><a href="https://doi.org/10.1017/S0033291716002014" target="_blank" rel="noopener">Lally et al., 2016</a></span></p>
+                  <p data-note="trials">Across 168 trials, the average improvement in negative symptoms was small. In another study, thinking improved a little, but without a placebo group it’s hard to tell why. <span class="story-ref"><a href="https://doi.org/10.1093/schbul/sbu170" target="_blank" rel="noopener">Fusar-Poli et al., 2015</a> · <a href="https://doi.org/10.1001/archpsyc.64.6.633" target="_blank" rel="noopener">Keefe et al., 2007</a></span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="field-prints">
+            <section id="trial-lanterns" class="field-light" data-reel-focus aria-labelledby="lantern-title">
+              <h4 id="lantern-title">How many people improved?</h4>
+              <p>Imagine 100 people taking medicine and 100 taking a placebo during an episode of psychosis. Each light marks one person who improved.</p>
+              <div class="field-picker" role="group" aria-label="How much improvement counts?">
+                <button type="button" aria-controls="lantern-good" aria-pressed="true">Much better</button>
+                <button type="button" aria-controls="lantern-some" aria-pressed="false">At least a little</button>
+              </div>
+              <div class="field-print lantern-lake" aria-hidden="true">
+                <picture><source type="image/avif" srcset="./assets/img/treatment/lantern-lake-804.avif 804w, ./assets/img/treatment/lantern-lake.avif 1260w" sizes="(max-width: 899px) 96vw, 46vw"><img src="./assets/img/treatment/lantern-lake.webp" srcset="./assets/img/treatment/lantern-lake-804.webp 804w, ./assets/img/treatment/lantern-lake.webp 1260w" sizes="(max-width: 899px) 96vw, 46vw" width="1260" height="840" loading="lazy" decoding="async" alt=""></picture>
+                <div class="light-totals">
+                  <div>Antipsychotic<span><b>23</b> in 100</span></div>
+                  <div>Placebo<span><b>14</b> in 100</span></div>
+                </div>
+                <svg viewBox="0 0 900 600">
+                  <defs>
+                    <radialGradient id="lantern-halo"><stop stop-color="#ffb24c" stop-opacity=".85"/><stop offset="1" stop-color="#ff7328" stop-opacity="0"/></radialGradient>
+                    <linearGradient id="lantern-paper" x2="0" y2="1"><stop stop-color="#fff5c3"/><stop offset=".6" stop-color="#ffd461"/><stop offset="1" stop-color="#f26f34"/></linearGradient>
+                    <g id="lantern-dark">
+                      <path d="M-5-7H5Q10-6 7 3L5 7H-5L-7 3Q-10-6-5-7Z" stroke="#8e8dae" stroke-width="1.8" fill="#22223e"/>
+                      <path d="M-5-10H5M-4 10H4" stroke="#8381a8" stroke-width="2.5"/>
+                    </g>
+                    <g id="lantern-gold">
+                      <circle r="24" fill="url(#lantern-halo)"/>
+                      <path d="M-7-8H7Q13-6 9 4L6 9H-6L-9 4Q-13-6-7-8Z" fill="url(#lantern-paper)" stroke="#ffda88" stroke-width="1.4"/>
+                      <path d="M-5-7Q-8 0-4 8M5-7Q8 0 4 8" stroke="#d76528" stroke-width="1.2" fill="none" opacity=".8"/>
+                      <path d="M-6-10H6M-5 10H5M0 10V14" stroke="#ff9961" stroke-width="3"/>
+                      <path d="M-4-4H3" stroke="#fffece" stroke-width="3" stroke-linecap="round"/>
+                    </g>
+                  </defs>
+                  <g data-sky transform="translate(82 0)"></g>
+                  <g data-sky transform="translate(512 0)"></g>
+                  <g class="lake-reflections" stroke="#ffce72" stroke-linecap="round" fill="none" stroke-width="3">
+                    <path d="M563 492h25m-19 6h30m-20 8h6m-20 11h34m-24 8h9m-17 11h28M671 507h10m-3 6h14m-19 10h10m-8 13h20"/>
+                    <path d="M202 505h25m-11 5h7m-22 8h18m5 7h20m-45 8h10m0 10h21M560 549h20m103-3h10m-13 9h20"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="light-findings" role="status" aria-atomic="true">
+                <p id="lantern-good" data-counts="23 14" class="chosen">23 people in 100 got much better with medicine, compared with 14 on placebo. That’s <b>9 more people in 100</b>.</p>
+                <p id="lantern-some" data-counts="51 30">Count small improvements too, and the numbers rise to 51 with medicine and 30 on placebo. That’s <b>21 more people in 100</b>.</p>
+              </div>
+              <p class="field-source">A placebo looks like the medicine but contains no active drug. The review covered 167 trials with 28,102 people. <a class="story-ref" href="https://doi.org/10.1176/appi.ajp.2017.16121358" target="_blank" rel="noopener">Leucht et al., 2017</a></p>
+            </section>
+            <section id="twenty-year-journey" class="field-rail" data-reel-focus aria-labelledby="routes-title">
+              <h4 id="routes-title">Twenty years, different paths</h4>
+              <p>Researchers followed 373 people after a first episode of psychosis. Each path tells a different story. The higher the train, the stronger the symptoms.</p>
+              <div class="field-picker" role="group" aria-label="Choose a family of symptoms">
+                <button type="button" aria-pressed="true" aria-controls="paths-positive">Positive symptoms</button>
+                <button type="button" aria-pressed="false" aria-controls="paths-negative">Negative symptoms</button>
+              </div>
+              <div class="field-print rail-valley">
+                <picture><source type="image/avif" srcset="./assets/img/treatment/spring-valley-804.avif 804w, ./assets/img/treatment/spring-valley.avif 1260w" sizes="(max-width: 899px) 96vw, 46vw"><img src="./assets/img/treatment/spring-valley.webp" srcset="./assets/img/treatment/spring-valley-804.webp 804w, ./assets/img/treatment/spring-valley.webp 1260w" sizes="(max-width: 899px) 96vw, 46vw" width="1260" height="840" loading="lazy" decoding="async" alt=""></picture>
+                <svg viewBox="0 0 900 600" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                  <g class="track-scenery" stroke="#443248" fill="none">
+                    <path d="M95 75V387M809 75V387" stroke-dasharray="3 10" stroke-width="3" opacity=".6"/>
+                    <defs><path id="valley-rail" d="M95 178C149 178 173 347 255 355S598 358 809 358"/></defs>
+                    <use href="#valley-rail" stroke-width="16" stroke-dasharray="1 13"/>
+                    <use href="#valley-rail" class="rail-ink"/>
+                    <use href="#valley-rail" class="rail-paper"/>
+                    <use href="#valley-rail" class="rail-ride"/>
+                    <circle cx="95" cy="178" r="13" fill="#fff3c1" stroke-width="6"/>
+                    <circle cx="809" cy="358" r="13" fill="#fff3c1" stroke-width="6"/>
+                  </g>
+                  <g class="hill-train" transform="translate(809 358)" stroke="#211b35" stroke-width="4">
+                    <g fill="#211b35">
+                      <circle cx="-31" cy="-12" r="10"/><circle cx="29" cy="-12" r="10"/>
+                      <path d="M-31-11h60" stroke="#c3906b"/>
+                    </g>
+                    <path d="M-55-20v-48q0-12 13-12h63q17 0 24 16l12 28q4 17-11 17Z" fill="#cb4b36"/>
+                    <path d="M-47-58h86l8 20h-94Z" fill="#ffe393"/>
+                    <path d="M-30-59v22m19-22v22M9-59v22M25-59v22"/>
+                    <path d="M-53-66h96M-53-31H48" stroke="#ffdb80" stroke-width="4"/>
+                    <path d="M-58-73l4-7q3-5 11-5h66q11 0 17 12Z" fill="#244859"/>
+                    <path d="M-40-87v-8h23v8M-33-97l15-14 16 14 -16 10Z" fill="none"/>
+                    <circle cx="53" cy="-28" r="6" fill="#fff6ae"/>
+                    <path d="M-41-80h42" stroke="#bce3d8" stroke-width="2"/>
+                  </g>
+                </svg>
+                <div class="rail-dates"><span>First episode</span><span>20 years later</span></div>
+                <div class="rail-ticket">
+                  <button type="button" aria-label="Previous path">←</button>
+                  <div role="status" aria-atomic="true"><span class="rail-number">Path 1 of 5</span><b>51 in 100</b></div>
+                  <button type="button" aria-label="Next path">→</button>
+                </div>
+              </div>
+              <div class="rail-stories" aria-live="polite" aria-atomic="true">
+                <div id="paths-positive">
+                  <h5>Positive symptoms</h5>
+                  <p class="chosen" data-rate="51" data-route="M95 178C149 178 173 347 255 355S598 358 809 358"><b>Eased early.</b> Symptoms like hearing voices faded early and stayed low for the rest of the study.</p>
+                  <p data-rate="18" data-route="M95 178C189 178 244 275 348 275H809"><b>Improved more slowly.</b> Symptoms eased over the first five years and then held steady.</p>
+                  <p data-rate="10" data-route="M95 178C165 178 192 311 266 311S363 185 436 185S539 317 609 317S731 219 809 219"><b>Came and went.</b> Periods of relief alternated with times when symptoms came back.</p>
+                  <p data-rate="12" data-route="M95 178C160 178 185 323 278 323S618 218 809 205"><b>Returned gradually.</b> Symptoms eased in the early years, then slowly grew stronger again.</p>
+                  <p data-rate="9" data-route="M95 160C162 160 166 184 214 184H809"><b>Stayed severe.</b> Symptoms eased a little in the first year but remained severe over time.</p>
+                </div>
+                <div id="paths-negative">
+                  <h5>Negative symptoms</h5>
+                  <p data-rate="49" data-route="M95 178H809"><b>Persisted.</b> Difficulties like low motivation were there from the start and continued throughout the study.</p>
+                  <p data-rate="51" data-route="M95 277C158 277 178 351 253 351H809"><b>Eased early.</b> These symptoms were milder to begin with and faded within the first two years.</p>
+                </div>
+              </div>
+              <div class="field-source">
+                <p class="chosen">Across all five paths, 69 in 100 improved and stayed better. For <b>31 in 100</b>, symptoms came and went, returned or stayed severe.</p>
+                <p>The same people showed two patterns for negative symptoms. These difficulties persisted for <b>49 in 100</b> and eased for the other 51.</p>
+                <span>Numbers are rounded. The routes are sketches. <a class="story-ref" href="https://doi.org/10.1002/wps.21121" target="_blank" rel="noopener">Starzer et al., 2023</a></span>
+              </div>
+            </section>
+          </div>
+        </section>
+          </div></div>
+          <div class="reel__panel" data-panel="messengers"><div class="reel__fit">
+          <section class="act act--cast" id="schizophrenia-messengers" data-act="cast">
+            <header class="act__head">
+              <p class="act__num mono">8.2 / messengers</p>
+              <h4 class="act__title">Not one chemical. A <em>cast</em> of five.</h4>
+              <p class="act__lede">Dopamine was an early clue. Four other messengers also play a part in the circuits studied in schizophrenia.</p>
+            </header>
+            <div class="act__split">
+              <div class="cast-atlas">
+                <div class="act__stage rig rig--cast" data-rig data-rest="all" data-states='{"all": {}, "dopamine": {"*": 0.1, "da1": 1.3, "da2": 1.3}, "glutamate": {"*": 0.1, "glu1": 1.3, "glu2": 1.3}, "gaba": {"*": 0.1, "gaba1": 1.3}, "acetylcholine": {"*": 0.1, "ach1": 1.3, "ach2": 1.3}, "serotonin": {"*": 0.1, "5ht1": 1.3, "5ht2": 1.3}}' style="--rig-ratio:3 / 2">
+                  <div class="cast-model" data-model="human" id="cast-human">
+                    <picture><source type="image/avif" srcset="./assets/acts/cast-human-560.avif 560w, ./assets/acts/cast-human.avif 1440w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__base" srcset="./assets/acts/cast-human-560.webp 560w, ./assets/acts/cast-human.webp 1440w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/cast-human.webp" width="1440" height="960" loading="lazy" decoding="async" alt="Human brain from the left side, with a deeply folded cortex and a brainstem pointing down. Markers project five regions onto the glass."></picture>
+                    <svg class="rig__layer cast-lines" viewBox="0 0 1536 1024" fill="none" stroke-linecap="round" stroke-width="22" aria-hidden="true">
+                      <g data-lines="5ht1 5ht2" stroke="#52ebac">
+                        <path data-route="5ht1" d="M864 798C1070 657 1100 312 828 219Q568 116 377 414"/>
+                        <path data-route="5ht2" d="M864 798Q772 751 772 631"/>
+                      </g>
+                      <g data-lines="da1 da2" stroke="#ffb01c">
+                        <path data-route="da1" d="M772 631Q655 663 606 524"/>
+                        <path data-route="da2" d="M772 631C637 691 423 669 377 414"/>
+                      </g>
+                      <g data-lines="glu1 glu2" stroke="#55baff">
+                        <path data-route="glu1" d="M377 414Q452 538 606 524"/>
+                        <path data-route="glu2" d="M377 414C545 345 764 402 772 631"/>
+                      </g>
+                      <g data-lines="gaba1" stroke="#c6a5ff">
+                        <path data-route="gaba1" d="M377 414C173 301 367 175 377 414"/>
+                      </g>
+                      <g data-lines="ach1 ach2" stroke="#ff5288">
+                        <path data-route="ach1" d="M377 414C139 374 281 614 377 414"/>
+                        <path data-route="ach2" d="M842 545C746 344 1023 432 842 545"/>
+                      </g>
+                    </svg>
+                    <div class="rig__beads" data-beads aria-hidden="true"></div>
+                    <svg class="rig__layer rig__top" viewBox="0 0 1536 1024" aria-hidden="true">
+                      <defs>
+                        <radialGradient id="glass-socket" cx=".35" cy=".24" r=".75">
+                          <stop stop-color="#fffad3"/><stop offset=".24" stop-color="#70e7ee"/><stop offset=".7" stop-color="#157697"/><stop offset="1" stop-color="#102946"/>
+                        </radialGradient>
+                        <g id="cast-gem">
+                          <circle r="35" fill="#14132b" stroke="#ffd185" stroke-width="5"/>
+                          <circle r="25" fill="url(#glass-socket)" stroke="#bceff2" stroke-width="2"/>
+                        </g>
+                        <path id="cast-guides" d="M377 414L410 345V174H310M606 524L566 708L400 826H282M772 631L726 777L562 948H512M842 545L1033 355H1230M864 798L1015 937H1170"/>
+                      </defs>
+                      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <use href="#cast-guides" stroke="#110e28" stroke-width="10"/>
+                        <use href="#cast-guides" stroke="#ffe8b7" stroke-width="4"/>
+                      </g>
+                      <use href="#cast-gem" x="377" y="414"/><use href="#cast-gem" x="606" y="524"/>
+                      <use href="#cast-gem" x="772" y="631"/><use href="#cast-gem" x="842" y="545"/>
+                      <use href="#cast-gem" x="864" y="798"/>
+                    </svg>
+                    <p class="rig__name" style="left:19%;top:17%" data-for="dopamine glutamate gaba acetylcholine serotonin">prefrontal cortex</p>
+                    <p class="rig__name" style="left:82%;top:34.7%" data-for="acetylcholine">hippocampus</p>
+                    <p class="rig__name" style="left:18.5%;top:80.7%" data-for="dopamine glutamate">nucleus accumbens</p>
+                    <p class="rig__name" style="left:32%;top:92.6%" data-for="dopamine glutamate serotonin">midbrain</p>
+                    <p class="rig__name" style="left:76%;top:91.5%" data-for="serotonin">brainstem</p>
+                  </div>
+                  <div class="cast-model" data-model="mouse" id="cast-mouse" hidden>
+                    <picture><source type="image/avif" srcset="./assets/acts/cast-back-560.avif 560w, ./assets/acts/cast-back.avif 1576w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__base" srcset="./assets/acts/cast-back-560.webp 560w, ./assets/acts/cast-back.webp 1576w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/cast-back.webp?v=frameless-1" width="2000" height="1267" alt="A glass model of a mouse brain seen from the side, front on the left. Five sockets on its surface mark the prefrontal cortex, the hippocampus, the nucleus accumbens, the midbrain and the brainstem. Raised bands of coloured glaze run over the brain between them: yellow for dopamine, blue for glutamate, green for serotonin. A violet loop for GABA leaves the prefrontal cortex and comes back to it, and pink loops for acetylcholine do the same at the prefrontal cortex and at the hippocampus." loading="lazy" decoding="async"></picture>
+                    <picture><source type="image/avif" srcset="./assets/acts/cast-fibres-dopamine-560.avif 560w, ./assets/acts/cast-fibres-dopamine.avif 2000w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__line" srcset="./assets/acts/cast-fibres-dopamine-560.webp 560w, ./assets/acts/cast-fibres-dopamine.webp 2000w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/cast-fibres-dopamine.webp?v=frameless-1" width="2000" height="1267" alt="" loading="lazy" decoding="sync" data-lines="da1 da2"></picture>
+                    <picture><source type="image/avif" srcset="./assets/acts/cast-fibres-glutamate-560.avif 560w, ./assets/acts/cast-fibres-glutamate.avif 2000w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__line" srcset="./assets/acts/cast-fibres-glutamate-560.webp 560w, ./assets/acts/cast-fibres-glutamate.webp 2000w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/cast-fibres-glutamate.webp?v=frameless-1" width="2000" height="1267" alt="" loading="lazy" decoding="sync" data-lines="glu1 glu2"></picture>
+                    <picture><source type="image/avif" srcset="./assets/acts/cast-fibres-serotonin-560.avif 560w, ./assets/acts/cast-fibres-serotonin.avif 2000w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__line" srcset="./assets/acts/cast-fibres-serotonin-560.webp 560w, ./assets/acts/cast-fibres-serotonin.webp 2000w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/cast-fibres-serotonin.webp?v=frameless-1" width="2000" height="1267" alt="" loading="lazy" decoding="sync" data-lines="5ht1 5ht2"></picture>
+                    <picture><source type="image/avif" srcset="./assets/acts/cast-fibres-gaba-560.avif 560w, ./assets/acts/cast-fibres-gaba.avif 2000w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__line" srcset="./assets/acts/cast-fibres-gaba-560.webp 560w, ./assets/acts/cast-fibres-gaba.webp 2000w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/cast-fibres-gaba.webp?v=frameless-1" width="2000" height="1267" alt="" loading="lazy" decoding="sync" data-lines="gaba1"></picture>
+                    <picture><source type="image/avif" srcset="./assets/acts/cast-fibres-acetylcholine-560.avif 560w, ./assets/acts/cast-fibres-acetylcholine.avif 2000w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__line" srcset="./assets/acts/cast-fibres-acetylcholine-560.webp 560w, ./assets/acts/cast-fibres-acetylcholine.webp 2000w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/cast-fibres-acetylcholine.webp?v=frameless-1" width="2000" height="1267" alt="" loading="lazy" decoding="sync" data-lines="ach1 ach2"></picture><div class="rig__beads" data-beads aria-hidden="true"></div>
+                    <picture><source type="image/avif" srcset="./assets/acts/cast-top-560.avif 560w, ./assets/acts/cast-top.avif 1600w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__top" srcset="./assets/acts/cast-top-560.webp 560w, ./assets/acts/cast-top.webp 1600w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/cast-top.webp?v=frameless-1" width="2000" height="1267" alt="" loading="lazy" decoding="sync"></picture>
+                    <p class="rig__name" style="left:30%;top:30%" data-for="dopamine glutamate gaba acetylcholine serotonin">prefrontal cortex</p>
+                    <p class="rig__name" style="left:65%;top:20%" data-for="acetylcholine">hippocampus</p>
+                    <p class="rig__name" style="left:29%;top:69.5%" data-for="dopamine glutamate">nucleus accumbens</p>
+                    <p class="rig__name" style="left:59%;top:69.5%" data-for="dopamine glutamate serotonin">midbrain</p>
+                    <p class="rig__name" style="left:86.19%;top:70.30%" data-for="serotonin">brainstem</p>
+                    <script type="application/json" data-rig-data>{"links":{"da1":{"line":[[58.04,61.98],[57.44,62.24],[56.85,62.5],[56.24,62.76],[55.03,63.25],[54.42,63.48],[53.8,63.69],[53.18,63.88],[52.55,64.05],[51.93,64.21],[50.68,64.44],[50.06,64.52],[49.44,64.56],[48.83,64.55],[48.23,64.5],[47.64,64.43],[47.05,64.33],[45.87,64.06],[45.28,63.9],[44.69,63.72],[44.1,63.53],[43.51,63.32],[42.92,63.1],[41.72,62.62],[41.11,62.38],[40.5,62.12],[39.87,61.88]],"tint":"da","order":0},"da2":{"line":[[58.04,61.98],[57.6,61.37],[57.14,60.65],[56.66,59.88],[55.61,58.22],[55.2,57.63],[54.92,57.31],[54.51,56.82],[54.03,56.27],[53.5,55.69],[52.32,54.57],[51.67,54.06],[50.98,53.58],[50.26,53.14],[49.53,52.72],[48.79,52.31],[48.03,51.91],[46.48,51.12],[45.69,50.72],[44.89,50.32],[44.09,49.92],[43.27,49.51],[42.45,49.1],[40.79,48.26],[39.96,47.83],[39.12,47.39],[38.28,46.92]],"tint":"da","order":0},"glu1":{"line":[[38.28,46.92],[38.13,47.54],[37.94,48.14],[37.74,48.73],[37.34,49.89],[37.15,50.46],[36.95,51.03],[36.77,51.6],[36.6,52.16],[36.44,52.73],[36.19,53.83],[36.12,54.37],[36.1,54.88],[36.16,55.35],[36.26,55.78],[36.38,56.16],[36.51,56.49],[36.72,56.95],[37.05,57.53],[37.39,58.07],[37.71,58.6],[38.04,59.1],[38.36,59.59],[39.0,60.53],[39.3,60.98],[39.6,61.43],[39.87,61.88]],"tint":"glu","order":0},"glu2":{"line":[[38.28,46.92],[39.31,46.79],[40.33,46.6],[41.35,46.4],[43.37,46.02],[44.38,45.85],[45.38,45.71],[46.38,45.61],[47.37,45.56],[48.35,45.59],[50.27,46.04],[51.2,46.43],[52.11,46.9],[53.0,47.44],[53.86,48.03],[54.69,48.68],[55.48,49.39],[56.94,50.97],[57.57,51.87],[58.09,52.84],[58.4,53.93],[58.53,55.03],[58.46,56.02],[58.09,57.94],[58.13,59.41],[58.09,60.77],[58.04,61.98]],"tint":"glu","order":0},"5ht1":{"line":[[83.77,63.94],[81.61,65.16],[79.42,66.3],[77.17,67.24],[72.49,67.88],[70.14,67.52],[67.88,66.48],[65.84,64.56],[64.32,61.49],[63.62,58.04],[64.09,53.01],[64.37,50.16],[64.39,46.74],[63.97,43.17],[63.16,39.66],[62.1,36.18],[60.65,32.98],[56.48,29.21],[54.16,28.44],[51.83,28.28],[49.55,28.87],[47.39,30.16],[45.35,31.99],[42.03,37.33],[40.76,40.54],[39.55,43.78],[38.28,46.92]],"tint":"5ht","order":0},"5ht2":{"line":[[83.77,63.94],[82.94,64.41],[82.1,64.88],[81.26,65.35],[79.56,66.23],[78.7,66.63],[77.83,66.99],[76.95,67.31],[76.06,67.55],[75.16,67.72],[73.34,67.89],[72.42,67.88],[71.5,67.8],[70.59,67.64],[69.7,67.38],[68.82,67.0],[67.95,66.52],[66.17,65.79],[65.24,65.53],[64.31,65.27],[63.37,64.97],[62.44,64.59],[61.53,64.1],[59.75,62.76],[59.22,62.59],[58.65,62.33],[58.04,61.98]],"tint":"5ht","order":0},"gaba1":{"line":[[38.28,46.92],[38.49,46.12],[38.68,45.32],[38.84,44.49],[39.08,42.78],[39.14,41.9],[39.17,41.01],[39.14,40.09],[39.04,39.17],[38.88,38.26],[38.25,36.55],[37.77,35.87],[37.21,35.44],[36.61,35.36],[36.09,35.65],[35.7,36.27],[35.47,37.09],[35.41,38.93],[35.53,39.86],[35.71,40.77],[35.94,41.64],[36.2,42.48],[36.5,43.29],[37.16,44.81],[37.52,45.54],[37.9,46.24],[38.28,46.92]],"tint":"gaba","order":0},"ach1":{"line":[[38.28,46.92],[37.76,46.5],[37.22,46.11],[36.68,45.74],[35.56,45.11],[34.98,44.86],[34.4,44.66],[33.81,44.53],[33.23,44.49],[32.64,44.56],[31.57,45.13],[31.14,45.68],[30.86,46.41],[30.79,47.25],[30.94,48.05],[31.29,48.73],[31.76,49.21],[32.89,49.66],[33.49,49.68],[34.08,49.6],[34.65,49.45],[35.22,49.22],[35.77,48.94],[36.82,48.24],[37.32,47.83],[37.81,47.39],[38.28,46.92]],"tint":"ach","order":0},"ach2":{"line":[[56.16,36.64],[55.92,37.15],[55.68,37.68],[55.46,38.21],[55.06,39.33],[54.88,39.91],[54.72,40.5],[54.59,41.12],[54.5,41.74],[54.45,42.38],[54.54,43.64],[54.72,44.19],[55.0,44.61],[55.35,44.83],[55.73,44.81],[56.09,44.55],[56.38,44.12],[56.74,42.99],[56.82,42.37],[56.86,41.73],[56.86,41.08],[56.83,40.43],[56.76,39.79],[56.57,38.52],[56.45,37.89],[56.31,37.26],[56.16,36.64]],"tint":"ach","order":0}}}</script>
+                  </div>
+                </div>
+                <div class="cast-key">
+                  <div class="cast-caption" aria-live="polite">
+                    <p class="is-current">The human cortex folds into ridges and grooves.</p>
+                    <p aria-hidden="true">A mouse has a smooth cortex and large olfactory bulbs.</p>
+                  </div>
+                  <div class="cast-icons" role="group" aria-label="Choose a brain to explore">
+                    <button type="button" aria-controls="cast-human" aria-pressed="true" data-species="human" aria-label="Human brain" title="Human brain">
+                      <svg viewBox="0 0 36 36" aria-hidden="true">
+                        <path d="M5 33Q14 29 10 22C1 13 8 2 19 2Q29 2 29 13L33 19Q34 20 30 20L30 25Q30 28 24 27L22 27L23 33Z"/>
+                        <circle cx="7" cy="15" r="6"/>
+                        <path d="M15 10Q23 11 28 16M23 27L17 23" fill="none" stroke="#1b1534" stroke-width="2"/>
+                      </svg>
+                    </button>
+                    <button type="button" aria-controls="cast-mouse" aria-pressed="false" data-species="mouse" aria-label="Mouse brain" title="Mouse brain">
+                      <svg viewBox="0 0 44 36" aria-hidden="true">
+                        <path d="M3 23Q12 11 22 12C35 11 38 29 25 29H11Q-2 29 3 23Z"/>
+                        <circle cx="14" cy="13" r="7" stroke="#1b1534" stroke-width="1.5"/>
+                        <circle cx="9" cy="22" r="1.8" fill="#1b1534"/>
+                        <path d="M25 28C45 32 44 14 36 12Q30 10 34 5" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="act__side">
+                <div class="act__picks" role="group" aria-label="Five chemical messengers"><button type="button" class="act__pick act__pick--all is-on" data-flow-pick="all" aria-pressed="true">all five</button><button type="button" class="act__pick act__pick--dopamine" data-flow-pick="dopamine" aria-pressed="false">dopamine</button><button type="button" class="act__pick act__pick--glutamate" data-flow-pick="glutamate" aria-pressed="false">glutamate</button><button type="button" class="act__pick act__pick--gaba" data-flow-pick="gaba" aria-pressed="false">GABA</button><button type="button" class="act__pick act__pick--acetylcholine" data-flow-pick="acetylcholine" aria-pressed="false">acetylcholine</button><button type="button" class="act__pick act__pick--serotonin" data-flow-pick="serotonin" aria-pressed="false">serotonin</button></div>
+                <div class="act__cards">
+                  <p class="act__card is-on" data-flow-card="all"><b>Five messengers, five places.</b> Each colour traces a group of neurons that use the same messenger. Choose one to follow its connections in either brain.</p>
+                  <p class="act__card" data-flow-card="dopamine"><b>Dopamine.</b> Midbrain neurons release it in the nucleus accumbens and in the prefrontal cortex. One hypothesis links elevated presynaptic dopamine function in the striatum to psychosis. <span class="mono"><a href="https://doi.org/10.1093/schbul/sbp006" target="_blank" rel="noopener">Howes &amp; Kapur, 2009</a></span></p>
+                  <p class="act__card" data-flow-card="glutamate"><b>Glutamate.</b> The main excitatory messenger: pyramidal neurons of the prefrontal cortex send it to the nucleus accumbens and to the midbrain. In 19 healthy volunteers, ketamine temporarily produced perceptual changes and behaviors resembling some symptoms of schizophrenia. Ketamine blocks NMDA receptors. <span class="mono"><a href="https://doi.org/10.1001/archpsyc.1994.03950030035004" target="_blank" rel="noopener">Krystal et al., 1994</a></span></p>
+                  <p class="act__card" data-flow-card="gaba"><b>GABA.</b> The brake of the cortex: interneurons release it onto pyramidal neurons. A review links reduced GABA production in one class of prefrontal interneurons to impaired working memory. <span class="mono"><a href="https://doi.org/10.1038/nrn1648" target="_blank" rel="noopener">Lewis et al., 2005</a></span></p>
+                  <p class="act__card" data-flow-card="acetylcholine"><b>Acetylcholine.</b> It acts through muscarinic receptors, here in the cortex and the hippocampus. In a brain-imaging study of 12 unmedicated patients, muscarinic receptors were 20 to 33% less available than in 10 healthy volunteers, in every region measured but one. <span class="mono"><a href="https://doi.org/10.1176/appi.ajp.160.1.118" target="_blank" rel="noopener">Raedler et al., 2003</a></span></p>
+                  <p class="act__card" data-flow-card="serotonin"><b>Serotonin.</b> Brainstem neurons send it to much of the brain. In the prefrontal cortex, stimulating its 5-HT2A receptors increases glutamate release, and hallucinogens such as LSD act through these receptors. <span class="mono"><a href="https://doi.org/10.1016/s0165-0173(99)00046-6" target="_blank" rel="noopener">Aghajanian &amp; Marek, 2000</a></span></p>
+                </div>
+              </div>
+            </div>
+            <p class="act__fine mono">Both brains face left and are shown at different scales. The maps project deep regions onto the surface. Lines show selected connections and loops mark local effects. Adapted from <a href="https://doi.org/10.4103/NRR.NRR-D-24-01375" target="_blank" rel="noopener">Lim et al., 2026</a>.</p>
+          </section>
+          </div></div>
+          <div class="reel__panel" data-panel="pathways"><div class="reel__fit">
+          <section class="act act--paths" id="schizophrenia-pathways" data-act="paths">
+            <header class="act__head">
+              <p class="act__num mono">8.3 / pathways</p>
+              <h4 class="act__title">One circuit, <em>four</em> places where it may slip.</h4>
+              <p class="act__lede">Four hypotheses begin in different places and can end the same way: too strong a dopamine signal in the striatum. They are proposals, not settled facts, and more than one may be at work.</p>
+            </header>
+            <div class="act__split act__split--wide">
+              <div class="act__main">
+                <div class="act__stage rig rig--circuit" data-rig data-rest="rest" data-states='{"rest": {"S_P": 0.6}, "dopamine": {"S_P": 0.6, "D_T": 2.0}, "glutamate": {"S_P": 0.6, "G_I": 0.22, "I_P": 0.3, "P_D": 1.8, "D_T": 2.0}, "serotonin": {"S_P": 1.9, "P_D": 1.7, "D_T": 1.9}, "muscarinic": {"S_P": 0.6, "A_I": 0.25, "I_P": 0.5, "P_D": 1.5, "M4": 0.15, "D_T": 2.0}}' style="--rig-ratio:2000 / 1347"><span class="rig__layer rig__base" role="img" aria-label="Luminous model neurons with branching dendrites are joined by coloured axons. From left to right, fibres for serotonin, glutamate and acetylcholine arrive over the left edge, then a lilac interneuron and a blue pyramidal neuron of the cortex, a yellow dopamine neuron of the midbrain and a white spiny neuron of the striatum. A pink fibre from the right presses a bar on the dopamine axon. A round dial, wired to the spiny neuron, shows the dopamine signal the striatum receives."></span><picture><source type="image/avif" srcset="./assets/acts/circuit-axon-S-P-560.avif 560w, ./assets/acts/circuit-axon-S-P.avif 2000w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__line" srcset="./assets/acts/circuit-axon-S-P-560.webp 560w, ./assets/acts/circuit-axon-S-P.webp 2000w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/circuit-axon-S-P.webp?v=frameless-1" width="2000" height="1347" alt="" loading="lazy" decoding="sync" data-lines="S_P"></picture><picture><source type="image/avif" srcset="./assets/acts/circuit-axon-G-I-560.avif 560w, ./assets/acts/circuit-axon-G-I.avif 2000w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__line" srcset="./assets/acts/circuit-axon-G-I-560.webp 560w, ./assets/acts/circuit-axon-G-I.webp 2000w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/circuit-axon-G-I.webp?v=frameless-1" width="2000" height="1347" alt="" loading="lazy" decoding="sync" data-lines="G_I"></picture><picture><source type="image/avif" srcset="./assets/acts/circuit-axon-A-I-560.avif 560w, ./assets/acts/circuit-axon-A-I.avif 2000w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__line" srcset="./assets/acts/circuit-axon-A-I-560.webp 560w, ./assets/acts/circuit-axon-A-I.webp 2000w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/circuit-axon-A-I.webp?v=frameless-1" width="2000" height="1347" alt="" loading="lazy" decoding="sync" data-lines="A_I"></picture><picture><source type="image/avif" srcset="./assets/acts/circuit-axon-I-P-560.avif 560w, ./assets/acts/circuit-axon-I-P.avif 2000w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__line" srcset="./assets/acts/circuit-axon-I-P-560.webp 560w, ./assets/acts/circuit-axon-I-P.webp 2000w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/circuit-axon-I-P.webp?v=frameless-1" width="2000" height="1347" alt="" loading="lazy" decoding="sync" data-lines="I_P"></picture><picture><source type="image/avif" srcset="./assets/acts/circuit-axon-P-D-560.avif 560w, ./assets/acts/circuit-axon-P-D.avif 2000w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__line" srcset="./assets/acts/circuit-axon-P-D-560.webp 560w, ./assets/acts/circuit-axon-P-D.webp 2000w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/circuit-axon-P-D.webp?v=frameless-1" width="2000" height="1347" alt="" loading="lazy" decoding="sync" data-lines="P_D"></picture><picture><source type="image/avif" srcset="./assets/acts/circuit-axon-M4-560.avif 560w, ./assets/acts/circuit-axon-M4.avif 2000w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__line" srcset="./assets/acts/circuit-axon-M4-560.webp 560w, ./assets/acts/circuit-axon-M4.webp 2000w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/circuit-axon-M4.webp?v=frameless-1" width="2000" height="1347" alt="" loading="lazy" decoding="sync" data-lines="M4"></picture><picture><source type="image/avif" srcset="./assets/acts/circuit-axon-D-T-560.avif 560w, ./assets/acts/circuit-axon-D-T.avif 2000w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__line" srcset="./assets/acts/circuit-axon-D-T-560.webp 560w, ./assets/acts/circuit-axon-D-T.webp 2000w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/circuit-axon-D-T.webp?v=frameless-1" width="2000" height="1347" alt="" loading="lazy" decoding="sync" data-lines="D_T"></picture><picture><source type="image/avif" srcset="./assets/acts/circuit-dial-560.avif 560w, ./assets/acts/circuit-dial.avif 1500w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__dial" srcset="./assets/acts/circuit-dial-560.webp 560w, ./assets/acts/circuit-dial.webp 1500w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/circuit-dial.webp?v=frameless-1" width="2000" height="1347" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="./assets/acts/circuit-needle-560.avif 560w, ./assets/acts/circuit-needle.avif 1500w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__needle" srcset="./assets/acts/circuit-needle-560.webp 560w, ./assets/acts/circuit-needle.webp 1500w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/circuit-needle.webp?v=frameless-1" width="2000" height="1347" alt="" loading="lazy" decoding="async" data-needle style="transform-origin:91.84% 17.13%"></picture><picture><source type="image/avif" srcset="./assets/acts/circuit-cell-S-560.avif 560w, ./assets/acts/circuit-cell-S.avif 1500w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__cell" srcset="./assets/acts/circuit-cell-S-560.webp 560w, ./assets/acts/circuit-cell-S.webp 1500w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/circuit-cell-S.webp?v=frameless-1" width="2000" height="1347" alt="" loading="lazy" decoding="async" data-cell="S" data-fires="S_P" style="transform-origin:13.78% 33.68%"></picture><picture><source type="image/avif" srcset="./assets/acts/circuit-cell-P-560.avif 560w, ./assets/acts/circuit-cell-P.avif 1500w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__cell" srcset="./assets/acts/circuit-cell-P-560.webp 560w, ./assets/acts/circuit-cell-P.webp 1500w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/circuit-cell-P.webp?v=frameless-1" width="2000" height="1347" alt="" loading="lazy" decoding="async" data-cell="P" data-fires="P_D" style="transform-origin:47.45% 50.69%"></picture><picture><source type="image/avif" srcset="./assets/acts/circuit-cell-T-560.avif 560w, ./assets/acts/circuit-cell-T.avif 1500w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__cell" srcset="./assets/acts/circuit-cell-T-560.webp 560w, ./assets/acts/circuit-cell-T.webp 1500w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/circuit-cell-T.webp?v=frameless-1" width="2000" height="1347" alt="" loading="lazy" decoding="async" data-cell="T" data-fires="D_T" style="transform-origin:82.14% 45.00%"></picture><picture><source type="image/avif" srcset="./assets/acts/circuit-cell-G-560.avif 560w, ./assets/acts/circuit-cell-G.avif 1500w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__cell" srcset="./assets/acts/circuit-cell-G-560.webp 560w, ./assets/acts/circuit-cell-G.webp 1500w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/circuit-cell-G.webp?v=frameless-1" width="2000" height="1347" alt="" loading="lazy" decoding="async" data-cell="G" data-fires="G_I" style="transform-origin:13.26% 50.39%"></picture><picture><source type="image/avif" srcset="./assets/acts/circuit-cell-I-560.avif 560w, ./assets/acts/circuit-cell-I.avif 1500w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__cell" srcset="./assets/acts/circuit-cell-I-560.webp 560w, ./assets/acts/circuit-cell-I.webp 1500w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/circuit-cell-I.webp?v=frameless-1" width="2000" height="1347" alt="" loading="lazy" decoding="async" data-cell="I" data-fires="I_P" style="transform-origin:27.55% 66.06%"></picture><picture><source type="image/avif" srcset="./assets/acts/circuit-cell-D-560.avif 560w, ./assets/acts/circuit-cell-D.avif 1500w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__cell" srcset="./assets/acts/circuit-cell-D-560.webp 560w, ./assets/acts/circuit-cell-D.webp 1500w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/circuit-cell-D.webp?v=frameless-1" width="2000" height="1347" alt="" loading="lazy" decoding="async" data-cell="D" data-fires="D_T" style="transform-origin:63.78% 70.22%"></picture><picture><source type="image/avif" srcset="./assets/acts/circuit-cell-M-560.avif 560w, ./assets/acts/circuit-cell-M.avif 1500w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__cell" srcset="./assets/acts/circuit-cell-M-560.webp 560w, ./assets/acts/circuit-cell-M.webp 1500w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/circuit-cell-M.webp?v=frameless-1" width="2000" height="1347" alt="" loading="lazy" decoding="async" data-cell="M" data-fires="M4" style="transform-origin:88.78% 75.58%"></picture><picture><source type="image/avif" srcset="./assets/acts/circuit-cell-A-560.avif 560w, ./assets/acts/circuit-cell-A.avif 1500w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__cell" srcset="./assets/acts/circuit-cell-A-560.webp 560w, ./assets/acts/circuit-cell-A.webp 1500w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/circuit-cell-A.webp?v=frameless-1" width="2000" height="1347" alt="" loading="lazy" decoding="async" data-cell="A" data-fires="A_I" style="transform-origin:14.29% 76.66%"></picture><picture><source type="image/avif" srcset="./assets/acts/circuit-shield-560.avif 560w, ./assets/acts/circuit-shield.avif 1500w" sizes="(max-width: 899px) 94vw, 46vw"><img class="rig__layer rig__shield" srcset="./assets/acts/circuit-shield-560.webp 560w, ./assets/acts/circuit-shield.webp 1500w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/acts/circuit-shield.webp?v=frameless-1" width="2000" height="1347" alt="" loading="lazy" decoding="async" data-shield style="transform-origin:76.87% 47.48%"></picture><div class="rig__beads" data-beads aria-hidden="true"></div><p class="rig__name rig__name--top" style="left:13.78%;top:30.82%">serotonin</p><p class="rig__name rig__name--right" style="left:52.87%;top:42.03%">pyramidal neuron<span class="rig__where">, cortex</span></p><p class="rig__name rig__name--foot" style="left:86.64%;top:51.41%">spiny neuron<span class="rig__where">, striatum</span></p><p class="rig__name rig__name--top" style="left:13.26%;top:47.54%">glutamate</p><p class="rig__name rig__name--foot" style="left:26.55%;top:72.91%">interneuron<span class="rig__where">, cortex</span></p><p class="rig__name rig__name--foot" style="left:64.28%;top:79.33%">dopamine neuron<span class="rig__where">, midbrain</span></p><p class="rig__name rig__name--right" style="left:73.05%;top:62.20%">M4 brake</p><p class="rig__name rig__name--foot" style="left:14.29%;top:81.60%">acetylcholine</p><p class="rig__name rig__name--left" style="left:84.24%;top:17.13%">signal received</p><p class="rig__name rig__name--top rig__name--shield" style="left:83.37%;top:37.98%">D2 blocker</p><span class="rig__slip" data-fault="dopamine" style="left:63.78%;top:70.22%"></span><p class="rig__name rig__word" style="left:53.78%;top:72.72%" data-fault="dopamine">releases more</p><span class="rig__slip" data-fault="glutamate" style="left:24.63%;top:64.29%"></span><p class="rig__name rig__word" style="left:15.13%;top:59.79%" data-fault="glutamate">weak NMDA receptor</p><span class="rig__slip" data-fault="serotonin" style="left:45.13%;top:42.31%"></span><p class="rig__name rig__word" style="left:40.13%;top:34.81%" data-fault="serotonin">5-HT2A stimulated</p><span class="rig__slip" data-fault="muscarinic" style="left:24.24%;top:67.75%"></span><span class="rig__slip" data-fault="muscarinic" style="left:71.65%;top:58.72%"></span><script type="application/json" data-rig-data>{"links":{"S_P":{"line":[[14.91,34.25],[16.04,34.9],[16.9,35.36],[18.04,35.96],[18.9,36.39],[20.06,36.94],[21.22,37.46],[23.26,38.31],[24.14,38.66],[25.31,39.09],[26.49,39.49],[27.38,39.77],[28.57,40.13],[29.47,40.38],[30.67,40.69],[31.87,40.97],[32.78,41.16],[33.99,41.4],[35.21,41.61],[36.12,41.75],[38.27,42.01],[39.51,42.13],[40.75,42.22],[41.69,42.26],[42.93,42.31],[43.88,42.32],[45.13,42.31]],"tint":"5ht","order":0},"G_I":{"line":[[13.85,51.38],[14.15,51.91],[14.46,52.44],[14.77,52.96],[15.08,53.47],[15.51,54.14],[15.84,54.64],[16.51,55.62],[16.85,56.1],[17.2,56.57],[17.55,57.04],[17.91,57.5],[18.28,57.96],[18.77,58.56],[19.14,59.0],[19.52,59.43],[19.91,59.86],[20.3,60.28],[20.69,60.7],[21.09,61.11],[21.91,61.91],[22.33,62.3],[22.89,62.81],[23.32,63.19],[23.75,63.56],[24.19,63.93],[24.63,64.29]],"tint":"glu","order":0},"A_I":{"line":[[14.95,75.64],[15.24,75.25],[15.54,74.87],[15.84,74.5],[16.14,74.14],[16.35,73.9],[16.66,73.55],[17.29,72.87],[17.61,72.54],[17.94,72.21],[18.27,71.9],[18.61,71.59],[18.94,71.29],[19.17,71.09],[19.52,70.8],[19.87,70.52],[20.22,70.24],[20.58,69.97],[20.94,69.71],[21.3,69.46],[22.05,68.97],[22.42,68.74],[22.68,68.59],[23.06,68.37],[23.45,68.16],[23.84,67.95],[24.24,67.75]],"tint":"ach","order":0},"I_P":{"line":[[28.99,65.84],[29.6,65.57],[30.2,65.3],[30.8,65.02],[31.59,64.64],[32.18,64.34],[32.76,64.03],[33.91,63.38],[34.48,63.05],[35.04,62.7],[35.79,62.23],[36.34,61.87],[36.89,61.5],[37.43,61.12],[37.97,60.73],[38.5,60.33],[39.03,59.92],[39.73,59.37],[40.25,58.94],[40.76,58.5],[41.77,57.6],[42.27,57.14],[42.77,56.67],[43.42,56.03],[43.9,55.54],[44.38,55.04],[44.85,54.53]],"tint":"gaba","order":1},"P_D":{"line":[[48.33,53.57],[48.64,54.24],[48.96,54.9],[49.28,55.55],[49.62,56.2],[49.96,56.83],[50.31,57.46],[51.04,58.68],[51.42,59.27],[51.8,59.86],[52.2,60.44],[52.6,61.01],[53.01,61.56],[53.43,62.11],[53.71,62.47],[54.15,63.0],[54.59,63.53],[55.04,64.04],[55.5,64.54],[55.96,65.04],[56.92,66.0],[57.41,66.46],[57.92,66.92],[58.42,67.37],[58.94,67.8],[59.47,68.23],[60.0,68.65]],"tint":"glu","order":2},"M4":{"line":[[87.83,74.76],[87.08,74.26],[86.52,73.87],[85.79,73.35],[85.24,72.95],[84.52,72.41],[83.99,71.99],[82.59,70.85],[82.08,70.41],[81.39,69.82],[80.89,69.36],[80.22,68.75],[79.73,68.28],[79.08,67.64],[78.43,67.0],[77.96,66.5],[77.33,65.84],[76.86,65.33],[76.25,64.64],[75.8,64.12],[74.61,62.69],[74.17,62.14],[73.59,61.4],[73.17,60.84],[72.61,60.08],[72.19,59.5],[71.65,58.72]],"tint":"ach","order":2},"D_T":{"line":[[64.62,68.9],[64.96,68.06],[65.3,67.23],[65.78,66.14],[66.15,65.33],[66.53,64.53],[66.92,63.74],[67.86,61.94],[68.29,61.19],[68.72,60.44],[69.16,59.7],[69.77,58.74],[70.23,58.03],[70.71,57.33],[71.2,56.63],[71.7,55.95],[72.37,55.06],[72.89,54.4],[73.43,53.75],[73.97,53.11],[75.27,51.65],[75.84,51.05],[76.43,50.45],[77.02,49.86],[77.83,49.09],[78.45,48.53],[79.08,47.98]],"tint":"da","order":3}},"gauge":{"link":"D_T","full":2.2}}</script></div>
+                  <div class="act__blocker">
+                    <button type="button" class="act__pick act__toggle" data-blocker aria-pressed="false">add a D2 blocker</button>
+                    <p class="act__blocker-note"><b>What a D2 blocker changes.</b> Antipsychotics mainly target the dopamine D2 receptor, the last link of every chain. Whatever slipped upstream stays as it was, which is one reason other messengers are suspected when these medicines do not help. <span class="mono"><a href="https://doi.org/10.4103/NRR.NRR-D-24-01375" target="_blank" rel="noopener">Lim et al., 2026</a></span></p>
+                  </div>
+              </div>
+              <div class="act__side">
+                <div class="act__picks" role="group" aria-label="Four hypotheses"><button type="button" class="act__pick act__pick--rest is-on" data-flow-pick="rest" aria-pressed="true">in balance</button><button type="button" class="act__pick act__pick--dopamine" data-flow-pick="dopamine" aria-pressed="false">dopamine</button><button type="button" class="act__pick act__pick--glutamate" data-flow-pick="glutamate" aria-pressed="false">glutamate</button><button type="button" class="act__pick act__pick--serotonin" data-flow-pick="serotonin" aria-pressed="false">serotonin</button><button type="button" class="act__pick act__pick--muscarinic" data-flow-pick="muscarinic" aria-pressed="false">muscarinic</button></div>
+                <div class="act__cards">
+                  <div class="act__card is-on" data-flow-card="rest"><p><b>In balance.</b> Glutamate excites, GABA holds back, dopamine reaches the striatum in measured amounts. Pick a hypothesis to see where the chain may slip, then add a D2 blocker.</p></div>
+                  <div class="act__card" data-flow-card="dopamine"><p><b>The dopamine hypothesis.</b></p>
+                    <ol class="act__steps"><li>Midbrain neurons make and release more dopamine.</li><li>The striatum receives too strong a signal.</li></ol>
+                    <p>One hypothesis links elevated presynaptic dopamine function in the striatum to psychosis. <span class="mono"><a href="https://doi.org/10.1093/schbul/sbp006" target="_blank" rel="noopener">Howes &amp; Kapur, 2009</a></span> Amphetamine can trigger psychosis with symptoms resembling schizophrenia. Recovery is often faster, although symptoms can persist. <span class="mono"><a href="https://doi.org/10.1186/1471-244X-12-221" target="_blank" rel="noopener">Bramness et al., 2012</a></span></p></div>
+                  <div class="act__card" data-flow-card="glutamate"><p><b>The glutamate hypothesis.</b></p>
+                    <ol class="act__steps"><li>NMDA receptors on interneurons answer weakly.</li><li>The interneurons release less GABA: the brake eases.</li><li>Pyramidal neurons fire more and send more glutamate.</li><li>Midbrain dopamine neurons are driven harder.</li></ol>
+                    <p>In awake rats, blocking NMDA receptors mostly slowed prefrontal interneurons, then sped up most pyramidal neurons. <span class="mono"><a href="https://doi.org/10.1523/JNEUROSCI.2213-07.2007" target="_blank" rel="noopener">Homayoun &amp; Moghaddam, 2007</a></span> In 19 healthy volunteers, ketamine temporarily produced perceptual changes and behaviors resembling some symptoms of schizophrenia. Ketamine blocks NMDA receptors. <span class="mono"><a href="https://doi.org/10.1001/archpsyc.1994.03950030035004" target="_blank" rel="noopener">Krystal et al., 1994</a></span></p></div>
+                  <div class="act__card" data-flow-card="serotonin"><p><b>The serotonin hypothesis.</b></p>
+                    <ol class="act__steps"><li>5-HT2A receptors are stimulated in the prefrontal cortex.</li><li>More glutamate is released there.</li><li>The rest of the chain follows.</li></ol>
+                    <p>The least settled of the four. A review reports the first two steps for hallucinogens such as LSD. <span class="mono"><a href="https://doi.org/10.1016/s0165-0173(99)00046-6" target="_blank" rel="noopener">Aghajanian &amp; Marek, 2000</a></span></p></div>
+                  <div class="act__card" data-flow-card="muscarinic"><p><b>The muscarinic hypothesis.</b></p>
+                    <ol class="act__steps"><li>Fewer muscarinic receptors answer acetylcholine.</li><li>In the cortex, the interneuron brake is proposed to weaken.</li><li>In the striatum, the M4 brake on dopamine release lifts.</li></ol>
+                    <p>In mice, activating M4 receptors caused a lasting drop in striatal dopamine release. <span class="mono"><a href="https://doi.org/10.1016/j.neuron.2016.08.017" target="_blank" rel="noopener">Foster et al., 2016</a></span> In a five-week trial of 252 people, a medicine that activates M1 and M4 receptors without blocking D2 lowered the symptom score by 21.2 points, against 11.6 on placebo. <span class="mono"><a href="https://doi.org/10.1016/S0140-6736(23)02190-6" target="_blank" rel="noopener">Kaul et al., 2024</a></span></p></div>
+                </div>
+              </div>
+            </div>
+            <p class="act__fine mono">A toy model of the proposals summarised in <a href="https://doi.org/10.4103/NRR.NRR-D-24-01375" target="_blank" rel="noopener">Lim et al., 2026</a>: one cell stands for a whole population, and the speed of the beads is not a measurement.</p>
+          </section>
+          </div></div>
+          <div class="reel__panel" data-panel="numbers"><div class="reel__fit">
+        <section class="story story--life" id="schizophrenia-numbers" aria-labelledby="burden-heading">
+          <header><p class="mono">the weight of schizophrenia</p>
+            <h3 id="burden-heading">What it takes <em>from a life</em></h3>
+            <p>How many people share her experience? Population studies help us see the scale of schizophrenia. They cannot predict her future.</p>
+          </header>
+          <ul class="story-grid almanac">
+            <li class="tone-sun">
+              <figure class="print print--windows" data-print="windows"><picture><source type="image/avif" srcset="./assets/img/stories/windows-560.avif 560w, ./assets/img/stories/windows.avif 764w" sizes="(max-width: 899px) 94vw, 46vw"><img width="1200" height="800" loading="lazy" decoding="async" srcset="./assets/img/stories/windows-560.webp 560w, ./assets/img/stories/windows.webp 764w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/windows.webp" alt="Four windows light up among a thousand in the city at dusk."></picture><canvas aria-hidden="true"></canvas><noscript><picture><source type="image/avif" srcset="./assets/img/stories/still-windows-560.avif 560w, ./assets/img/stories/still-windows.avif 1200w" sizes="(max-width: 899px) 94vw, 46vw"><img class="still-overlay" loading="lazy" srcset="./assets/img/stories/still-windows-560.webp 560w, ./assets/img/stories/still-windows.webp 1200w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/still-windows.webp" alt=""></picture></noscript></figure>
+              <h4><strong>4 in 1,000</strong>Lifetime prevalence</h4>
+              <p>Four people in every thousand had experienced schizophrenia by the survey date. This was the median across 29 estimates. <span class="story-ref"><a href="https://doi.org/10.1371/journal.pmed.0020141" target="_blank" rel="noopener">Saha et al., 2005</a></span></p>
+            </li>
+            <li class="tone-sky">
+              <figure class="print print--clock" data-print="clock"><picture><source type="image/avif" srcset="./assets/img/stories/clock-560.avif 560w, ./assets/img/stories/clock.avif 764w" sizes="(max-width: 899px) 94vw, 46vw"><img width="1200" height="800" loading="lazy" decoding="async" srcset="./assets/img/stories/clock-560.webp 560w, ./assets/img/stories/clock.webp 764w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/clock.webp" alt="A station clock counts years. The hand stops halfway between 20 and 21."></picture><canvas aria-hidden="true"></canvas><noscript><picture><source type="image/avif" srcset="./assets/img/stories/still-clock-560.avif 560w, ./assets/img/stories/still-clock.avif 1200w" sizes="(max-width: 899px) 94vw, 46vw"><img class="still-overlay" loading="lazy" srcset="./assets/img/stories/still-clock-560.webp 560w, ./assets/img/stories/still-clock.webp 1200w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/still-clock.webp" alt=""></picture></noscript></figure>
+              <h4><strong>20.5 years</strong>Peak age at onset</h4>
+              <p>Across 36 studies, onset of schizophrenia-spectrum and other primary psychotic disorders peaked at this age. The median was 25. <span class="story-ref"><a href="https://doi.org/10.1038/s41380-021-01161-7" target="_blank" rel="noopener">Solmi et al., 2022</a></span></p>
+            </li>
+            <li class="tone-rose">
+              <figure class="print print--leaves" data-print="leaves"><picture><source type="image/avif" srcset="./assets/img/stories/leaves-560.avif 560w, ./assets/img/stories/leaves.avif 764w" sizes="(max-width: 899px) 94vw, 46vw"><img width="1200" height="800" loading="lazy" decoding="async" srcset="./assets/img/stories/leaves-560.webp 560w, ./assets/img/stories/leaves.webp 764w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/leaves.webp" alt="Fourteen whole leaves and one half fall from a tree, each whole leaf standing for one year."></picture><canvas aria-hidden="true"></canvas><noscript><picture><source type="image/avif" srcset="./assets/img/stories/still-leaves-560.avif 560w, ./assets/img/stories/still-leaves.avif 1200w" sizes="(max-width: 899px) 94vw, 46vw"><img class="still-overlay" loading="lazy" srcset="./assets/img/stories/still-leaves-560.webp 560w, ./assets/img/stories/still-leaves.webp 1200w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/still-leaves.webp" alt=""></picture></noscript></figure>
+              <h4><strong>14.5 years</strong>Potential life lost</h4>
+              <p>One leaf represents one year. The average loss was 14.5 years across studies of up to 247,603 patients. The 95% confidence interval was 11.2–17.8 years. <span class="story-ref"><a href="https://doi.org/10.1016/S2215-0366(17)30078-0" target="_blank" rel="noopener">Hjorth&oslash;j et al., 2017</a></span></p>
+            </li>
+            <li class="tone-mint">
+              <figure class="print print--earth" data-print="earth"><picture><source type="image/avif" srcset="./assets/img/stories/earth-560.avif 560w, ./assets/img/stories/earth.avif 764w" sizes="(max-width: 899px) 94vw, 46vw"><img width="1200" height="800" loading="lazy" decoding="async" srcset="./assets/img/stories/earth-560.webp 560w, ./assets/img/stories/earth.webp 764w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/earth.webp" alt="A rotating globe with an orbit tracking the worldwide count in millions."></picture><canvas aria-hidden="true"></canvas><noscript><picture><source type="image/avif" srcset="./assets/img/stories/still-earth-560.avif 560w, ./assets/img/stories/still-earth.avif 1200w" sizes="(max-width: 899px) 94vw, 46vw"><img class="still-overlay" loading="lazy" srcset="./assets/img/stories/still-earth-560.webp 560w, ./assets/img/stories/still-earth.webp 1200w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/still-earth.webp" alt=""></picture></noscript></figure>
+              <h4><strong>23.6 million</strong>People worldwide</h4>
+              <p>The number of people living with schizophrenia rose from 14.2 million in 1990 to 23.6 million in 2019. The age-standardised rate stayed stable. <span class="story-ref"><a href="https://doi.org/10.1038/s41380-023-02138-4" target="_blank" rel="noopener">Solmi et al., 2023</a></span></p>
+            </li>
+          </ul>
+          <p class="print-caption">The 2017 analysis estimated average life expectancy at 64.7 years. On the globe, one full circle represents 25 million people.</p>
+        </section>
+          </div></div>
+        </div>
+        <!-- acts:end -->
+        <div class="reel__panel" data-panel="effects"><div class="reel__fit">
+          <section class="rx rx--effects" id="antipsychotic-burden" aria-labelledby="cost-heading">
+            <header>
+              <p class="rx-folio mono">Antipsychotics · side effects</p>
+              <h3 id="cost-heading">The other side <em>of relief</em></h3>
+              <p>Each walk shows one possible side effect. Some changes take weeks or months. <span class="rx-instruction">Choose one to follow her across the platform.</span></p>
+            </header>
+            <figure class="rx-art">
+              <div class="rx-scene rx-platform">
+                <picture><source type="image/avif" srcset="./assets/img/treatment/pass-864.avif 864w, ./assets/img/treatment/pass.avif 1536w" sizes="(min-width: 900px) 46vw, (min-width: 640px) 576px, 92vw"><img class="rx-distance" data-reel-depth="5" src="./assets/img/treatment/pass.webp"
+                  srcset="./assets/img/treatment/pass-864.webp 864w, ./assets/img/treatment/pass.webp 1536w"
+                  sizes="(min-width: 900px) 46vw, (min-width: 640px) 576px, 92vw" alt="" width="800" height="540" loading="lazy"></picture>
+                <img src="./assets/img/treatment/platform.svg" alt="" width="800" height="540" loading="lazy">
+                <svg aria-hidden="true" class="rx-specimen" viewBox="0 0 300 300">
+                 <defs>
+                  <linearGradient id="plate-gold" x2=".22" y2="1">
+                   <stop stop-color="#fff5a8"/><stop offset=".45" stop-color="#ffbf48"/><stop offset="1" stop-color="#d15b36"/>
+                  </linearGradient>
+                  <radialGradient id="plate-red" cx=".28" cy=".2" r=".86">
+                   <stop stop-color="#ffbd79"/><stop offset=".52" stop-color="#ff5944"/><stop offset="1" stop-color="#9f2146"/>
+                  </radialGradient>
+                  <linearGradient id="plate-green" x2=".4" y2="1">
+                   <stop stop-color="#acf5c8"/><stop offset=".52" stop-color="#309c97"/><stop offset="1" stop-color="#145278"/>
+                  </linearGradient>
+                  <linearGradient id="plate-rose" x2=".21" y2="1">
+                   <stop stop-color="#fff1bc"/><stop offset=".4" stop-color="#ffac94"/><stop offset="1" stop-color="#bc4174"/>
+                  </linearGradient>
+                  <pattern id="plate-shade" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                   <path d="M1 0V10" stroke="#351c42" stroke-width="2.5" opacity=".58"/>
+                  </pattern>
+                  <g id="plate-shine" fill="#fff6c1" stroke="none"><path d="M0-24Q2-2 17 0Q2 2 0 24Q-2 2-17 0Q-2-2 0-24Z"/></g>
+                  <g id="plate-pan">
+                   <path d="M0 0L-50 118M0 0L50 118" fill="none" stroke-width="5"/>
+                   <path d="M-54 116H54Q36 148 0 147Q-36 148-54 116Z" fill="url(#plate-gold)" stroke-width="5"/>
+                   <path d="M-42 124H45Q29 143-4 143Q-24 143-42 124" fill="url(#plate-shade)" stroke="none"/>
+                   <path d="M-54 119H54" stroke="#ffeaa7" stroke-width="5"/>
+                  </g>
+                  <g id="plate-redcell">
+                   <ellipse rx="47" ry="32" fill="url(#plate-red)"/>
+                   <ellipse rx="25" ry="12" fill="#c63748" stroke="#982743" stroke-width="4"/>
+                   <path d="M-34-12Q-28-21-9-23" stroke="#ffe5ae" stroke-width="6" fill="none"/>
+                  </g>
+                 </defs>
+                 <!-- Apple and brass measure, an illustration rather than a quantitative dial -->
+                 <g class="rx-piece is-shown" id="plate-weight" stroke="#1b1636" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+                  <path fill="url(#plate-gold)" d="M150 14Q182 39 160 60L164 215Q164 238 192 245L193 265H106V245Q136 238 136 215L140 60Q118 37 150 14Z"/>
+                  <path d="M145 113V217L130 245" fill="none" stroke="#ffedac" stroke-width="5"/>
+                  <path fill="url(#plate-green)" d="M98 247H202L220 276H79Z"/>
+                  <path d="M95 264H204" stroke="#ffd679" stroke-width="4"/>
+                  <g class="rx-beam">
+                  <path d="M60 86Q92 90 114 66Q149 31 189 57Q215 77 236 54L243 65Q211 98 180 72Q152 54 125 82Q96 113 60 101Z" fill="url(#plate-gold)"/>
+                  <circle cx="150" cy="68" r="23" fill="url(#plate-green)"/>
+                  <use href="#plate-shine" transform="translate(150 68) scale(.7)"/>
+                  <g transform="translate(64 96)"><g class="rx-pan">
+                   <use href="#plate-pan"/>
+                   <path fill="url(#plate-red)" d="M0 62C-53 34-40 133-2 111C39 132 51 35 0 62Z"/>
+                   <path d="M0 63Q0 45 12 35"/>
+                   <path fill="#79d7a1" d="M-3 49Q-28 52-28 27Q-7 27-3 49Z" stroke-width="4"/>
+                   <path d="M-21 75L-18 70" stroke="#fff1ca" stroke-width="7"/>
+                   <circle r="9" fill="#ffbb48"/></g>
+                  </g>
+                  <g transform="translate(237 61)"><g class="rx-pan">
+                   <use href="#plate-pan"/>
+                   <circle cy="55" r="11" fill="url(#plate-gold)"/>
+                   <path d="M-36 113L-21 66H21L36 113Z" fill="url(#plate-green)"/>
+                   <path d="M-12 75L-18 100" stroke="#fff8b7" stroke-width="5"/>
+                   <circle r="9" fill="#ffbb48"/></g>
+                  </g>
+                  </g>
+                 </g>
+                 <g class="rx-piece" id="plate-movement" stroke="#1b1636" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M117 25H173L249 266H47Z" fill="url(#plate-red)"/>
+                  <path d="M127 43H162L209 219H87Z" fill="#ffe2a2"/>
+                  <path d="M150 45V218" stroke="#b25644" stroke-width="4" stroke-dasharray="3 11"/>
+                  <path d="M128 66H137M121 93H132M115 120H126M109 147H120M101 174H113M160 66H164M165 93H171M170 120H178M174 147H185M179 174H191" stroke-width="4"/>
+                  <path d="M50 246H239L249 266H47Z" fill="url(#plate-gold)"/>
+                  <g class="rx-pendulum"><path d="M145 205L230 41L244 49L155 214Z" fill="url(#plate-gold)"/>
+                  <path d="M189 76L230 98L219 136L162 105Z" fill="url(#plate-green)"/>
+                  <circle cx="149" cy="208" r="19" fill="url(#plate-gold)"/></g>
+                  <path d="M31 101Q33 78 52 62M54 111Q56 92 70 82M251 157L266 147M255 177L283 182" fill="none" stroke="#fff5bb"/>
+                 </g>
+                 <g class="rx-piece" id="plate-sleep" stroke="#1b1636" stroke-width="7" stroke-linecap="round">
+                  <path d="M171 20C22 66 138 245 253 150C228 296 25 269 27 140Q25 23 171 20Z" fill="url(#plate-gold)"/>
+                  <path d="M43 149Q63 225 160 227Q62 253 43 149Z" stroke="none" fill="url(#plate-shade)"/>
+                  <path d="M55 103Q70 119 85 105M64 114L60 121M78 114L79 120" fill="none"/>
+                  <ellipse cx="70" cy="137" rx="14" ry="8" fill="#ff865b" stroke="none"/>
+                  <g class="rx-cloud"><path d="M104 253C64 210 94 179 134 196C158 142 224 155 226 209C275 184 297 252 246 259Z" fill="url(#plate-green)"/>
+                  <path d="M133 213Q135 180 176 179M111 221L111 226" fill="none" stroke="#fef9bd"/>
+                  </g><use href="#plate-shine" x="170" y="100"/><use href="#plate-shine" x="221" y="55"/>
+                 </g>
+                 <g class="rx-piece" id="plate-hormones" stroke="#211738" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M151 172Q140 209 164 247L189 239L180 171Z" fill="url(#plate-rose)"/>
+                  <path d="M161 185Q168 240 233 215Q278 197 251 147L181 150Z" fill="url(#plate-red)"/>
+                  <path d="M28 105Q29 81 53 73Q62 47 93 47Q111 20 141 35Q164 19 186 41Q216 34 230 62Q255 65 254 94C297 123 268 189 229 178Q205 196 175 178Q139 207 114 172Q78 187 67 158Q14 155 28 105Z" fill="url(#plate-rose)"/>
+                  <path d="M52 73Q72 71 74 97Q92 118 107 97M121 54Q104 58 110 75M140 35Q167 61 133 81Q111 96 138 113M65 158Q54 140 76 129M114 172Q95 161 123 139Q149 124 157 150M175 178Q202 149 175 128Q149 105 179 89Q195 81 181 63M229 63Q203 69 210 91Q227 116 201 131M254 94Q225 92 239 122Q256 149 225 150M31 108Q44 95 54 111" fill="none"/>
+                  <path d="M115 174Q126 190 109 211M100 210L53 243" fill="none" stroke="#ffcb52" stroke-width="9"/>
+                  <circle class="rx-gland" cx="107" cy="211" r="18" fill="url(#plate-gold)"/>
+                  <circle cx="48" cy="245" r="29" fill="url(#plate-green)"/>
+                  <use href="#plate-shine" x="48" y="245"/>
+                 </g>
+                 <g class="rx-piece" id="plate-heart" stroke="#241630" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M150 268Q-21 153 38 68Q97 7 150 85Q201 5 261 68Q319 161 150 268Z" fill="url(#plate-red)"/>
+                  <path d="M150 249L96 210Q213 200 262 113Q258 180 150 249Z" fill="url(#plate-shade)" stroke="none"/>
+                  <path d="M52 106Q54 74 83 69" stroke="#ffedca" fill="none" stroke-width="12"/>
+                  <path id="plate-beat" d="M11 157H81L97 135L117 178L142 105L166 199L191 147L201 157H285" stroke-width="16" fill="none"/>
+                  <path class="rx-pulse" d="M11 157H81L97 135L117 178L142 105L166 199L191 147L201 157H285" stroke="#fff2b0" stroke-width="7" fill="none"/>
+                 </g>
+                 <g class="rx-piece" id="plate-gut" stroke="#241630" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M90 29Q89 71 115 101C135 174 49 154 30 217L67 244C76 213 87 222 120 243C210 303 315 156 242 86Q190 39 148 79Q126 59 130 27Z" fill="url(#plate-rose)"/>
+                  <path d="M125 184Q161 155 213 188L253 191Q198 282 124 230Q86 203 63 223L45 212Q60 172 125 184" fill="url(#plate-red)" stroke="none"/>
+                  <path d="M151 126Q167 77 213 102M156 146L154 148" fill="none" stroke="#ffefc3" stroke-width="10"/>
+                  <circle class="rx-bubble" cx="180" cy="200" r="13" fill="#ffe386" stroke-width="4"/>
+                  <circle class="rx-bubble" cx="210" cy="168" r="8" fill="#ffe386" stroke-width="4"/>
+                  <path d="M64 122L36 107M73 144L40 156M79 100L66 74" stroke="#fff4b7"/>
+                 </g>
+                 <g class="rx-piece" id="plate-blood" stroke="#211738" stroke-width="6" stroke-linejoin="round">
+                  <use href="#plate-redcell" transform="translate(79 75) rotate(-35)"/>
+                  <use href="#plate-redcell" transform="translate(210 235) rotate(-20)"/>
+                  <use href="#plate-redcell" transform="translate(238 82) rotate(45) scale(.64)"/>
+                  <use href="#plate-redcell" transform="translate(49 211) rotate(68) scale(.65)"/>
+                  <circle cx="151" cy="151" r="86" fill="url(#plate-green)"/>
+                  <circle cx="148" cy="145" r="73" fill="#f3ebd7" stroke="none"/>
+                  <path d="M163 117Q129 104 118 138Q148 172 172 164" fill="none" stroke="#654487" stroke-width="13"/>
+                  <path d="M127 126C113 115 86 135 99 161S134 186 142 171Q151 163 134 147ZM159 99C178 89 209 120 185 134S137 110 159 99ZM168 156C142 188 175 204 194 176S180 137 168 156Z" fill="#9d71bd" stroke="#5b4281" stroke-width="4"/>
+                  <path d="M143 91H144M107 110H108M119 196H120M206 145H207M144 203H145M167 141H168" stroke="#b285ac" stroke-width="6" stroke-linecap="round"/>
+                 </g>
+                 <g class="rx-piece" id="plate-fever" stroke="#251534" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+                  <g transform="rotate(24 150 150)">
+                   <path d="M115 166V51C115 4 185 4 185 51V166A59 59 0 1 1 115 166Z" fill="#ffefc9"/>
+                   <path class="rx-mercury" d="M140 181V79Q151 69 160 79V181A38 38 0 1 1 140 181Z" fill="url(#plate-red)" stroke-width="5"/>
+                   <path d="M166 135H183M173 113H185M166 92H183M173 72H184M166 51H182"/>
+                   <path d="M127 213Q128 202 138 200" stroke="#fff6bd" fill="none"/>
+                  </g>
+                  <path d="M81 86L55 70M100 59L86 24M72 115L42 117M207 177L234 169M195 201L232 214" stroke="#ffdb72"/>
+                 </g>
+                </svg>
+                <!-- The same passenger as in the carriage. Each joint has a resting
+                     transform so the print also works without animation or script. -->
+                <svg class="rx-passenger" viewBox="0 0 800 540" aria-hidden="true" fill="none" stroke="#1b142b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+                  <defs>
+                    <pattern id="rx-wool" width="7" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)">
+                      <path d="M1 1L3 6M6 3L4 7" stroke="#8f2438" stroke-width="1.25"/>
+                      <path d="M6 0L5 2" stroke="#ffc17d" stroke-width="1.35"/>
+                    </pattern>
+                    <pattern id="rx-twill" width="5" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
+                      <path d="M2 0V7" stroke="#1a1834" stroke-width="1.7"/>
+                    </pattern>
+                    <g id="rx-thigh">
+                      <path d="M-29-8Q-37 12-29 31T-19 86L-21 94Q-17 108 7 106Q24 104 22 86Q28 24 26-9Q13-24-29-8Z" fill="currentColor"/>
+                      <path d="M-29-4Q-24 34-10 42L-16 40L-4 57L-11 53L-5 80L-17 88Q-17 56-30 30Z" fill="#222240" stroke="none"/>
+                      <path d="M-26 7L-11 22L-7 58L-12 68L-11 44L-25 34Z" fill="url(#rx-twill)" stroke="none"/>
+                      <path d="M-25 6Q-15 33-14 67M-21 10Q-9 22-4 12M16 11L4 14M7 84L17 77" stroke="#93a2bb" stroke-width="1.6"/>
+                      <path d="M22-1Q24 21 21 54" stroke="#ecad84" stroke-width="2.4"/>
+                    </g>
+                    <g id="rx-shin">
+                      <path d="M-18-6Q-22 8-16 17Q-24 29-20 46L-18 77L-20 84Q-6 89 17 85L15 79L20 0Q15-9 0-10" fill="currentColor"/>
+                      <path d="M-18-3L5 7L-12 10L0 16L-13 18L-6 24Q-17 40-9 75L-16 81L-20 39L-15 15Z" fill="#272342" stroke="none"/>
+                      <path d="M-10 25L1 30L-4 52L-1 75H-12Z" fill="url(#rx-twill)" stroke="none"/>
+                      <path d="M3 9L17 2L5 2M-14 75L8 72M-17 18L3 15" stroke-width="1.8"/>
+                      <path d="M16 8L12 62M-14 31L-12 58" stroke="#a9adc3" stroke-width="1.7"/>
+                      <path d="M-20 78L17 76V86L-19 88Z" fill="#7891af"/>
+                      <path d="M-16 81L13 79" stroke="#f8d599" stroke-width="1.3"/>
+                    </g>
+                    <g id="rx-boot">
+                      <path d="M-13-15L10-16L13-5Q18 3 33 4Q44 6 42 17L-15 16Q-18 8-14 1Z" fill="#a14a36"/>
+                      <path d="M-13-4L1-7L5 5Q15 12 38 11L41 16H-15Z" fill="#562b36" stroke="none"/>
+                      <path d="M-16 12L9 11Q29 15 43 12V18H11L2 15V19H-16Z" fill="#211933" stroke-width="2"/>
+                      <path d="M6-4L13-7M10 0L16-3M14 4L20 1M-12 12L0 11M24 7L35 8" stroke="#ffbc69" stroke-width="2"/>
+                    </g>
+                    <g id="rx-sleeve">
+                      <path d="M-16 67Q-24 62-19 55Q-25 47-20 43C-23 27-27 4-17-10Q-10-20 4-16Q20-13 19 9L17 44Q24 47 17 56L19 67Q2 79-16 67Z" fill="currentColor"/>
+                      <path d="M-19 5Q-14 21-11 41L-2 48L-13 47L-5 53L-17 56L-4 62L-14 68Q-21 65-19 56L-20 40Z" stroke="none" fill="#90253c"/>
+                      <path d="M-18-4Q-2-26 16-6L15 57L-10 63Q-21 27-18-4" fill="url(#rx-wool)" stroke="none"/>
+                      <path d="M-13-10Q5-20 12-9M15 1L12 18M12 30L10 37" stroke="#ffbc80" stroke-width="2.8"/>
+                      <path d="M-15 34L-7 43M16 46L5 54L14 52M-15 54L-8 55" stroke-width="1.6"/>
+                    </g>
+                    <g id="rx-forearm">
+                      <path d="M-16-3Q-23 4-18 11Q-19 30-12 41L-14 53Q-4 59 13 54L12 43Q19 37 17 29Q22 17 16 13Q21 5 16-4" fill="currentColor"/>
+                      <path d="M-14-2Q-8 7-13 14Q-14 32-6 41L-11 43Q-23 16-14-2Z" fill="#a4293d" stroke="none"/>
+                      <path d="M-15-2H16V28L10 42H-5L-14 20Z" fill="url(#rx-wool)" stroke="none"/>
+                      <path d="M-11 41L11 42M-8 43L-8 53M-2 43L-1 53M4 44L4 54M9 44L9 53M-17 10L-6 15M-16 27L-8 35M17 16L7 23" stroke-width="1.8"/>
+                      <path d="M12 9L11 14M14 23L11 35" stroke="#ffb670" stroke-width="2.6"/>
+                    </g>
+                    <!-- The thumb stays ahead of the fingers in profile.
+                         The fingers curve inwards when the arm hangs loose. -->
+                    <g id="rx-hand" stroke-width="2">
+                      <path d="M-6-6L-7 6Q-10 15-6 22L-2 26Q1 28 3 25Q7 26 7 22L6 13Q11 18 11 13L9 6L6 2L6-6Z" fill="currentColor"/>
+                      <path d="M-4 14Q-5 21 3 25M1 14Q0 19 6 22M6 13L5 9" stroke-width="1.25"/>
+                      <path d="M6 6L8 10M-5 7L-6 11" stroke="#ffbf80" stroke-width="1.7"/>
+                    </g>
+                    <g id="rx-palm" stroke-width="2" fill="#e88a50">
+                      <path d="M-6-6L-8 9Q-9 13-7 20L-5 25Q-4 28 0 27Q2 30 5 27Q8 27 9 23L7 12Q12 17 13 13L7 3L6-6Z"/>
+                      <path d="M-3 13Q-3 21 0 27M2 13L5 27M7 12V17" stroke-width="1.35" fill="none"/>
+                    </g>
+                  </defs>
+                  <ellipse id="rx-shadow" cx="438" cy="466" rx="83" ry="9" stroke="none" fill="#100f2a" opacity=".66"/>
+                  <g id="rx-body" transform="translate(438 266)">
+                    <!-- The far hand passes behind the hip and both legs. -->
+                    <g id="rx-back">
+                      <g id="rx-rear-arm" transform="translate(6 -98) rotate(3)" color="#b53139">
+                        <use href="#rx-sleeve"/>
+                        <g id="rx-rear-elbow" transform="translate(0 62) rotate(-13)">
+                          <use id="rx-rear-wrist" href="#rx-hand" color="#bd6039" transform="translate(0 56)"/>
+                          <use href="#rx-forearm"/>
+                        </g>
+                      </g>
+                    </g>
+                    <g color="#343456">
+                      <use href="#rx-thigh" id="rx-far-thigh" transform="translate(12 0) rotate(-8)"/>
+                      <use href="#rx-shin" id="rx-far-shin" transform="translate(25 91) rotate(4)"/>
+                      <use href="#rx-boot" id="rx-far-boot" transform="translate(19 181)"/>
+                    </g>
+                    <g color="#41527b">
+                      <use href="#rx-thigh" id="rx-near-thigh" transform="translate(-6 0) rotate(-2)"/>
+                      <use href="#rx-shin" id="rx-near-shin" transform="translate(-3 91) rotate(12)"/>
+                      <use href="#rx-boot" id="rx-near-boot" transform="translate(-22 181)"/>
+                    </g>
+                    <g id="rx-upper">
+                      <g id="rx-jumper">
+                        <path id="rx-knit" d="M-28-109Q-44-99-34-54L-38-25Q-44-16-35-9L-34 7Q-2 16 32 6L32-7Q39-15 33-31L32-53Q47-67 29-85L20-111Z" fill="#ee4935"/>
+                        <path d="M-31-100L-3-109Q17-83 20-67L12-47L29-51L14-42L29-46L7-34L22-34L5-15L24-13Q5-5-29-13Z" stroke="none" fill="#ad2939"/>
+                        <path d="M-30-102L18-106L33-77L28-40L32-9L-33-8Z" fill="url(#rx-wool)" stroke="none"/>
+                        <path d="M-32-12Q0-3 30-10M-26-8V5M-19-6V6M-12-5V7M-5-4V8M2-4V9M9-4V8M16-5V7M23-6V6M29-7V4M15-54L25-53M9-17Q18-14 26-18" stroke-width="1.9"/>
+                        <path d="M26-82Q42-63 28-56M27-34L29-24" id="rx-rim" stroke="#ffbc72" stroke-width="3.2"/>
+                      </g>
+                      <path d="M-14-162Q-6-127-22-117L10-94L21-106L16-146Z" fill="#ad482c"/>
+                      <g id="rx-head" transform="translate(2 -123)">
+                        <!-- Low bun, profile, loose tendrils and a small brass earring -->
+                        <path d="M-25-57C-44-62-61-65-57-47C-76-39-68-22-59-21C-60-8-44-6-38-13Q-28-2-17-21Z" fill="#22192d"/>
+                        <path d="M-48-57C-65-66-76-51-68-46M-59-23Q-50-6-37-22M-45-49C-50-59-68-43-56-36M-56-48Q-46-50-48-37" stroke="#af6250" stroke-width="1.65"/>
+                        <path d="M-28-19Q-54-45-29-72Q-6-94 22-72Q34-62 33-49Q31-46 43-34Q45-30 36-29L36-25L38-22L35-18Q40-10 33-9L18-10L-7-19Z" fill="#e68950"/>
+                        <path d="M-14-63Q-3-59 7-55L1-43Q-1-24 26-12L15-12L-16-23Z" stroke="none" fill="#bd522f"/>
+                        <path d="M21-73Q32-64 31-49M33-43L40-35M24-12L32-12" stroke="#ffcb83" stroke-width="2.6"/>
+                        <path d="M13-52Q21-57 30-54L30-52Q22-53 13-51Z" fill="#25182b" stroke-width="1.4"/>
+                        <g id="rx-eye">
+                          <path d="M15-44Q23-51 30-47L28-41Z" fill="#fff1d2" stroke-width="1.8"/>
+                          <ellipse cx="26" cy="-45" rx="2.65" ry="3.35" fill="#19132b" stroke="none"/>
+                        </g>
+                        <path id="rx-lid" d="M14-45Q19-44 24-47L31-48" stroke-width="2.4"/>
+                        <path d="M24-36Q17-34 10-37" stroke="#cd5239" stroke-width="4.6" opacity=".77"/>
+                        <path d="M29-29Q32-32 35-30M18-32H18.5M14-34H14.5M11-31H11.5" stroke-width="1.4"/>
+                        <path id="rx-mouth-motion" opacity="0" d="M48-26Q54-24 51-19M55-30Q63-27 59-16" stroke="#ffdb92" stroke-width="3"/>
+                        <g id="rx-lips">
+                          <path d="M24-21L36-25L38-23Q36-18 30-20Z" stroke="#982639" fill="#a92631" stroke-width="1.7"/>
+                          <path d="M24-21Q30-23 37-23" stroke-width="1.85"/>
+                        </g>
+                        <path d="M-9-8C-23-8-32-14-32-23C-44-25-50-43-40-55C-44-66-34-78-23-79C-14-92 3-92 11-85C25-91 45-70 34-59Q34-70 24-72Q26-59 7-57Q8-50-9-40Q-20-29-9-8Z" fill="#20192c"/>
+                        <path d="M-11-40C-21-46-24-32-14-29L-8-28" fill="#d87241" stroke-width="2"/>
+                        <path d="M-16-35Q-18-40-11-34" stroke="#953a2b" stroke-width="1.7"/>
+                        <path d="M20-75Q22-63 8-58C-2-54 15-46 6-37S16-24 2-17M12-63C-16-53 15-46-4-36Q-12-29 0-23Q7-18-1-9M-21-82C0-103 29-78 3-73M-31-74Q-50-78-48-58M22-80Q47-77 38-54" stroke-width="2"/>
+                        <path d="M-41-55Q-37-73-20-73M-19-78Q-9-86 2-81M-31-50Q-19-61-11-57T8-60M-16-69Q-2-61 13-70M-35-31Q-45-51-23-52M-36-61Q-25-68-14-63M-8-54L2-54M-55-41Q-59-32-50-30" stroke="#7e4948" stroke-width="2"/>
+                        <path d="M-35-69L-28-74M-25-75L-21-75M7-83L13-85M19-84L29-79M-58-54L-52-57" stroke="#ffc18b" stroke-width="1.8"/>
+                        <circle cx="-13" cy="-28" r="3.6" stroke-width="1.8" fill="#ffc55e"/>
+                      </g>
+                      <path d="M-26-128Q-4-107 22-119Q32-114 25-97Q4-85-31-106Q-39-117-26-128Z" fill="#f35135"/>
+                      <path d="M-25-123L-32-112M-20-118L-25-106M-14-115L-18-102M-7-113L-11-99M0-111L-3-97M7-112L5-96M14-112L13-98M20-115L21-100" stroke="#822338" stroke-width="2.6"/>
+                      <path d="M-23-124Q-2-108 21-117" stroke="#ffae6b" stroke-width="2.5"/>
+                      <g id="rx-arm" color="#f25138" transform="translate(-8 -98) rotate(6)">
+                        <use href="#rx-sleeve"/>
+                        <g id="rx-elbow" transform="translate(0 62) rotate(-11)">
+                          <g id="rx-wrist" transform="translate(0 56)">
+                            <g id="rx-dates" opacity="0" transform="rotate(115) translate(2 -1) scale(.87)">
+                              <path d="M7-39H64V16H7Z" fill="#115467"/>
+                              <path d="M4-43H60V11H4Z" fill="#ffe5ae"/>
+                              <path d="M5-42H59V-30H5Z" fill="#d64c38"/>
+                              <path d="M16-46V-37M46-46V-37M13-20H51M13-8H51M13 3H51" stroke-width="4" stroke-dasharray="2 10"/>
+                              <circle cx="37" cy="-8" r="8" stroke="#dc4f3c"/>
+                            </g>
+                            <path id="rx-hand-motion" opacity="0" d="M18 25Q23 19 21 11M-15 18Q-15 26-9 31" stroke="#ffdb92" stroke-width="3"/>
+                            <use id="rx-loose" href="#rx-hand" color="#e78b51"/>
+                            <use id="rx-flat" href="#rx-palm" opacity="0"/>
+                          </g>
+                          <g id="rx-test" opacity="0">
+                            <path d="M-14 3Q-14 25-8 54L8 54Q14 25 14 2" fill="#d77745"/>
+                            <rect x="-16" y="15" width="32" height="19" rx="4" fill="#fff3cd"/>
+                            <path d="M-5 24H5M0 19V29" stroke="#c73437" stroke-width="5"/>
+                          </g>
+                          <use id="rx-cuff" href="#rx-forearm"/>
+                        </g>
+                      </g>
+                      <g id="rx-heat" opacity="0" stroke="#ffb16d" stroke-width="4">
+                        <path d="M-32-215Q-26-222-32-230T-32-246M-13-222Q-7-229-13-237T-13-253M6-217Q12-224 6-232T6-248"/>
+                      </g>
+                      <g id="rx-dizzy" opacity="0" transform="translate(2 -221)" stroke="#ffda8b" stroke-width="3">
+                        <path d="M-29 1C-112-24 64-29 62-8Q60 5 15 3M41 8Q16 14-7 11"/>
+                        <use href="#plate-shine" transform="translate(-41 -7) scale(.8)"/>
+                        <use href="#plate-shine" transform="translate(36 7) scale(.6)"/>
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+                <img class="rx-flowers" data-reel-depth="-4" src="./assets/img/treatment/herbarium.svg" alt="" width="800" height="540" loading="lazy">
+                <button type="button" class="rx-replay">
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v7h7M3 10a9 9 0 1 1 1 7"/></svg>Replay walk</span>
+                </button>
+              </div>
+              <div class="rx-switch rx-stops" role="group" aria-label="Explore a side effect">
+                <button type="button" aria-controls="rx-weight">Weight</button>
+                <button type="button" aria-controls="rx-movement">Movement</button>
+                <button type="button" aria-controls="rx-sleep">Sleep</button>
+                <button type="button" aria-controls="rx-hormones">Hormones</button>
+                <button type="button" aria-controls="rx-heart">Heart</button>
+                <button type="button" aria-controls="rx-gut">Digestion</button>
+                <button type="button" aria-controls="rx-blood">Blood</button>
+                <button type="button" aria-controls="rx-fever">Fever</button>
+              </div>
+            </figure>
+            <div class="rx-notes" aria-live="polite" aria-atomic="true">
+              <div id="rx-weight">
+                <h4>Beyond the bathroom scale</h4>
+                <p>Her sweater fits more snugly over the weeks. Appetite and weight can rise. Blood sugar and blood fats can change too, increasing the risk of diabetes and heart disease.</p>
+                <p class="rx-small">Average weight change compared with placebo in short trials (median six weeks)</p>
+                <dl class="rx-weights">
+                  <div><dt>Haloperidol</dt><dd>−0.23 kg <small>95% CI −0.83 to +0.36</small></dd></div>
+                  <div><dt>Clozapine</dt><dd>+3.01 kg <small>95% CI +1.78 to +4.24</small></dd></div>
+                </dl>
+                <p class="rx-small">For haloperidol, the confidence interval includes no difference. Neither average predicts one person’s experience.</p>
+                <p class="rx-ref"><a href="https://doi.org/10.1016/S2215-0366(19)30416-X" target="_blank" rel="noopener">Pillinger et al., 2020</a></p>
+              </div>
+              <div id="rx-movement">
+                <h4>Movements she didn’t choose</h4>
+                <p>Her lips purse and her hand twitches involuntarily. <b>Tardive dyskinesia</b> can appear after months or years and may persist.</p>
+                <p>Other movement effects include tremor, stiffness, slower movements and painful muscle spasms. Akathisia is an inner restlessness that can make sitting still feel impossible.</p>
+                <p class="rx-small">Across 41 studies, 25.3% of people taking antipsychotics showed signs of tardive dyskinesia at assessment (20.7% on second-generation drugs, 30.0% on first-generation drugs).</p>
+                <p class="rx-ref"><a href="https://doi.org/10.4088/JCP.16r10832" target="_blank" rel="noopener">Carbon et al., 2017</a></p>
+              </div>
+              <div id="rx-sleep">
+                <h4>Sleep that spills into the day</h4>
+                <p>She sits down and drifts off before the train arrives. Some antipsychotics block histamine receptors involved in wakefulness. Drowsiness can make it hard to follow a conversation, study, drive safely or get to work.</p>
+                <p>Some people also describe slower thinking or feeling emotionally numb. Asking when these changes began helps distinguish possible side effects from symptoms of schizophrenia.</p>
+                <p class="rx-ref"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC487011/" target="_blank" rel="noopener">Miller, 2004</a> · <a href="https://doi.org/10.2174/1574886314666190301152734" target="_blank" rel="noopener">Read &amp; Williams, 2019</a></p>
+              </div>
+              <div id="rx-hormones">
+                <h4>Intimacy and hormones</h4>
+                <p>She checks her calendar. Her period is late. Dopamine usually puts a brake on the release of prolactin from the pituitary gland. Some antipsychotics loosen that brake.</p>
+                <p>High prolactin can disrupt periods, cause milk production outside breastfeeding and, over time, weaken bones. Lower desire or difficulties with arousal, erections or orgasm can also occur even when prolactin is normal.</p>
+                <p class="rx-ref"><a href="https://doi.org/10.5534/wjmh.2012.30.3.153" target="_blank" rel="noopener">Park et al., 2012</a></p>
+              </div>
+              <div id="rx-heart">
+                <h4>A dizzy spell on standing</h4>
+                <p>She feels lightheaded and steadies herself on the bench. Blood pressure can drop when someone stands up. A trip to the kitchen can suddenly mean dizziness, fainting or a fall.</p>
+                <p>Some medicines also lengthen the QT interval, the time the heart’s lower chambers take to activate and reset. This can raise the risk of a dangerous rhythm. An ECG can check that timing when needed.</p>
+              </div>
+              <div id="rx-gut">
+                <h4>When the gut slows down</h4>
+                <p>She pauses with a stomach ache. Some medicines block acetylcholine signals, causing dry mouth, blurred vision, trouble passing urine or constipation. Clozapine can also cause excess saliva, especially at night.</p>
+                <p><b>Constipation on clozapine needs prompt medical attention.</b> Slowing of the bowel can lead to a life-threatening blockage.</p>
+                <p class="rx-ref"><a href="https://www.gov.uk/drug-safety-update/clozapine-reminder-of-potentially-fatal-risk-of-intestinal-obstruction-faecal-impaction-and-paralytic-ileus" target="_blank" rel="noopener">MHRA, 2017</a></p>
+              </div>
+              <div id="rx-blood">
+                <h4>Why the blood tests?</h4>
+                <p>The small dressing on her arm is from a blood test. Clozapine can help when other antipsychotics haven’t worked. Rarely, it can sharply reduce neutrophils, white blood cells that fight infection. Regular blood counts help detect this early.</p>
+                <p>Clozapine can also cause seizures or inflammation of the heart muscle (myocarditis). A fever, sore throat, chest pain or shortness of breath while taking clozapine needs urgent medical assessment.</p>
+                <p class="rx-ref"><a href="https://medlineplus.gov/druginfo/meds/a691001.html" target="_blank" rel="noopener">MedlinePlus · clozapine</a></p>
+              </div>
+              <div id="rx-fever">
+                <h4>A rare emergency</h4>
+                <p>She feels feverish and stiff. High fever with severe muscle stiffness and confusion can signal <b>neuroleptic malignant syndrome</b>, a rare, life-threatening reaction to antipsychotics. The pulse and blood pressure may change rapidly.</p>
+                <p>Seek emergency medical help immediately if this happens. Tell the medical team which medicines the person takes.</p>
+              </div>
+            </div>
+            <footer class="rx-ref"><a href="https://doi.org/10.1002/wps.20567" target="_blank" rel="noopener">Stroup &amp; Gray, 2018</a> · <a href="https://www.nice.org.uk/guidance/cg178/chapter/recommendations#how-to-use-antipsychotic-medication" target="_blank" rel="noopener">NICE guidance</a></footer>
+          </section>
+        </div></div>
+        <div class="reel__panel" data-panel="daily-life" data-read-through><div class="reel__fit">
+          <section class="rx rx--life" id="antipsychotics-daily-life" aria-labelledby="daily-heading">
+            <header>
+              <p class="rx-folio mono">Living with treatment · a fictional story</p>
+              <h3 id="daily-heading">The <em>morning train</em></h3>
+              <p>Her medicine has quieted the voices enough for her to go back to work. It also makes her drowsy. Her first shift starts at eight.</p>
+            </header>
+            <div class="rx-art rx-commute">
+              <div class="rx-frames" aria-live="polite" aria-atomic="true">
+                <figure id="rx-missed-stop">
+                  <div class="rx-scene rx-carriage">
+                    <picture><source type="image/avif" srcset="./assets/img/treatment/missed-stop-864.avif 864w, ./assets/img/treatment/missed-stop.avif 1536w" sizes="(min-width: 900px) 46vw, (min-width: 640px) 576px, 92vw"><img src="./assets/img/treatment/missed-stop.webp"
+                      srcset="./assets/img/treatment/missed-stop-864.webp 864w, ./assets/img/treatment/missed-stop.webp 1536w"
+                      sizes="(min-width: 900px) 46vw, (min-width: 640px) 576px, 92vw" width="1536" height="1024" loading="lazy"
+                      alt="Commuters hurry along the platform. Inside the train, the woman in the red sweater sleeps on her folded arms beside her work bag."></picture>
+                  </div>
+                  <figcaption><time>07:46</time> The doors open at her stop. She sleeps through the announcement.</figcaption>
+                </figure>
+                <figure id="rx-empty-carriage">
+                  <div class="rx-scene rx-carriage">
+                    <picture><source type="image/avif" srcset="./assets/img/treatment/empty-carriage-864.avif 864w, ./assets/img/treatment/empty-carriage.avif 1536w" sizes="(min-width: 900px) 46vw, (min-width: 640px) 576px, 92vw"><img src="./assets/img/treatment/empty-carriage.webp"
+                      srcset="./assets/img/treatment/empty-carriage-864.webp 864w, ./assets/img/treatment/empty-carriage.webp 1536w"
+                      sizes="(min-width: 900px) 46vw, (min-width: 640px) 576px, 92vw" width="1536" height="1024" loading="lazy"
+                      alt="Alone among rows of empty seats, she stares down at her watch with a furrowed brow."></picture>
+                    <svg class="rx-watch" viewBox="0 0 1536 1024" aria-hidden="true">
+                      <g transform="matrix(.96 .42 .24 .86 702 677)" stroke="#25182b" stroke-linecap="round">
+                        <circle r="26" fill="#ffce80" stroke="none"/>
+                        <circle r="25" fill="none" stroke-dasharray="1 12.09" stroke-width="5"/>
+                        <path d="M-14 7L0 0L8-18" stroke-width="2.8" fill="none"/>
+                        <path class="rx-second" d="M0 5V-22" stroke="#ba3529" stroke-width="1.7"/>
+                        <circle r="2" fill="#392031"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <figcaption><time>08:04</time> She wakes up two stops too late. Her shift has already started.</figcaption>
+                </figure>
+                <figure id="rx-next-station">
+                  <div class="rx-scene rx-carriage">
+                    <picture><source type="image/avif" srcset="./assets/img/treatment/next-station-864.avif 864w, ./assets/img/treatment/next-station.avif 1536w" sizes="(min-width: 900px) 46vw, (min-width: 640px) 576px, 92vw"><img src="./assets/img/treatment/next-station.webp"
+                      srcset="./assets/img/treatment/next-station-864.webp 864w, ./assets/img/treatment/next-station.webp 1536w"
+                      sizes="(min-width: 900px) 46vw, (min-width: 640px) 576px, 92vw" width="1536" height="1024" loading="lazy"
+                      alt="The train pulls away. She sits alone on a bench, holding her phone to her ear and her satchel against her chest."></picture>
+                    <svg viewBox="0 0 1536 1024" aria-hidden="true" fill="none" stroke="#ffe0a2" stroke-width="3" stroke-linecap="round">
+                      <path class="rx-ripples" d="M11 489h30m25 8h32m6-11h55m-14 12h51m25-10h48m-249 24h43m30 11h34m50-12h70M3 553h22m42-16h38m16 8h45"/>
+                    </svg>
+                  </div>
+                  <figcaption><time>08:13</time> She calls work from the platform. She’ll be an hour late on her first day back.</figcaption>
+                </figure>
+              </div>
+              <button type="button" class="rx-advance" aria-label="Next moment on the morning train"><span aria-hidden="true">→</span></button>
+              <div class="rx-ticket rx-switch" role="group" aria-label="Follow her morning">
+                <button type="button" aria-controls="rx-missed-stop">07:46</button>
+                <button type="button" aria-controls="rx-empty-carriage">08:04</button>
+                <button type="button" aria-controls="rx-next-station">08:13</button>
+              </div>
+            </div>
+            <div class="rx-evidence">
+              <h4>Staying well</h4>
+              <p>Her goal is to get to work and stay awake through her shift. Clinical trials often track whether symptoms return. Across 30 trials, <b>24 in 100</b> people on maintenance antipsychotics relapsed over 7 to 12 months, compared with <b>61 in 100</b> on placebo. <a class="rx-ref" href="https://doi.org/10.1002/14651858.CD008016.pub3" target="_blank" rel="noopener">Ceraso et al., 2020</a></p>
+            </div>
+            <section class="rx-fit" id="finding-a-treatment" data-reel-focus aria-labelledby="fit-title">
+              <div class="rx-evidence">
+                <h4 id="fit-title">Finding a treatment that fits</h4>
+                <p>She’s back at the station flower shop. A customer asks for a birthday bouquet with a blue ribbon. <span class="out-hint">Try the two switches to see how her shift might go.</span></p>
+              </div>
+              <div class="rx-florist">
+                <div class="rx-scene rx-shop" aria-hidden="true">
+                  <picture><source type="image/avif" srcset="./assets/img/treatment/florist-drowsy-804.avif 804w, ./assets/img/treatment/florist-drowsy.avif 1260w" sizes="(max-width: 899px) 96vw, 46vw"><img src="./assets/img/treatment/florist-drowsy.webp" srcset="./assets/img/treatment/florist-drowsy-804.webp 804w, ./assets/img/treatment/florist-drowsy.webp 1260w" sizes="(max-width: 899px) 96vw, 46vw" width="1260" height="840" loading="lazy" decoding="async" alt=""></picture>
+                  <picture><source type="image/avif" srcset="./assets/img/treatment/florist-alert-804.avif 804w, ./assets/img/treatment/florist-alert.avif 1260w" sizes="(max-width: 899px) 96vw, 46vw"><img src="./assets/img/treatment/florist-alert.webp" srcset="./assets/img/treatment/florist-alert-804.webp 804w, ./assets/img/treatment/florist-alert.webp 1260w" sizes="(max-width: 899px) 96vw, 46vw" width="1260" height="840" loading="lazy" decoding="async" alt=""></picture>
+                  <svg viewBox="0 0 810 540" fill="none">
+                    <defs>
+                      <radialGradient id="rx-lamplight">
+                        <stop stop-color="#ffdf91" stop-opacity=".85"/><stop offset="1" stop-color="#ffb751" stop-opacity="0"/>
+                      </radialGradient>
+                    </defs>
+                    <circle cx="464" cy="68" r="95" fill="url(#rx-lamplight)" opacity=".55"/>
+                    <g transform="translate(0 85)" stroke="#ffca54" stroke-width="5" stroke-linecap="round">
+                      <path class="rx-voice" d="M555 0q12 -10 18 2T594 -6Q603 19 609 12T626 -24Q633 -28 640 14T657 2Q663 -22 672 -13T686 6Q693 10 701 -7T719 3Q725 9 746 0"/>
+                      <path class="rx-whisper" d="M555 0q25 -3 39 1t23 -4t23 6t28 -4t23 1t54 -1"/>
+                    </g>
+                  </svg>
+                </div>
+                <div class="out-controls rx-toggles" role="group" aria-label="Imagine her working day">
+                  <button type="button" role="switch" aria-checked="true" aria-controls="rx-order"><span aria-hidden="true"></span>Quieter voices</button>
+                  <button type="button" role="switch" aria-checked="false" aria-controls="rx-order"><span aria-hidden="true"></span>Staying alert</button>
+                </div>
+              </div>
+              <div class="rx-evidence rx-fit-text">
+                <div id="rx-order" class="out-story" role="status" aria-atomic="true">
+                  <p data-shift="quiet">The voices have faded, but her eyes keep closing. She rests her head on her hand as a colleague finishes the bouquet.</p>
+                  <p data-shift="neither" hidden>A voice cuts across the order. She struggles to keep her eyes open and asks a colleague to take over.</p>
+                  <p data-shift="alert" hidden>She’s awake, but a voice drowns out the customer’s last few words. She asks again about the ribbon.</p>
+                  <p data-shift="both" hidden>She hears the whole order and stays alert. She ties the blue bow on the birthday bouquet herself.</p>
+                </div>
+                <p>In the CATIE trial, <b>74% of 1,432 people</b> stopped their assigned medicine before 18 months because of side effects, too little benefit or other reasons. Some switched medicines. <a class="rx-ref" href="https://doi.org/10.1056/NEJMoa051688" target="_blank" rel="noopener">Lieberman et al., 2005</a></p>
+                <p class="rx-small">In a Finnish study of 62,250 people, antipsychotic use was linked to lower mortality than non-use (adjusted hazard ratio 0.48). This observational study can’t establish cause. <a class="rx-ref" href="https://doi.org/10.1002/wps.20699" target="_blank" rel="noopener">Taipale et al., 2020</a></p>
+              </div>
+            </section>
+            <footer>Side effects vary by medicine, dose and person. Agree on goals together. Regular checks cover movement, weight, blood pressure, blood sugar and blood fats. Talk with the prescriber before changing or stopping medication. <a class="rx-ref" href="https://www.nice.org.uk/guidance/cg178/chapter/recommendations" target="_blank" rel="noopener">NICE guidance</a></footer>
+          </section>
+        </div></div>
+        <div class="reel__panel" data-panel="need" data-read-through><div class="reel__fit">
+          <section class="rx rx--need" id="why-more-research" aria-labelledby="need-heading">
+            <header>
+              <p class="rx-folio mono">Antipsychotics · the search continues</p>
+              <h3 id="need-heading">What counts as <em>better?</em></h3>
+              <p>In trials of acute episodes of schizophrenia, how many people improved? <span class="rx-instruction">Slide the train or choose a threshold to light the windows.</span></p>
+            </header>
+            <figure class="rx-art">
+              <div class="rx-switch rx-threshold" role="group" aria-label="How much did symptoms improve?">
+                <button type="button" aria-controls="rx-minimal">At least a little</button>
+                <button type="button" aria-controls="rx-good">Clearly better</button>
+              </div>
+              <div class="rx-scene rx-village">
+                <picture><source type="image/avif" srcset="./assets/img/treatment/pass-864.avif 864w, ./assets/img/treatment/pass.avif 1536w" sizes="(min-width: 900px) 46vw, (min-width: 640px) 576px, 92vw"><img class="rx-distance" data-reel-depth="5" src="./assets/img/treatment/pass.webp"
+                  srcset="./assets/img/treatment/pass-864.webp 864w, ./assets/img/treatment/pass.webp 1536w"
+                  sizes="(min-width: 900px) 46vw, (min-width: 640px) 576px, 92vw" alt="" width="800" height="540" loading="lazy"></picture>
+                <img src="./assets/img/treatment/inns.svg" alt="" width="800" height="540" loading="lazy">
+                <svg class="rx-lit" viewBox="0 0 800 540" aria-hidden="true">
+                  <defs>
+                    <pattern id="rx-window" width="26" height="21" patternUnits="userSpaceOnUse">
+                      <path d="M4 17V9Q4 2 13 2T22 9V17Z" fill="#201a39" stroke="#aa766c" stroke-width="1.5"/>
+                      <path d="M3 19H23" stroke="#c28879" stroke-width="2"/>
+                    </pattern>
+                    <linearGradient id="rx-light" x2="0" y2="1">
+                      <stop stop-color="#fffddd"/><stop offset="1" stop-color="#ffb332"/>
+                    </linearGradient>
+                    <g id="rx-lamp">
+                      <path d="M4 17V9Q4 2 13 2T22 9V17Z" fill="url(#rx-light)" stroke="#ffb94b" stroke-width="2"/>
+                      <path d="M13 3V17M4 9H22" stroke="#ba543b" stroke-width="1.7"/>
+                    </g>
+                  </defs>
+                  <g class="rx-hotel" transform="translate(82 199)"><rect width="260" height="210" fill="url(#rx-window)"/></g>
+                  <g class="rx-hotel" transform="translate(460 199)"><rect width="260" height="210" fill="url(#rx-window)"/></g>
+                </svg>
+                <img class="rx-express" src="./assets/img/night-express.svg" alt="" width="480" height="74" loading="lazy">
+                <input class="rx-lever" type="range" min="0" max="1" step="1" value="0" aria-label="Slide the train to choose an improvement threshold">
+              </div>
+              <p class="rx-instruction">Each light marks one person who met the threshold.</p>
+              <div class="rx-notes" aria-live="polite" aria-atomic="true">
+                <div id="rx-minimal">
+                  <h4 class="visually-hidden">At least a minimal response</h4>
+                  <p class="rx-counts"><span>Antipsychotic <strong><b>51</b> in 100</strong></span><span>Placebo <strong><b>30</b> in 100</strong></span></p>
+                  <p>With an antipsychotic, <b>21 more people in 100</b> had at least a minimal response.</p>
+                </div>
+                <div id="rx-good">
+                  <h4 class="visually-hidden">A good response</h4>
+                  <p class="rx-counts"><span>Antipsychotic <strong><b>23</b> in 100</strong></span><span>Placebo <strong><b>14</b> in 100</strong></span></p>
+                  <p>With an antipsychotic, <b>9 more people in 100</b> had a good response. Most still fell short.</p>
+                </div>
+              </div>
+              <figcaption class="rx-ref">167 trials · 28,102 people<br><a href="https://doi.org/10.1176/appi.ajp.2017.16121358" target="_blank" rel="noopener">Leucht et al., 2017</a></figcaption>
+            </figure>
+            <div class="rx-landscapes">
+              <section id="beyond-the-voices" data-reel-focus aria-labelledby="beyond-title">
+                <h4 id="beyond-title">Beyond the voices</h4>
+                <p>What changes after a few weeks of treatment? <span class="out-hint">Tap the picture to switch evenings. Watch the watering can.</span></p>
+                <div class="rx-scene rx-balcony" aria-hidden="true">
+                  <picture><source type="image/avif" srcset="./assets/img/treatment/river-early-804.avif 804w, ./assets/img/treatment/river-early.avif 1260w" sizes="(max-width: 899px) 96vw, 46vw"><img src="./assets/img/treatment/river-early.webp" srcset="./assets/img/treatment/river-early-804.webp 804w, ./assets/img/treatment/river-early.webp 1260w" sizes="(max-width: 899px) 96vw, 46vw" width="1260" height="840" loading="lazy" decoding="async" alt=""></picture>
+                  <picture><source type="image/avif" srcset="./assets/img/treatment/river-later-804.avif 804w, ./assets/img/treatment/river-later.avif 1260w" sizes="(max-width: 899px) 96vw, 46vw"><img src="./assets/img/treatment/river-later.webp" srcset="./assets/img/treatment/river-later-804.webp 804w, ./assets/img/treatment/river-later.webp 1260w" sizes="(max-width: 899px) 96vw, 46vw" width="1260" height="840" loading="lazy" decoding="async" alt=""></picture>
+                  <svg viewBox="0 0 900 600" fill="none" stroke-linecap="round">
+                    <g class="rx-nightfall" fill="#ffe2a1">
+                      <path d="M92 60a34 34 0 1 0 42 46A39 39 0 0 1 92 60Z"/>
+                      <path d="M258 83l3 10 8 3-8 3-3 10-3-10-8-3 8-3ZM405 54l2 7 6 2-6 2-2 7-2-7-6-2 6-2ZM212 248l3 11 8 2-8 3-3 10-2-10-8-3 8-2Z"/>
+                      <circle cx="87" cy="266" r="3"/><circle cx="171" cy="65" r="2"/><circle cx="387" cy="225" r="2"/>
+                      <circle cx="495" cy="268" r="2"/><circle cx="313" cy="31" r="3"/><circle cx="485" cy="95" r="3"/>
+                      <circle cx="360" cy="279" r="3"/><circle cx="59" cy="117" r="2.5"/><circle cx="300" cy="300" r="2"/>
+                    </g>
+                    <g class="rx-river-voice">
+                      <defs><path id="balcony-wave" d="M60 181C80 166 100 200 122 188S160 130 182 192S224 254 246 172S281 88 309 182S358 258 380 155S434 207 460 185S506 192 551 178"/></defs>
+                      <use href="#balcony-wave" stroke="#ffe8ba" stroke-width="7"/>
+                      <use href="#balcony-wave" stroke="#ffb02c" stroke-width="4" y="3"/>
+                    </g>
+                    <path class="rx-ripples" d="M199 486h12m-14 7h18m-12 8h7m-12 14h12m31-32h10m-13 9h15m-10 14h10m-12 26h6" stroke="#ffe18b" stroke-width="3"/>
+                  </svg>
+                </div>
+                <div class="out-controls rx-evenings" role="group" aria-label="Compare two evenings on the balcony">
+                  <button type="button" aria-controls="river-early">At first</button>
+                  <button type="button" aria-controls="river-later">Weeks later</button>
+                </div>
+                <div class="out-story" role="status" aria-atomic="true">
+                  <p id="river-early">A voice keeps interrupting her thoughts. She wants to water her flowers, but even picking up the can feels like a huge effort.</p>
+                  <p id="river-later">The voice is quieter. She can hear the river again. The can is still full, though. Getting started feels just as hard.</p>
+                </div>
+                <p class="rx-small">In trials, antipsychotics eased <b>positive symptoms</b> like hearing voices more than <b>negative symptoms</b> like low motivation. That’s an average. Each person’s experience can differ. <a class="rx-ref" href="https://doi.org/10.1176/appi.ajp.2017.16121358" target="_blank" rel="noopener">Leucht et al., 2017</a></p>
+              </section>
+              <section id="when-symptoms-persist" data-reel-focus aria-labelledby="persist-title">
+                <h4 id="persist-title">When symptoms persist</h4>
+                <p>What if the voices keep interrupting her work? <span class="out-hint">Follow the golden sound wave. Tap the train to move to the next stop.</span></p>
+                <div class="rx-scene rx-crossing">
+                  <picture><source type="image/avif" srcset="./assets/img/treatment/pass-864.avif 864w, ./assets/img/treatment/pass.avif 1536w" sizes="(max-width: 899px) 96vw, 46vw"><img src="./assets/img/treatment/pass-864.webp" srcset="./assets/img/treatment/pass-864.webp 864w, ./assets/img/treatment/pass.webp 1536w" sizes="(max-width: 899px) 96vw, 46vw" width="864" height="576" loading="lazy" decoding="async" alt=""></picture>
+                  <svg viewBox="0 0 810 540" aria-hidden="true" fill="#201e3d" stroke-linejoin="round">
+                    <defs>
+                      <linearGradient id="rx-copper" x2="0" y2="1">
+                        <stop stop-color="#f6ad77"/><stop offset=".23" stop-color="#ae5d54"/><stop offset="1" stop-color="#30223c"/>
+                      </linearGradient>
+                      <linearGradient id="rx-rock" x2="1" y2=".6">
+                        <stop stop-color="#533d5a"/><stop offset=".5" stop-color="#2b2845"/><stop offset="1" stop-color="#171a34"/>
+                      </linearGradient>
+                      <g id="rx-pier">
+                        <path d="M0 540V418h136v122h-18v-51a50 50 0 0 0-100 0v51Z"/>
+                        <path d="M0 540V421h136v119h-28v-52a46 46 0 0 0-92 0v52Z" fill="url(#rx-copper)"/>
+                        <path d="M7 526v-39a55 55 0 0 1 110 0v39" fill="none" stroke="#43283f" stroke-width="15" stroke-dasharray="2 13"/>
+                        <path d="M8 535v-48a54 54 0 0 1 108 0v48" fill="none" stroke="#ffb473" stroke-width="3"/>
+                      </g>
+                      <g id="rx-fir">
+                        <path d="M-3 2v-28l-22 8 15 -21 -12 4 15 -21 -9 3 12 -23 -6 3 10 -30 11 31 -6 -3 13 24 -10 -3 15 21 -12 -3 16 21 -24 -8v25Z" fill="#121b35"/>
+                        <path d="M-20 -21l13 -16m-10 -2l11 -14m-6 -5l9 -15" fill="none" stroke="#636082" stroke-width="2"/>
+                      </g>
+                      <g id="rx-spur">
+                        <path d="M-93 540l24 -106 21 -88 28 -43 34 8 28 39 15 60 41 130Z" fill="url(#rx-rock)" stroke="#191a35" stroke-width="5"/>
+                        <path d="M-61 436l18 -84 19 -29 -14 36 -11 35 18 -6 -21 38 -18 69Zm66 -120 25 48 -21 -22 -23 6Z" fill="#745473"/>
+                        <path d="M-49 377l9 -26 22 -41M-63 444l18 -48m1 72 26 -41m24 -71 18 31" fill="none" stroke="#cc7b6e" stroke-width="3"/>
+                        <use href="#rx-fir" transform="translate(-19 333) scale(.8)"/>
+                        <use href="#rx-fir" transform="translate(6 322) scale(1.13)"/>
+                        <use href="#rx-fir" transform="translate(28 358) scale(.64)"/>
+                        <use href="#rx-fir" transform="translate(45 445) scale(.93)"/>
+                        <use href="#rx-fir" transform="translate(-27 493) scale(.77)"/>
+                        <use href="#rx-fir" transform="translate(6 548) scale(1.72)"/>
+                        <use href="#rx-fir" transform="translate(-70 568) scale(1.02)"/>
+                        <use href="#rx-fir" transform="translate(61 566) scale(1.08)"/>
+                      </g>
+                      <g id="rx-signal" stroke="#181730" stroke-width="5">
+                        <path d="M-5 408v-95H5v95" fill="#ffa362"/>
+                        <rect x="-20" y="278" width="40" height="55" rx="18" fill="#553549"/>
+                        <circle cy="303" r="13" fill="currentColor"/><path d="M-22 287h44" stroke="#e58a5d" stroke-width="4"/>
+                      </g>
+                    </defs>
+                    <use href="#rx-pier"/><use href="#rx-pier" x="136"/><use href="#rx-pier" x="272"/>
+                    <use href="#rx-pier" x="408"/><use href="#rx-pier" x="544"/><use href="#rx-pier" x="680"/>
+                    <path d="M0 412h810" stroke="#171835" stroke-width="17"/>
+                    <path d="M0 412h810" stroke="#f9aa70" stroke-width="5"/>
+                    <path d="M729 404v-68h80v68" fill="#975056" stroke="#201e3d" stroke-width="5"/>
+                    <path d="M743 349h16v30h-16Zm27 0h19v30h-19Z" fill="#ffdb83"/>
+                    <path d="M714 339l52 -43 51 43Z" stroke="#1b1630" stroke-width="6"/>
+                    <path d="M718 333l48 -40 47 40" fill="none" stroke="#ffb575" stroke-width="4"/>
+                    <use class="rx-signal" href="#rx-signal" x="165"/><use class="rx-signal" href="#rx-signal" x="435"/><use class="rx-signal" href="#rx-signal" x="705"/>
+                    <g class="rx-through">
+                      <image href="./assets/img/night-express.svg" x="-14" y="365" width="265" height="41"/>
+                      <path class="rx-echo" d="M21 326C30 320 33 338 40 326S52 316 55 331S63 340 66 322S75 296 80 325S92 331 95 324S105 324 110 327S119 328 127 324" fill="none" stroke="#ffda79" stroke-width="4.5" stroke-linecap="round"/>
+                    </g>
+                    <use href="#rx-spur" x="250"/><use href="#rx-spur" x="520"/>
+                    <use href="#rx-fir" transform="translate(13 555) scale(1.33)"/>
+                    <use href="#rx-fir" transform="translate(804 570) scale(1.95)"/>
+                  </svg>
+                </div>
+                <div class="out-controls rx-trials" role="group" aria-label="Follow the treatment review">
+                  <button type="button" aria-controls="rx-first">First trial</button>
+                  <button type="button" aria-controls="rx-second">Second trial</button>
+                  <button type="button" aria-controls="rx-review">Review</button>
+                </div>
+                <div class="out-story" role="status" aria-atomic="true">
+                  <p id="rx-first">She still hears the voice. Did she take the first antipsychotic at an adequate dose for long enough? Side effects can make that difficult.</p>
+                  <p id="rx-second">She tries a different antipsychotic with her prescriber. They check the dose, duration and any difficulty taking it regularly.</p>
+                  <p id="rx-review">If significant symptoms still disrupt daily life after two adequate trials, the team checks for other explanations before diagnosing <b>treatment resistance</b>. <a class="rx-ref" href="https://doi.org/10.1176/appi.ajp.2016.16050503" target="_blank" rel="noopener">Howes et al., 2017</a></p>
+                </div>
+                <p class="rx-small">Across 12 studies following people from a first episode of psychosis, <b>22.8%</b> met criteria for treatment resistance. <a class="rx-ref" href="https://doi.org/10.1192/bjp.2021.61" target="_blank" rel="noopener">Siskind et al., 2022</a></p>
+              </section>
+            </div>
+            <footer>Could we predict which treatment will help someone return to class, see friends or catch that train, with side effects they can live with?</footer>
+          </section>
+        </div></div>
+      </div><!--reel-->
+      <p class="reel__dots">
+        <button type="button" class="reel__dot is-on" aria-label="Part 1 of 8, Symptoms"></button>
+        <button type="button" class="reel__dot" aria-label="Part 2 of 8, Treatment"></button>
+        <button type="button" class="reel__dot" aria-label="Part 3 of 8, Messengers"></button>
+        <button type="button" class="reel__dot" aria-label="Part 4 of 8, Pathways"></button>
+        <button type="button" class="reel__dot" aria-label="Part 5 of 8, Schizophrenia in numbers"></button>
+        <button type="button" class="reel__dot" aria-label="Part 6 of 8, Side effects"></button>
+        <button type="button" class="reel__dot" aria-label="Part 7 of 8, Living with treatment"></button>
+        <button type="button" class="reel__dot" aria-label="Part 8 of 8, Response and research"></button>
+      </p>
+      </div><!--reel-->
+      </div><!--reel-->
+        <p class="guide__note mono">This chapter describes research. It is not medical advice.</p>
+      </div>
+      <div class="guide__third circuits" id="circuit-treatments" data-subchapter data-bg="#1b1333" data-fg="#f6efe2" data-label="03++ / research to treat"><!--burden-->
+      <div class="reel" data-reel="circuits" id="reel-circuits" aria-label="Research to treat"><!--burden-->
+      <div class="reel__pin"><!--burden-->
+      <div class="reel__track"><!--burden-->
+      <div class="reel__panel" data-panel="tms"><div class="reel__fit">
+        <section class="story spread story--head" id="tms" aria-labelledby="tms-heading">
+          <div><figure class="print print--head" data-print="head"><picture><source type="image/avif" srcset="./assets/img/stories/head-560.avif 560w, ./assets/img/stories/head.avif 1200w" sizes="(max-width: 899px) 94vw, 46vw"><img width="1200" height="800" loading="lazy" decoding="async" srcset="./assets/img/stories/head-560.webp 560w, ./assets/img/stories/head.webp 1200w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/head.webp" alt="A figure-of-eight coil over a side view of the head. Pulses highlight the selected region of the brain."></picture><canvas aria-hidden="true"></canvas><noscript><picture><source type="image/avif" srcset="./assets/img/stories/still-head-560.avif 560w, ./assets/img/stories/still-head.avif 1200w" sizes="(max-width: 899px) 94vw, 46vw"><img class="still-overlay" loading="lazy" srcset="./assets/img/stories/still-head-560.webp 560w, ./assets/img/stories/still-head.webp 1200w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/still-head.webp" alt=""></picture></noscript></figure>
+            <p class="print-caption">Illustrative targets. Pulses are enlarged and slowed down.</p>
+          </div>
+          <div class="story-copy">
+            <p class="mono">nine / research to treat</p>
+            <h3 id="tms-heading">Where does the <em>pulse go?</em></h3>
+            <p>In transcranial magnetic stimulation (TMS), a coil against the scalp sends a brief magnetic pulse. It induces a small current in the cortex beneath it, without surgery or anaesthesia.</p>
+            <p>Repeated pulses can temporarily change how a circuit behaves. Researchers are testing different targets for different symptoms of schizophrenia.</p>
+            <div class="story-choices" role="group" aria-label="Explore three research targets">
+              <button type="button" data-choice="voices">Hearing voices</button><button type="button" data-choice="drive">Loss of drive</button><button type="button" data-choice="back">Cerebellum</button>
+            </div>
+            <div class="story-notes" aria-live="polite" aria-atomic="true">
+              <p data-note="voices"><b>Left temporoparietal cortex.</b> For people who hear voices, researchers have most often tested slow pulses, about one per second. <span class="story-ref"><a href="https://doi.org/10.1016/j.biopsych.2013.09.038" target="_blank" rel="noopener">Slotema et al., 2014</a></span></p>
+              <p data-note="drive"><b>Left prefrontal cortex.</b> For reduced motivation and expression, fast pulses here have the strongest evidence so far. The studies still disagree. <span class="story-ref"><a href="https://doi.org/10.1038/s41537-022-00248-6" target="_blank" rel="noopener">Lorentzen et al., 2022</a></span></p>
+              <p data-note="back"><b>A connection to the prefrontal cortex.</b> In 11 patients, five days of stimulation strengthened this connection as symptoms eased. Two trials against sham stimulation disagreed. One with 64 people found growing benefit over 24 weeks. One with 60 found none. <span class="story-ref"><a href="https://doi.org/10.1176/appi.ajp.2018.18040429" target="_blank" rel="noopener">Brady et al., 2019</a> · <a href="https://doi.org/10.1016/j.psychres.2021.114204" target="_blank" rel="noopener">Zhu et al., 2021</a> · <a href="https://doi.org/10.1016/j.schres.2021.10.005" target="_blank" rel="noopener">Basavaraju et al., 2021</a></span></p>
+            </div>
+          </div>
+        </section>
+      </div></div><!--burden-->
+      <div class="reel__panel" data-panel="proof"><div class="reel__fit">
+        <section class="story story--proof" id="circuit-evidence" aria-labelledby="proof-heading">
+          <header><p class="mono">research to treat / the evidence</p>
+            <h3 id="proof-heading">What changed <em>in the trials?</em></h3>
+            <p>Outside schizophrenia, three trials asked different questions. Two compared TMS with a sham procedure that mimics treatment. The third tested implanted deep-brain stimulation.</p>
+          </header>
+          <ul class="story-grid trials">
+            <li class="tone-sky">
+              <div class="trial"><figure class="print trial-print" data-print="ocd"><picture><source type="image/avif" srcset="./assets/img/stories/ocd.avif 506w" sizes="(max-width: 899px) 94vw, 46vw"><img srcset="./assets/img/stories/ocd.webp 506w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/ocd.webp" loading="lazy" width="506" height="830" alt="A participant wearing a deep TMS helmet."></picture><canvas aria-hidden="true"></canvas></figure><div><h4>Obsessive-compulsive disorder</h4><p>99 people at 11 centres took part in a six-week trial of deep TMS.</p></div></div>
+              <h5>People who responded</h5><div class="benchmark"><span>Deep TMS</span><b>38 in 100</b><i style="--level:38%" aria-hidden="true"></i></div><div class="benchmark"><span>Sham</span><b>11 in 100</b><i style="--level:11%" aria-hidden="true"></i></div>
+              <span class="story-ref"><a href="https://doi.org/10.1176/appi.ajp.2019.18101180" target="_blank" rel="noopener">Carmi et al., 2019</a></span>
+            </li>
+            <li class="tone-sun">
+              <div class="trial"><figure class="print trial-print" data-print="depression"><picture><source type="image/avif" srcset="./assets/img/stories/depression.avif 506w" sizes="(max-width: 899px) 94vw, 46vw"><img srcset="./assets/img/stories/depression.webp 506w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/depression.webp" loading="lazy" width="506" height="830" alt="A clinician studying a brain scan."></picture><canvas aria-hidden="true"></canvas></figure><div><h4>Hard-to-treat depression</h4><p>Brain scans guided five days of intensive TMS in a trial of 29 people. Researchers measured depression four weeks later.</p></div></div>
+              <h5>Average drop in depression score</h5><div class="benchmark"><span>Targeted TMS</span><b>52.5%</b><i style="--level:52.5%" aria-hidden="true"></i></div><div class="benchmark"><span>Sham</span><b>11.1%</b><i style="--level:11.1%" aria-hidden="true"></i></div>
+              <span class="story-ref"><a href="https://doi.org/10.1176/appi.ajp.2021.20101429" target="_blank" rel="noopener">Cole et al., 2022</a></span>
+            </li>
+            <li class="tone-rose">
+              <div class="trial"><figure class="print trial-print" data-print="parkinson"><picture><source type="image/avif" srcset="./assets/img/stories/parkinson.avif 506w" sizes="(max-width: 899px) 94vw, 46vw"><img srcset="./assets/img/stories/parkinson.webp 506w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/parkinson.webp" loading="lazy" width="506" height="830" alt="A man concentrating as he pours tea."></picture><canvas aria-hidden="true"></canvas></figure><div><h4>Parkinson’s disease</h4><p>In 156 people followed for six months, adding an implant helped more but carried greater risk, including one fatal brain haemorrhage.</p></div></div>
+              <h5>Serious adverse events</h5><div class="benchmark"><span>Implant + medicine</span><b>13%</b><i style="--level:13%" aria-hidden="true"></i></div><div class="benchmark"><span>Medicine alone</span><b>4%</b><i style="--level:4%" aria-hidden="true"></i></div>
+              <span class="story-ref"><a href="https://doi.org/10.1056/NEJMoa060281" target="_blank" rel="noopener">Deuschl et al., 2006</a></span>
+            </li>
+          </ul>
+          <p class="print-caption">Compare the two bars within each trial. The first measures response, the second symptom change, and the third harm.</p>
+        </section>
+      </div></div><!--burden-->
+      <div class="reel__panel" data-panel="ruler"><div class="reel__fit">
+        <section class="story story--effects" id="tms-schizophrenia" aria-labelledby="ruler-heading">
+          <header><p class="mono">research to treat / schizophrenia</p>
+            <h3 id="ruler-heading">How much beyond <em>sham?</em></h3>
+            <p>People can improve with sham stimulation too. Each pulse travels as far as the estimated difference between groups. Zero means no difference. As a rough guide, 0.2 is a small effect and 0.5 a medium one.</p>
+          </header>
+          <ul class="effects">
+            <li class="tone-sun">
+              <div><h4>Hearing voices</h4><p>Across 25 randomised trials. The estimate for slow pulses over the left temporoparietal cortex alone was 0.63. <span class="story-ref"><a href="https://doi.org/10.1016/j.biopsych.2013.09.038" target="_blank" rel="noopener">Slotema et al., 2014</a></span></p></div>
+              <canvas data-effect="0.44" width="1100" height="178" aria-hidden="true"></canvas><noscript><picture><source type="image/avif" srcset="./assets/img/stories/still-0.44-560.avif 560w, ./assets/img/stories/still-0.44.avif 1100w" sizes="(max-width: 899px) 94vw, 46vw"><img class="still-overlay" loading="lazy" srcset="./assets/img/stories/still-0.44-560.webp 560w, ./assets/img/stories/still-0.44.webp 1100w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/still-0.44.webp" alt=""></picture></noscript>
+              <strong>0.44</strong>
+            </li>
+            <li class="tone-sky">
+              <div><h4>Negative symptoms</h4><p>Across 57 trials with 2,633 people. Results varied widely, and many studies had a high risk of bias. <span class="story-ref"><a href="https://doi.org/10.1038/s41537-022-00248-6" target="_blank" rel="noopener">Lorentzen et al., 2022</a></span></p></div>
+              <canvas data-effect="0.41" width="1100" height="178" aria-hidden="true"></canvas><noscript><picture><source type="image/avif" srcset="./assets/img/stories/still-0.41-560.avif 560w, ./assets/img/stories/still-0.41.avif 1100w" sizes="(max-width: 899px) 94vw, 46vw"><img class="still-overlay" loading="lazy" srcset="./assets/img/stories/still-0.41-560.webp 560w, ./assets/img/stories/still-0.41.webp 1100w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/still-0.41.webp" alt=""></picture></noscript>
+              <strong>0.41</strong>
+            </li>
+            <li class="tone-rose">
+              <div><h4>Negative symptoms</h4><p>A multicentre trial enrolled 175 people. Fast left prefrontal pulses showed no clear advantage over sham. <span class="story-ref"><a href="https://doi.org/10.1016/j.biopsych.2014.10.009" target="_blank" rel="noopener">Wobrock et al., 2015</a></span></p></div>
+              <canvas data-effect="0.09" width="1100" height="178" aria-hidden="true"></canvas><noscript><picture><source type="image/avif" srcset="./assets/img/stories/still-0.09-560.avif 560w, ./assets/img/stories/still-0.09.avif 1100w" sizes="(max-width: 899px) 94vw, 46vw"><img class="still-overlay" loading="lazy" srcset="./assets/img/stories/still-0.09-560.webp 560w, ./assets/img/stories/still-0.09.webp 1100w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/still-0.09.webp" alt=""></picture></noscript>
+              <strong>0.09</strong>
+            </li>
+          </ul>
+          <p class="qualifier"><b>The question is still open.</b> A separate trial of 62 people hearing voices also found no clear benefit over sham. These are standardised effects, not percentages. <span class="story-ref"><a href="https://doi.org/10.1016/j.biopsych.2010.09.051" target="_blank" rel="noopener">Slotema et al., 2011</a> · <a href="https://doi.org/10.3389/fpsyt.2024.1377257" target="_blank" rel="noopener">Wang et al., 2024</a></span></p>
+        </section>
+      </div></div><!--burden-->
+      <div class="reel__panel" data-panel="loop"><div class="reel__fit">
+        <section class="story spread story--lab" id="circuit-future" aria-labelledby="loop-heading">
+          <div><figure class="print print--lab" data-print="lab"><picture><source type="image/avif" srcset="./assets/img/stories/lab-560.avif 560w, ./assets/img/stories/lab.avif 1200w" sizes="(max-width: 899px) 94vw, 46vw"><img width="1200" height="800" loading="lazy" decoding="async" srcset="./assets/img/stories/lab-560.webp 560w, ./assets/img/stories/lab.webp 1200w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/lab.webp" alt="A researcher watches a circuit display while a participant sits under a stimulation coil in a Paris lab."></picture><canvas aria-hidden="true"></canvas><noscript><picture><source type="image/avif" srcset="./assets/img/stories/still-lab-560.avif 560w, ./assets/img/stories/still-lab.avif 1200w" sizes="(max-width: 899px) 94vw, 46vw"><img class="still-overlay" loading="lazy" srcset="./assets/img/stories/still-lab-560.webp 560w, ./assets/img/stories/still-lab.webp 1200w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/still-lab.webp" alt=""></picture></noscript></figure>
+            <p class="print-caption">An illustration of the research process. The monitor shows simulated signals.</p>
+          </div>
+          <div class="story-copy">
+            <p class="mono">research to treat / what comes next</p>
+            <h3 id="loop-heading">Back to <em>the person</em></h3>
+            <p>My research focuses on circuit-based treatment. I think its future depends on whether we can personalise the target and check that changing a circuit actually helps the person.</p>
+            <div class="story-choices" role="group" aria-label="Follow the research process">
+              <button type="button" data-choice="measure">1 Measure</button><button type="button" data-choice="aim">2 Aim</button><button type="button" data-choice="stimulate">3 Stimulate</button><button type="button" data-choice="check">4 Check</button>
+            </div>
+            <div class="story-notes" aria-live="polite" aria-atomic="true">
+              <p data-note="measure"><b>Find a difference.</b> Which circuit behaves differently in this person? Measure the circuit and the symptom before stimulation.</p>
+              <p data-note="aim"><b>Choose a target.</b> A brain scan can guide the choice for an individual, as in the depression trial. Would this work better than the same target for everyone?</p>
+              <p data-note="stimulate"><b>Deliver a pulse.</b> Researchers test whether targeting this circuit can change its activity.</p>
+              <p data-note="check"><b>Measure again.</b> Did the circuit change? Did the person feel better? We need both answers before we can connect a change on the screen with a change in daily life.</p>
+            </div>
+            <p class="qualifier">For schizophrenia, large sham-controlled trials still need to establish benefit, test whether personal targets work better and show how long any benefit lasts.</p>
+            <p class="print-caption">Researchers are also studying <a href="#schizophrenia-pathways">medicines that work without blocking dopamine receptors</a>.</p>
+          </div>
+        </section>
+      </div></div><!--burden-->
+      </div><!--burden-->
+      <img class="reel__guide" src="./assets/img/night-mouse.svg#captain" width="600" height="414" alt="" aria-hidden="true" loading="lazy" decoding="async"><!--burden-->
+      <p class="reel__dots"><button type="button" class="reel__dot" aria-label="Part 1 of 4"></button><button type="button" class="reel__dot" aria-label="Part 2 of 4"></button><button type="button" class="reel__dot" aria-label="Part 3 of 4"></button><button type="button" class="reel__dot" aria-label="Part 4 of 4"></button></p><!--burden-->
+      </div><!--burden-->
+      </div><!--burden-->
+      <p class="bdx__note mono">This chapter describes research. It is not medical advice.</p><!--burden-->
+      </div><!--burden-->
+  </main>
+</body>
+</html>

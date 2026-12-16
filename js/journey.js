@@ -653,20 +653,24 @@
       ['.j-campus','#10102b','M0 0H1600V21Q1543 6 1490 22T1380 22T1270 22T1160 22T1050 22T940 22T830 22T720 22T610 22T500 22T390 22T280 22T170 22T60 22T-50 22Z']
     ];
     for(const [selector,c,d] of shapes){
-      $(selector).insertAdjacentHTML('beforeend',frame(1600,88,path(d,c),'j-edge'));
+      const layer = $(selector);
+      if (!layer || $('.j-edge',layer)) continue;
+      layer.insertAdjacentHTML('beforeend',frame(1600,88,path(d,c),'j-edge'));
     }
   }
 
   if ($('#main > .chapter')) {
     document.documentElement.classList.add('journey');
-    river();
-    woodland();
-    experiments();
-    guide();
-    railway();
-    studio();
-    destination();
-    edges();
+    const scenes = { model:river, factors:woodland, approach:experiments, guide, path:railway,
+      papers:studio, tools:studio, about:destination, paris:destination, faculty:destination, contact:destination };
+    const drawn = new Set();
+    window.drawChapter = id => {
+      const draw = scenes[id];
+      if (!draw || drawn.has(draw)) return;
+      drawn.add(draw);
+      draw();
+      edges();
+    };
   } else notebooks();
   addEventListener('scroll',schedule,{passive:true});
   addEventListener('resize',schedule);

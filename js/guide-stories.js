@@ -514,5 +514,5 @@
     row.closest('.story').classList.add('interactive');
     if (!row.closest('.story--radio')) row.nextElementSibling.firstElementChild.classList.add('active');
   });
-  document.addEventListener('DOMContentLoaded',start);
+  start();
 })();

@@ -1,0 +1,27 @@
+/* ---------- 5g. TOOLS ---------------------------------------------------------------------------------- */
+.tools { padding: 18vh var(--pad) 12vh; }
+.tools__head { display: grid; gap: 1.2rem; margin-bottom: 3rem; }
+.tools__lede { max-width: 34rem; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; perspective: 1200px; }
+/* the cards take the colour of the page: a thin edge and their shadow keep them apart from it */
+.card { border-radius: var(--radius); background: var(--sec-bg, var(--blush)); color: var(--ink); transform-style: preserve-3d; border: 1.5px solid rgba(21, 16, 46, 0.14); box-shadow: 0 1.4rem 2.6rem -1.6rem rgba(21, 16, 46, 0.5); }
+.card a { display: grid; gap: 0.6rem; height: 100%; padding: 1.5rem; text-decoration: none; align-content: start; }
+/* animated logos (SVG files with their own animation, built by tools/build_tool_logos.py): no tile, drawn on the card */
+.card__logo { width: 6.4rem; height: 6.4rem; object-fit: contain; object-position: left center; margin-bottom: 0.6rem; transform: translateZ(30px); }
+.card h3 { font-family: var(--f-display); font-size: 1.9rem; line-height: 1; letter-spacing: -0.03em; font-weight: 620; }
+.card p { font-size: 0.98em; line-height: 1.35; }
+.card__tag { margin-top: auto; padding-top: 1rem; opacity: 0.7; }
+.shelf { margin-top: 2.4rem; border-top: 2px solid currentColor; }
+.shelf li { border-bottom: 2px solid currentColor; }
+.shelf a { display: grid; grid-template-columns: minmax(10rem, 0.4fr) 1fr; gap: 1rem; padding: 1rem 0.6rem; text-decoration: none; transition: padding 0.4s var(--ease), background-color 0.3s; }
+.shelf a:hover { padding-left: 1.4rem; background: var(--ink); color: var(--paper); }
+.shelf strong { font-family: var(--f-display); font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; }
+.tools__more { margin-top: 1.4rem; text-transform: none; }
+
+
+@media (max-width: 899px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shelf a { grid-template-columns: 1fr; gap: 0.2rem; }
+}
+@media (max-width:520px) { .cards {grid-template-columns:1fr} }
+@media (max-height:640px) { .tools { padding-top: calc(var(--bar-h) + 1.25rem); } }
