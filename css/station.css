@@ -1,0 +1,15 @@
+.station-page {
+  min-height: 100svh; padding: 5vh var(--pad) max(10rem,21vw);
+  background: url(../assets/img/twilight.svg) center bottom / max(100%,36rem) auto no-repeat,
+    linear-gradient(#15102e 12%,#332754 56%,#9f596a);
+}
+.station-page main { max-width: 56rem; margin: auto; }
+.station-page h1 { margin: .28em 0; color: #ffebc6; font-size: clamp(2.15rem,9vw,6.9rem); }
+.station-page h1 em { font-weight: 400; }
+.station-page h2 { font: 520 1.65rem var(--f-display); margin-top: 1.2em; color: #a4f5ce; }
+.station-page p { max-width: 60ch; margin-block: .75rem; }
+.station-page .mono { color: #ffe193; text-transform: none; }
+.station-page a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; text-underline-offset: .25em; }
+.station-page .btn:hover { background: #ffe193; color: var(--ink); }
+.station-page nav { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.8rem; margin-top: 1.5rem; }
+.station-page img { width: min(28vw,12rem); float: right; margin: 0 0 1rem 1rem; }
