@@ -35,12 +35,6 @@
       <span>A. Andrianarivelo</span>
     </a>
     <p class="bar__chapter mono" aria-hidden="true"><span data-chapter-label>00 / departure</span></p>
-    <nav class="route-nav" aria-label="Field guide navigation" hidden>
-      <a href="#guide" data-leave-guide aria-label="Back to the field guide map">
-        <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M1 5l7-3 6 3 7-3v15l-7 3-6-3-7 3ZM8 2v15m6-12v15"/></svg> Map
-      </a>
-      <a href="#path" data-leave-guide aria-label="Exit guide and continue to the research path">Exit ↓</a>
-    </nav>
     <div class="bar__actions">
       <a class="bar__link" href="./assets/Andry_Andrianarivelo_CV.pdf" target="_blank" rel="noopener" data-cursor="open">CV</a>
       <noscript><a class="bar__link" href="#index">index</a></noscript>
@@ -49,6 +43,26 @@
       </button>
     </div>
   </header>
+
+  <nav class="route-nav" aria-label="Field guide navigation" hidden>
+    <a href="#guide" data-leave-guide aria-label="Back to the field guide map" title="Back to the map">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 7l9-4 10 4 9-4v22l-9 4-10-4-9 4Z" fill="#24183c"/>
+        <path d="M11 3v22M21 7v22"/>
+        <path d="M5 22q4-11 10-6t11-5" stroke-dasharray="1 3" stroke-width="1.6"/>
+        <circle cx="26" cy="11" r="2" fill="#ff956e" stroke="none"/>
+      </svg>
+    </a>
+    <a href="#path" data-leave-guide aria-label="Exit guide and continue to the research path" title="Exit the guide">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 27V7q0-5 5-5h11q5 0 5 5v20Z" fill="#24183c"/>
+        <path d="M6 27V9q0-3 3-3h7q3 0 3 3v18M1 30h23" stroke-width="1.4"/>
+        <rect x="8.5" y="8.5" width="8" height="6.5" rx="1.5" fill="#ffcb80" stroke="none"/>
+        <path d="M5 18h2" stroke="#ff956e"/>
+        <path class="door-arrow" d="M14 20h16m-5-5 5 5-5 5" stroke-width="2.4"/>
+      </svg>
+    </a>
+  </nav>
 
   <!-- ====================== INDEX OVERLAY ====================== -->
   <nav class="index" id="index" aria-label="Site index" data-lenis-prevent hidden>
@@ -222,7 +236,7 @@
     <link rel="stylesheet" href="./css/compute.css?v=studio-crt-1">
     <link rel="stylesheet" href="./css/journey.css?v=rail-1">
     <link rel="stylesheet" href="./css/night-line.css?v=3">
-    <link rel="stylesheet" href="./css/guide-route.css?v=rail-2">
+    <link rel="stylesheet" href="./css/guide-route.css?v=express-1">
 
     <!-- ====================== 01 THE QUESTION (scroll film) ====================== -->
     <section class="film chapter" id="question" data-bg="#15102e" data-fg="#f6efe2" data-label="01 / the question">
@@ -1084,14 +1098,14 @@
             <use href="#guide-line" stroke="#ffd888" stroke-width="11"/>
             <use href="#guide-line" stroke="#b65c4d" stroke-width="5" stroke-dasharray="1 9"/>
             <g class="route-engine" transform="translate(330 258) rotate(19)" stroke-width="3">
-              <path d="M31-13l53-15v26Z" fill="#ffeab0" opacity=".44" stroke="none"/>
+              <path class="route-lamp" d="M31-13l53-15v26Z" fill="#ffeab0" opacity=".44" stroke="none"/>
               <path d="M-31-8H30L39 0H-31Z" fill="#c54a4a"/>
               <path d="M-26-10V-38H-2V-27H23Q34-25 34-10Z" fill="#ff6950"/>
               <path d="M-30-37v-5H2v5ZM15-28l-3-12H24l-3 12Z" fill="#558596"/>
               <path d="M-20-32h12v10h-12ZM-1-18H32" fill="#ffe496"/>
               <circle cx="-15" cy="-8" r="8" fill="#ffcb64"/><circle cx="4" cy="-7" r="6" fill="#ffcb64"/><circle cx="20" cy="-7" r="6" fill="#ffcb64"/>
               <circle cx="31" cy="-20" r="5" fill="#fff3c8"/>
-              <g stroke="none" fill="#ffeabd" opacity=".88">
+              <g class="route-steam" stroke="none" fill="#ffeabd" opacity=".88">
                 <ellipse cx="16" cy="-49" rx="7" ry="5"/><ellipse cx="1" cy="-57" rx="9" ry="6"/><ellipse cx="-18" cy="-63" rx="13" ry="7"/>
               </g>
             </g>
@@ -1105,8 +1119,26 @@
 
         <div class="route-options">
           <a class="route-ticket" data-route="all" id="guide-tour" href="#reel-brain">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="16" rx="4"/><path d="M4 10h16M8 14h1m6 0h1M12 2v8M8 18l-3 4m11-4 3 4M7 21h10"/></svg>
-            Take the whole tour <span aria-hidden="true">→</span>
+            <span class="ticket-paper">
+              <svg class="ticket-seal" viewBox="0 0 52 52" fill="currentColor" aria-hidden="true">
+                <circle cx="26" cy="26" r="24" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                <circle cx="26" cy="26" r="21.5" stroke="currentColor" stroke-dasharray="1 2" fill="none"/>
+                <path d="M7 25l10-12 5 5 5-7 11 13H24l-7-8-7 9Z" opacity=".42"/>
+                <path d="M11 20h13v3H11zm2 3h10v9H13zm3 1v5h4v-5zm8 1h10q4 0 4 5v2H24zm5-5h7l-2 6h-4zm-18 12h26l5 4H11z" fill-rule="evenodd"/>
+                <path d="M17 40h18M29 17q-2-2-6-2t-1-4q6-2 10 6Z"/>
+                <g stroke="#ffe0a2" stroke-width="1.3">
+                  <circle cx="18" cy="35" r="4.3"/><circle cx="27" cy="35" r="3.3"/><circle cx="34" cy="35" r="3.3"/>
+                </g>
+              </svg>
+              <span class="ticket-type">
+                <small aria-hidden="true">All stations</small>
+                Take the whole tour
+              </span>
+              <span class="ticket-stub" aria-hidden="true">
+                <svg viewBox="0 0 34 18" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M1 9h30M22 1l9 8-9 8"/></svg>
+                <small>№ 0304</small>
+              </span>
+            </span>
           </a>
           <a class="route-skip" href="#path" data-leave-guide>
             Skip the guide <i aria-hidden="true">↓</i>
@@ -3266,7 +3298,7 @@
   <script src="./js/behavior-scene.js?v=30"></script>
   <script src="./js/neuron-scene.js?v=field-index-1"></script>
   <script src="./js/compute-scene.js?v=held-out-scale-1"></script>
-  <script src="./js/guide-route.js?v=rail-1"></script>
+  <script src="./js/guide-route.js?v=express-1"></script>
   <script src="./js/guide-signals.js?v=night-1"></script>
   <script src="./js/guide-night.js?v=3"></script>
   <script src="./js/guide-mouse.js?v=1"></script>

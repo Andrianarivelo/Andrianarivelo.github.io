@@ -28,7 +28,7 @@
   function updateNav() {
     const edge = innerHeight * .25;
     const hide = guide.dataset.route === 'map' || head.getBoundingClientRect().bottom > edge
-      || guide.getBoundingClientRect().bottom < edge;
+      || guide.getBoundingClientRect().bottom < innerHeight - 25;
     if (nav.hidden !== hide) nav.hidden = hide;
   }
 
@@ -64,15 +64,19 @@
     land(target);
   }
 
-  // Let the locomotive and coach follow the bends independently. The
-  // train turns away from us at the two hairpins, then comes back in profile.
+  // Distances along #guide-line, in SVG units. Pull up to the near edge of
+  // the platform. At the first station we back the coach in from the right.
+  const platforms = { brain: 306, addiction: 730, schizophrenia: 1544, circuits: 2312 };
   function railway() {
     if (!window.IntersectionObserver) return;
-    const track = head.querySelector('#guide-line');
+    const map = head.querySelector('.route-map');
+    const track = map.querySelector('#guide-line');
     const engine = head.querySelector('.route-engine');
     const coach = head.querySelector('.route-coach');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    let visible = false, frame, last, length, distance = 400;
+    let visible = false, frame, last, length, distance = 400, trip;
+
+    // Each car takes the bends independently.
     function place(car, s) {
       const point = track.getPointAtLength(s);
       const next = track.getPointAtLength(s + 2);
@@ -80,38 +84,97 @@
       const tilt = Math.atan((next.y - point.y) * Math.sign(dx) / 2) * 180 / Math.PI;
       car.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${tilt}) scale(${dx} 1)`);
     }
+
+    function cancel() {
+      if (!trip) return;
+      trip.link.classList.remove('is-travelling');
+      trip.station.classList.remove('is-destination');
+      head.classList.remove('is-arriving');
+      trip = null;
+    }
+
+    function finish() {
+      const open = trip.open;
+      cancel();
+      open();
+    }
+
+    function travel(link, open) {
+      if (trip?.link === link) return;
+      cancel();
+      if (motion.matches || document.body.classList.contains('paused')) return open();
+      // Keyboard focus or Back can bring the map into view a frame before
+      // the observer reports it. Start the clock immediately in that case.
+      if (!visible) {
+        const rect = map.getBoundingClientRect();
+        if (rect.bottom <= 0 || rect.top >= innerHeight) return open();
+        visible = true;
+        sync();
+      }
+      const station = link.dataset.route === 'all' ? choices[0] : link;
+      const to = platforms[station.dataset.route];
+      // Retarget from the current position, including on a second tap mid-ride.
+      const duration = Math.min(1550, 470 + Math.sqrt(Math.abs(to - distance)) * 24);
+      trip = { link, station, open, from: distance, to, duration, start: performance.now() };
+      link.classList.add('is-travelling');
+      station.classList.add('is-destination');
+    }
+
     function run(now) {
-      if (!document.body.classList.contains('paused')) {
+      frame = requestAnimationFrame(run);
+      if (document.body.classList.contains('paused')) {
+        if (trip) finish();
+        return;
+      }
+      if (trip) {
+        if (trip.arrived) {
+          if (now - trip.arrived >= 320) finish();
+          return;
+        }
+        const t = Math.max(0, Math.min(1, (now - trip.start) / trip.duration));
+        distance = trip.from + (trip.to - trip.from) * t * t * (3 - 2 * t);
+        if (t === 1) {
+          trip.arrived = now;
+          head.classList.add('is-arriving');
+        }
+      } else {
         length ||= track.getTotalLength();
         distance = (distance + Math.min(now - last, 60) * .075) % (length + 70);
-        place(engine, distance);
-        place(coach, distance - 68);
       }
+      place(engine, distance);
+      place(coach, distance - 68);
       last = now;
-      frame = requestAnimationFrame(run);
     }
+
     function sync() {
       cancelAnimationFrame(frame);
-      if (visible && !motion.matches) {
+      if (!visible) cancel();
+      else if (motion.matches) {
+        if (trip) finish();
+      } else {
         last = performance.now();
         frame = requestAnimationFrame(run);
       }
     }
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+    new IntersectionObserver(entries => {
+      visible = entries[entries.length - 1].isIntersecting;
       sync();
-    }).observe(head.querySelector('.route-map'));
+    }).observe(map);
     motion.addEventListener?.('change', sync);
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') cancel(); });
+    window.addEventListener('pagehide', cancel);
+    return { travel, cancel };
   }
 
   // The plain HTML ticket points to the first stop without scripting.
   head.querySelector('.route-ticket').setAttribute('href','#guide-tour');
   display(routeFor(byHash(location.hash)));
-  railway();
+  const train = railway();
   window.addEventListener('scroll',updateNav,{passive:true});
   window.addEventListener('resize',updateNav);
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
+    if (!link?.matches('.route-station,.route-ticket')) train?.cancel();
     if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const hash = link.hash;
     if (!(link.matches('[data-route],[data-leave-guide]') || hash === '#guide' ||
@@ -120,15 +183,23 @@
     if (!target) return;
     event.preventDefault();
     event.stopPropagation();
-    if (hash !== location.hash) history.pushState(null, '', hash);
-    visit(target);
+    const open = () => {
+      if (hash !== location.hash) history.pushState(null, '', hash);
+      visit(target);
+    };
+    if (train && link.matches('.route-station,.route-ticket')) train.travel(link, open);
+    else open();
   },true);
 
   // History navigation and manually entered fragments also need the right
   // amount of document above the destination before scrolling to it.
   window.addEventListener('hashchange',() => {
+    train?.cancel();
     const target = byHash(location.hash);
     if (target && (guide.contains(target) || target.id === 'path')) {
+      // Back/Forward may restore the native scroll before Lenis receives
+      // its scroll event. Resolve the new anchor against that actual position.
+      window.__lenis?.resize();
       visit(target);
     } else {
       choose('map');

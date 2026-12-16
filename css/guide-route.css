@@ -93,29 +93,95 @@ html.js #guide:not([data-route]) > :not(.guide__head),
   background: var(--pin); color: #1b1430; transform: translateY(-.1em);
 }
 .route-station:is(:hover,:focus-visible,[aria-current]) b { box-shadow: 0 0 0 .54cqw var(--pin), 0 0 2.8cqw var(--pin); }
-.route-options { grid-area: options; align-self: start; display: grid; justify-items: start; gap: clamp(1.3rem,3.8svh,2.4rem); }
+.route-options { grid-area: options; align-self: start; display: grid; justify-items: start; gap: clamp(.85rem,2svh,1.4rem); }
 .route-ticket {
-  display: inline-flex; gap: .75em; align-items: center; overflow: hidden;
-  text-decoration: none; color: #1f1532; background: #ffe2ab;
-  padding-left: 1.08em;
-  font-size: clamp(1.08rem,1.42vw,1.6rem); font-weight: 730;
-  border-radius: .48em; line-height: 1.2;
-  mask: radial-gradient(circle .31em at left,#0000 95%,#000) left / 51% 100% no-repeat,
-        radial-gradient(circle .31em at right,#0000 95%,#000) right / 51% 100% no-repeat;
+  --stub: 3.18em;
+  display: inline-block;
+  max-width: 100%;
+  color: #271d35;
+  text-decoration: none;
+  font-size: clamp(1rem, 1.22vw, 1.32rem);
+  line-height: 1;
+  filter: drop-shadow(0 .2em .03em #110c24) drop-shadow(0 .4em .5em #100c2366);
 }
-.route-ticket svg { width: 1.26em; }
-.route-ticket span { border-left: 2px dashed #63354790; background: #ffbe66; font-size: 1.42em; padding: .48em .66em; }
-.route-ticket:is(:hover,[aria-current]) span { background: #ff9064; }
+/* Two bites out of the paper mark the detachable counterfoil. */
+.ticket-paper {
+  position: relative; display: grid; align-items: center;
+  grid-template-columns: 2.45em auto var(--stub);
+  padding-left: .52em; border-radius: .24em; overflow: hidden;
+  background: linear-gradient(108deg, #ffdb93, #ffedc5 45%, #ffd18a);
+  mask: radial-gradient(circle .31em at calc(100% - var(--stub)) top, transparent 90%, black) top/100% 51% no-repeat,
+        radial-gradient(circle .31em at calc(100% - var(--stub)) bottom, transparent 90%, black) bottom/100% 51% no-repeat;
+  transform: rotate(-1.85deg);
+}
+.ticket-paper::before, .ticket-paper::after {
+  content: ""; position: absolute; pointer-events: none;
+}
+.ticket-paper::before {
+  inset: .24em calc(var(--stub) + .25em) .24em .24em;
+  border: 1px solid #6f4329; border-radius: .16em;
+  box-shadow: inset 0 0 0 2px #ffe4ae, inset 0 0 0 2.6px #b07a4d;
+}
+.ticket-paper::after {
+  inset: 0; background: url(../assets/img/sky-grain.svg); mix-blend-mode: multiply; opacity: .46;
+}
+.ticket-seal { width: 100%; }
+.ticket-type {
+  position: relative; display: grid; gap: .18em;
+  padding: .18em .9em .12em .26em;
+  font: 660 1em/1.1 var(--f-display);
+  letter-spacing: -.035em; text-align: center;
+}
+.ticket-type small, .ticket-stub small {
+  font: 700 .59em/1.1 var(--f-mono); text-transform: uppercase; color: #8b352b;
+  letter-spacing: .14em;
+}
+.ticket-type small { display: flex; align-items: center; gap: .65em; }
+.ticket-type small::before, .ticket-type small::after {
+  content: ""; height: 1px; background: currentColor; flex: 1;
+}
+.ticket-stub {
+  background: repeating-linear-gradient(-50deg, #fff4bf3d 0 1px, transparent 1px 3px), #ffae67;
+  border-left: 1.6px dashed #713a2a; min-height: 3.7em; align-self: stretch;
+  display: grid; place-content: center; justify-items: center; gap: .39em;
+}
+.ticket-stub small { font-size: .54em; letter-spacing: .025em; color: #662935; }
+.ticket-stub svg { width: 1.6em; }
+.route-ticket:is(:hover,:focus-visible,.is-travelling) .ticket-stub { background-color: #ff905f; }
+@media (prefers-reduced-motion:no-preference) {
+  .ticket-paper, .ticket-stub svg { transition: transform .24s; }
+  .route-ticket:is(:hover,:focus-visible,.is-travelling) .ticket-paper { transform: translateY(-2px); }
+  .route-ticket:is(:hover,:focus-visible,.is-travelling) .ticket-stub svg { transform: translateX(.15em); }
+}
 .route-skip { display: inline-flex; align-items: center; min-height: 44px; font: 540 clamp(1.06rem,1.32vw,1.55rem)/1.3 var(--f-display); text-underline-offset: .24em; text-decoration-color: #ffd899a1; }
 .route-skip i { display: inline-block; font: 640 1.15em var(--f-body); margin-left: .24em; color: #ffcf84; }
 .route-skip:hover { color: #ffcf84; }
 #guide .guide__head a:focus-visible { outline: 3px dashed #fff3da; outline-offset: 4px; }
-.route-nav, .route-nav a { display: flex; align-items: center; white-space: nowrap; }
-.route-nav { gap: 1rem; margin-right: .9rem; }
-.route-nav a { gap: .32rem; min-height: 44px; font-size: 1rem; font-weight: 650; color: #ffdb93; text-decoration: none; }
-.route-nav a:hover { text-decoration: underline; text-underline-offset: .22em; }
-.route-nav svg { width: 1.17em; }
-.bar:has(.route-nav:not([hidden])) { transform: none !important; color: #fff1dc; background: var(--ink) !important; }
+/* Keep the middle of the navigation strip free for the chapter dots. */
+.route-nav {
+  position: fixed; z-index: 80; display: flex; justify-content: space-between;
+  left: max(.45rem, 1.25vw, env(safe-area-inset-left));
+  right: max(.45rem, 1.25vw, env(safe-area-inset-right));
+  bottom: max(3px, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+html:not(.motion) .route-nav::before {
+  content: ""; position: absolute; inset: -.8rem -2rem -1rem; z-index: -1;
+  background: linear-gradient(transparent, #1b1333 26%);
+}
+.route-nav a {
+  display: grid; place-items: center; width: 44px; height: 44px;
+  pointer-events: auto; color: #ffdb93;
+}
+.route-nav svg { width: clamp(26px, 2.15vw, 32px); filter: drop-shadow(0 1px 3px #100a22); }
+.route-nav a:is(:hover,:focus-visible) { color: #fff3da; }
+.door-arrow { filter: drop-shadow(0 0 1px #24183c) drop-shadow(0 0 1px #24183c); }
+#guide.has-reels .reel__guide { left: calc(3.35rem + 1.25vw); }
+#guide.reels-compact .reel__dots { padding-inline: 3.35rem; }
+@media (prefers-reduced-motion:no-preference) {
+  .route-nav svg { transition: transform .18s ease; }
+  .route-nav a:is(:hover,:focus-visible) svg { transform: translateY(-2px) scale(1.08); }
+}
 @media (max-width: 899px) {
   #guide .guide__head {
     grid-template-columns: minmax(0,1fr);
@@ -128,14 +194,37 @@ html.js #guide:not([data-route]) > :not(.guide__head),
   #guide .route-intro .kicker { margin-bottom: .55rem; }
   #guide .guide__lede { margin-top: .7rem; font-size: clamp(1.02rem,4.35vw,1.26rem); max-width: 100%; }
   .route-map { width: 100%; }
-  .route-options { justify-items: center; gap: 1.1rem; text-align: center; }
-  .route-ticket { width: min(100%,22rem); justify-content: center; gap: .55em; padding-left: .9em; }
-  .route-ticket span { margin-left: auto; }
+  .route-options { justify-items: center; gap: .78rem; text-align: center; }
+  .route-ticket { font-size: clamp(.9rem, 3.95vw, 1.08rem); }
   .route-skip { font-size: clamp(.97rem,4.1vw,1.2rem); }
-  .route-nav { gap: .89rem; margin: 0 auto; }
 }
-@media (max-width: 365px) {
-  .bar:has(.route-nav:not([hidden])) { gap: .5rem; }
-  .route-nav { gap: .6rem; }
-  .route-nav a { font-size: .9rem; }
+
+/* The signal stays lit until the train reaches the chosen platform. */
+.route-station.is-destination span { background: var(--pin); color: #1b1430; }
+.route-station.is-destination b { box-shadow: 0 0 0 .58cqw var(--pin), 0 0 3cqw var(--pin); }
+@media (prefers-reduced-motion:no-preference) {
+  .route-station.is-destination span { transform: translateY(-2.45cqw); }
+  .route-map:has(.is-destination) .route-lamp { opacity: .88; }
+  .route-map:has(.is-destination) .route-steam ellipse {
+    transform-box: fill-box; transform-origin: center; animation: rail-puff .67s ease-out var(--lag, 0s) infinite;
+  }
+  .route-steam ellipse:nth-child(2) { --lag: -.42s; }
+  .route-steam ellipse:nth-child(3) { --lag: -.22s; }
+  .is-arriving .is-destination b::after {
+    content: ""; position: absolute; inset: -.65cqw; border-radius: 50%;
+    border: .5cqw solid var(--pin); animation: rail-arrival .32s ease-out both;
+  }
+}
+@keyframes rail-puff {
+  from { transform: translate(4px,4px) scale(.66); }
+  to { transform: translate(-7px,-10px) scale(1.45); opacity: 0; }
+}
+@keyframes rail-arrival {
+  to { transform: scale(1.9); opacity: 0; }
+}
+
+/* When motion is disabled mid-visit, the next route change must measure
+   the final height of the pinned chapters above it in the same frame. */
+@media (prefers-reduced-motion: reduce) {
+  html.motion .pin-spacer { transition: none !important; }
 }

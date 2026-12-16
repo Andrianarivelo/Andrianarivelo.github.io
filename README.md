@@ -63,7 +63,9 @@ Open http://localhost:8000/. Any static file server works.
 
 At `/` or `/#top`, the header and the sky share the midnight background from the first paint. The cover styles and controls load before the remaining chapters. For a cold-load check, disable the browser cache and delay `gsap.min.js`. The train should already be moving, and the balloon and index should respond to taps. The reduced-motion version keeps the controls and holds the train still.
 
-The field guide at `/#guide` is optional. Scrolling past the map takes readers to `/#path`. Each station opens one topic and `/#guide-tour` opens all four. Map returns to the choices and Exit continues to the research path. Both remove the active guide panels from the scroll sequence.
+The field guide at `/#guide` is optional. Scrolling past the map takes readers to `/#path`. Each station opens one topic and `/#guide-tour` opens all four. The folded map at bottom left returns to the choices. The train door at bottom right continues to the research path. Both remove the active guide panels from the scroll sequence.
+
+The train stops beside a station before opening its topic. The full-tour ticket starts at the first station. If you redraw the track in `index.html`, update `platforms` in `js/guide-route.js` with the distance along the SVG path to each stopping point. To test a change of destination, tap another station while the train is moving. Only the last choice should enter browser history.
 
 Test a jump from the index, a direct visit to `/#schizophrenia-treatment` and a return to the map after resizing. A link to an individual experiment should open only its own topic. With reduced motion, the same choices lead to vertically stacked sections.
 
