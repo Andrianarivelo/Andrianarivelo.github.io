@@ -159,15 +159,36 @@
     let switcher = null;
     const flick = () => {
       if (!alive) return;
-      gsap.utils.random(panes).classList.toggle('is-lit');
+      gsap.utils.random(panes.filter((_, i) => i !== selected)).classList.toggle('is-lit');
       switcher = gsap.delayedCall(CONFIG.windows.interval * gsap.utils.random(0.5, 1.6), flick);
     };
-    const onPane = (event) => {
+    // The small panes also have full-size controls below the drawing.
+    const windows = document.createElement('div');
+    windows.className = 'window-switch';
+    windows.setAttribute('role','group');
+    windows.setAttribute('aria-label','Courtyard lights');
+    windows.innerHTML = '<button aria-label="Previous window">←</button><button></button><button aria-label="Next window">→</button>';
+    drawing.after(windows);
+    const [prev, toggle, next] = windows.querySelectorAll('button');
+    let selected = 0;
+    function select(index, light = false) {
+      panes[selected].classList.remove('is-selected');
+      selected = (index + panes.length) % panes.length;
+      const pane = panes[selected];
+      pane.classList.add('is-selected');
+      if (light) pane.classList.toggle('is-lit');
+      toggle.textContent = 'Window ' + (selected + 1) + ' · light ' + (pane.classList.contains('is-lit') ? 'on' : 'off');
+    }
+    prev.onclick = () => select(selected - 1);
+    next.onclick = () => select(selected + 1);
+    toggle.onclick = () => select(selected, true);
+    select(0);
+    const onPane = event => {
       const pane = event.target.closest('[data-pane]');
-      if (pane) pane.classList.toggle('is-lit');
+      if (pane) select(panes.indexOf(pane),true);
     };
     svg.addEventListener('click', onPane);
-    cleanups.push(() => svg.removeEventListener('click', onPane));
+    cleanups.push(() => { windows.remove(); svg.removeEventListener('click', onPane); });
 
     // the clock of the facade shows the real time in Paris
     const clock = $('.clock', svg);
@@ -180,7 +201,9 @@
       gsap.to(minuteHand, { rotation: minute * 6 - 90, svgOrigin: origin, duration: 0.8, ease: 'power2.out' });   // drawn pointing at 3
     };
     setClock();
-    const clockTimer = window.setInterval(setClock, CONFIG.clockRefresh * 1000);
+    const clockTimer = window.setInterval(() => {
+      if (alive && !document.hidden) setClock();
+    }, CONFIG.clockRefresh * 1000);
     cleanups.push(() => window.clearInterval(clockTimer));
 
     ScrollTrigger.create({

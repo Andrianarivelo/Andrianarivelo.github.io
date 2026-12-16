@@ -307,3 +307,15 @@ The [research guide](blog/index.html#research) groups existing essays by questio
 
 - [The trial and follow-up](blog/alcohol.html#gut-interventions) use Bajaj et al. [42] and Wolstenholme et al. [35]. The 9 and 3 highlighted people represent the proportions reporting reduced craving at day 15, with 10 men per arm. Mouse preference and intake are separate outcomes. The inulin comparison [43] draws on Table 4 and Figure 4.
 - [The signal sketches](blog/alcohol.html#gut-pathways) compare the vesicle and vagal findings in rats [44] with the separate work on liver ketone production in mice and clinical correlations in people [45]. Icons mark possible routes of communication. They do not track individual particles or demonstrate a human treatment effect.
+
+## Image descriptions
+
+The homepage and its optional guide contain 69 images with empty alternative text. Each group is decorative or repeats a description already available in the text.
+
+- The header marble, twilight, train and bridge are scenery. The route map's four links name the stops. Each software logo sits with its product name.
+- The six transporter thumbnails repeat the condition names in their labels. The seven night mouse and brain cutouts are transitions or repeat the labelled atlas.
+- Six fibre and surface layers and 18 circuit layers form two composite diagrams. Their base images, captions, messenger controls and narrated steps describe the diagrams. Reading out individual transparent layers would split the picture into disconnected fragments.
+- Ten static overlays repeat the radio, population and treatment illustrations and their adjacent data. The lake and valley prints sit behind the numerical comparisons.
+- Three mountain backdrops, a station platform, flowers, two shop views, two balcony views, hotel fronts and the passing train provide scenery for the passenger's story. The captions describe the changes in symptoms and the comparisons.
+
+The five essays repeat the header marble. The blog index also uses it and four decorative cover drawings beside the story links.

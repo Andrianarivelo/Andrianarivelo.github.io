@@ -52,7 +52,10 @@
       const copy = find('.panel__body');
       // Keep extended text reachable in very short desktop windows.
       new ResizeObserver(() => {
-        copy.toggleAttribute('data-lenis-prevent',copy.scrollHeight>copy.clientHeight+1);
+        const overflow = copy.scrollHeight > copy.clientHeight + 1;
+        copy.toggleAttribute('data-lenis-prevent',overflow);
+        if (overflow) copy.tabIndex = 0;
+        else copy.removeAttribute('tabindex');
       }).observe(copy);
       this.join = find('[data-join]');
       this.lens = find('[data-lens]');

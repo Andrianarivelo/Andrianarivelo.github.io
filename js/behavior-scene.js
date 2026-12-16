@@ -146,6 +146,20 @@
       this.resize();
       this.prepare();
       if (window.ResizeObserver) new ResizeObserver(() => this.resize()).observe(this.canvas);
+      this.cursor = { x: .5, y: .5 };
+      this.canvas.addEventListener('keydown', event => {
+        const key = event.key;
+        const { x, y } = this.cursor;
+        const box = this.canvas.getBoundingClientRect();
+        if (key === 'Enter' || key === ' ') {
+          this.place({ clientX:box.left + box.width*x, clientY:box.top + box.height*y });
+        } else if (key.startsWith('Arrow')) {
+          this.cursor.x = clamp(x + .06 * ((key === 'ArrowRight') - (key === 'ArrowLeft')), .17, .83);
+          this.cursor.y = clamp(y + .06 * ((key === 'ArrowDown') - (key === 'ArrowUp')), .2, .8);
+        } else return;
+        event.preventDefault();
+        this.draw();
+      });
       this.canvas.addEventListener('click', (event) => this.place(event));
       this.draw();
     }
@@ -1135,6 +1149,16 @@
         c.fillStyle = 'rgba(21,16,46,0.5)';
         this.roundRect(c, a.x, a.y, a.w, a.h, a.r);
         c.fill();
+      }
+      if (this.cursor && this.canvas.matches(':focus-visible')) {
+        c.beginPath();
+        c.arc(this.cursor.x * CONFIG.width, this.cursor.y * CONFIG.height, 17, 0, TAU);
+        c.strokeStyle = '#fff';
+        c.lineWidth = 9;
+        c.stroke();
+        c.strokeStyle = CONFIG.ink;
+        c.lineWidth = 5;
+        c.stroke();
       }
       // a clap: rings spreading from the middle
       this.rings.forEach((ring) => {

@@ -269,7 +269,7 @@ html.index-open .bar__actions { margin-left: auto; }
 }
 
 /* The lake, train and viaduct share the same 1800 × 600 panorama. */
-body { background: var(--ink); color: var(--paper); }
+body:has(.hero), .station-page, body:has(main.guide) { background: var(--ink); color: var(--paper); }
 .bar__index { background: var(--paper); color: var(--ink); }
 .hero {
   position: relative; isolation: isolate; overflow: clip;
@@ -550,3 +550,14 @@ main :where(a, button, input, select, [tabindex]):focus-visible { scroll-margin-
   .index__list li:last-child { grid-column: span 1; }
   .index__list li:last-child .index__art { position: static; width: 100%; height: auto; }
 }
+
+/* A two-colour focus ring stays visible across the paper and night spreads. */
+html body :focus-visible { outline: 3px solid #15102e; outline-offset: 3px; box-shadow: 0 0 0 7px #ffdc7f; }
+html body .chapter:focus, html body main:focus { outline: none; box-shadow: none; }
+@media (forced-colors: active) { html body :focus-visible { outline-color: Highlight; } }
+.key-help { display: none; }
+canvas:focus-visible + .key-help {
+  position: absolute; z-index: 20; left: 3%; right: 3%; top: 0; display: block; padding: .55rem;
+  font: 550 .9rem/1.3 var(--f-body); background: var(--ink); color: white; pointer-events: none;
+}
+html body :is(.arena__ethogram span,.cellscene__modes span,.cellscene__zoom button:not(:disabled),.act__steps li,.act__blocker-note,.kicker) { opacity: 1; }

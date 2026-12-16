@@ -116,7 +116,7 @@
 /* the same factor, hanging from a second family: a dashed bead (the dashed link of the tree) */
 .family .bead--ghost::before { background: var(--deep); border: 2px dashed currentColor; }
 .bead--ghost { font-style: italic; }
-.bead--ghost small { display: block; font-style: normal; font-size: 0.68rem; opacity: 0.7; font-family: var(--f-mono); }
+.bead--ghost small { display: block; font-style: normal; font-size: 0.75rem; opacity: 1; font-family: var(--f-mono); }
 
 /* ---------- 2b. the tree (class added by js/factors-tree.js, which draws the wood) -------------
    The same lists, stood up: the root at the bottom, the families above it, their factors above them.

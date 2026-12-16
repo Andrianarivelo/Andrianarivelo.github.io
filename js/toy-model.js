@@ -147,6 +147,7 @@
   });
 
   scene.disabled = false;
+  scene.removeAttribute('aria-label');  // The visible cue now names the button and changes with the rain.
   find('.model__cue').hidden = find('.model__controls').hidden = reset.hidden = false;
   update();
   reduced.addEventListener('change', run);

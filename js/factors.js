@@ -330,7 +330,7 @@
       this.stage.hidden = false;
       this.stage.classList.remove('is-explored');
       this.stage.dataset.scene = slug;
-      this.stage.setAttribute('aria-label', scene.description + ' Tap to advance, drag across the picture or use the arrow keys.');
+      this.stage.setAttribute('aria-label', 'Tap or drag. ' + scene.description + ' Use the arrow keys to explore.');
       this.gesture = null;
       this.scene = scene;
       this.time = this.position = 0;

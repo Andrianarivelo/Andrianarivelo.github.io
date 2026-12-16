@@ -502,6 +502,15 @@
         button.type = 'button';
         button.className = 'compute__tab';
         button.setAttribute('role', 'tab');
+        button.setAttribute('aria-controls', item.id = 'analysis-' + index);
+        button.addEventListener('keydown', event => {
+          const last = this.items.length - 1;
+          const next = { ArrowRight:(index + 1) % (last + 1), ArrowLeft:(index + last) % (last + 1), Home:0, End:last }[event.key];
+          if (next === undefined) return;
+          event.preventDefault();
+          this.buttons[next].focus();
+          this.buttons[next].click();
+        });
         button.textContent = item.dataset.label || STEPS[index];
         button.addEventListener('click', () => { this.auto = false; this.goTo(index); });
         this.tabs.appendChild(button);
@@ -578,6 +587,7 @@
       this.items.forEach((item, index) => {
         item.classList.toggle('is-current', index === step);
         this.buttons[index].classList.toggle('is-on', index === step);
+        this.buttons[index].tabIndex = index === step ? 0 : -1;
         this.buttons[index].setAttribute('aria-selected', String(index === step));
       });
       this.options.forEach((option) => { option.hidden = Number(option.dataset.computeOpt) !== step; });
@@ -817,6 +827,21 @@
         const box = canvas.getBoundingClientRect();
         return { x: ((event.clientX - box.left) / box.width) * this.W, y: ((event.clientY - box.top) / box.height) * this.H };
       };
+      canvas.addEventListener('keydown', event => {
+        const { key } = event;
+        if (key === 'Escape') this.pinned = this.nodePinned = -1;
+        else if (key === 'ArrowLeft' || key === 'ArrowRight') {
+          this.pinned = (Math.max(0, this.pinned) + (key === 'ArrowLeft' ? -1 : Number(this.pinned >= 0)) + this.n) % this.n;
+          this.nodePinned = -1;
+        } else if (this.step === 1 && (key === 'ArrowUp' || key === 'ArrowDown')) {
+          this.nodePinned = (Math.max(0, this.nodePinned) + (key === 'ArrowUp' ? -1 : Number(this.nodePinned >= 0)) + MEASURES) % MEASURES;
+          this.pinned = -1;
+        } else return;
+        event.preventDefault();
+        this.hover = this.node = -1;
+        this.auto = false;
+        this.draw();
+      });
       canvas.addEventListener('pointerdown', (event) => { down = { x: event.clientX, y: event.clientY }; this.auto = false; });
       canvas.addEventListener('pointermove', (event) => {
         if (event.pointerType === 'touch') return;   // a finger scrolls the page: it chooses by tapping

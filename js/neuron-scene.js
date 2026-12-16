@@ -977,6 +977,22 @@
         const box = canvas.getBoundingClientRect();
         return { x: ((event.clientX - box.left) / box.width) * this.size, y: ((event.clientY - box.top) / box.height) * this.size };
       };
+      canvas.addEventListener('keydown', event => {
+        const key = event.key;
+        if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' '].includes(key)) return;
+        event.preventDefault();
+        this.begin();
+        this.nextSwitch = Infinity;
+        if (this.level === 0) this.setLevel(1);
+        if (key === 'ArrowLeft' || key === 'ArrowRight') {
+          this.select((this.selected + (key === 'ArrowLeft' ? -1 : 1) + this.cells.length) % this.cells.length);
+        } else if (key === 'ArrowUp' || key === 'ArrowDown') {
+          this.yaw += key === 'ArrowUp' ? .25 : -.25;
+        } else {
+          this.setLevel(2);
+          this.fire(this.selected, true);
+        }
+      });
       canvas.addEventListener('pointerdown', (event) => {
         drag = { x: event.clientX, y: event.clientY, moved: 0, touch: event.pointerType === 'touch' };
         if (!drag.touch) canvas.setPointerCapture(event.pointerId);

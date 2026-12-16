@@ -37,4 +37,3 @@
 .portrait__look.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .portrait__look--solve { background: var(--sun); border-color: var(--ink); color: var(--ink); font-weight: 700; }
 .portrait__look[hidden] { display: none; }
-

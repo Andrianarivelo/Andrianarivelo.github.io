@@ -66,7 +66,7 @@
     factors: ['factors factor-botany valley', 'factor-stories factor-scenes factors factors-tree'],
     approach: ['approach compute', 'sequence molecules-data molecule-viewer behavior-scene neuron-scene compute-scene'],
     guide: ['guide guide-signals guide-acts guide-reels guide-burden guide-outcomes guide-stories night-line guide-route',
-      'guide-route guide-signals guide-night guide-mouse guide-dioramas guide guide-portraits guide-stories guide-acts guide-reels guide-burden guide-outcomes'],
+      'sequence guide-route guide-signals guide-night guide-mouse guide-dioramas guide guide-portraits guide-stories guide-acts guide-reels guide-burden guide-outcomes'],
     path: ['path'], papers: ['papers'], tools: ['tools'], about: ['about', 'portrait'],
     paris: ['visit','visit'], faculty: ['visit','visit'], contact: ['contact'],
   };
@@ -92,7 +92,7 @@
     const template = document.createElement('template');
     template.innerHTML = await response.text();
     const content = template.content.querySelector('main');
-    content.querySelector('h1').remove();
+    content.querySelectorAll(':scope > h1, :scope > h2').forEach(heading => heading.remove());
     section.append(...content.childNodes);
     for (const link of document.querySelectorAll('a[href^="./guide.html#"]')) link.setAttribute('href', link.hash);
   }
@@ -205,3 +205,16 @@
   addEventListener('pageshow',() => { if (scrollY) start(); });
   restore();
 })();
+
+// Tabbing into a horizontally pinned panel should move the panel with focus.
+document.addEventListener('focusin', ({target}) => {
+  if (!target.matches(':focus-visible') || target.tabIndex < 0) return;
+  const panel = target.closest('.scales .panel');
+  const pin = panel && window.ScrollTrigger?.getAll().find(entry => entry.trigger === panel.closest('.scales__pin'));
+  if (pin) {
+    const y = pin.start + panel.offsetLeft;
+    if (window.__lenis) window.__lenis.scrollTo(y, {immediate:true,force:true});
+    else scrollTo(0,y);
+  }
+  if (target.closest('.reel__panel')) window.GuideReels?.goTo(target, true);
+});
