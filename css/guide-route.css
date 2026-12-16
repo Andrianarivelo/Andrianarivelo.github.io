@@ -106,8 +106,7 @@ html.js #guide:not([data-route]) > :not(.guide__head),
 .route-ticket svg { width: 1.26em; }
 .route-ticket span { border-left: 2px dashed #63354790; background: #ffbe66; font-size: 1.42em; padding: .48em .66em; }
 .route-ticket:is(:hover,[aria-current]) span { background: #ff9064; }
-.route-skip { font: 540 clamp(1.06rem,1.32vw,1.55rem)/1.3 var(--f-display); text-underline-offset: .24em; text-decoration-color: #ffd899a1; }
-.route-skip span { display: block; color: #ffcf84; margin-bottom: .24rem; width: fit-content; }
+.route-skip { display: inline-flex; align-items: center; min-height: 44px; font: 540 clamp(1.06rem,1.32vw,1.55rem)/1.3 var(--f-display); text-underline-offset: .24em; text-decoration-color: #ffd899a1; }
 .route-skip i { display: inline-block; font: 640 1.15em var(--f-body); margin-left: .24em; color: #ffcf84; }
 .route-skip:hover { color: #ffcf84; }
 #guide .guide__head a:focus-visible { outline: 3px dashed #fff3da; outline-offset: 4px; }
@@ -133,7 +132,6 @@ html.js #guide:not([data-route]) > :not(.guide__head),
   .route-ticket { width: min(100%,22rem); justify-content: center; gap: .55em; padding-left: .9em; }
   .route-ticket span { margin-left: auto; }
   .route-skip { font-size: clamp(.97rem,4.1vw,1.2rem); }
-  .route-skip span { margin-inline: auto; }
   .route-nav { gap: .89rem; margin: 0 auto; }
 }
 @media (max-width: 365px) {
