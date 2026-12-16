@@ -35,6 +35,12 @@
       <span>A. Andrianarivelo</span>
     </a>
     <p class="bar__chapter mono" aria-hidden="true"><span data-chapter-label>00 / departure</span></p>
+    <nav class="route-nav" aria-label="Field guide navigation" hidden>
+      <a href="#guide" data-leave-guide aria-label="Back to the field guide map">
+        <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M1 5l7-3 6 3 7-3v15l-7 3-6-3-7 3ZM8 2v15m6-12v15"/></svg> Map
+      </a>
+      <a href="#path" data-leave-guide aria-label="Exit guide and continue to From receptors to whole animals">Exit ↓</a>
+    </nav>
     <div class="bar__actions">
       <a class="bar__link" href="./assets/Andry_Andrianarivelo_CV.pdf" target="_blank" rel="noopener" data-cursor="open">CV</a>
       <noscript><a class="bar__link" href="#index">index</a></noscript>
@@ -214,8 +220,9 @@
     <link rel="stylesheet" href="./css/factor-botany.css?v=fold-1">
     <link rel="stylesheet" href="./css/valley.css?v=substances-1">
     <link rel="stylesheet" href="./css/compute.css?v=studio-crt-1">
-    <link rel="stylesheet" href="./css/journey.css?v=arrival-1">
+    <link rel="stylesheet" href="./css/journey.css?v=rail-1">
     <link rel="stylesheet" href="./css/night-line.css?v=3">
+    <link rel="stylesheet" href="./css/guide-route.css?v=rail-1">
 
     <!-- ====================== 01 THE QUESTION (scroll film) ====================== -->
     <section class="film chapter" id="question" data-bg="#15102e" data-fg="#f6efe2" data-label="01 / the question">
@@ -1051,11 +1058,61 @@
          Purely informative, pictures first. Every line rests on one reference whose abstract was read
          (see SOURCES.md): nothing here comes from unpublished work. The brain is a toy, not an atlas,
          and the travelling marbles stand for signalling, not for a measured quantity. -->
-    <section class="guide chapter" id="guide" data-bg="#1b1333" data-fg="#f6efe2" data-label="03+ / field guide">
+    <section class="guide chapter" id="guide" aria-labelledby="route-title" data-bg="#1b1333" data-fg="#f6efe2" data-label="03+ / field guide">
       <div class="guide__head">
-        <p class="kicker mono">03 / field guide</p>
-        <h2 class="display" data-reveal>A short field guide.</h2>
-        <p class="guide__lede" data-reveal>Drugs, dopamine, serotonin, addiction and schizophrenia, in pictures.</p>
+        <div class="route-intro">
+          <p class="kicker mono">03 / field guide</p>
+          <h2 class="display" id="route-title">Choose your <em>route.</em></h2>
+          <p class="guide__lede">Tap a station for one topic, or take the train through all four.</p>
+        </div>
+
+        <nav class="route-map" aria-label="Field guide stations">
+          <img class="route-map__land" src="./assets/img/field-railway.svg" width="820" height="636" alt="" loading="lazy" decoding="async">
+          <svg class="route-map__rail" viewBox="0 0 820 636" fill="none" stroke="#1b1530" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <defs>
+              <path id="guide-line" d="M-65 239Q-4 207 99 207C320 207 387 325 716 325C836 325 825 434 649 434H108C-20 434 -7 570 213 570H653Q808 570 896 516"/>
+              <g id="guide-car" stroke-width="3">
+                <path d="M-29-8h58v6h-58Z" fill="#61384c"/>
+                <circle cx="-19" cy="-4" r="4" fill="#ffbf64"/><circle cx="19" cy="-4" r="4" fill="#ffbf64"/>
+                <rect x="-29" y="-30" width="58" height="21" rx="3" fill="#f46a59"/>
+                <path d="M-28-14h56" stroke="#ffe2a2" stroke-width="3"/>
+                <path d="M-32-30l6-5h52l6 5Z" fill="#54879a"/>
+                <path d="M-22-26h10v8h-10zm17 0H5v8H-5zm17 0h10v8H12Z" fill="#ffe4a3" stroke-width="2"/>
+              </g>
+            </defs>
+            <use href="#guide-line" stroke-width="19"/>
+            <use href="#guide-line" stroke="#ffd888" stroke-width="11"/>
+            <use href="#guide-line" stroke="#b65c4d" stroke-width="5" stroke-dasharray="1 9"/>
+            <g class="route-engine" transform="translate(330 258) rotate(19)" stroke-width="3">
+              <path d="M31-13l53-15v26Z" fill="#ffeab0" opacity=".44" stroke="none"/>
+              <path d="M-31-8H30L39 0H-31Z" fill="#c54a4a"/>
+              <path d="M-26-10V-38H-2V-27H23Q34-25 34-10Z" fill="#ff6950"/>
+              <path d="M-30-37v-5H2v5ZM15-28l-3-12H24l-3 12Z" fill="#558596"/>
+              <path d="M-20-32h12v10h-12ZM-1-18H32" fill="#ffe496"/>
+              <circle cx="-15" cy="-8" r="8" fill="#ffcb64"/><circle cx="4" cy="-7" r="6" fill="#ffcb64"/><circle cx="20" cy="-7" r="6" fill="#ffcb64"/>
+              <circle cx="31" cy="-20" r="5" fill="#fff3c8"/>
+              <g stroke="none" fill="#ffeabd" opacity=".88">
+                <ellipse cx="16" cy="-49" rx="7" ry="5"/><ellipse cx="1" cy="-57" rx="9" ry="6"/><ellipse cx="-18" cy="-63" rx="13" ry="7"/>
+              </g>
+            </g>
+            <use class="route-coach" href="#guide-car" transform="translate(264 238) rotate(16)"/>
+          </svg>
+          <a class="route-station" data-route="brain" href="#reel-brain"><span>Brain signals</span><b>1</b></a>
+          <a class="route-station" data-route="addiction" href="#reel-addiction"><span>Addiction</span><b>2</b></a>
+          <a class="route-station" data-route="schizophrenia" href="#reel-schizophrenia"><span>Schizophrenia</span><b>3</b></a>
+          <a class="route-station" data-route="circuits" href="#reel-circuits"><span>Treatment research</span><b>4</b></a>
+        </nav>
+
+        <div class="route-options">
+          <a class="route-ticket" data-route="all" id="guide-tour" href="#reel-brain">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="16" rx="4"/><path d="M4 10h16M8 14h1m6 0h1M12 2v8M8 18l-3 4m11-4 3 4M7 21h10"/></svg>
+            Take the whole tour <span aria-hidden="true">→</span>
+          </a>
+          <a class="route-skip" href="#path" data-leave-guide>
+            <span class="mono">Skip the guide</span>
+            From receptors to whole animals <i aria-hidden="true">↓</i>
+          </a>
+        </div>
       </div>
 
       <div class="reel" data-reel="brain" id="reel-brain" aria-label="Follow the black mouse"><!--reel-->
@@ -3210,19 +3267,20 @@
   <script src="./js/behavior-scene.js?v=30"></script>
   <script src="./js/neuron-scene.js?v=field-index-1"></script>
   <script src="./js/compute-scene.js?v=held-out-scale-1"></script>
+  <script src="./js/guide-route.js?v=rail-1"></script>
   <script src="./js/guide-signals.js?v=night-1"></script>
   <script src="./js/guide-night.js?v=3"></script>
   <script src="./js/guide-mouse.js?v=1"></script>
   <script src="./js/guide-dioramas.js?v=departure-1"></script>
-  <script src="./js/guide.js?v=night-3"></script>
+  <script src="./js/guide.js?v=rail-1"></script>
   <script src="./js/guide-portraits.js?v=on-air-1"></script>
   <script src="./js/guide-stories.js?v=departure-1"></script>
   <script src="./js/guide-acts.js?v=departure-1"></script>
-  <script src="./js/guide-reels.js?v=departure-1"></script><!--reel-->
+  <script src="./js/guide-reels.js?v=rail-1"></script><!--reel-->
   <script src="./js/guide-burden.js?v=commute-1"></script><!--burden-->
   <script src="./js/guide-outcomes.js?v=lantern-1"></script>
   <script src="./js/visit.js?v=journey-1"></script>
-  <script src="./js/journey.js?v=arrival-1"></script>
-  <script src="./js/main.js?v=fold-1"></script>
+  <script src="./js/journey.js?v=rail-1"></script>
+  <script src="./js/main.js?v=rail-1"></script>
 </body>
 </html>

@@ -19,10 +19,11 @@ Open http://localhost:8000/. Any static file server works.
 | `blog/` | The chapter index links to the story collection at `blog/index.html`. Standalone articles live in `blog/empathy.html`, `blog/desire.html`, `blog/smarter.html`, `blog/alcohol.html` and `blog/company.html`. Preserve the original empathy section links when editing the collection. |
 | `index.html` | Homepage content: hero, the question, toy model, where I look (three scales and computation), path, papers, tools, about, come visit, contact. Edit text and publications here. |
 | `css/main.css` | Styles. Design tokens (colours, type, spacing) are at the top. |
-| `js/journey.js`, `css/journey.css` | Original SVG landscapes link the alpine railway to the Seine. The script adds shortcuts for experiments, field guide, timeline and maps, connects the typewriter and monitor to their controls and builds each essay’s reading route from its contents links. Keep these links in reading order. |
+| `js/journey.js`, `css/journey.css` | Original SVG landscapes link the alpine railway to the Seine. The script adds shortcuts for experiments, timeline and maps, connects the typewriter and monitor to their controls and builds each essay’s reading route from its contents links. Keep these links in reading order. |
 | `js/main.js` | Animations (GSAP, ScrollTrigger, SplitText, Lenis). Every tunable value is in the `CONFIG` object at the top. |
 | `js/factors.js` | The "vulnerability factors" explorer: a tree of four families (its wood is drawn by `js/factors-tree.js`); every node (root, families, factors) has a card and a drawing. The text of the cards is in `index.html`. |
 | `js/factor-scenes.js`, `js/factor-stories.js` | Interactive SVG scenes for twenty tree nodes. Six leaves tell human stories and the Substance use leaf switches between four more, each with its own artwork, captions and studies. Use tap, drag, arrow keys or the labelled buttons. |
+| `js/guide-route.js`, `css/guide-route.css` | The optional field guide map. `assets/img/field-railway.svg` is the landscape. The track, train and station links are in `index.html`. |
 | `js/guide.js` | Field guide controls for the brain pathways, the addiction railway and its recovery branch. The captions are in `index.html`. |
 | `js/toy-model.js` | Same rain, different risks. Stress and support shift water levels in three jars and update the count across 100 fictional people. The illustration uses inline SVG and `assets/img/rain-garden.svg`. |
 | `js/guide-acts.js` | Human and mouse messenger maps and the circuit. The human brain uses inline SVG routes. The mouse and cell animations use sampled coordinates in `index.html`. |
@@ -62,7 +63,9 @@ Open http://localhost:8000/. Any static file server works.
 
 At `/` or `/#top`, the header and the sky share the midnight background from the first paint. The cover styles and controls load before the remaining chapters. For a cold-load check, disable the browser cache and delay `gsap.min.js`. The train should already be moving, and the balloon and index should respond to taps. The reduced-motion version keeps the controls and holds the train still.
 
-`js/main.js` builds the field guide and the following scroll scenes as the experiments approach. Test both a jump from the index and a direct visit to `/#schizophrenia-treatment`. Both need the final positions of earlier pinned chapters.
+The field guide at `/#guide` is optional. Scrolling past the map takes readers to `/#path`. Each station opens one topic and `/#guide-tour` opens all four. Map returns to the choices and Exit continues to the research path. Both remove the active guide panels from the scroll sequence.
+
+Test a jump from the index, a direct visit to `/#schizophrenia-treatment` and a return to the map after resizing. A link to an individual experiment should open only its own topic. With reduced motion, the same choices lead to vertically stacked sections.
 
 ## Accessibility and robustness
 

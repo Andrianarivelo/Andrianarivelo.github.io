@@ -41,12 +41,8 @@
   .journey.motion .scales .panel--intro { width: 100vw; }
   .journey .panel--intro .panel__go { display: none; }
 }
-.journey .guide__head, .journey .tools__head, .journey .papers__head { position: relative; align-content: center; }
-.journey .guide__head { min-height: 23vw; padding-right: 41%; }
-.journey .guide__head .display { font-size: min(6.25vw,6.5rem); }
-.journey .guide__head button { color: #ffd88c; }
-.j-book,.j-press,.j-desk { position: absolute; top: 50%; right: 0; translate: 0 -50%; width: 39%; }
-.j-book { width: 41%; }
+.journey .tools__head, .journey .papers__head { position: relative; align-content: center; }
+.j-press,.j-desk { position: absolute; top: 50%; right: 0; translate: 0 -50%; width: 39%; }
 .journey .guide { background-image: linear-gradient(#19213a,#1b1333 3% 98%,#261644); }
 .j-night { background: radial-gradient(ellipse at 46% 130%,var(--dusk), transparent 67%); --dusk: #4a4572; }
 .j-night--1 { --dusk: #61304c; }
@@ -127,20 +123,19 @@
 /* Small screens keep the subject of each panorama in the middle. */
 @media(max-width:899px){
   .j-woods .j-canopy { top: -1rem; right:-8%; opacity:.21; }
-  .journey .panel--intro .display,.journey .guide__head .display,.journey .path__head .display,
+  .journey .panel--intro .display,.journey .path__head .display,
   .journey .papers__head .display,.journey .tools__head .display { font-size: clamp(2.6rem,10vw,4.8rem); max-width: 16ch; }
   .journey .panel--intro .panel__lede,.journey .panel--intro .j-jumps { width: auto; }
   .journey .scales .panel--intro { padding-bottom: 1.4rem; gap: .85rem; }
   .journey .scales .panel:not(.panel--intro) { padding-block: 4rem 2rem; }
   .j-tissue .j-trace { bottom: 0; }
   .j-tissue .j-plate { height:auto; top:0; position: absolute; width: 170%; }
-  .journey .guide__head,.journey .papers__head,.journey .tools__head { padding-right: 0; min-height: 0; gap: .85rem; }
-  .j-scope,.j-book,.j-press,.j-desk { position: static; translate: none; width: min(94%,27rem); margin: .5rem auto; }
+  .journey .papers__head,.journey .tools__head { padding-right: 0; min-height: 0; gap: .85rem; }
+  .j-scope,.j-press,.j-desk { position: static; translate: none; width: min(94%,27rem); margin: .5rem auto; }
   .j-jumps { gap: .2rem .99rem; }
   .j-jumps button { font-size: .94rem; }
-  .journey .guide__head, .journey .panel--intro { grid-template-columns: minmax(0,1fr); }
-  .journey .panel--intro .j-jumps, .journey .guide__head .j-jumps, .journey .tools__head .j-jumps, .journey .papers__head .filters { order: 2; }
-  .j-book { width: min(89%,23rem); }
+  .journey .panel--intro { grid-template-columns: minmax(0,1fr); }
+  .journey .panel--intro .j-jumps, .journey .tools__head .j-jumps, .journey .papers__head .filters { order: 2; }
   .journey .reel__dot { width: 1.76rem; height: 2.4rem; }
   .journey .guide.has-reels .reel__dots { bottom: 0; }
   .journey .guide.reels-compact .reel__dot::after { position: static; }

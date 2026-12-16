@@ -247,27 +247,6 @@
     });
     follow(art);
   }
-  function observatory() {
-    const page='M309 254Q190 200 68 244L23 340Q150 322 309 375Z';
-    const dome=path('M-75-45V-107Q0-157 75-107V-45Z',mint,ink,5)
-      +path('M-85-104Q-82-187 0-189Q82-185 83-104Z',coral,ink,5)
-      +path('M-44-104Q-39-181 6-188Q-5-150 9-104Z',berry,ink)
-      +at(26,-146,group('j-lens',box(-18,-21,155,42,blue,4,ink,5)
-        +box(96,-31,51,62,gold,3,ink,4)+box(141,-37,15,74,cream,2,ink,5)+line('M0-9h72',mint,6)),1,-27)
-      +box(-90,-111,180,15,ink,6)+times(4,i=>box(-57+i*32,-87,17,32,ink,6));
-    return frame(620,410,veil(.8,stars(610,220,37))
-      +disc(196,133,81,'#f9c678')+at(240,159,cloud('#ffd791'),.85)
-      +at(84,83,birds(ink),.76)+path('M8 350L64 253L539 242L612 348L601 366Q417 355 308 393Q155 353 22 367Z',coral,ink,5)
-      +path(page,cream,ink,4)+`<g transform="translate(618 0) scale(-1 1)">${path(page,cream,ink,4)}</g>`
-      +path('M70 264L205 126L278 196L341 150L560 271L314 329Z','#777ca2',ink,4)
-      +path('M142 191L205 126L274 193L228 167L235 197L201 151L170 185L177 167Z',cream)
-      +at(393,265,dome,.95)+path('M72 278Q182 190 326 236T544 268L306 328Z',pine,ink,4)
-      +grove(159,268,7,ink,.76)+grove(443,269,5,ink,.78)
-      +path('M279 229Q355 269 267 278Q234 295 309 330L354 310Q239 288 307 282Q388 261 279 229Z',mint)
-      +line('M48 322Q192 300 288 351M571 320Q433 305 332 349',berry,3)
-      +path('M117 260L98 368L124 351L139 374L145 258Z',coral,ink,4)
-      +at(189,244,group('j-bob',folded()),.46));
-  }
   // Four stops along the valley, from the first cabin to the observatory.
   function skyline(i) {
     const shore='#13102c', windowLight='#ffc37c';
@@ -298,16 +277,7 @@
     return hill+at(1185,211,dome)+grove(1320,200,16,shore,.8)+grove(14,206,18,shore);
   }
   function guide() {
-    const head=$('.guide__head');
-    const book=mount(head,'j-book',observatory());
     const reels=all('[data-reel]');
-    navigation(head,['Brain signals','Addiction','Schizophrenia','Treatment research'],i=>{
-      const first=$('.reel__panel',reels[i]);
-      const title=focusHeading(first);
-      if(window.GuideReels?.goTo(first,false)) return;
-      if(title) title.scrollIntoView({block:'center'});
-    });
-    follow(book);
     const constellations=[
       'M30 79L80 50 130 62 181 29 221 66 302 74 271 106 164 129 80 119 30 79',
       'M10 98L62 92 96 47 142 122 173 17 206 106 237 78 312 77',

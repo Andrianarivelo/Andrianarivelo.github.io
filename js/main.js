@@ -112,7 +112,13 @@
         factors.panel.scrollIntoView({ block: 'start' });
       }), { once: true });
     }
-    window.GuideScenes?.buildStill();
+    const setup = () => { if (window.GuideRoute.open) window.GuideScenes?.buildStill(); };
+    setup();
+    window.GuideRoute.connect({ mount: setup });
+    const target = document.getElementById(location.hash.slice(1));
+    if (window.GuideRoute.open && target) window.addEventListener('load', () => {
+      if (target.id === location.hash.slice(1)) window.GuideRoute.land(target);
+    }, { once:true });
     return;
   }
 
@@ -726,7 +732,9 @@
       model: () => sceneModel(),
       factors: () => sceneFactors(),
       approach: () => sceneScales(isDesktop),
-      guide: () => (window.GuideScenes ? window.GuideScenes.build(isDesktop, visitApi) : undefined),
+      // The route owns its own GSAP contexts and cleans them up on a
+      // switch or resize. Keep them out of the parent media context.
+      guide: () => { guideMounted = true; context.ignore(buildGuide); },
       path: () => scenePath(),
       papers: () => sceneLists(),
       tools: () => sceneTools(),
@@ -735,16 +743,46 @@
       faculty: () => (window.VisitScenes ? window.VisitScenes.faculty(isDesktop, visitApi) : undefined),
       contact: () => sceneContact(),
     };
+    // A changed itinerary only replaces the guide pins. In particular,
+    // the journey, publication filters and portrait keep their state.
+    const route = window.GuideRoute;
+    const guide = $('#guide');
+    let guideMounted = false;
+    let undoGuide;
+    function buildGuide() {
+      if (!route.open) return;
+      const stopScenes = window.GuideScenes?.build(isDesktop, visitApi);
+      const labels = gsap.context(() => {
+        $$('[data-subchapter]:not([hidden])',guide).forEach(part => subThemeTrigger(part,guide));
+      });
+      undoGuide = () => { labels.revert(); stopScenes?.(); };
+    }
+    function clearGuide() {
+      undoGuide?.();
+      undoGuide = null;
+    }
+    function replaceGuide() {
+      if (!guideMounted) return;
+      const previous = ScrollTrigger.getAll();
+      const marker = previous.findIndex(item => item.trigger === guide);
+      const order = new Map(previous.map((trigger,i) => [trigger,i]));
+      context.ignore(buildGuide);
+      // The guide theme and all later pins must measure AFTER these pins.
+      ScrollTrigger.sort((a,b) => (order.get(a) ?? marker-.5) - (order.get(b) ?? marker-.5));
+      ScrollTrigger.refresh();
+      lenis?.resize();
+      pinnedScene = false;
+    }
     // Build pins in reading order. On a fresh visit only the opening chapters
-    // are needed. Start the field guide several screens ahead of its first
-    // panel, or immediately for a deep link, restored scroll or index jump.
+    // are needed. Start the remaining chapters ahead of the field guide
+    // map, or immediately for a deep link, restored scroll or index jump.
     const chapters = $$('.chapter');
     const later = chapters.splice(chapters.findIndex(section => section.id === 'guide'));
     function mount(section) {
       const cleanup = scenes[section.id]?.();
       if (typeof cleanup === 'function') cleanups.push(cleanup);
       themeTrigger(section);
-      $$('[data-subchapter]', section).forEach(part => subThemeTrigger(part, section));
+      if (section !== guide) $$('[data-subchapter]', section).forEach(part => subThemeTrigger(part, section));
     }
     chapters.forEach(mount);
     let watch;
@@ -766,6 +804,12 @@
       later.splice(0).forEach(mount);
       lenis?.resize();
     });
+    route.connect({
+      prepare: () => { if (later.length) context.mountLater(); },
+      unmount: clearGuide,
+      mount: replaceGuide,
+    });
+    cleanups.push(() => { clearGuide(); route.connect(null); });
     const entry = document.getElementById(location.hash.slice(1))?.closest('.chapter');
     if (later.includes(entry) || window.scrollY > innerHeight || !window.IntersectionObserver) {
       context.mountLater();
@@ -810,7 +854,7 @@
       else factors.panel.scrollIntoView({ block: 'center' });
       return;
     }
-    if (!target || !target.matches('#molecules, .chapter, .guide__third, .reel, .reel__panel, .reel__panel *')) return;
+    if (!target || !target.matches('#molecules, .chapter, #guide *')) return;
     // A deep link needs final pin positions after the fonts and images settle.
     ScrollTrigger.refresh();
     lenis?.resize();
@@ -821,7 +865,10 @@
       else window.scrollTo(0, destination);
       return;
     }
-    if (window.GuideReels?.goTo(target, true)) return;
+    if (window.GuideRoute.open && target.closest('#guide')) {
+      window.GuideRoute.land(target);
+      return;
+    }
     if (!target.matches('.chapter, .guide__third, .reel')) return;
     if (lenis) lenis.scrollTo(target, { immediate: true, force: true });
     else target.scrollIntoView();

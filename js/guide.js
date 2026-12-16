@@ -354,7 +354,7 @@
     create(section);
     const undoReels = window.GuideReels ? window.GuideReels.build(isDesktop, api) : null;
     const context = gsap.context(() => {
-      if (api && api.reveals) api.reveals(section);
+      if (section.querySelector('#schizophrenia-symptoms')?.hidden) return;
 
       // The portraits carry their own motion. Reveal each complete print as it enters.
       const families = $('.guide__families', section);

@@ -665,7 +665,8 @@
       else window.scrollTo({ top: y, behavior: immediate === false ? 'smooth' : 'auto' });
       return y;
     }
-    dots.forEach((dot, index) => dot.addEventListener('click', () => goTo(index, false)));
+    const chooseDot = event => goTo(dots.indexOf(event.currentTarget),false);
+    dots.forEach(dot => dot.addEventListener('click', chooseDot));
 
     // ---- a finger that swipes sideways goes to the next or the previous screen (a tap stays a tap) ----
     const touch = { x: 0, y: 0, on: false };
@@ -706,6 +707,7 @@
         return stops.some((stop) => Math.abs(stop.over - stop.built) > size.h * CONFIG.rebuild || (stop.over > 0) !== (stop.built > 0));
       },
       kill() {
+        dots.forEach(dot => dot.removeEventListener('click', chooseDot));
         pin.removeEventListener('touchstart', onTouchStart);
         pin.removeEventListener('touchend', onTouchEnd);
         flight?.kill();
@@ -776,7 +778,7 @@
     const gsap = window.gsap;
     const ScrollTrigger = window.ScrollTrigger;
     if (!guide || !gsap || !ScrollTrigger) return undefined;
-    const reels = $$('.reel[data-reel]', guide);
+    const reels = $$('.reel[data-reel]', guide).filter(reel => !reel.closest('[hidden]'));
     if (!reels.length) return undefined;
     const compact = !isDesktop;                                       // a phone or a narrow window
     guide.classList.add('has-reels');
