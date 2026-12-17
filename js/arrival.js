@@ -268,3 +268,13 @@ document.addEventListener('focusin', ({target}) => {
   }
   for(const event of ['focus','pointerdown','click','contextmenu']) link.addEventListener(event,destination);
 })();
+
+const printButton = document.querySelector('.handout');
+printButton.hidden = false;
+printButton.addEventListener('click', () => window.print());
+document.querySelector('.bar__index').addEventListener('click', () => {
+  const section = [...document.querySelectorAll('main > .chapter,[data-subchapter],.guide__next')]
+    .filter(n => n.getClientRects().length && n.getBoundingClientRect().top <= innerHeight*.42).pop();
+  const link = document.querySelector('#index .reading-link');
+  link.hash = section?.id || 'circuit-treatments';
+});

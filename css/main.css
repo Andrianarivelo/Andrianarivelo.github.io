@@ -682,6 +682,8 @@ html[lang=fr] .chip { max-width:100%; }
   html[lang=fr] .hero__lede { font-size:clamp(1.26rem,5.3vw,1.68rem); }
   html[lang=fr] .family__name { font-size:clamp(.81rem,3.8vw,1.19rem); }
 }
+.reading-link,.handout:not([hidden]) { display:inline-flex; min-height:44px; align-items:center; text-decoration:underline; text-underline-offset:.25em; }
+.index .reading-link { color:#ffdd9e; }
 /* A closing sentence stays in normal flow after each experiment, outside its pin. */
 .lab-note {
   grid-column: 1 / -1; display: flex; align-items: center; gap: .75rem;

@@ -1,0 +1,30 @@
+/* Print the chapter notes and the complete bibliography, including filtered rows. */
+@page { margin: 15mm 17mm; }
+@media print {
+  html,body,body * { background: white!important; color: #141128!important; box-shadow:none!important;
+    position:static!important; overflow:visible!important; transform:none!important;
+    opacity:1!important; visibility:visible!important; animation:none!important; transition:none!important;
+    height:auto!important; min-height:0!important; max-height:none!important; content-visibility:visible!important; }
+  body { margin:0!important; font:10.5pt/1.26 Georgia,serif!important; }
+  body > :not(#main,#index),#main > :not(#papers),#index > :not(.index__list),
+  #index .index__blog,#index svg,#index .index__summary,#papers > :not(.papers__list),
+  #papers .paper-actions,#papers .paper__go,body *::before,body *::after { display:none!important; }
+  body #index,body #index .index__list,body #index li,body #index li a,body #index .index__note,
+  body #main,body #papers,body #papers .papers__list,body #papers .paper,body #papers .paper > a {
+    display:block!important; width:auto!important; max-width:none!important; margin:0!important;
+    border:0!important; padding:0!important; font:inherit!important; text-decoration:none!important; }
+  body #index::before,body #papers::before {
+    display:block!important; font:bold 17pt/1.25 Georgia,serif; margin-bottom:5mm;
+    content:"Andry Andrianarivelo · Neuroscience of vulnerability";
+  }
+  body:lang(fr) #index::before { content:"Andry Andrianarivelo · Neurosciences de la vulnérabilité"; }
+  body #index::after { display:block!important; content:"andrianarivelo.com   ·   Inserm UMR-S 1144   ·   andry.andrianarivelo@u-pariscite.fr"; margin-top:4mm; font:10pt Georgia,serif; }
+  body #index li,body #papers .paper { break-inside:avoid; padding-bottom:2.6mm!important; }
+  body #index :is(.index__folio,.index__title),body #papers :is(.paper__year,.paper__main,.paper__title) {
+    display:inline!important; font:bold 10.5pt/1.26 Georgia,serif!important; letter-spacing:0; }
+  body #papers { break-before:page; }
+  body #papers::before { content:"Andry Andrianarivelo · Publications"; }
+  body #papers .paper__meta,body #papers .paper > a::after {
+    display:block!important; font:9pt/1.2 Georgia,serif; content:attr(href); }
+  body #papers .paper__meta { margin-top:.5mm; }
+}
