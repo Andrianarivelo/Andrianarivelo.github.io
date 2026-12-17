@@ -2,23 +2,25 @@
 <html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eFFdymbxwSFO7IfByxlKTx8eAs86ODW4XXmxqXX6T8k=' 'strict-dynamic'; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta http-equiv="x-dns-prefetch-control" content="off">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Field guide | Andry Andrianarivelo</title>
   <meta name="description" content="Follow the black mouse through brain signals, addiction, schizophrenia and research on treatment.">
+  <link rel="preload" as="image" href="./assets/img/night-mouse.svg" fetchpriority="high">
   <link rel="canonical" href="https://andrianarivelo.com/guide.html">
     <link rel="stylesheet" href="./css/main.css">
     <link rel="stylesheet" href="./css/guide.css">
-    <link rel="stylesheet" href="./css/guide-signals.css">
-    <link rel="stylesheet" href="./css/guide-acts.css">
+    <noscript data-near=".signal"><link rel="stylesheet" href="./css/guide-signals.css"></noscript>
+    <noscript data-near=".acts"><link rel="stylesheet" href="./css/guide-acts.css"></noscript>
     <link rel="stylesheet" href="./css/guide-reels.css">
-    <link rel="stylesheet" href="./css/guide-burden.css">
-    <link rel="stylesheet" href="./css/guide-outcomes.css">
-    <link rel="stylesheet" href="./css/guide-stories.css">
+    <noscript data-near=".rx, .circuits"><link rel="stylesheet" href="./css/guide-burden.css"></noscript>
+    <noscript data-near=".rx"><link rel="stylesheet" href="./css/guide-outcomes.css"></noscript>
+    <noscript data-near=".story"><link rel="stylesheet" href="./css/guide-stories.css"></noscript>
     <link rel="stylesheet" href="./css/night-line.css">
     <link rel="stylesheet" href="./css/guide-route.css">
+  <script src="./js/reader.js?v=78515dca66f1" defer integrity="sha256-eFFdymbxwSFO7IfByxlKTx8eAs86ODW4XXmxqXX6T8k="></script>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
@@ -39,7 +41,7 @@
       <div class="reel__pin"><!--reel-->
       <div class="reel__track"><!--reel-->
       <section class="reel__panel reel__panel--meet" data-panel="mouse" data-leave="zoom-in" aria-labelledby="meet-heading"><div class="reel__fit"><div class="meet"><figure class="meet__figure">
-        <img class="meet__mouse" src="./assets/img/night-mouse.svg" width="600" height="414" alt="A black mouse with a red scarf looks up at the station bell." loading="lazy" decoding="async">
+        <img class="meet__mouse" src="./assets/img/night-mouse.svg" width="600" height="414" alt="A black mouse with a red scarf looks up at the station bell." loading="eager" fetchpriority="high" decoding="async">
         <img class="meet__brain" data-reveal-on-zoom src="./assets/img/night-brain.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <span class="meet__focus" data-focus></span>
         </figure><div class="meet__words"><p class="meet__kicker mono">the night train</p>

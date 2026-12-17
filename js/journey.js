@@ -629,7 +629,8 @@
     const art=frame(1600,216,disc(950,119,72,gold)+at(195,75,cloud(cream),1.3)+at(1205,69,cloud(cream))
       +scene+path('M0 168Q485 127 813 175T1600 146V225H0Z',ink)
       +group('j-post',at(0,70,swift(true),.84)),'j-pan');
-    const start=mount(hero,'j-cover',art,'afterend');
+    const start=$('.j-cover');
+    start.innerHTML=art;
     const bird=$('.j-post',start);
     follow(start,p=>shift(bird,588+p*448,-16*Math.sin(p*7)));
     const end=$('.end');

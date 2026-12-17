@@ -266,3 +266,5 @@ html:has(.reading-route) #entry :is([id],a,button,input,summary,[tabindex]) { sc
   .reading-route nav { grid-template-columns:1fr 1fr; }
   .reading-route nav a::before { margin-right:.4rem; }
 }
+
+@media (scripting: none) { .j-cover:empty { display: none; } }
