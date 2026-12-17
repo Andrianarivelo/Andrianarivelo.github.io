@@ -8,6 +8,14 @@
   <circle cx="-8" cy="-13" r="9" fill="#fffdf3"/><circle cx="11" cy="7" r="4.3" fill="#fff7df"/>
  </g>
  <style>
+  .cue{display:none}.cue:target{display:inline}
+  svg:has(.cue:target) .head{animation:none}
+  svg:has(#rain:target,#look:target,#leaf:target,#wave:target) .head{transform:rotate(-9deg)}
+  svg:has(#book:target,#route:target,#class:target,#plan:target) .head{transform:rotate(8deg)}
+  svg:has(#wave:target) [data-joint="paws"]{transform-origin:310px 280px;transform:rotate(-34deg)}
+  svg:has(#wave:target,#sprout:target) [data-joint="joy"]{opacity:1}
+  svg:has(#wave:target,#sprout:target) [data-joint="eyes"]{opacity:0}
+
   .head{transform-origin:334px 238px}.eyes{transform-origin:0 159px}.nose{transform-origin:510px 190px}
   .tail{transform-origin:201px 341px}.ear{transform-origin:304px 144px}
   @media(prefers-reduced-motion:no-preference){
@@ -116,4 +124,18 @@
  </g>
 </g>
 </g></g></g></g></g>
+<g fill="#ffc531" stroke="#15102e" stroke-width="12">
+ <g id="look" class="cue"><circle cx="453" cy="158" r="95" fill="#a8dcff" fill-opacity=".26" stroke-width="20"/><path d="M512 236L565 301" stroke-width="29"/><path d="M387 152Q396 108 431 100" fill="none" stroke="#fff1d2"/></g>
+ <g id="rain" class="cue" fill="#68bbd3"><path d="M66 4Q-4 108 66 108Q136 108 66 4ZM143 110Q91 186 143 186Q195 186 143 110Z"/></g>
+ <g id="leaf" class="cue"><path fill="#88d9c0" d="M41 25Q29 188 169 170Q196 66 41 25Z"/><path d="M74 75L191 203M105 111L109 75" fill="none"/></g>
+ <g id="atom" class="cue"><path d="M62 105L144 57L146 162Z" fill="none" stroke="#ffb740" stroke-width="27"/><circle cx="62" cy="105" r="38" fill="#ff7056"/><circle cx="144" cy="57" r="29" fill="#f6efe2"/><circle cx="146" cy="162" r="29" fill="#615baf"/></g>
+ <g id="ticket" class="cue" transform="rotate(-16 454 304)"><path d="M385 268H559V355H385Z"/><path d="M510 269V354" stroke-dasharray="14 14"/><path d="M411 297H477M411 325H450"/></g>
+ <g id="route" class="cue"><path fill="#ffe1a0" d="M372 268L421 244L478 270L548 241V344L478 378L421 353L372 373Z"/><path d="M420 245V351M478 270V376" stroke="#a95447" stroke-width="8"/></g>
+ <g id="book" class="cue"><path fill="#f6efe2" d="M331 263Q391 242 456 285Q512 240 578 261V355Q506 348 456 385Q402 350 331 355Z"/><path d="M456 285V379" stroke="#de735f"/></g>
+ <g id="tools" class="cue"><path fill="#a8dcff" d="M378 360L492 246Q476 188 540 190L518 216L543 241L570 216Q578 272 519 277L416 391Z"/></g>
+ <g id="class" class="cue"><path d="M389 378L491 265L543 250L531 299L426 406Z"/><path d="M491 265L531 299M413 355L448 382" fill="none"/></g>
+ <g id="plan" class="cue"><path d="M498 380C463 345 417 315 433 272C451 218 543 219 558 270Q578 315 498 380Z" fill="#ff775e"/><circle cx="496" cy="288" r="20" fill="#fff1d2"/></g>
+ <g id="sprout" class="cue"><path d="M134 217Q138 135 64 58M116 143L149 88" fill="none" stroke="#22858b" stroke-width="22"/><circle cx="72" cy="77" r="56" fill="#ff765e"/><circle cx="72" cy="77" r="22"/></g>
+ <g id="wave" class="cue" fill="none" stroke="#ffb740" stroke-width="19"><path d="M146 154Q88 142 84 80M129 202Q33 180 29 88"/></g>
+</g>
 </svg>

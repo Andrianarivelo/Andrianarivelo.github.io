@@ -137,7 +137,7 @@
         +path('M16-110L34-96L23-89Z',berry));
     const slope=veil(.43,woods)+path('M0 113Q296 102 641 202T1600 140V260H0Z','#b85b3f')
       +path('M0 204Q303 106 732 187Q1020 230 1600 170V266H0Z','#e99056')
-      +at(790,220,fox,.92)+times(18,i=>at(22+i*94,258,fern(i%3?'#443136':'#844236'),.43+(i*29%38)*.01,-20+i*13%65))
+      +at(790,220,fox,.46)+times(18,i=>at(22+i*94,258,fern(i%3?'#443136':'#844236'),.43+(i*29%38)*.01,-20+i*13%65))
       +path('M0 201Q95 255 451 238T1176 234T1600 185V262H0Z','#283138');
     const leaf = path('M0 0Q-8-24 22-38Q36-9 0 0Z',gold)+line('M-5 5L17-28','#ac5639',2);
     const art=backdrop(section,'j-woods',frame(1600,260,slope,'j-pan')
@@ -145,10 +145,7 @@
       +frame(1600,260,times(11,i=>at(i*144+40,i*79%105,group('j-fall',leaf),.32+(i%5)*.092,i*63%40-20)),'j-pan'));
     const leaves=all('.j-fall',art);
     leaves.forEach((g,i)=>g.style.animationDelay=-i*1.8+'s');
-    section.addEventListener('click',e=>{
-      if(!e.target.closest('[data-factor], [data-factors-next], [data-factors-prev]') || motion.matches) return;
-      $('.j-listen',art).animate([{rotate:'0deg'},{rotate:'-16deg',offset:.2},{rotate:'0deg'}],{duration:860});
-    });
+
     follow(section);
   }
 
@@ -478,7 +475,7 @@
       +at(1146,113,birds(ink),1.2)+at(150,238,tower('#625380'),.83)
       +at(-35,34,street(0,218,23,'#4e406b'),.89)
       +path('M0 208Q425 197 726 225T1600 183V268H0Z',night)
-      +group('j-post',at(0,112,swift(),.89)),'j-pan');
+      +group('j-post',at(0,112,swift(),.48)),'j-pan');
     const rooftops=backdrop(about,'j-roofs',lights);
     backdrop($('.about__portrait'),'j-studio',frame(560,560,
       disc(262,227,190,'#f8cb90')+at(461,305,group('j-plant',sprout('#509889',pine)),1.24,13)
@@ -513,7 +510,7 @@
     const sky=backdrop(faculty,'j-campus',
       frame(1600,520,group('j-drift',at(1294,134,cloud(cream),1.35)+at(92,443,cloud(cream),1.68)
         +at(892,346,cloud(cream),1.2))+at(1106,292,birds(ink),1.65)
-        +group('j-post',at(32,219,swift(true),.9)),'j-sky')
+        +group('j-post',at(32,219,swift(),.45)),'j-sky')
       +frame(1600,254,times(23,i=>at(4+75*i,267,group('j-plant',
         sprout('#5a9582','#2a715b')+at(-47,-151,times(5,j=>at(0,0,oval(0,15,12,16,[cream,coral,gold][i%3]),1,j*72))
           +dot(0,0,9,ink))),.44+(i%7)*.105,i*27%62-18))
@@ -530,8 +527,7 @@
       +group('j-glints',glints(71,314,1414,'#67ad99',42)+glints(981,309,122,'#fdd796',15))
       +group('j-arrival',at(0,350,group('j-bob',folded()),1.2))
       +path('M0 301Q262 398 740 370T1600 294V400H0Z',ink)
-      +`<path d="M78 104C251 45 259 208 493 159S776 18 928 94" stroke="${cream}" stroke-width="4" stroke-dasharray="6 14" fill="none"/>`
-      +at(966,107,group('j-bob',swift(true)),1.48,-9),'j-pan'));
+      +at(966,107,group('j-bob',swift()),.45,-9),'j-pan'));
     $('.foot',contact).before(goodbye);
     const littleBoat=$('.j-arrival',goodbye);
     follow(contact,p=>shift(littleBoat,530+602*p));

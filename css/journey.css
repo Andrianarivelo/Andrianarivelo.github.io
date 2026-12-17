@@ -183,7 +183,7 @@
   .journey.motion .place__credit { width:auto; left:0; right:0; translate:none; font-size:.62rem; }
   .journey.motion .place__text .display { font-size: min(6vw,10svh); }
   .journey.motion .place__text { gap:.45rem; }
-  .journey.motion .place__text .kicker { display:none; }
+  .journey.motion .place__text .kicker { position: absolute; bottom: 1rem; left: var(--pad); }
   .journey.motion .place__steps { font-size: .88rem; min-height: 7.6em; }
   .journey .place__text .j-jumps { margin:0; column-gap:.65rem; }
   .journey .place__text .j-jumps button { font-size:.86rem; }

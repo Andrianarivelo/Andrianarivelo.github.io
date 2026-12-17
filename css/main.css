@@ -124,6 +124,13 @@ em { font-style: italic; }
 #contact { --sec-bg: var(--coral); --sec-fg: var(--ink); }
 html.motion .chapter { background: transparent; color: inherit; }
 
+.kicker .conductor {
+  display: inline-block; vertical-align: middle; width: clamp(4.4rem, 6.2vw, 6.5rem);
+  height: auto; margin: -1.05rem 0 -.6rem .45rem; pointer-events: none;
+}
+@media (max-width: 430px), (max-height: 690px) {
+  .kicker .conductor { width: 3.65rem; margin: -.75rem 0 -.45rem .15rem; }
+}
 .kicker { opacity: 0.75; margin-bottom: 1.2rem; }
 .display {
   font-family: var(--f-display);
