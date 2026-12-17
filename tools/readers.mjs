@@ -23,7 +23,7 @@ for (const name of ['guide','index','company','alcohol','desire','empathy','smar
     // Keep the notebook panoramas without shipping homepage-only scenes.
     scripts.push(source('js/journey.js').replace("if ($('#main > .chapter'))", 'if (false)'));
   }
-  scripts.push(source('js/reader.js'));
+  scripts.push(source('js/reader.js'),source('js/offline.js'));
   const js = minify(scripts.map(s=>'(()=>{\n'+s+'\n})();').join('\n'), 'js');
   write('reading/'+name+'.css',css);
   write('reading/'+name+'.js',js);

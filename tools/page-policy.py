@@ -33,7 +33,7 @@ def update(page):
     # The diagrams use inline presentation properties and SVG/CSS variables.
     policy = (f"default-src 'none'; script-src {scripts}; script-src-attr 'none'; "
               "style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; "
-              "font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; "
+              "font-src 'self'; worker-src 'self'; manifest-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; "
               "base-uri 'none'; form-action 'none'; upgrade-insecure-requests")
     html = re.sub(r'  <meta (?:http-equiv="(?:Content-Security-Policy|x-dns-prefetch-control)"|name="referrer") [^>]+>\n', '', html)
     charset = '  <meta charset="utf-8">\n'
