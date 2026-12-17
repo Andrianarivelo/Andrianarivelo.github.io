@@ -14,7 +14,7 @@
   const word=(x,y,t,c=paper,size=23,anchor='middle')=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${anchor}" font-size="${size}" font-weight="680">${t}</text>`;
   const grad=(id,...stops)=>`<linearGradient id="${id}" x2="0" y2="1">${stops.map((c,i)=>`<stop offset="${i/(stops.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
   const paint=id=>'url(#'+id+')';
-  const mouse=(x,y,w,anchor=true)=>`<image ${anchor?'data-mouse-anchor=""':''} x="${x}" y="${y}" width="${w}" height="${w*.69}" href="./assets/img/night-mouse.svg?v=3"/>`;
+  const mouse=(x,y,w,anchor=true)=>`<image ${anchor?'data-mouse-anchor=""':''} x="${x}" y="${y}" width="${w}" height="${w*.69}" href="/assets/img/night-mouse.svg?v=3"/>`;
   const star=path('M0-15Q2-2 12 0Q2 2 0 15Q-2 2-12 0Q-2-2 0-15Z',paper);
   const skyDots=(w,h)=>count(55,i=>at((67+173*i)%w,(13+137*i*i+56*i)%h,i%9===1?star:dot(0,0,2.1,paper),.35+i%8*.1));
   const lamp=(x,y,r,c)=>dot(x,y,r*2.7,c+'18')+dot(x,y,1.58*r,c+'33')+dot(x,y,r,c);

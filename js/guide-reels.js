@@ -578,7 +578,7 @@
             traveller.classList.toggle('nl-rolling',jump.a.train);
             traveller.innerHTML=jump.a.train
               ? crossing()
-              : '<img src="./assets/img/night-mouse.svg?v=3" alt="">';
+              : '<img src="/assets/img/night-mouse.svg?v=3" alt="">';
           }
           const x = Number(gsap.getProperty(track, 'x'));
           const t = Math.min(1, (state.p - CONFIG.takeOff) / (CONFIG.landing - CONFIG.takeOff));   // the leap itself, 0 to 1

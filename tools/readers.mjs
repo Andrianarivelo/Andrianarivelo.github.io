@@ -29,6 +29,9 @@ for (const name of ['guide','index','company','alcohol','desire','empathy','smar
   write('reading/'+name+'.js',js);
   const rev = createHash('sha256').update(css).digest('hex').slice(0,12);
   const prefix = guide ? './' : '../';
-  write(page, source(page).replace(/<link rel="stylesheet" href="[^"]*reading\/[^"]+">/,
-    '<link rel="stylesheet" href="'+prefix+'reading/'+name+'.css?v='+rev+'">'));
+  for (const file of guide ? [page,'fr/guide.html'] : [page]) {
+  const relative = file===page ? prefix : '../';
+  write(file, source(file).replace(/<link rel="stylesheet" href="[^"]*reading\/[^"]+">/,
+    '<link rel="stylesheet" href="'+relative+'reading/'+name+'.css?v='+rev+'">'));
+  }
 }

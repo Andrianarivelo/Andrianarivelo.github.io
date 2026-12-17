@@ -21,8 +21,8 @@
     if (open === !menu.hidden) return;
     menu.hidden = !open;
     button.setAttribute('aria-expanded', open);
-    button.setAttribute('aria-label', open ? 'Close chapter index' : 'Open chapter index');
-    button.querySelector('span').textContent = open ? 'close index' : 'index';
+    button.setAttribute('aria-label', open ? (document.documentElement.lang==='fr'?'Fermer le sommaire':'Close chapter index') : (document.documentElement.lang==='fr'?'Ouvrir le sommaire':'Open chapter index'));
+    button.querySelector('span').textContent = open ? (document.documentElement.lang==='fr'?'fermer':'close index') : 'index';
     main.inert = open;
     document.documentElement.classList.toggle('index-open', open);
     if (open) {
@@ -79,7 +79,7 @@
   const resources = new Map();
   function load(type, names = '') {
     return Promise.all(names.split(' ').filter(Boolean).map(name => {
-      const url = './' + type + '/' + name + '.' + type + '?v=12';
+      const url = '/' + type + '/' + name + '.' + type + '?v=12';
       if (!resources.has(url)) resources.set(url, new Promise((resolve, reject) => {
         const node = document.createElement(type === 'css' ? 'link' : 'script');
         // Ordered classic scripts can download in parallel, including dependencies.
@@ -110,6 +110,7 @@
     if (pending.has(section)) return pending.get(section);
     if (!core) {
       const libraries = reduced ? '' : 'vendor/gsap.min vendor/ScrollTrigger.min vendor/SplitText.min vendor/DrawSVGPlugin.min vendor/lenis.min';
+      if (document.documentElement.lang === 'fr') load('js','french');
       core = Promise.all([load('css', 'journey'), load('js', libraries + ' journey main')]);
     }
     const [css,js] = assets[section.id] || [];
@@ -250,3 +251,20 @@ document.addEventListener('focusin', ({target}) => {
   }
   if (target.closest('.reel__panel')) window.GuideReels?.goTo(target, true);
 });
+
+// Use the visible chapter even if the reader scrolled away from a deep link.
+(() => {
+  const link = document.querySelector('.bar a[hreflang]');
+  const path = link.pathname;
+  function destination() {
+    const chapters = [...document.querySelectorAll('main > .chapter, #glance, [data-subchapter], .guide__next')];
+    const current = chapters.filter(n => n.getClientRects().length &&
+      n.getBoundingClientRect().top <= innerHeight * .42).pop();
+    let id = current?.id || (current ? 'circuit-treatments' : 'top');
+    const exact = document.getElementById(location.hash.slice(1));
+    if (exact && current?.contains(exact) && exact.getBoundingClientRect().bottom > 0 &&
+        exact.getBoundingClientRect().top < innerHeight) id = exact.id;
+    link.href = path + location.search + (id === 'top' ? '' : '#' + id);
+  }
+  for(const event of ['focus','pointerdown','click','contextmenu']) link.addEventListener(event,destination);
+})();

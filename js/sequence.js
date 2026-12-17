@@ -22,7 +22,7 @@
   // --------------------------------------------------------------------------
   // PARAMETERS
   // --------------------------------------------------------------------------
-  const SEQUENCE_ROOT = './assets/seq/';   // folder that contains one sub-folder per sequence
+  const SEQUENCE_ROOT = '/assets/seq/';   // folder that contains one sub-folder per sequence
   const EXTENSION = 'webp';
   const FRAME_CONCURRENCY = 4;  // leave bandwidth for chapter artwork and fonts
   const DIGITS = 3;                        // 000.webp, 001.webp ...

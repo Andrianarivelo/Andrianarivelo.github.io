@@ -207,7 +207,7 @@
     let pixels;
     return {
       async load() {
-        const response=await fetch('./assets/img/stories/land.json');
+        const response=await fetch('/assets/img/stories/land.json');
         if(!response.ok) return;
         g.fillStyle='#95ebc8';
         for(const polygon of await response.json()) {
@@ -456,7 +456,7 @@
         draw=(ctx,t,key)=>head(ctx,t,key,prior,coil);
         load=()=>{
           coil.addEventListener('load',paint,{once:true});
-          coil.src='./assets/img/stories/stimulator.webp';
+          coil.src='/assets/img/stories/stimulator.webp';
         };
       }
       if(canvas.dataset.effect) draw=(ctx,t)=>effect(ctx,t,color,Number(canvas.dataset.effect));

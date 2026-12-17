@@ -673,6 +673,15 @@ html body .bar:focus-within { transform: none !important; }
   display:inline-flex; min-width:44px; min-height:44px; align-items:center;
 }
 
+:lang(fr) .bar__actions { gap:clamp(.3rem,1.3vw,1.1rem); }
+html[lang=fr] .hero__lede { text-wrap:balance; }
+html[lang=fr] :is(.family__name,.bead,.guide__name,.chip,.arena__ethogram li) { overflow-wrap:anywhere; hyphens:auto; }
+html[lang=fr] .chip { max-width:100%; }
+@media(max-width:600px) {
+  html[lang=fr] .hero__eyebrow { font-size:.65rem; }
+  html[lang=fr] .hero__lede { font-size:clamp(1.26rem,5.3vw,1.68rem); }
+  html[lang=fr] .family__name { font-size:clamp(.81rem,3.8vw,1.19rem); }
+}
 /* A closing sentence stays in normal flow after each experiment, outside its pin. */
 .lab-note {
   grid-column: 1 / -1; display: flex; align-items: center; gap: .75rem;

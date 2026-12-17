@@ -4,7 +4,7 @@
 (() => {
   'use strict';
   const ns='http://www.w3.org/2000/svg';
-  const drawing=fetch('./assets/img/night-mouse.svg?v=3')
+  const drawing=fetch('/assets/img/night-mouse.svg?v=3')
     .then(r=>r.ok?r.text():null)
     // The experiment clock takes over the idle motions.
     .then(text=>text?.replace(/<style>[\s\S]*?<\/style>/g,'')).catch(()=>null);

@@ -148,7 +148,7 @@
       const [key,tint] = targets[id];
       try {
         if (!this.cache.has(key)) {
-          this.cache.set(key,fetch('./assets/binding/'+key+'.json').then(r => {
+          this.cache.set(key,fetch('/assets/binding/'+key+'.json').then(r => {
             if (!r.ok) throw Error(r.status);
             return r.json();
           }));

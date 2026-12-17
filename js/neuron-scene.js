@@ -130,7 +130,7 @@
     brain: {
       box: [100, 64],
       // Side view registered to the existing region and pathway coordinates.
-      image: './assets/img/brain-profile.svg',
+      image: '/assets/img/brain-profile.svg',
       width: 0.74,                     // width of the drawing, as a fraction of the canvas
       dive: 9,                         // how much it grows during the dive
       fill: '#f6efe2',
@@ -163,8 +163,8 @@
     },
 
     instruments: {
-      spikes: './assets/img/record-pipette.svg?v=glass-tip-1',
-      calcium: './assets/img/record-objective.svg?v=quiet-optics-1',
+      spikes: '/assets/img/record-pipette.svg?v=glass-tip-1',
+      calcium: '/assets/img/record-objective.svg?v=quiet-optics-1',
     },
 
     // ---- the recording strip -------------------------------------------------------------
@@ -484,7 +484,7 @@
       Object.keys(CONFIG.palette).forEach((name) => {
         const image = new Image();
         image.onload = () => { this.sprites[name] = image; if (!this.active) this.draw(); };
-        image.src = `./assets/img/marble-${name}.webp`;
+        image.src = `/assets/img/marble-${name}.webp`;
       });
       this.instruments = {};
       Object.entries(CONFIG.instruments).forEach(([mode, url]) => {
