@@ -334,7 +334,13 @@
       this.stage.hidden = false;
       this.stage.classList.remove('is-explored');
       this.stage.dataset.scene = slug;
-      this.stage.setAttribute('aria-label', 'Tap or drag. ' + scene.description + ' Use the arrow keys to explore.');
+      // A diagram's labels describe its data. Only the gesture belongs to the button.
+      const action = this.stage.querySelector('.factors__action') || this.stage;
+      const hint = this.stage.querySelector('.factors__hint').textContent.replace('↔', '').trim();
+      const words = window.frenchWords || {};
+      const keys = 'Use the arrow keys to explore.';
+      action.setAttribute('aria-label', hint + '. ' + (words[scene.description] || scene.description)
+        + ' ' + (words[keys] || keys));
       this.gesture = null;
       this.scene = scene;
       this.time = this.position = 0;
