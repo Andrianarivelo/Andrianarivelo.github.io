@@ -62,6 +62,7 @@
 
 /* Railway timetable and workbench. */
 .journey .path { padding-block: max(12vh,6rem) max(16.5vw,8.35rem); }
+.motion main > .path:focus-visible { scroll-margin-block-start: 0; }
 .journey .path__head { top: calc(var(--bar-h) + 2.5svh); gap: clamp(.6rem,1.8svh,1.55rem); }
 .journey .path__head .display { font-size: min(5.35vw,8.35svh,6.65rem); line-height: .96; }
 .journey .path__head .kicker { margin: 0; }
@@ -72,7 +73,7 @@
 .journey .path__head .j-jumps { width: min(100%,65svh); justify-content: space-between; gap: .35rem; }
 .journey .path__head button { font-family: var(--f-mono); font-size: clamp(.82rem, 1.1vw, 1.06rem); color: #423059; text-decoration-color: #51364788; }
 .journey .path__head button[aria-current], .journey .path__head button:hover { color: #842639; text-decoration-color: currentColor; }
-.journey .stop.j-here .stop__when { color: #ffe4a3; opacity: 1; }
+.journey .stop.j-here .stop__when { color: #70263c; opacity: 1; }
 .journey .stop.j-here::before { box-shadow: 0 0 0 .45rem #ffd7573b, 0 0 0 .9rem #ffd75718; }
 .journey .papers, .journey .tools { padding-block: max(11vh,6rem) max(12.5vw,7rem); }
 .journey .papers__head { padding-right: 43%; min-height: 19vw; }
@@ -108,7 +109,7 @@
 .journey main .contact { background: linear-gradient(#211a40,#36234b 62%,#73425f 83%,#fc9e75); padding-top: max(5vh,calc(var(--bar-h) + 1rem)); }
 .journey .marquee__row { font-size: clamp(4.5rem,14vw,16rem); }
 .journey .contact__body { padding-bottom: 1.5vh; }
-.j-goodbye { position: relative; height: max(24vw,13.3rem); overflow: clip; }
+.j-goodbye { background: linear-gradient(#302148, #924b69 39%, #fc9e75 74%); position: relative; height: max(24vw,13.3rem); overflow: clip; }
 .j-goodbye .j-pan { width: max(100%,55rem); }
 .journey .foot { color: #fff0cf; background: #191634; border-top: 0; }
 
@@ -272,5 +273,5 @@ html:has(.reading-route) #entry :is([id],a,button,input,summary,[tabindex]) { sc
 .journey .j-path-sky .j-sky { opacity: .25; }
 .journey .j-campus .j-sky { opacity: .18; }
 .journey .contact .marquee__row i { border-radius: 50%; background: #ffbc82; }
-.journey .contact__body { background: #302148; }
+.journey .contact__body { flex-grow: 1; align-content: start; background: #302148; }
 .journey .j-woods .j-canopy { opacity: .13; }

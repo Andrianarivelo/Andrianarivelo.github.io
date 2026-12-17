@@ -89,7 +89,7 @@ html.motion .place__credit { position: absolute; left: 0; right: 0; top: 100%; m
 .map__north text { font-weight: 700; }
 
 /* ---------- 4. CHAPTER "FACULTY" ----------------------------------------------------- */
-.faculty { padding: 14vh 0 12vh; }
+.faculty { position: relative; isolation: isolate; overflow-x: clip; padding: 14vh 0 12vh; }
 .faculty__head { padding: 0 var(--pad); display: grid; gap: 1.2rem; max-width: 62rem; }
 .faculty__drawing { margin: 3vh 0 0; padding: 0 clamp(0rem, 2vw, 2rem); }
 .faculty__info { padding: 5vh var(--pad) 0; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(1.5rem, 5vw, 6rem); align-items: start; }
@@ -189,7 +189,7 @@ html.motion .place__credit { position: absolute; left: 0; right: 0; top: 100%; m
   .card-visit dl div { grid-template-columns: 1fr; gap: 0.1rem; }
 }
 
-@media (max-height:640px) { .chapter.faculty, html:not(.motion) .place__stage { padding-top: calc(var(--bar-h) + 1.25rem); } }
+@media (max-height:640px) { .faculty, html:not(.motion) .place__stage { padding-top: calc(var(--bar-h) + 1.25rem); } }
 .facade .pane.is-selected { stroke: #b83626; stroke-width: 10px; }
 .window-switch { display:flex; flex-wrap:wrap; gap:.45rem; justify-content:center; padding: 1rem; }
 .window-switch button { min-width:44px; min-height:44px; border: 2px solid; border-radius: 3rem; font: 600 .85rem var(--f-mono); }

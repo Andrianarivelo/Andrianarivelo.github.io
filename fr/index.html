@@ -2,7 +2,7 @@
 <html lang="fr" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sJjXnx+/Cyqr/rfE8UxEFg2rcbUEDUBHMdBpwHbBpJE=' 'strict-dynamic'; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; worker-src 'self'; manifest-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LH+l+aZCmViLYQ4+Z2uY97G0dmYSOFeeZHp7oaLfwiI=' 'strict-dynamic'; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; worker-src 'self'; manifest-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta http-equiv="x-dns-prefetch-control" content="off">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,12 +18,12 @@
   <meta property="og:description" content="Pourquoi une même expérience rend-elle une personne vulnérable et une autre résiliente ? Les recherches d’Andry Andrianarivelo à Université Paris Cité.">
   <meta property="og:image" content="https://andrianarivelo.com/assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../css/main.css?v=11c">
+  <link rel="stylesheet" href="../css/main.css?v=11d">
   <link rel="preload" href="/assets/img/twilight.svg" as="image" fetchpriority="high">
   <link rel="preload" href="/assets/fonts/fraunces-cover-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/fraunces-cover-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <script defer src="../js/arrival.js?v=b098d79f1fbf" integrity="sha256-sJjXnx+/Cyqr/rfE8UxEFg2rcbUEDUBHMdBpwHbBpJE="></script>
+  <script defer src="../js/arrival.js?v=2c7fa5f9a642" integrity="sha256-LH+l+aZCmViLYQ4+Z2uY97G0dmYSOFeeZHp7oaLfwiI="></script>
   <noscript><link rel="stylesheet" href="../css/reader.css"></noscript>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
@@ -182,20 +182,7 @@
         <span class="index__folio mono">11</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="/assets/img/index-plates.svg#paris"/></svg>
         <span class="index__title">Nous rendre visite</span>
-        <span class="index__note" id="note-paris">Notre unité se trouve sur la rive gauche de la Seine, dans le 6ᵉ arrondissement de Paris.</span>
-      </a></li>
-      <li><a href="#faculty">
-        <span class="index__folio mono">12</span>
-        <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true">
-          <g stroke="#252039" stroke-width="2.3" stroke-linejoin="round">
-            <path fill="#f4e9d1" d="M17 33h86v34H17z"/><path fill="#c7604e" d="m12 33 48-23 48 23Z"/>
-            <circle fill="#ffcb65" cx="60" cy="24" r="5"/>
-            <path d="M24 39v24m12-24v24m12-24v24m24-24v24m12-24v24m12-24v24" stroke-width="4"/>
-            <path fill="#75a699" d="M53 67V50a7 7 0 1 1 14 0v17Z"/><path fill="#d7a353" d="M13 67h94v6H13z"/>
-          </g>
-        </svg>
-        <span class="index__title">Faculté et jardin</span>
-        <span class="index__note" id="note-faculty">Derrière la Faculté de pharmacie, avenue de l’Observatoire, se cache un jardin botanique.</span>
+        <span class="index__note" id="note-paris">Notre unité et le jardin botanique de la faculté se trouvent sur la rive gauche de la Seine, dans le 6ᵉ arrondissement de Paris.</span>
       </a></li>
       <li class="index__blog"><a href="/blog/">
         <span class="index__folio mono" aria-hidden="true">blog</span>
@@ -204,9 +191,9 @@
         <span class="index__summary">Récits interactifs sur le cerveau</span>
       </a></li>
       <li><a href="#contact">
-        <span class="index__folio mono">13</span>
+        <span class="index__folio mono">12</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="/assets/img/index-plates.svg#contact"/></svg>
-        <span class="index__title">Contact</span>
+        <span class="index__title">Arrivée · contact</span>
         <span class="index__note" id="note-contact">Une question posée par courriel peut être le point de départ d’un projet ou d’une collaboration.</span>
       </a></li>
     </ol>
@@ -1825,13 +1812,11 @@
           <p class="place__credit mono">Cartes des arrondissements, données de la <a href="https://opendata.paris.fr/" target="_blank" rel="noopener">Ville de Paris</a>, rues et bâtiments © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs d’OpenStreetMap</a>. Contours des jardins schématiques.</p>
         </div>
       </div>
-    </section>
 
-    <!-- ====================== 08 COME VISIT: THE FACULTY AND ITS GARDEN ====================== -->
-    <section class="faculty chapter" id="faculty" aria-describedby="note-faculty" data-bg="#423059" data-fg="#f6efe2" data-label="12 / faculté et jardin">
+    <section class="faculty" id="faculty" aria-labelledby="faculty-title">
       <header class="faculty__head">
-        <p class="kicker mono">12 / faculté et jardin <img class="conductor" src="/assets/img/night-mouse.svg?v=4#sprout" alt="" width="600" height="414" loading="lazy"></p>
-        <h2 class="display" data-reveal>Faculté de pharmacie, Université Paris Cité</h2>
+        <p class="kicker mono">faculté et jardin <img class="conductor" src="/assets/img/night-mouse.svg?v=4#sprout" alt="" width="600" height="414" loading="lazy"></p>
+        <h3 class="display" id="faculty-title" data-reveal>Faculté de pharmacie, Université Paris Cité</h3>
       </header>
 
       <div class="faculty__drawing" data-facade>
@@ -1899,13 +1884,15 @@
       </div>
     </section>
 
-    <!-- ====================== 09 CONTACT ====================== -->
-    <section class="contact chapter" id="contact" aria-describedby="note-contact" data-bg="#211a40" data-fg="#f6efe2" data-label="13 / contact">
+    </section>
+
+    <!-- ====================== 12 ARRIVAL ====================== -->
+    <section class="contact chapter" id="contact" aria-describedby="note-contact" data-bg="#211a40" data-fg="#f6efe2" data-label="12 / arrivée">
       <div class="marquee" aria-hidden="true" data-marquee>
         <div class="marquee__row"><span>Parlons</span><i></i><span>science</span><i></i><span>Parlons</span><i></i><span>science</span><i></i></div>
       </div>
       <div class="contact__body">
-        <h2 class="kicker mono">13 / contact <img class="conductor" src="/assets/img/night-mouse.svg?v=4#wave" alt="" width="600" height="414" loading="lazy"></h2>
+        <h2 class="kicker mono">12 / arrivée <img class="conductor" src="/assets/img/night-mouse.svg?v=4#wave" alt="" width="600" height="414" loading="lazy"></h2>
         <p class="contact__lede" data-reveal><strong>Travaillons ensemble.</strong> Vous cherchez un projet de recherche pour vos études ou vous avez une idée de collaboration ? Écrivez-moi. Quelle question aimeriez-vous explorer ?</p>
         <p data-reveal><a class="contact__mail" href="mailto:andry.andrianarivelo@u-pariscite.fr" data-cursor="write">andry.andrianarivelo@u-pariscite.fr</a></p>
         <ul class="contact__links mono" data-reveal>

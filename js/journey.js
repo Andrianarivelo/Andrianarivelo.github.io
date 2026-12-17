@@ -492,7 +492,10 @@
         +group('j-launch',at(0,260,boatHouse,.78))
         +path('M0 236Q342 299 739 280T1600 240V294H0Z','#10102b'),'j-pan'));
     const ferry=$('.j-launch',place);
-    follow(paris,(_,u)=>{
+    const mapStage=$('.place__stage');
+    const mapPin=()=>window.ScrollTrigger?.getAll().find(entry=>entry.trigger===mapStage);
+    follow(paris,()=>{
+      const u=mapPin()?.progress ?? 0;
       shift(ferry,581+431*u);
       if(!document.documentElement.classList.contains('motion')) return;
       const map=u>.54 ? 1 : 0;
@@ -500,7 +503,7 @@
       nav.children[1-map].removeAttribute('aria-current');
     });
     const nav=navigation($('.place__text'),['Paris','The neighbourhood'],i=>{
-      const pin=window.ScrollTrigger?.getAll().find(entry=>entry.trigger===$('.place__stage'));
+      const pin=mapPin();
       if (pin) jump(pin.start+(i ? .98 : .37)*(pin.end-pin.start));
       else all('.place__map')[i].scrollIntoView({block:'center'});
     });
@@ -518,19 +521,31 @@
     const bird=$('.j-post',sky);
     follow(faculty,p=>shift(bird,916+481*p,-117*p));
     const contact=$('#contact');
+    const platform=at(1020,306,
+      box(-49,-104,9,104,ink)+box(40,-104,9,104,ink)
+      +box(-83,-120,166,63,ink,8,ink,5)+box(-79,-116,158,55,pine,6,cream,3)
+      +`<text x="0" y="-76" font-family="var(--f-mono)" text-anchor="middle" font-size="35" letter-spacing="3" font-weight="700" fill="${cream}">PARIS</text>`
+      +at(0,-153,dot(0,0,38,gold,ink,5)+dot(0,0,31,cream,ink)
+        +times(12,i=>at(0,0,line('M0-22V-26'),1,i*30))
+        +line('M-16 7L0 0L10-16',ink,5)+dot(0,0,4,coral,ink)));
+    const bridge=times(12,i=>at(i*138-24,308,
+      path('M0 85V0H138V85H124V72A55 55 0 0 0 14 72V85Z',ink)))
+      +line('M0 309H1600',ink,18)+line('M0 306H1600',gold,4);
     const goodbye=mount(contact,'j-goodbye',frame(1600,388,
-      disc(1047,200,119,'#ffde8a')+at(72,134,cloud('#ffbc82'),1.5)
-      +at(1283,136,cloud('#ffce8b'),1.78)+at(1167,100,birds(ink),1.18)
-      +at(0,140,peaks('#ad5366','#ffb881'))
-      +at(0,103,street(-44,211,20,'#534066'))+at(474,318,tower(ink),1.02)
-      +path('M0 283Q328 314 631 298T1600 289V400H0Z',pine)
-      +group('j-glints',glints(71,314,1414,'#67ad99',42)+glints(981,309,122,'#fdd796',15))
-      +group('j-arrival',at(0,350,group('j-bob',folded()),1.2))
-      +path('M0 301Q262 398 740 370T1600 294V400H0Z',ink)
-      +at(966,107,group('j-bob',swift()),.45,-9),'j-pan'));
+      veil(.56,stars(1600,135,47))+disc(826,164,103,'#ffde8a')
+      +at(194,130,cloud('#ffbc82'),1.5)+at(1225,121,cloud('#ffce8b'),1.6)
+      +at(714,79,birds(ink),1.18)+at(1354,74,group('j-bob',swift()),.45,-9)
+      +at(0,125,street(-44,170,20,'#534066'))+at(619,288,tower(ink),.98)
+      +box(0,284,1600,106,'#41446a')
+      +group('j-glints',glints(56,335,1414,'#67ad99',42)+glints(684,329,218,'#fdd796',15))
+      +group('j-arrival',at(0,302,train(),1.42))+platform+bridge,'j-pan'));
     $('.foot',contact).before(goodbye);
-    const littleBoat=$('.j-arrival',goodbye);
-    follow(contact,p=>shift(littleBoat,530+602*p));
+    const express=$('.j-arrival',goodbye);
+    follow(goodbye,()=>{
+      const {top,height}=goodbye.getBoundingClientRect();
+      const t=motion.matches || document.body.classList.contains('paused') ? 1 : clamp((innerHeight-top)/height);
+      shift(express,501-880*(1-t)**2);
+    });
   }
 
   // One stop per existing contents link. Each leg uses its own length so
@@ -659,7 +674,7 @@
   if ($('#main > .chapter')) {
     document.documentElement.classList.add('journey');
     const scenes = { model:river, factors:woodland, approach:experiments, guide, path:railway,
-      papers:studio, tools:studio, about:destination, paris:destination, faculty:destination, contact:destination };
+      papers:studio, tools:studio, about:destination, paris:destination, contact:destination };
     const drawn = new Set();
     window.drawChapter = id => {
       const draw = scenes[id];

@@ -728,8 +728,10 @@
       papers: () => sceneLists(),
       tools: () => sceneTools(),
       about: () => sceneAbout(),
-      paris: () => (window.VisitScenes ? window.VisitScenes.place(isDesktop, visitApi) : undefined),
-      faculty: () => (window.VisitScenes ? window.VisitScenes.faculty(isDesktop, visitApi) : undefined),
+      paris: () => {
+        window.VisitScenes?.place(isDesktop, visitApi);
+        return window.VisitScenes?.faculty(isDesktop, visitApi);
+      },
       contact: () => sceneContact(),
     };
     // A changed itinerary only replaces the guide pins. In particular,

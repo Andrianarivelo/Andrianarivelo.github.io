@@ -38,7 +38,8 @@ def build(fr):
                 if any(c in tag.get('class',[]) for c in ('visually-hidden','model__cue','model__result','sr-only','panel__play','meet__how')):continue
                 seen.add(t)
                 name='h3' if tag.name.startswith('h') else 'p'
-                out.append('<'+name+'>'+escape(t)+'</'+name+'>')
+                anchor=' id="faculty"' if tag.get('id')=='faculty-title' else ''
+                out.append('<'+name+anchor+'>'+escape(t)+'</'+name+'>')
             for link in block.select('a[href]'):
                 url=link['href']
                 if not url.startswith(('https:','mailto:','/assets','./assets','/andrianarivelo.bib')) or url in seen:continue

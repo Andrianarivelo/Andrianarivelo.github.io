@@ -2,7 +2,7 @@
 <html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sJjXnx+/Cyqr/rfE8UxEFg2rcbUEDUBHMdBpwHbBpJE=' 'strict-dynamic'; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; worker-src 'self'; manifest-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LH+l+aZCmViLYQ4+Z2uY97G0dmYSOFeeZHp7oaLfwiI=' 'strict-dynamic'; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; worker-src 'self'; manifest-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta http-equiv="x-dns-prefetch-control" content="off">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,12 +18,12 @@
   <meta property="og:description" content="Why does the same experience leave one brain vulnerable and another resilient?">
   <meta property="og:image" content="https://andrianarivelo.com/assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="./css/main.css?v=11c">
+  <link rel="stylesheet" href="./css/main.css?v=11d">
   <link rel="preload" href="./assets/img/twilight.svg" as="image" fetchpriority="high">
   <link rel="preload" href="./assets/fonts/fraunces-cover-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/fraunces-cover-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <script defer src="./js/arrival.js?v=b098d79f1fbf" integrity="sha256-sJjXnx+/Cyqr/rfE8UxEFg2rcbUEDUBHMdBpwHbBpJE="></script>
+  <script defer src="./js/arrival.js?v=2c7fa5f9a642" integrity="sha256-LH+l+aZCmViLYQ4+Z2uY97G0dmYSOFeeZHp7oaLfwiI="></script>
   <noscript><link rel="stylesheet" href="./css/reader.css"></noscript>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
@@ -182,20 +182,7 @@
         <span class="index__folio mono">11</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#paris"/></svg>
         <span class="index__title">Come visit</span>
-        <span class="index__note" id="note-paris">You’ll find our unit on the left bank of the Seine, in the 6th arrondissement.</span>
-      </a></li>
-      <li><a href="#faculty">
-        <span class="index__folio mono">12</span>
-        <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true">
-          <g stroke="#252039" stroke-width="2.3" stroke-linejoin="round">
-            <path fill="#f4e9d1" d="M17 33h86v34H17z"/><path fill="#c7604e" d="m12 33 48-23 48 23Z"/>
-            <circle fill="#ffcb65" cx="60" cy="24" r="5"/>
-            <path d="M24 39v24m12-24v24m12-24v24m24-24v24m12-24v24m12-24v24" stroke-width="4"/>
-            <path fill="#75a699" d="M53 67V50a7 7 0 1 1 14 0v17Z"/><path fill="#d7a353" d="M13 67h94v6H13z"/>
-          </g>
-        </svg>
-        <span class="index__title">Faculty and garden</span>
-        <span class="index__note" id="note-faculty">Behind the Faculty of Pharmacy on avenue de l’Observatoire lies a botanical garden.</span>
+        <span class="index__note" id="note-paris">You’ll find our unit and the faculty’s botanical garden on the left bank of the Seine, in the 6th arrondissement.</span>
       </a></li>
       <li class="index__blog"><a href="./blog/">
         <span class="index__folio mono" aria-hidden="true">blog</span>
@@ -204,9 +191,9 @@
         <span class="index__summary">Interactive stories about the brain</span>
       </a></li>
       <li><a href="#contact">
-        <span class="index__folio mono">13</span>
+        <span class="index__folio mono">12</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#contact"/></svg>
-        <span class="index__title">Contact</span>
+        <span class="index__title">Arrival · contact</span>
         <span class="index__note" id="note-contact">A research project or collaboration can start with one question in an email.</span>
       </a></li>
     </ol>
@@ -1825,13 +1812,11 @@
           <p class="place__credit mono">Maps: districts from <a href="https://opendata.paris.fr/" target="_blank" rel="noopener">Ville de Paris open data</a>, streets and buildings © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Garden outline schematic.</p>
         </div>
       </div>
-    </section>
 
-    <!-- ====================== 08 COME VISIT: THE FACULTY AND ITS GARDEN ====================== -->
-    <section class="faculty chapter" id="faculty" aria-describedby="note-faculty" data-bg="#423059" data-fg="#f6efe2" data-label="12 / faculty and garden">
+    <section class="faculty" id="faculty" aria-labelledby="faculty-title">
       <header class="faculty__head">
-        <p class="kicker mono">12 / faculty and garden <img class="conductor" src="./assets/img/night-mouse.svg?v=4#sprout" alt="" width="600" height="414" loading="lazy"></p>
-        <h2 class="display" data-reveal>Faculty of Pharmacy, Université Paris Cité.</h2>
+        <p class="kicker mono">faculty and garden <img class="conductor" src="./assets/img/night-mouse.svg?v=4#sprout" alt="" width="600" height="414" loading="lazy"></p>
+        <h3 class="display" id="faculty-title" data-reveal>Faculty of Pharmacy, Université Paris Cité.</h3>
       </header>
 
       <div class="faculty__drawing" data-facade>
@@ -1899,13 +1884,15 @@
       </div>
     </section>
 
-    <!-- ====================== 09 CONTACT ====================== -->
-    <section class="contact chapter" id="contact" aria-describedby="note-contact" data-bg="#211a40" data-fg="#f6efe2" data-label="13 / contact">
+    </section>
+
+    <!-- ====================== 12 ARRIVAL ====================== -->
+    <section class="contact chapter" id="contact" aria-describedby="note-contact" data-bg="#211a40" data-fg="#f6efe2" data-label="12 / arrival">
       <div class="marquee" aria-hidden="true" data-marquee>
         <div class="marquee__row"><span>Let’s talk</span><i></i><span>Parlons-en</span><i></i><span>Let’s talk</span><i></i><span>Parlons-en</span><i></i></div>
       </div>
       <div class="contact__body">
-        <h2 class="kicker mono">13 / contact <img class="conductor" src="./assets/img/night-mouse.svg?v=4#wave" alt="" width="600" height="414" loading="lazy"></h2>
+        <h2 class="kicker mono">12 / arrival <img class="conductor" src="./assets/img/night-mouse.svg?v=4#wave" alt="" width="600" height="414" loading="lazy"></h2>
         <p class="contact__lede" data-reveal><strong>Work with me.</strong> If you’re a student looking for a research project or a colleague with an idea for a collaboration, write to me. What question would you like to explore?</p>
         <p data-reveal><a class="contact__mail" href="mailto:andry.andrianarivelo@u-pariscite.fr" data-cursor="write">andry.andrianarivelo@u-pariscite.fr</a></p>
         <ul class="contact__links mono" data-reveal>

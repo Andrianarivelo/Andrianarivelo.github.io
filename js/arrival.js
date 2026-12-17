@@ -85,12 +85,12 @@ window.shareChapter = (hash, changes) => {
     guide: ['guide guide-signals guide-acts guide-reels guide-burden guide-outcomes guide-stories night-line guide-route',
       'sequence guide-route guide-signals guide-night guide-mouse guide-dioramas guide guide-portraits guide-stories guide-acts guide-reels guide-burden guide-outcomes'],
     path: ['path'], 'so-far': ['path'], papers: ['papers','citations'], tools: ['tools'], about: ['about', 'portrait'],
-    paris: ['visit','visit'], faculty: ['visit','visit'], contact: ['contact'],
+    paris: ['visit','visit'], contact: ['contact'],
   };
   const resources = new Map();
   function load(type, names = '') {
     return Promise.all(names.split(' ').filter(Boolean).map(name => {
-      const url = '/' + type + '/' + name + '.' + type + '?v=11c';
+      const url = '/' + type + '/' + name + '.' + type + '?v=11d';
       if (!resources.has(url)) resources.set(url, new Promise((resolve, reject) => {
         const node = document.createElement(type === 'css' ? 'link' : 'script');
         // Ordered classic scripts can download in parallel, including dependencies.
@@ -147,6 +147,7 @@ window.shareChapter = (hash, changes) => {
         const before = next?.getBoundingClientRect().top;
         section.setAttribute('data-ready','');
         window.mountChapter(section);
+        visible.observe(section);
         if (before <= 1 && !seeking) {
           const delta = next.getBoundingClientRect().top - before;
           if (window.__lenis) window.__lenis.scrollTo(scrollY + delta, {immediate:true,force:true});
@@ -176,7 +177,8 @@ window.shareChapter = (hash, changes) => {
   const visible = new IntersectionObserver(entries => {
     for (const e of entries) e.target.classList.toggle('is-away', !e.isIntersecting);
   });
-  sections.forEach(section => visible.observe(section));
+  // Only mounted chapters have animations to suspend.
+  visible.observe(byId('top'));
   let watch;
   let seeking = false;
   function start() {
@@ -247,7 +249,7 @@ window.shareChapter = (hash, changes) => {
   }
   // Modifier keys keep single-letter screen reader commands available.
   const stops = ['top','question','model','factors','approach','guide',
-    'path','so-far','papers','tools','about','paris','faculty','contact'];
+    'path','so-far','papers','tools','about','paris','contact'];
   document.addEventListener('keydown', event => {
     if (!event.altKey || event.shiftKey || event.ctrlKey || event.metaKey ||
         !['PageUp','PageDown'].includes(event.key) || event.defaultPrevented ||
@@ -265,7 +267,9 @@ window.shareChapter = (hash, changes) => {
   });
   addEventListener('hashchange',restore);
   addEventListener('pageshow',() => { if (scrollY) start(); });
-  restore();
+  // A restored scroll position is handled by pageshow. Avoid a forced
+  // layout on a fresh visit while the cover is still settling.
+  if (location.hash) restore();
 })();
 
 // Tabbing into a horizontally pinned panel should move the panel with focus.
@@ -286,7 +290,7 @@ document.addEventListener('focusin', ({target}) => {
   const link = document.querySelector('.bar a[hreflang]');
   const path = link.pathname;
   function destination() {
-    const chapters = [...document.querySelectorAll('main > .chapter, #glance, [data-subchapter], .guide__next')];
+    const chapters = [...document.querySelectorAll('main > .chapter, #faculty, #glance, [data-subchapter], .guide__next')];
     const current = chapters.filter(n => n.getClientRects().length &&
       n.getBoundingClientRect().top <= innerHeight * .42).pop();
     let id = current?.id || (current ? 'circuit-treatments' : 'top');

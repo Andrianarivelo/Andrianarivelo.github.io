@@ -288,12 +288,12 @@ main#guide.is-live #still-guide { display:none; }
 /* The map is in daylight. The optional experiments take place at night. */
 #guide .guide__head, #guide .guide__next a { color: var(--ink); }
 #guide > :is(.guide__third,.reel) { background: #1b1333; }
-#guide[data-route]:not([data-route="map"]) {
+#guide:not([data-route="map"]) {
   background: #1b1333;
 }
-#guide[data-route]:not([data-route="map"]) .guide__next a { color: #ffdd9e; }
-#guide[data-route]:not([data-route="map"]) .guide__head {
+#guide:not([data-route="map"]) .guide__next a { color: #ffdd9e; }
+#guide:not([data-route="map"]) .guide__head {
   background: #b9e3f2; box-shadow: 0 0 0 100vmax #b9e3f2; clip-path: inset(0 -100vmax);
 }
 main > #guide .guide__next { color:var(--ink); }
-main > #guide[data-route]:not([data-route="map"]) .guide__next { color:#fff1d9; }
+main > #guide:not([data-route="map"]) .guide__next { color:#fff1d9; }

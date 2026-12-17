@@ -497,11 +497,20 @@ picture { display: contents; }
 .chapter.is-away *, .chapter.is-away *::before, .chapter.is-away *::after { animation-play-state: paused !important; }
 /* Reserve space while a spread waits for its artwork and layout. */
 @media (scripting: enabled) {
-  main > .chapter:not(#top):not([data-ready]) { contain:layout style; }
-  .js main > .chapter:not(#top):not([data-ready]) { height: 110svh; overflow: clip; }
+  main > .chapter:not(#top):not([data-ready]) { contain: layout style; height: 110svh; overflow: clip; }
   /* A fast jump may arrive before the chapter styles. Keep the loading
      message visible and the links focusable while the reserved box fills. */
-  .js main > .chapter:not(#top):not([data-ready]) > :not(.chapter-loading) { opacity: 0; }
+  main > .chapter:not(#top):not([data-ready]) > :not(.chapter-loading) { opacity: 0; }
+  main > .chapter:not([data-ready]) :is(.bead,.route-station,.route-skip,.shelf a) {
+    display:inline-flex; min-width:44px; min-height:44px; align-items:center;
+  }
+  /* Do not fetch the conductor or the full display face for a waiting chapter. */
+  main > .chapter:not(#top):not([data-ready]) { --f-display: var(--f-body); }
+  main > .chapter:not([data-ready]) .conductor { display: none; }
+  /* Leave headings in reading order while their interactive drawings wait. */
+  .chapter:not([data-ready]) :is(.panel__prop,.film__panel,.model__picture,.route-map,.place__maps,.faculty__drawing,.about__portrait) {
+    content-visibility: auto;
+  }
 }
 main > .chapter:not([data-ready]) :is(.portrait__look,.contact__links a) {
   display: inline-flex; min-width: 44px; min-height: 44px; align-items: center;
@@ -669,9 +678,7 @@ body .cab-specimen { min-height: 44px; min-width: 44px; }
 .glance__stamp { margin-left:auto; width:clamp(10rem,19vw,17rem); color:#814050; }
 @media (max-width:760px) { .glance__stamp { display:none; } }
 html body .bar:focus-within { transform: none !important; }
-.js .chapter:not([data-ready]) :is(.bead,.route-station,.route-skip,.shelf a) {
-  display:inline-flex; min-width:44px; min-height:44px; align-items:center;
-}
+
 
 :lang(fr) .bar__actions { gap:clamp(.3rem,1.3vw,1.1rem); }
 html[lang=fr] .hero__lede { text-wrap:balance; }
