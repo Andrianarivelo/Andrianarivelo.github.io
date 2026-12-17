@@ -5,3 +5,4 @@ node_modules/
 *.blend1
 Thumbs.db
 .DS_Store
+reports/
