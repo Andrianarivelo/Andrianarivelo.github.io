@@ -47,3 +47,39 @@
     for (const task of tasks) if (e.target.closest(task.selector)) task.load();
   });
 })();
+
+// The standalone guide keeps a vertical reading order. Its controls use
+// the same manual, non-autoplay mode as the reduced-motion homepage.
+if (document.querySelector('main#guide')) {
+  const page = document.documentElement;
+  const guide = document.querySelector('main#guide');
+  const fallback = () => {
+    guide.classList.remove('is-live');
+    page.classList.add('no-js');
+    document.getElementById('still-guide').setAttribute('data-failed', '');
+  };
+  const load = name => new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = './js/' + name + '.js?v=12';
+    script.async = false;
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.append(script);
+  });
+  let started;
+  function enable() {
+    if (started) return;
+    started = true;
+    Promise.all(['sequence','guide-signals','guide-night','guide-mouse',
+      'guide-dioramas','guide'].map(load)).then(() => {
+      if (!window.GuideDioramas) throw Error('Missing guide controls');
+      window.GuideScenes.buildStill();
+      page.classList.remove('no-js');
+    }).catch(fallback);
+  }
+  for (const event of ['scroll','pointerdown','keydown','focusin']) {
+    addEventListener(event, enable, { once:true, passive:true });
+  }
+  if (location.hash) enable();
+  else addEventListener('load', enable, { once:true });
+}
