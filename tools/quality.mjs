@@ -26,12 +26,24 @@ async function audit(path) {
     const response = await page.goto(base+path);
     if (!response.ok()) throw new Error('HTTP '+response.status());
     await page.evaluate(()=>document.fonts.ready);
-    const violations = await page.evaluate(async()=> (await window.axe.run()).violations);
-    writeFileSync(name+'.axe.json',JSON.stringify(violations,null,2));
-    console.log(path,'axe',violations.length);
-    for(const result of violations){
-      console.error(result.id,result.nodes.map(n=>n.target));
-      failed=true;
+    async function checkAxe(suffix=''){
+      const violations = await page.evaluate(async()=> (await window.axe.run()).violations);
+      writeFileSync(name+suffix+'.axe.json',JSON.stringify(violations,null,2));
+      console.log(path+suffix,'axe',violations.length);
+      for(const result of violations){
+        console.error(result.id,result.nodes.map(n=>n.target));
+        failed=true;
+      }
+    }
+    await checkAxe();
+    // The dark evidence panel has its own citation colours. Its stylesheet
+    // and the controls beside it can still be deferred on the opening screen.
+    if (await page.locator('#translation.animal-bridge').count()) {
+      await page.goto(base+path+'#translation');
+      await page.waitForFunction(()=>Array.from(document.styleSheets)
+        .some(sheet=>sheet.href?.includes('/animals.css')));
+      await page.evaluate(()=>document.fonts.ready);
+      await checkAxe('#translation');
     }
   } finally {await browser.close()}
   for(const device of ['mobile','desktop']){

@@ -23,7 +23,7 @@
 .animal-bridge > * { max-width:67ch; margin-inline:auto; }
 .animal-lab .animal-bridge h3 { font-size:clamp(2rem,3.25vw,3.4rem); max-width:30ch; text-align:center; }
 .animal-lab .animal-bridge .mono { text-align:center; }
-.animal-lab .animal-bridge p a, .animal-bridge .to-questions { color:#ffda8b; }
+html body .animal-lab .animal-bridge p a[href], .animal-bridge .to-questions { color:#ffda8b; }
 .to-questions { display:block; width:fit-content; margin-top:1.2em; font-size:.93em; font-weight:700; text-underline-offset:.22em; }
 .animal-plate:not([data-frame="0"]) .an-0,
 .animal-plate:not([data-frame="1"]) .an-1,
