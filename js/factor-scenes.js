@@ -262,9 +262,9 @@
 
   scenes.pollution = () => print('Traffic moves past a school. A haze appears over the street and a lens follows particles.',
     ['Street','Higher exposure','Study result'],[
-      'The study estimated exposure around places where teenagers spent time.',
+      'The researchers modelled nitrogen dioxide exposure at each home a child lived in before age ten.',
       'The haze makes an exposure visible. You can’t measure nitrogen dioxide by looking at a street.',
-      'The comparison was the highest quarter of exposure versus the rest. The outcome was self-reported experiences.'
+      'The study compared daily averages above 26.5 with those below 14.5 micrograms per cubic metre. The higher group had 1.62 times the risk.'
     ],daylight()+sun(487,81,52)+clouds+town(0,256,1.6)+town(436,251,1.5)
       +R(0,247,640,145,ink)+R(0,237,640,33,cream)
       +repeat(10,i=>R(i*70,341,50,5,gold))+lamp(47,253)+lamp(541,253)
@@ -275,7 +275,7 @@
         +C(0,0,101,'none',teal,4)
         +part('gas',C(-46,7,26,red,ink)+C(46,7,26,red,ink)+C(0,-23,34,blue,ink)+label(0,-11,'N',31,cream)
           +label(-46,17,'O',25)+label(46,17,'O',25)+label(0,68,'NO₂',31))
-        +layer(2,label(0,4,'1.71×',55)+label(0,41,'odds',31))),
+        +layer(2,label(0,4,'1.62×',55)+label(0,41,'risk',31))),
     ({move,fade},p,t)=>{
       move('smog',0,5*sin(t),0,1.04); fade('smog',Math.min(p,1));
       move('traffic',(t*84)%718);
@@ -315,7 +315,7 @@
     +L('M-46-27l9 3m10 0 8-4M-20 1Q38-28 43 2Q42 22 5 12',bark,5);
   scenes.aging = () => print('An older reader by a window. An armchair, a photograph and a visitor tell three different stories.',
     ['Health','Loss','Company'],[
-      'Pain or difficulty moving can change the shape of an ordinary day.',
+      'Imagine this reader has just learned they have diabetes. What might change in their day?',
       'The empty chair can mean something different after a bereavement.',
       'What would help this person most? A picture alone can’t tell us what someone needs.'
     ],backdrop('#e99476','#fec582')+at(36,24,windowView,.87)
@@ -406,9 +406,9 @@
 
   scenes.sleep = () => print('A reader lies awake under a quilt. The moon moves across the window while the clock turns.',
     ['Bedtime','Still awake','Morning'],[
-      'The studies followed people who were free of depression at the start.',
+      'Researchers asked people in treatment for alcohol dependence about their sleep.',
       'Insomnia involves more than an occasional late night. What could be keeping someone awake?',
-      'The studies looked for depression later on. A single night can’t predict that outcome.'
+      'Researchers followed 74 people to find out who drank again. A single night can’t predict that outcome.'
     ],sky()+part('light',backdrop('#87bebb','#fbc792'))+part('moon',sun(0,0,48))
       +town(300,215,.81)+R(0,0,236,227,prune)+R(539,0,103,238,prune)
       +L('M236 0V209H540V0M392 0V206M235 121H535',cream,10)
@@ -426,9 +426,9 @@
     });
 
   scenes.activity = () => print('A cyclist pedals along an alpine road. Move the rider between the two comparison groups.',
-    ['Least active','Most active'],[
-      'The least active participants provided the comparison group. Studies measured activity in different ways.',
-      'The most active group had 17% lower odds of developing depression. A bike ride illustrates movement, without specifying a dose.'
+    ['Lower activity','Higher activity'],[
+      'Participants described how active they were. The researchers compared those reporting low and high activity.',
+      'After accounting for other factors, the two studies with adjusted estimates left the link uncertain.'
     ],daylight()+sun(485,94,58)+clouds+peaks+at(152,74,gulls)
       +part('passing',repeat(4,i=>at(i*348,0,forest(0,309,12,1))))+R(0,293,640,87,prune)+L('M0 300H640',gold,5)
       +part('road',repeat(11,i=>R(i*80-84,358,43,6,cream)))

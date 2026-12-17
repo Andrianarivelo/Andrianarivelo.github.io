@@ -34,16 +34,16 @@ The four families and fifteen factors form the author's classification. Each lea
 
 The night train and the artwork for all 20 tree nodes are original SVG illustrations. The 100 windows round the US survey result to 15. The three pairs of lockets illustrate the Danish twin concordance. The studies describe separate populations.
 
-The ring in Heredity shows a population estimate of 81% from Sullivan et al. Pollution shows an odds ratio of 1.71 for reported psychotic experiences. Moving the illustrations between settings does not calculate new estimates.
+The ring in Heredity shows a population estimate of 81% from Sullivan et al. Pollution shows a relative risk of 1.62 for schizophrenia in the highest versus lowest nitrogen dioxide categories in Antonsen et al. Moving the illustrations between settings does not calculate new estimates.
 
 The characters in `js/factor-stories.js` are fictional. Their comparisons draw on the following studies.
 
-- **Social environment.** A review of 100 studies describes differences in sources of support by age. [Gariépy, Honkaniemi &amp; Quesnel-Vallée, 2016](https://doi.org/10.1192/bjp.bp.115.169094). A ten-year follow-up of 4,642 adults distinguished relationship quality from contact frequency. [Teo, Choi &amp; Valenstein, 2013](https://doi.org/10.1371/journal.pone.0062396). The estimate for new depression compares adults who often felt lonely with those who did not often feel lonely. The pooled adjusted odds ratio across eight cohorts was 2.33 (95% CI 1.62–3.34). Results varied between cohorts. [Mann et al., 2022](https://doi.org/10.1007/s00127-022-02261-7).
-- **Socioeconomic conditions.** Sam’s euro amounts and shifts are invented. The review found that income increases lifting people out of poverty were associated with a larger improvement in mental health than other increases. The authors rated the certainty of the evidence low or very low. [Thomson et al., 2022](https://doi.org/10.1016/S2468-2667(22)00058-5). Ridley et al. discuss pathways in both directions.
-- **Stress.** The speaking task and its timer illustrate social evaluation and lack of control. In a synthesis of 208 laboratory studies, tasks combining these features produced the largest hormonal changes and the longest recovery. [Dickerson &amp; Kemeny, 2004](https://doi.org/10.1037/0033-2909.130.3.355). The separate study by Kendler et al. on life events and depression in female twins did not test cortisol as a mediator.
+- **Social environment.** Léa’s story illustrates perceived loneliness. The study followed UK Biobank participants without schizophrenia at baseline.
+- **Socioeconomic conditions.** Sam’s budget is fictional. The study concerns parental income in childhood and later diagnoses in Denmark.
+- **Stress.** The speaking task and its timer illustrate social evaluation and lack of control. In a synthesis of 208 laboratory studies, tasks combining these features produced the largest hormonal changes and the longest recovery. [Dickerson &amp; Kemeny, 2004](https://doi.org/10.1037/0033-2909.130.3.355). Wemm et al. used daily diaries in two treatment samples. The speaking task and the diary studies are separate.
 - **Development.** The two age groups come from an experiment with 40 children aged 9–10 and 41 adolescents aged 15–16. A parent or a stranger helped with speech preparation. The labels describe the direction of the group response in salivary cortisol. This comparison between age groups cannot establish how a particular child will change. [Hostinar, Johnson &amp; Gunnar, 2015](https://doi.org/10.1111/desc.12195).
-- **Early-life adversity.** Children who had experienced physical abuse identified anger with less visual information than controls. The illustrated face is an analogy for the perception task. [Pollak &amp; Sinha, 2002](https://doi.org/10.1037/0012-1649.38.5.784). Varese et al. pooled different adversities across 36 studies (OR 2.78, 95% CI 2.34–3.31). That estimate does not isolate physical abuse or establish anger recognition as a mechanism.
-- **Adolescence.** In the UK birth cohort, 3,898 participants had both measures. At 18, depression was present in 98/1,769 (5.5%) reporting no peer victimisation at 13, 103/1,446 (7.1%) reporting some and 101/683 (14.8%) reporting frequent victimisation. The picture compares the two outer groups using the observed percentages. After adjustment, frequent versus no victimisation had an odds ratio of 2.32 (95% CI 1.49–3.63). [Bowes et al., 2015](https://doi.org/10.1136/bmj.h2469). Solmi et al. provide the broader context for age at onset.
+- **Early-life adversity.** Children who had experienced physical abuse identified anger with less visual information than controls. The illustrated face is an analogy for the perception task. [Pollak &amp; Sinha, 2002](https://doi.org/10.1037/0012-1649.38.5.784). Debost et al. examined childhood adversity and schizophrenia separately. The face task does not establish a mechanism for that association.
+- **Adolescence.** In the UK birth cohort, 3,898 participants had both measures. At 18, depression was present in 98/1,769 (5.5%) reporting no peer victimisation at 13, 103/1,446 (7.1%) reporting some and 101/683 (14.8%) reporting frequent victimisation. The picture compares the two outer groups using the observed percentages. After adjustment, frequent versus no victimisation had an odds ratio of 2.32 (95% CI 1.49–3.63). [Bowes et al., 2015](https://doi.org/10.1136/bmj.h2469). Hallit et al. measured bullying and alcohol screening scores in a separate cross-sectional survey.
 
 ### Substance use
 
@@ -59,17 +59,17 @@ Four stories explore different kinds of vulnerability. Each comparison belongs t
 - First card: Sullivan PF, Kendler KS, Neale MC (2003). *Arch Gen Psychiatry* 60:1187-1192. https://doi.org/10.1001/archpsyc.60.12.1187
 - Second card: Marshall CR et al. (2017). *Nat Genet* 49:27-35. https://doi.org/10.1038/ng.3725
 - Third card: Hannon E et al. (2016). *Genome Biol* 17:176. https://doi.org/10.1186/s13059-016-1041-x
-- Fourth card. See the social support and loneliness studies above.
-- Fifth card: Ridley M, Rao G, Schilbach F, Patel V (2020). *Science* 370:eaay0214. https://doi.org/10.1126/science.aay0214
-- Sixth card: Newbury JB et al. (2019). *JAMA Psychiatry* 76:614-623. https://doi.org/10.1001/jamapsychiatry.2019.0056
-- Seventh card: Kendler KS, Karkowski LM, Prescott CA (1999). *Am J Psychiatry* 156:837-841. https://doi.org/10.1176/ajp.156.6.837
-- Eighth card: Varese F et al. (2012). *Schizophr Bull* 38:661-671. https://doi.org/10.1093/schbul/sbs050
+- Fourth card. [Wang et al., 2026](https://doi.org/10.1093/schbul/sbaf179) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/41094713/).
+- Fifth card. [Hakulinen et al., 2020](https://doi.org/10.1001/jamapsychiatry.2019.2299) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/31642886/).
+- Sixth card. [Antonsen et al., 2020](https://doi.org/10.1016/S2542-5196(20)30004-8) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/32112749/).
+- Seventh card. [Wemm et al., 2019](https://doi.org/10.1016/j.drugalcdep.2019.107569) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/31574406/).
+- Eighth card. [Debost et al., 2017](https://doi.org/10.1111/acps.12761) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/28556887/).
 - Ninth card: Brown AS, Derkits EJ (2010). *Am J Psychiatry* 167:261-280. https://doi.org/10.1176/appi.ajp.2009.09030361
-- Tenth card: Solmi M et al. (2022). *Mol Psychiatry* 27:281-295. https://doi.org/10.1038/s41380-021-01161-7
-- Eleventh card: Alexopoulos GS (2005). *Lancet* 365:1961-1970. https://doi.org/10.1016/S0140-6736(05)66665-2
-- Twelfth card: Lassale C et al. (2019). *Mol Psychiatry* 24:965-986. https://doi.org/10.1038/s41380-018-0237-8
-- Thirteenth card: Baglioni C et al. (2011). *J Affect Disord* 135:10-19. https://doi.org/10.1016/j.jad.2011.01.011
-- Fourteenth card: Schuch FB et al. (2018). *Am J Psychiatry* 175:631-648. https://doi.org/10.1176/appi.ajp.2018.17111194
+- Tenth card. [Hallit et al., 2020](https://doi.org/10.1186/s12887-020-02116-7) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/32393212/).
+- Eleventh card. [Levine et al., 2026](https://doi.org/10.1093/schbul/sbaf159) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/40971545/).
+- Twelfth card. [Cha et al., 2021](https://doi.org/10.3390/nu13062033) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/34199231/).
+- Thirteenth card. [Brower et al., 2001](https://doi.org/10.1176/appi.ajp.158.3.399) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/11229980/).
+- Fourteenth card. [Brokmeier et al., 2020](https://doi.org/10.1016/j.psychres.2019.112675) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/31757637/).
 - The fifteenth card draws on the six papers listed under [Substance use](#substance-use).
 
 ## Field guide
