@@ -123,3 +123,19 @@ Each `still-*.webp` in `assets/img/stories/` is the transparent canvas layer at 
 ## Script integrity
 
 After changing a script referenced directly from an HTML page, run `python3 tools/page-policy.py` and commit the updated HTML with it. The script refreshes the integrity attributes, versioned script URLs and the Content Security Policy hashes. The local chapter loader fetches its own dependencies. There is no remote build. Inline event handlers and inline executable scripts are blocked. The drawings use inline style properties for their coordinates and colours.
+
+## Publishing readings
+
+Pages serves the checked-in HTML, CSS and JavaScript from main. Run `npm ci` with Node 24, then `npm run build` after changing entry assets. The English and French reading editions can be refreshed with `python3 tools/text-edition.py` using Beautiful Soup 4 before the build. Run `npm run audit` with Chrome available on PATH or set CHROME_PATH.
+
+Use the same UTC committer timestamp for the release label and Git. Run these commands after staging the intended changes.
+
+```sh
+export GIT_COMMITTER_DATE="$(date -u +%FT%TZ)"
+python3 tools/stamp.py
+git add index.html fr/index.html sitemap.xml .well-known/security.txt
+git commit
+unset GIT_COMMITTER_DATE
+```
+
+The stamp uses the latest commit when the timestamp is omitted. Renew the security contact before the expiry in `.well-known/security.txt`.
