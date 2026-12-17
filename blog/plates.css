@@ -1,0 +1,8 @@
+/* Reserve the drawing even before the browser lays out its SVG children.
+   Captions, controls and article anchors stay in the normal reading flow. */
+@media screen {
+  #entry > section figure > svg[viewBox="0 0 640 410"] { aspect-ratio:640/410; content-visibility:auto; }
+  #entry > section figure > svg[viewBox="0 0 720 470"] { aspect-ratio:720/470; content-visibility:auto; }
+  #entry > section figure > svg[viewBox="0 0 420 310"] { aspect-ratio:420/310; content-visibility:auto; }
+  #entry > section [data-animate]:not(.playing) svg * { animation-name:none; }
+}

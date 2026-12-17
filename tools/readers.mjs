@@ -16,6 +16,8 @@ for (const name of ['guide','index','company','alcohol','desire','empathy','smar
   const styles = guide
     ? ['css/guide','css/guide-reels','css/night-line','css/guide-route']
     : ['blog/story', ...(theme ? ['blog/'+theme] : []), 'css/journey'];
+  if (name === 'company') styles.push('blog/animals');
+  if (name === 'desire' || name === 'company') styles.push('blog/plates');
   const css = minify(['css/main',...styles].map(s=>source(s+'.css')).join('\n'), 'css');
   const scripts = [];
   if (!guide) {
