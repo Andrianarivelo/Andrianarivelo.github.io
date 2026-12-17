@@ -585,16 +585,9 @@
 
   }
 
-  // The canopy appears from its roots. The labels stay still once they can be picked.
+  // The tree is a set of links. Never mask a branch while it can receive focus.
   function sceneFactors() {
-    const section = $('.factors');
-    if (!section) return;
-    reveals(section);
-    const tree = $('.factors__tree', section);
-    gsap.from(tree, {
-      clipPath: 'inset(100% -1rem -1rem -1rem)', duration: 1.3, ease: 'power2.inOut',
-      clearProps: 'clipPath', scrollTrigger: { trigger: tree, start: 'top 88%', once: true },
-    });
+    reveals($('.factors'));
   }
 
   // ---- 03 scales: horizontal journey on desktop, simple stack on mobile ------------------------------------------
