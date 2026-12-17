@@ -174,3 +174,16 @@ html.motion .film__twins { width: min(42vw,75svh); }
   .motion .film__label { top: var(--bar-h); }
   .motion .film__route { top: calc(var(--bar-h) + 1.15rem); }
 }
+
+/* Give the street its own right-hand column, including on a cold fragment load.
+   Keep the square viewBox intact above the track on shallow screens. */
+@media (min-width: 1024px) {
+  #question .film__crowd { display: block; width: 100%; aspect-ratio: 1; }
+  #question .town { display: block; width: 100%; height: 100%; }
+  html.motion #question .film__crowd {
+    width: 48vw;
+    max-width: 80svh;
+    left: calc(75% - min(24vw, 40svh));
+    right: auto;
+  }
+}

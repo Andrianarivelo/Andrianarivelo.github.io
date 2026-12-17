@@ -546,7 +546,7 @@
     gsap.set('.window-glow', { opacity: .09 });
     gsap.from('.sitter', { opacity: 0, y: 12, stagger: .009, duration: .43, ease: 'power1.out',
       scrollTrigger: { trigger: film, start: 'top 82%', end: 'top 6%', scrub: true } });
-    tl.fromTo(plate, { scale: .93 }, { scale: 1, duration: 5.6, ease: 'none' }, 0)
+    tl.fromTo(plate, { scale: innerWidth >= 1024 ? 1 : .93 }, { scale: 1, duration: 5.6, ease: 'none' }, 0)
       .to('.sitter:not([data-ill])', { opacity: .39, duration: .73 }, 3.13)
       .to('.sitter[data-ill]', { color: ink.redInk, duration: .38, stagger: .04 }, 3.23)
       .to('.sitter[data-ill] .window-glow', { opacity: .6, duration: .46, stagger: .04 }, 3.24)
