@@ -50,7 +50,7 @@
   /** Publication filters (All / Original research / Reviews and chapters). */
   function initFilters() {
     const papers = $$('.paper');
-    const chips = $$('.chip');
+    const chips = $$('.chip[data-filter]');
     const count = (kind) => papers.filter((p) => kind === 'all' || p.dataset.kind === kind).length;
     $$('[data-count]').forEach((badge) => { badge.textContent = String(count(badge.dataset.count)); });
     chips.forEach((chip) => chip.addEventListener('click', () => {
