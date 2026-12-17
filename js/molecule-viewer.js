@@ -74,7 +74,8 @@
       this.pause.addEventListener('click',() => this.setPaused(!this.paused));
       find('[data-reset]').addEventListener('click',() => this.show(this.currentId));
       this.bindPointer();
-      this.show(this.items[0].dataset.molecule);
+      const selected = new URLSearchParams(location.search).get('molecule');
+      this.show(this.items.some(t => t.dataset.molecule===selected) ? selected : this.items[0].dataset.molecule);
       new ResizeObserver(() => this.resize()).observe(this.canvas);
       // Static mode skips the site's ticker and visibility controller.
       if (still) {
@@ -172,6 +173,7 @@
 
     show(id) {
       if (!this.data[id]) return;
+      if (this.currentId) window.shareChapter('molecules', {molecule: id});
       this.currentId = id;
       this.molecule = this.data[id];
       this.extent = Math.max(...this.molecule.atoms.map(([symbol,x,y,z]) => Math.hypot(x,y,z)+CONFIG.elements[symbol].radius));

@@ -58,6 +58,17 @@
   window.chapterIndex = { get open() { return !menu.hidden; }, close: () => setOpen(false) };
 })();
 
+// Keep the address copyable without filling history on each slider step.
+window.shareChapter = (hash, changes) => {
+  const url = new URL(location.href);
+  for (const [key, value] of Object.entries(changes)) {
+    if (value == null) url.searchParams.delete(key);
+    else url.searchParams.set(key, value);
+  }
+  url.hash = hash;
+  history.replaceState(history.state, '', url);
+};
+
 /* Only the cover is needed for a first paint. Start watching the next spread
    as soon as the reader moves, tabs into the page or requests a fragment. */
 (() => {
@@ -79,7 +90,7 @@
   const resources = new Map();
   function load(type, names = '') {
     return Promise.all(names.split(' ').filter(Boolean).map(name => {
-      const url = '/' + type + '/' + name + '.' + type + '?v=12';
+      const url = '/' + type + '/' + name + '.' + type + '?v=13';
       if (!resources.has(url)) resources.set(url, new Promise((resolve, reject) => {
         const node = document.createElement(type === 'css' ? 'link' : 'script');
         // Ordered classic scripts can download in parallel, including dependencies.

@@ -70,7 +70,8 @@
       if (this.svg && window.FACTOR_SCENES) this.bindStage();
 
       section.classList.add('is-live');
-      this.select(this.order[0]);                        // neutral start: the top of the tree
+      const leaf = new URLSearchParams(location.search).get('leaf');
+      this.select(this.order.includes(leaf) ? leaf : this.order[0]);
     }
 
     /** Animation allowed? Switching it on redraws the current drawing so that it comes alive. */
@@ -115,6 +116,9 @@
       if (!card) return;
       if (this.current === slug && (!from || from === this.pickedStem)) return;
       this.clearTransfer();
+      if (this.current && (from || location.hash !== '#factor-'+slug)) {
+        window.shareChapter('factor-'+slug, {leaf:slug});
+      }
       this.current = slug;
       this.lastPicked = from || this.beads.find((bead) => bead.dataset.factor === slug);
       this.beads.forEach((bead) => {

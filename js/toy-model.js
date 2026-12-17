@@ -66,6 +66,29 @@
   const difference = find('[data-difference]');
   const instruction = difference.textContent;
   let saved;
+  const query = new URLSearchParams(location.search);
+  const number = (s,max) => /^\d{1,2}$/.test(s) && Number(s)<=max;
+  for (const input of [stress,support]) {
+    const value = query.get(input.id.slice(6));
+    if (number(value, Number(input.max))) { input.value = value; firstVisit = false; }
+  }
+  const pair = query.get('mark')?.split(',');
+  if (pair?.length === 2 && number(pair[0],32) && number(pair[1],16)) {
+    const level = Number(pair[0])-Number(pair[1]);
+    saved = {stress:pair[0], support:pair[1], count:baseline.filter(n=>n+level>=threshold).length};
+    mark.textContent = 'Clear mark';
+  }
+  paused = query.get('paused') === '1';
+  if (paused) {
+    pause.classList.add('paused');
+    pause.setAttribute('aria-label','Resume animation');
+  }
+  function share() {
+    window.shareChapter('model', {
+      stress: stress.value, support: support.value,
+      mark: saved ? saved.stress+','+saved.support : null, paused: paused ? '1' : null
+    });
+  }
   comparison.hidden = false;
   mark.addEventListener('click', () => {
     firstVisit = false;
@@ -73,6 +96,7 @@
     saved = saved ? null : { count, stress: stress.value, support: support.value };
     mark.textContent = saved ? 'Clear mark' : 'Mark this result';
     describe(true);
+    share();
     window.ScrollTrigger?.refresh();
   });
 
@@ -94,6 +118,7 @@
   }
 
   function update(duration = 0, announce = false) {
+    if (announce) share();
     cancelAnimationFrame(frame);
     clearTimeout(announcement);
     const target = stress.valueAsNumber - support.valueAsNumber;
@@ -161,6 +186,7 @@
   });
   pause.addEventListener('click', () => {
     paused = !paused;
+    share();
     pause.classList.toggle('paused', paused);
     pause.setAttribute('aria-label', paused ? 'Resume animation' : 'Pause animation');
     run();
