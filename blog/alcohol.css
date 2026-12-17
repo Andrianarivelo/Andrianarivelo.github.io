@@ -18,7 +18,7 @@ body.alcohol { --rose:#882b41; --mint:#b9e3ce; background:var(--mint); }
 h3 { font:560 clamp(1.88rem,3vw,3.05rem)/1.08 var(--f-display); letter-spacing:-.04em; margin:.42em 0; text-wrap:balance; }
 .lead { max-width:68ch; }
 .chapter p + p { margin-top:1em; }
-.alcohol p a { color:var(--rose); font:650 .75em var(--f-mono); text-underline-offset:.2em; }
+.alcohol p a { color:#5f162d; font:650 .75em var(--f-mono); text-underline-offset:.2em; }
 .alcohol .night p a { color:#ffcb86; }
 .duet { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6%; align-items:center; }
 .chapter .small { font-size:.84em; line-height:1.42; margin-top:.95rem; }
@@ -59,7 +59,7 @@ h3 { font:560 clamp(1.88rem,3vw,3.05rem)/1.08 var(--f-display); letter-spacing:-
 .strips i:nth-child(2) { background:#a64c34; }
 .strips i:nth-child(3) { background:#614881; }
 .strips b { position:absolute; inset:-4px auto -4px 50%; width:3px; margin-left:-1.5px; background:var(--ink); }
-#smiles { color:var(--rose); font-size:.94em; }
+#smiles { color:#5f162d; font-size:.94em; }
 .matches { margin-top:1em; }
 .comparison { margin-top:.85em; min-height:4.5em; }
 

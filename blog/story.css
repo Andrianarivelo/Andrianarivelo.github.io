@@ -365,3 +365,6 @@ body .sources a, body .co-nav a, body a[href^="https://"], body a[href^="#"]:not
 .review { max-width:65ch; margin:4rem auto; padding:1.5rem; line-height:1.55; }
 .review h2 { font-size:2rem; }
 .trails-link.feed { margin-inline-start:.6em; }
+/* Text links on the pastel reading surfaces. */
+html body :is(.animal-lab,.company,.smarter,.alcohol) :is(p,.small,.animal-result,figcaption) a[href^="#"],
+html body .scale output,html body.smarter #dial-note a { color:#5f162d; }

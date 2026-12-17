@@ -22,7 +22,7 @@
     menu.hidden = !open;
     button.setAttribute('aria-expanded', open);
     button.setAttribute('aria-label', open ? (document.documentElement.lang==='fr'?'Fermer le sommaire':'Close chapter index') : (document.documentElement.lang==='fr'?'Ouvrir le sommaire':'Open chapter index'));
-    button.querySelector('span').textContent = open ? (document.documentElement.lang==='fr'?'fermer':'close index') : 'index';
+    button.querySelector('span').textContent = open ? (document.documentElement.lang==='fr'?'fermer':'close index') : (document.documentElement.lang==='fr'?'sommaire':'index');
     main.inert = open;
     document.documentElement.classList.toggle('index-open', open);
     if (open) {

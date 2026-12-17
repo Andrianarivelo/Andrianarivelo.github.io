@@ -497,7 +497,7 @@ picture { display: contents; }
 .chapter.is-away *, .chapter.is-away *::before, .chapter.is-away *::after { animation-play-state: paused !important; }
 /* Reserve space while a spread waits for its artwork and layout. */
 @media (scripting: enabled) {
-  main > .chapter:not(#top):not([data-ready]) { content-visibility: auto; contain-intrinsic-size: 110svh; }
+  main > .chapter:not(#top):not([data-ready]) { contain:layout style; }
   .js main > .chapter:not(#top):not([data-ready]) { height: 110svh; overflow: clip; }
   /* A fast jump may arrive before the chapter styles. Keep the loading
      message visible and the links focusable while the reserved box fills. */
@@ -684,6 +684,17 @@ html[lang=fr] .chip { max-width:100%; }
 }
 .reading-link,.handout:not([hidden]) { display:inline-flex; min-height:44px; align-items:center; text-decoration:underline; text-underline-offset:.25em; }
 .index .reading-link { color:#ffdd9e; }
+/* Keep running text at enhanced contrast on the existing chapter palette. */
+html body #guide :is(.guide__num,.guide__note,.guide__ref),
+html body :is(.faculty__note,.panel__num,.stop__when,.card__tag,.bar__chapter,address dt) { opacity:1; }
+#question .u-coral { color:#ff8868; }
+#model .model__result strong { color:#75251b; }
+#approach .arena__tool--now { background:#ff8868; }
+#factors .family--development .family__name { color:#ffd0ad; }
+#factors .family--lifestyle .family__name { color:#ffdcbb; }
+
+html #guide .route-intro .kicker { opacity:1; }
+html.journey .path .stop.j-here .stop__when { color:#622c26; }
 /* A closing sentence stays in normal flow after each experiment, outside its pin. */
 .lab-note {
   grid-column: 1 / -1; display: flex; align-items: center; gap: .75rem;

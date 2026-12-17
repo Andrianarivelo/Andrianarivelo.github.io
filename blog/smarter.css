@@ -6,7 +6,7 @@
 .smarter h2 { margin-top:.22em; }
 .smarter h3 { font:560 clamp(1.95rem,3.1vw,3.2rem)/1.08 var(--f-display); letter-spacing:-.04em; margin:.42em 0; text-wrap:balance; }
 .smarter .sources h3 { font-size:1.55em; }
-.smarter p a, .smarter #dial-note a { color:#7c2538; font:650 .76em var(--f-mono); text-underline-offset:.2em; }
+.smarter p a, .smarter #dial-note a { color:#5f162d; font:650 .76em var(--f-mono); text-underline-offset:.2em; }
 .smarter :is(.lab,.everyday) p a { color:#ffd390; }
 .smarter .aside-note, #dial-note { font-size:.84em; line-height:1.48; margin-top:1.3em; }
 .smarter .prose .aside-note { border-top:1px solid #15102e42; padding-top:1em; }

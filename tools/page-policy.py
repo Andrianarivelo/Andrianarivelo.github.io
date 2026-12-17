@@ -8,7 +8,7 @@ from hashlib import sha256
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = [ROOT / page for page in ('index.html', 'fr/index.html', 'read/index.html','fr/read/index.html', 'fr/guide.html', 'guide.html', '404.html')]
+PAGES = [ROOT / page for page in ('index.html', 'fr/index.html', 'accessibility/index.html', 'read/index.html','fr/read/index.html', 'fr/guide.html', 'guide.html', '404.html')]
 PAGES += sorted((ROOT / 'blog').glob('*.html'))
 
 
