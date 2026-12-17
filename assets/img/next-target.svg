@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 184" stroke="#191634" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <g id="cell">
+      <path fill="#6ed4b8" d="M-6-6L-23-8L-11 0Q-7 6-14 17L0 10Q6 8 20 14L10 3Q8-3 19-17L4-11L-6-23Z"/>
+      <circle r="4.7" fill="#276e6e"/>
+    </g>
+  </defs>
+  <ellipse cx="183" cy="165" rx="143" ry="5" fill="#efa85a" stroke="none"/>
+  <path fill="#fff8e4" stroke="none" d="M84 94Q69 53 130 44Q154 39 180 22Q213 1 251 27Q267 40 303 41C365 48 341 132 301 135Q278 137 245 154C196 174 114 159 84 94Z"/>
+  <g fill="none">
+    <path d="M81 63Q99 47 127 52C161 56 160 99 225 88S244 41 292 43Q318 44 330 25"/>
+    <path d="M127 52Q148 9 177 32T225 88Q213 135 166 130L137 147M166 130Q180 91 127 52L112 34 90 27"/>
+    <path d="M166 130Q183 156 206 148M225 88C259 88 261 153 295 130S307 81 333 78M292 43Q282 88 295 130L321 145M292 43L305 20"/>
+    <path d="M102 32L101 18M93 56L79 48M324 33L340 33M319 90L338 94M311 139L314 153M189 147L189 158"/>
+  </g>
+  <use href="#cell" transform="translate(127 52) rotate(11)"/>
+  <use href="#cell" transform="translate(166 130) rotate(26) scale(.84)"/>
+  <use href="#cell" transform="translate(292 43) rotate(-21)"/>
+  <use href="#cell" transform="translate(295 130) rotate(7) scale(.9)"/>
+  <g transform="translate(225 88)">
+    <circle r="42" fill="#fff4cf" stroke-width="9"/>
+    <circle r="42" fill="none" stroke="#fa7359" stroke-width="4.4"/>
+    <circle r="28" fill="#ffae75"/>
+    <path d="M0-54V-34M0 54V34M-54 0H-34M54 0H34" stroke-width="4"/>
+    <path fill="#ef5947" d="M-6-6L-23-8L-11 0Q-7 6-14 17L0 10Q6 8 20 14L10 3Q8-3 19-17L4-11L-6-23Z"/>
+    <circle r="5" fill="#ffe285"/>
+  </g>
+</svg>
