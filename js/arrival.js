@@ -79,7 +79,7 @@
   const resources = new Map();
   function load(type, names = '') {
     return Promise.all(names.split(' ').filter(Boolean).map(name => {
-      const url = './' + type + '/' + name + '.' + type + '?v=16';
+      const url = './' + type + '/' + name + '.' + type + '?v=17';
       if (!resources.has(url)) resources.set(url, new Promise((resolve, reject) => {
         const node = document.createElement(type === 'css' ? 'link' : 'script');
         // Ordered classic scripts can download in parallel, including dependencies.
@@ -99,9 +99,7 @@
     template.innerHTML = await response.text();
     const content = template.content.querySelector('main');
     content.querySelectorAll(':scope > h1, :scope > h2, :scope > .reader-note').forEach(heading => heading.remove());
-    // Keep stop 06 in the main reading order even when its reel is closed.
-    section.querySelector('.guide__next').before(...content.childNodes);
-    byId('circuit-treatments').setAttribute('aria-describedby','note-circuit-treatments');
+    section.querySelector('.guide__head').after(...content.childNodes);
     for (const link of document.querySelectorAll('a[href^="./guide.html#"]')) link.setAttribute('href', link.hash);
   }
 

@@ -256,19 +256,12 @@ html:not(.motion) .route-nav::before {
 .static-view#guide:not([data-route]) > :not(.guide__head) { display:revert; }
 #guide p a[href^="https:"] { display:inline-flex; min-height:44px; align-items:center; max-width:100%; overflow-wrap:anywhere; }
 
-/* Stop 06 still has a visible link when the optional reel is folded. */
-#guide:is([data-route="circuits"], [data-route="all"]) .guide__next { display: none; }
-.guide__next { padding: 0 0 3rem; }
-.guide__next .kicker { margin: 0; font-weight: 400; }
-.guide__next a { display: inline-flex; align-items: center; min-height: 44px; color: #ffdd9e; text-underline-offset: .3em; }
-
 /* The map is in daylight. The optional experiments take place at night. */
-#guide .guide__head, #guide .guide__next a { color: var(--ink); }
+#guide .guide__head { color: var(--ink); }
 #guide > :is(.guide__third,.reel) { background: #1b1333; }
 #guide[data-route]:not([data-route="map"]) {
   background: #1b1333;
 }
-#guide[data-route]:not([data-route="map"]) .guide__next a { color: #ffdd9e; }
 #guide[data-route]:not([data-route="map"]) .guide__head {
   background: #b9e3f2; box-shadow: 0 0 0 100vmax #b9e3f2; clip-path: inset(0 -100vmax);
 }

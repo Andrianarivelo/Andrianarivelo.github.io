@@ -187,3 +187,22 @@ html.motion .film__twins { width: min(42vw,75svh); }
     right: auto;
   }
 }
+
+/* Anchor the sources above the highest section of rail under the text.
+   On narrow screens leave another line of clearance for the passing train. */
+@media (max-width: 899px) and (min-height: 511px), (max-width: 899px) and (orientation: portrait) {
+  html.motion .film__source { top: auto; bottom: 14svh; }
+  html.motion .film__crowd, html.motion .film__twins { top: 49%; width: min(87vw, 42svh); }
+}
+@media (max-width: 899px) and (max-height: 720px) and (orientation: portrait) {
+  html.motion .film__crowd, html.motion .film__twins { top: 49%; width: min(80vw, 33svh); }
+}
+@media (max-width: 899px) and (max-height: 510px) and (orientation: landscape) {
+  html.motion .film__source { bottom: 14svh; }
+}
+@media (max-width: 899px), (max-height: 740px) {
+  .motion .film__label .conductor {
+    width: 3.3rem; position: absolute; top: .15rem; margin: 0;
+    left: max(calc(100% + .6rem), min(70vw, 18rem));
+  }
+}
