@@ -16,7 +16,7 @@
     <noscript data-near=".rx, .circuits"><link rel="stylesheet" href="./css/guide-burden.css"></noscript>
     <noscript data-near=".rx"><link rel="stylesheet" href="./css/guide-outcomes.css"></noscript>
     <noscript data-near=".story"><link rel="stylesheet" href="./css/guide-stories.css"></noscript>
-  <link rel="stylesheet" href="./reading/guide.css?v=92b34c2effe4">
+  <link rel="stylesheet" href="./reading/guide.css?v=1ccedb572f40">
   <script src="./reading/guide.js?v=c29fdf9bc213" defer integrity="sha256-wp/fm8ITAOmgZSZYUX8FE8WbXVMw0npV1VJiYsuNvhc="></script>
   <template data-near=".acts"><script src="./js/guide-acts.js?v=52ea47dc5ba0" defer integrity="sha256-UupH3Fug7DeImBVKysNprQ2G5kKY6IOjaptWZc2UtBk="></script></template>
   <template data-near=".guide__families"><script src="./js/guide-portraits.js?v=9cac610bd849" defer integrity="sha256-nKxhC9hJ0JTifVzuwQQBlKxPVQYQdh9t2Z7VCFJPrdw="></script></template>
@@ -293,7 +293,7 @@
       <div class="reel" data-reel="addiction" id="reel-addiction" aria-label="Addiction"><!--reel-->
       <div class="reel__pin"><!--reel-->
       <div class="reel__track"><!--reel-->
-      <div class="reel__panel" data-panel="drug" data-leave="jump" data-span="2" data-parts=".hijack__half" data-inner-leave="jump"><div class="reel__fit"><!--reel-->
+      <div class="reel__panel" data-panel="drug" data-leave="jump" data-span="3" data-parts=".hijack__half" data-inner-leave="jump"><div class="reel__fit"><!--reel-->
       <section class="hijack" id="hijack" data-signal="hijack" aria-labelledby="hijack-heading">
         <div class="signal__words">
           <p class="guide__num mono">six</p>
@@ -334,9 +334,25 @@
               <li>The train illustrates a difference between groups of mice. The outlook model used drug-free experiments. How cocaine changes that signal is still open.</li>
             </ul>
             <p class="guide__ref mono">In mice &middot; <a href="https://doi.org/10.1126/science.abi9086" target="_blank" rel="noopener">Li et al., 2021</a></p>
+            <p class="hijack__next"><a href="#noradrenaline-return">Next stop, noradrenaline →</a></p>
+          </div>
+          <div class="hijack__half" id="noradrenaline-return">
+            <h4>Can noradrenaline bring the train back?</h4>
+            <figure class="signal__stage">
+              <img class="signal__still" src="./assets/img/rail-return.webp" alt="Two stations stand for the two compartments. The train moves towards the one once paired with cocaine when the preference returns." width="1200" height="651" loading="lazy" decoding="async">
+              <svg class="signal__svg" data-return-svg role="img" aria-label="Two stations stand for the two compartments. The train moves towards the one once paired with cocaine when the preference returns."></svg>
+            </figure>
+            <div class="signal__picks" role="group" aria-label="Compare conditions"><button type="button" class="guide__pick" data-return-test="before" aria-pressed="true">Before stress</button><button type="button" class="guide__pick" data-return-test="stress" aria-pressed="false">After stress</button><button type="button" class="guide__pick" data-return-test="blocked" aria-pressed="false">Block β₂</button></div>
+            <div class="signal__says" aria-live="polite" aria-atomic="true">
+              <p data-return-say="before" class="is-on"><b>A familiar station.</b> Male mice learned to prefer the compartment where they had received cocaine. After repeated visits without cocaine, that preference faded.</p>
+              <p data-return-say="stress"><b>Back to the same platform.</b> After the stress of a forced swim, the mice again spent more time in the compartment they associated with cocaine. Could noradrenaline be part of the signal?</p>
+              <p data-return-say="blocked"><b>The signal is interrupted.</b> Researchers blocked β₂ receptors, which respond to noradrenaline, before the swim. This time, the preference for the cocaine-associated compartment did not return.</p>
+            </div>
+            <ul class="hijack__catch"><li><p>The train shows a preference for a place. The mice had no cocaine to take during the test.</p></li></ul>
+            <p class="guide__ref mono"><a href="https://doi.org/10.1038/npp.2010.86" target="_blank" rel="noopener">Mantsch et al., 2010</a> &middot; <a href="https://doi.org/10.1007/s00213-014-3535-0" target="_blank" rel="noopener">McReynolds et al., 2014</a></p>
+            <p class="hijack__next"><a href="#addiction-cycle">Ride the loop →</a></p>
           </div>
         </div>
-        <p class="hijack__next"><a href="#addiction-cycle">Ride the loop →</a></p>
       </section>
       <!-- signals:end -->
 
@@ -402,7 +418,7 @@
       </div><!--reel-->
       <div class="reel__mouse" aria-hidden="true"><img src="./assets/img/night-mouse.svg?v=3" alt="" loading="lazy" decoding="async"></div><!--reel-->
       <img class="reel__guide" src="./assets/img/night-mouse.svg?v=3" width="600" height="414" alt="" aria-hidden="true" loading="lazy" decoding="async"><!--reel-->
-      <p class="reel__dots"><button type="button" class="reel__dot" aria-label="Part 1 of 3"></button> <button type="button" class="reel__dot" aria-label="Part 2 of 3"></button> <button type="button" class="reel__dot" aria-label="Part 3 of 3"></button></p><!--reel-->
+      <p class="reel__dots"><button type="button" class="reel__dot" aria-label="Part 1 of 4, Dopamine"></button> <button type="button" class="reel__dot" aria-label="Part 2 of 4, Serotonin"></button> <button type="button" class="reel__dot" aria-label="Part 3 of 4, Noradrenaline"></button> <button type="button" class="reel__dot" aria-label="Part 4 of 4, The addiction cycle"></button></p><!--reel-->
       </div><!--reel-->
       <p class="lab-note"><img class="conductor" alt="" width="600" height="414" loading="lazy" src="./assets/img/night-mouse.svg?v=4#ticket"><span>In mice, we disrupted the pairing of dopamine and NMDA receptors and found that responses to natural rewards stayed intact. <a class="mono" href="https://doi.org/10.1126/sciadv.abg5970" aria-label="Read the paper in Science Advances">Read the paper ↗</a></span></p>
       </div><!--reel-->

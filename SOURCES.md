@@ -97,6 +97,9 @@ Four stories explore different kinds of vulnerability. Each comparison belongs t
   - Keiflin R, Janak PH (2015). *Neuron* 88:247-263. https://doi.org/10.1016/j.neuron.2015.08.037
 - "When a drug cuts in", the brake: an illustration of one result in mice (abstract read on PubMed). Mice whose serotonin transporter no longer binds cocaine showed an enhanced transition to compulsion, and raising serotonin had the opposite effect in mice that stimulated their own dopamine neurons. The drawing shows the direction of the effect, not its size, and no figure is given. Nothing published that we read says how a drug changes the value signal of the serotonin scene; the page says so.
   - Li Y, Simmler LD, Van Zessen R, et al. (2021). *Science* 373:1252-1256. https://doi.org/10.1126/science.abi9086
+- “Can noradrenaline bring the train back?” The two stations represent compartments previously paired with saline or cocaine. The train’s position illustrates a group preference. It does not show measured time, an individual trajectory or renewed drug use. After extinction, forced swim stress reinstated cocaine-conditioned place preference in male mice. Pretreatment with a selective β₂ adrenergic receptor antagonist blocked this effect. The storm represents stress.
+  - [Mantsch et al. (2010), Neuropsychopharmacology 35, 2165–2178](https://doi.org/10.1038/npp.2010.86). See the [conditioning procedure and Figure 12b](https://pmc.ncbi.nlm.nih.gov/articles/PMC2939933/).
+  - [McReynolds et al. (2014), Psychopharmacology 231, 3953–3963](https://doi.org/10.1007/s00213-014-3535-0). In another mouse study, blocking β₂ receptors before swim stress also prevented reinstatement.
 - The guide moves from synapses to pathways, then to signal models, drug effects and the addiction cycle. This narrative sequence does not establish a causal chain between the models and the clinical stages.
 
 <!-- acts-sources:start -->

@@ -237,10 +237,73 @@
   }
 
 
+  // The train represents the return of a place preference, not time in seconds.
+  function returnJourney(root,still){
+    const svg=$('[data-return-svg]',root);
+    if(!svg) return;
+    const {at,lamp,teal,clock,valley,arch,engine}=window.NightLine;
+    const fr=document.documentElement.lang==='fr';
+    function stop(x,label,c){
+      const windows=count(3,i=>at(-61+i*61,0,
+        rect(-21,183,42,90,ink,18,ink,5)+rect(-15,190,30,73,paper,14)
+        +line('M0 192V263M-16 219H16',ink,4)+rect(-25,262,50,9,c,3,ink)));
+      return at(x,0,rect(-96,117,192,188,c,4,ink,5)
+        +rect(52,54,23,52,ink,3)+rect(47,51,33,10,c,3,ink,4)
+        +path('M-110 114L-61 34H61L110 114Z',c,ink,5)
+        +path('M-94 114L0 21L94 114Z',ink,ink,6)
+        +path('M-79 111L0 32L79 111Z',c,ink,4)
+        +at(0,65,clock,.35)
+        +windows+rect(-113,86,226,52,ink,11,gold,4)+word(0,122,label,paper,32)
+        +line('M-109 148H109',ink,10)+line('M-109 145H109',paper,3)
+        +rect(-110,280,220,23,ink,4)+line('M-107 280H107',gold,5)
+        +count(2,i=>at(i?109:-109,0,line('M0 284V204',ink,7)
+          +rect(-11,185,22,32,gold,5,ink,4)+lamp(0,200,7,paper))));
+    }
+    const storm=path('M-97 56Q-118 19-78 16C-67-18-27-14-12 5Q24-24 47 10Q84 3 93 29Q113 27 109 56Z','#55547e',ink,5)
+      +line('M-78 18Q-61-11-34 4M10 1Q33-6 44 14','#aba1d3',5)
+      +count(8,i=>at(i*24-80,67+i%2*13,line('M0 0l-7 14',mint,4)))
+      +path('M-5 34H21L3 62H24L-19 107L-6 75H-25Z',gold,ink,3);
+    const signal=at(500,0,line('M0 298V108',ink,11)
+      +rect(-37,81,74,55,ink,12,gold,4)+word(0,119,'β₂',paper,31)
+      +group('nl-interrupt',line('M-27 135L27 81',ink,13)+line('M-27 135L27 81',coral,8)));
+    const bridge=count(7,i=>at(i*116,341,arch,1.02))
+      +rect(0,318,800,25,'#613344',4,ink,4)
+      +count(24,i=>rect(i*34,305,23,22,'#bb6a4e',3,ink,3))
+      +line('M3 304H797',ink,12)+line('M3 302H797',gold,5);
+    paint(svg,434,valley('nl-return',2)
+      +stop(135,fr?'Sérum salé':'Saline',teal)
+      +stop(665,fr?'Cocaïne':'Cocaine','#ad4654')
+      +group('nl-storm',at(353,24,storm,.93))
+      +signal+bridge
+      +group('nl-engine','<g data-mouse-anchor="train">'+engine()+'</g>'));
+    const train=$('.nl-engine',svg), state={x:390}, scale=.675;
+    const choices=$$('[data-return-test]',root);
+    function position(){
+      train.setAttribute('transform',`translate(${state.x} 301) scale(${scale}) translate(-163 -235)`);
+      turn(train,state.x/scale);
+    }
+    function choose(test){
+      choices.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.returnTest===test)));
+      $$('[data-return-say]',root).forEach(p=>p.classList.toggle('is-on',p.dataset.returnSay===test));
+      $('.nl-storm',svg).style.opacity=test==='before'?0:1;
+      $('.nl-interrupt',svg).style.opacity=test==='blocked'?1:0;
+      const x=test==='stress'?647:390;
+      if(still || state.x===x){
+        gsap?.killTweensOf(state);
+        state.x=x;
+        position();
+      } else gsap.to(state,{x,duration:1.35,ease:'sine.inOut',overwrite:true,onUpdate:position});
+    }
+    choices.forEach(button=>button.onclick=()=>choose(button.dataset.returnTest));
+    choose('before');
+    visible(svg);
+  }
+
   function junction(root,still){
     const svg=$('[data-signal-svg]',root),brake=$('[data-brake-svg]',root);
     paint(svg,521,tanks());
     paint(brake,434,descent());
+    returnJourney(root,still);
     const pilot=$('.nl-pilot',svg);
     const pool=$$('.nl-water',svg).map(group=>({water:$('path',group),edge:$$('path',group)[1],bubbles:$$('circle',group)}));
     const hold=$('[data-run="hold"]',root),count=$('.nl-round',svg);

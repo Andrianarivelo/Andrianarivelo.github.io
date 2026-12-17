@@ -65,15 +65,42 @@
 /* the little guide: the black mouse sits in the corner of every theme and hops when the parts go by */
 .guide.has-reels .reel__guide { display: block; position: absolute; left: clamp(0.8rem, 2.2vw, 2.6rem); bottom: 0.5rem; width: clamp(4.2rem, 6vw, 7rem); height: auto; pointer-events: none; z-index: 3; transform-origin: 50% 100%; }
 
-/* addiction: "when a drug cuts in" is TWO screens wide (data-span="2"): the title and the dopamine
-   idea on the first, the serotonin idea on the second. Each idea has its picture beside its text. */
+/* One screen for each transmitter, with a shared introduction on the first. */
 .guide.has-reels .reel__panel[data-panel="drug"] { padding-inline: 0; }
 .guide.has-reels .reel__panel[data-panel="drug"] .reel__fit { width: 100%; }
-.guide.has-reels .hijack { grid-template-columns: repeat(2, var(--reel-w, 100vw)); column-gap: 0; row-gap: clamp(0.8rem, 2.4vh, 1.8rem); align-items: center; }
+.guide.has-reels .hijack { grid-template-columns: repeat(var(--span, 2), var(--reel-w, 100vw)); column-gap: 0; row-gap: clamp(0.8rem, 2.4vh, 1.8rem); align-items: center; }
 .guide.has-reels .hijack > * { box-sizing: border-box; padding-inline: var(--pad); }
 .guide.has-reels .hijack > .hijack__pair { display: contents; }
 .guide.has-reels .hijack > .signal__words { grid-column: 1; grid-row: 1; max-width: 60rem; }
-.guide.has-reels .hijack > .hijack__next { grid-column: 2; grid-row: 3; }
+.guide.has-reels .hijack__half:nth-of-type(3) { grid-column: 3; grid-row: 1 / span 2; }
+.hijack__half > .hijack__next { order: 5; }
+.hijack__half > .hijack__next a { display: inline-flex; align-items: center; min-height: 44px; }
+#noradrenaline-return { scroll-margin-top: calc(var(--bar-h, 0px) + 1rem); }
+#noradrenaline-return .guide__pick { min-height: 44px; justify-content: center; }
+#hijack .hijack__half:not(:first-child) h4 { margin: .6rem 0 .45rem; text-wrap: balance; }
+#noradrenaline-return .guide__ref { font-size: clamp(.74rem, .95vw, 1rem); letter-spacing: 0; }
+#guide.has-reels #reel-addiction .reel__dots {
+  left: 0; right: 0; width: auto; max-width: none; transform: none;
+  padding-inline: 3.5rem; justify-content: safe center;
+}
+#noradrenaline-return:focus-visible { outline-offset: -3px; }
+html:lang(fr) #noradrenaline-return .hijack__catch::before { content: "à retenir"; }
+@media (min-width: 900px) {
+  .guide:not(.has-reels) #noradrenaline-return {
+    grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem 4vw;
+  }
+  .guide:not(.has-reels) #noradrenaline-return h4 { grid-column: 1 / -1; }
+  .guide:not(.has-reels) #noradrenaline-return figure { grid-column: 1; grid-row: 2 / span 4; align-self: center; }
+  .guide:not(.has-reels) #noradrenaline-return > :not(h4,figure) { grid-column: 2; }
+}
+@media (max-width: 899px) {
+  /* Leave room below the links for an extra line after the web fonts load. */
+  #guide.reels-compact #hijack .hijack__half:not(:first-child) { padding-bottom: 3.25rem; }
+  #guide #hijack .hijack__half:not(:first-child) { gap: .48rem; }
+  #guide #hijack .hijack__half:not(:first-child) .hijack__catch { padding-block: .72rem; }
+  #guide #noradrenaline-return .signal__picks { gap: .3rem; }
+  #guide #noradrenaline-return .guide__pick { flex: 1; padding-inline: .33rem; font-size: clamp(.78rem, 3.5vw, .95rem); }
+}
 @media (min-width: 900px) {
 .guide.has-reels .hijack__half { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr); column-gap: clamp(1rem, 2.6vw, 3rem); row-gap: 0.5rem; align-content: center; box-sizing: border-box; padding-inline: var(--pad); }
 .guide.has-reels .hijack__half:nth-of-type(1) { grid-column: 1; grid-row: 2; }
@@ -81,9 +108,8 @@
 .guide.has-reels .hijack__half > h4 { grid-column: 1 / -1; order: -2; }
 /* the picture is never so large that its half is taller than the window (--room-h is set by the script) */
 .guide.has-reels .hijack__half > figure { grid-column: 1; grid-row: 2 / span 6; align-self: center; justify-self: center; width: 100%; max-width: max(26rem, calc((var(--room-h, 100vh) - 19rem) * 1.25)); }
-/* the first idea fills the rows under the title; the link to the next screen closes the second column */
+/* the first idea fills the rows under the title */
 .guide.has-reels .hijack { grid-template-rows: auto auto 1fr; }
-.guide.has-reels .hijack > .hijack__next { align-self: start; }
 .guide.has-reels .hijack__half:nth-of-type(1) { grid-row: 2 / span 2; }
 .guide.has-reels .hijack__half > :not(figure):not(h4) { grid-column: 2; max-width: none; }
 }
@@ -122,9 +148,8 @@
 .guide.reels-compact .reel__guide { display: none; }
 .guide.reels-compact .hijack { align-items: start; }
 .guide.reels-compact .hijack__half { box-sizing: border-box; padding-inline: var(--pad); }
-/* as on wide windows: the first idea fills the rows under the title, the link to the next screen follows the second */
+/* as on wide windows, the first idea fills the rows under the title */
 .guide.reels-compact .hijack { grid-template-rows: auto auto 1fr; }
-.guide.reels-compact .hijack > .hijack__next { align-self: start; }
 .guide.reels-compact .hijack__half:nth-of-type(1) { grid-column: 1; grid-row: 2 / span 2; }
 .guide.reels-compact .hijack__half:nth-of-type(2) { grid-column: 2; grid-row: 1 / span 2; }
 /* Keep text out of the navigation strip while long panels move vertically. */
