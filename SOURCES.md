@@ -59,15 +59,15 @@ Four stories explore different kinds of vulnerability. Each comparison belongs t
 - First card: Sullivan PF, Kendler KS, Neale MC (2003). *Arch Gen Psychiatry* 60:1187-1192. https://doi.org/10.1001/archpsyc.60.12.1187
 - Second card: Marshall CR et al. (2017). *Nat Genet* 49:27-35. https://doi.org/10.1038/ng.3725
 - Third card: Hannon E et al. (2016). *Genome Biol* 17:176. https://doi.org/10.1186/s13059-016-1041-x
-- Fourth card. [Wang et al., 2026](https://doi.org/10.1093/schbul/sbaf179) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/41094713/).
+- Fourth card. [Wang et al., 2026](https://doi.org/10.1093/schbul/sbaf179) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/41094713/). The [published article](https://pmc.ncbi.nlm.nih.gov/articles/PMC13645836/) cites *Schizophrenia Bulletin* 52(5), 2026. First published online on 16 October 2025.
 - Fifth card. [Hakulinen et al., 2020](https://doi.org/10.1001/jamapsychiatry.2019.2299) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/31642886/).
-- Sixth card. [Antonsen et al., 2020](https://doi.org/10.1016/S2542-5196(20)30004-8) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/32112749/).
-- Seventh card. [Wemm et al., 2019](https://doi.org/10.1016/j.drugalcdep.2019.107569) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/31574406/).
+- Sixth card. [Antonsen et al., 2020](https://doi.org/10.1016/S2542-5196(20)30004-8) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/32112749/). *The Lancet Planetary Health* 4(2), e64 to e73. The study modelled residential exposure from birth to age ten.
+- Seventh card. [Wemm et al., 2019](https://doi.org/10.1016/j.drugalcdep.2019.107569) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/31574406/). *Drug and Alcohol Dependence* 204, 107569. The [archived manuscript](https://pmc.ncbi.nlm.nih.gov/articles/PMC6916671/) reports daily craving and next-day drinking in two samples.
 - Eighth card. [Debost et al., 2017](https://doi.org/10.1111/acps.12761) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/28556887/).
 - Ninth card: Brown AS, Derkits EJ (2010). *Am J Psychiatry* 167:261-280. https://doi.org/10.1176/appi.ajp.2009.09030361
 - Tenth card. [Hallit et al., 2020](https://doi.org/10.1186/s12887-020-02116-7) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/32393212/).
-- Eleventh card. [Levine et al., 2026](https://doi.org/10.1093/schbul/sbaf159) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/40971545/).
-- Twelfth card. [Cha et al., 2021](https://doi.org/10.3390/nu13062033) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/34199231/).
+- Eleventh card. [Levine et al., 2026](https://doi.org/10.1093/schbul/sbaf159) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/40971545/). The [published article](https://pmc.ncbi.nlm.nih.gov/articles/PMC13391628/) cites *Schizophrenia Bulletin* 52(4), 2026. First published online on 13 September 2025.
+- Twelfth card. [Cha et al., 2021](https://doi.org/10.3390/nu13062033) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/34199231/). *Nutrients* 13(6), 2033. The [journal PDF](https://mdpi-res.com/d_attachment/nutrients/nutrients-13-02033/article_deploy/nutrients-13-02033.pdf) reports a comparison of dietary inflammatory scores in 67 cases and 117 controls.
 - Thirteenth card. [Brower et al., 2001](https://doi.org/10.1176/appi.ajp.158.3.399) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/11229980/).
 - Fourteenth card. [Brokmeier et al., 2020](https://doi.org/10.1016/j.psychres.2019.112675) · [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/31757637/).
 - The fifteenth card draws on the six papers listed under [Substance use](#substance-use).
