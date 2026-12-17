@@ -692,6 +692,19 @@ html body :is(.faculty__note,.panel__num,.stop__when,.card__tag,.bar__chapter,ad
 #approach .arena__tool--now { background:#ff8868; }
 #factors .family--development .family__name { color:#ffd0ad; }
 #factors .family--lifestyle .family__name { color:#ffdcbb; }
+.key-tip { margin:0 0 .85rem; font-size:.94rem; color:#f6efe2; }
+@media screen and (prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto; }
+  ::view-transition-old(root),::view-transition-new(root) { animation-duration:.18s; }
+}
+@supports (animation-timeline:scroll()) {
+  @media screen {
+    body::before { content:""; position:fixed; z-index:180; inset:0 0 auto; height:3px;
+      background:linear-gradient(90deg,#ff8868,#ffcf6d); transform-origin:left; pointer-events:none;
+      animation:read-through auto linear both; animation-timeline:scroll(root block); }
+    @keyframes read-through { from { transform:scaleX(0) } to { transform:scaleX(1) } }
+  }
+}
 
 html #guide .route-intro .kicker { opacity:1; }
 html.journey .path .stop.j-here .stop__when { color:#622c26; }

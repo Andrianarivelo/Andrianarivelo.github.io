@@ -90,7 +90,7 @@ window.shareChapter = (hash, changes) => {
   const resources = new Map();
   function load(type, names = '') {
     return Promise.all(names.split(' ').filter(Boolean).map(name => {
-      const url = '/' + type + '/' + name + '.' + type + '?v=13';
+      const url = '/' + type + '/' + name + '.' + type + '?v=11c';
       if (!resources.has(url)) resources.set(url, new Promise((resolve, reject) => {
         const node = document.createElement(type === 'css' ? 'link' : 'script');
         // Ordered classic scripts can download in parallel, including dependencies.
@@ -245,6 +245,24 @@ window.shareChapter = (hash, changes) => {
     if (hash && !['#top','#main','#index'].includes(hash)) jump(hash,false);
     else if (scrollY) start();
   }
+  // Modifier keys keep single-letter screen reader commands available.
+  const stops = ['top','question','model','factors','approach','guide',
+    'path','so-far','papers','tools','about','paris','faculty','contact'];
+  document.addEventListener('keydown', event => {
+    if (!event.altKey || event.shiftKey || event.ctrlKey || event.metaKey ||
+        !['PageUp','PageDown'].includes(event.key) || event.defaultPrevented ||
+        event.target.closest('input,textarea,select,[contenteditable],[role=application]')) return;
+    const visible = stops.map(byId);
+    let number = visible.findLastIndex(n => n?.getClientRects().length &&
+      n.getBoundingClientRect().top <= innerHeight*.38);
+    event.preventDefault();
+    const next = stops[Math.max(0, Math.min(stops.length-1,number+(event.key==='PageUp'?-1:1)))];
+    if (next==='guide' && window.GuideRoute) {
+      window.chapterIndex.close();
+      history.pushState(null,'','#guide');
+      window.GuideRoute.visit(byId('guide'));
+    } else jump('#'+next,true);
+  });
   addEventListener('hashchange',restore);
   addEventListener('pageshow',() => { if (scrollY) start(); });
   restore();
@@ -287,7 +305,7 @@ document.querySelector('.bar__index').addEventListener('click', () => {
   const section = [...document.querySelectorAll('main > .chapter,[data-subchapter],.guide__next')]
     .filter(n => n.getClientRects().length && n.getBoundingClientRect().top <= innerHeight*.42).pop();
   const link = document.querySelector('#index .reading-link');
-  link.hash = section?.id || 'circuit-treatments';
+  link.hash = section?.closest('.chapter')?.id || 'top';
 });
 
 // On the first visit the worker cannot see requests made before it took
