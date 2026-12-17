@@ -672,3 +672,21 @@ html body .bar:focus-within { transform: none !important; }
 .js .chapter:not([data-ready]) :is(.bead,.route-station,.route-skip,.shelf a) {
   display:inline-flex; min-width:44px; min-height:44px; align-items:center;
 }
+
+/* A closing sentence stays in normal flow after each experiment, outside its pin. */
+.lab-note {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: .75rem;
+  padding-block: 1.5rem; border-top: 1px solid currentColor;
+  margin: 2rem auto 0; width: min(100%, 56rem); font: 510 clamp(1.25rem,2vw,2rem)/1.26 var(--f-display);
+  letter-spacing: -.02em; text-wrap: pretty;
+}
+.lab-note .mono { display: flex; align-items: center; width: fit-content; min-height: 44px; margin-top: .35rem; }
+.lab-note img { width: clamp(4rem,9vw,8rem); height: auto; flex: none; }
+#question .lab-note, #guide .lab-note { width: min(56rem, 100% - var(--pad) * 2); color: #fff1d2; }
+#question .lab-note .mono, #guide .lab-note .mono { color: #ffda92; }
+#question .lab-note { margin-block: 5vh; }
+#factors .lab-note { margin-top: 0; }
+@media (max-width: 600px) {
+  #guide .lab-note { flex-direction: column; align-items: start; width: calc(100vw - var(--pad) * 2); }
+  #guide.has-reels .lab-note { padding-inline: 1rem; }
+}
