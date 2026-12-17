@@ -73,7 +73,7 @@
     approach: ['approach compute', 'sequence molecules-data molecule-viewer behavior-scene neuron-scene compute-scene'],
     guide: ['guide guide-signals guide-acts guide-reels guide-burden guide-outcomes guide-stories night-line guide-route',
       'sequence guide-route guide-signals guide-night guide-mouse guide-dioramas guide guide-portraits guide-stories guide-acts guide-reels guide-burden guide-outcomes'],
-    path: ['path'], papers: ['papers'], tools: ['tools'], about: ['about', 'portrait'],
+    path: ['path'], 'so-far': ['path'], papers: ['papers'], tools: ['tools'], about: ['about', 'portrait'],
     paris: ['visit','visit'], faculty: ['visit','visit'], contact: ['contact'],
   };
   const resources = new Map();

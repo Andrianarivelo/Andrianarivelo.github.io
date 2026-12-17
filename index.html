@@ -2,7 +2,7 @@
 <html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HHkNb088hVNfc2tB2V0ye+h4E2SRogcb0JE0skxX73k=' 'strict-dynamic'; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-C2+ixxkl1f1Ie2ciOSXHTs1YowJ4KqtRvF2MPTotNJU=' 'strict-dynamic'; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta http-equiv="x-dns-prefetch-control" content="off">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,7 +21,7 @@
   <link rel="preload" href="./assets/fonts/fraunces-cover-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/fraunces-cover-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <script defer src="./js/arrival.js?v=1c790d6f4f3c" integrity="sha256-HHkNb088hVNfc2tB2V0ye+h4E2SRogcb0JE0skxX73k="></script>
+  <script defer src="./js/arrival.js?v=0b6fa2c71925" integrity="sha256-C2+ixxkl1f1Ie2ciOSXHTs1YowJ4KqtRvF2MPTotNJU="></script>
   <noscript><link rel="stylesheet" href="./css/reader.css"></noscript>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
@@ -146,32 +146,38 @@
         <span class="index__title">The path</span>
         <span class="index__note" id="note-path">I started with pairs of receptors and went on to study how whole animals learn.</span>
       </a></li>
-      <li><a href="#papers">
+      <li><a href="#so-far">
         <span class="index__folio mono">07</span>
+        <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#question"/></svg>
+        <span class="index__title">So far, and next</span>
+        <span class="index__note" id="note-so-far">Three findings in mice bring us back to the people in the windows.</span>
+      </a></li>
+      <li><a href="#papers">
+        <span class="index__folio mono">08</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#papers"/></svg>
         <span class="index__title">Papers</span>
         <span class="index__note" id="note-papers">Two threads run through my papers. How does the brain adapt to a drug or learn a movement?</span>
       </a></li>
       <li><a href="#tools">
-        <span class="index__folio mono">08</span>
+        <span class="index__folio mono">09</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#tools"/></svg>
         <span class="index__title">Tools</span>
         <span class="index__note" id="note-tools">I build software to turn recordings of neural activity and behavior into measurements.</span>
       </a></li>
       <li><a href="#about">
-        <span class="index__folio mono">09</span>
+        <span class="index__folio mono">10</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#about"/></svg>
         <span class="index__title">About</span>
         <span class="index__note" id="note-about">In the lab and the classroom, I teach students to ask what an experiment can tell us.</span>
       </a></li>
       <li><a href="#paris">
-        <span class="index__folio mono">10</span>
+        <span class="index__folio mono">11</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#paris"/></svg>
         <span class="index__title">Come visit</span>
         <span class="index__note" id="note-paris">You’ll find our unit on the left bank of the Seine, in the 6th arrondissement.</span>
       </a></li>
       <li><a href="#faculty">
-        <span class="index__folio mono">11</span>
+        <span class="index__folio mono">12</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true">
           <g stroke="#252039" stroke-width="2.3" stroke-linejoin="round">
             <path fill="#f4e9d1" d="M17 33h86v34H17z"/><path fill="#c7604e" d="m12 33 48-23 48 23Z"/>
@@ -190,7 +196,7 @@
         <span class="index__summary">Interactive stories about the brain</span>
       </a></li>
       <li><a href="#contact">
-        <span class="index__folio mono">12</span>
+        <span class="index__folio mono">13</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#contact"/></svg>
         <span class="index__title">Contact</span>
         <span class="index__note" id="note-contact">A research project or collaboration can start with one question in an email.</span>
@@ -1309,10 +1315,42 @@
       </div>
     </section>
 
+    <section class="findings chapter" id="so-far" data-bg="#ffedc8" data-fg="#15102e" data-label="07 / so far, and next" aria-labelledby="findings-title" aria-describedby="note-so-far">
+      <header>
+        <p class="kicker mono">07 / so far, and next <img class="conductor" src="./assets/img/night-mouse.svg?v=4#look" alt="" width="600" height="414" loading="lazy"></p>
+        <h2 class="display" id="findings-title">So far, <em>and next.</em></h2>
+      </header>
+      <ol class="findings__list" aria-label="Three findings in mice">
+        <li>
+          <h3>Two receptors</h3>
+          <p>In mice, we blocked D2 receptors from pairing with NMDA receptors. Some of cocaine’s effects no longer persisted.</p>
+          <a class="mono" href="https://doi.org/10.1126/sciadv.abg5970">Science Advances, 2021 ↗</a>
+        </li>
+        <li>
+          <h3>Inside a cell</h3>
+          <p>In mice, we dampened cocaine’s rewarding effects by disrupting nuclear calcium signals in D1 neurons of the nucleus accumbens.</p>
+          <a class="mono" href="https://doi.org/10.1016/j.biopsych.2025.01.013">Biological Psychiatry, 2025 ↗</a>
+        </li>
+        <li>
+          <h3>A paw on a rung</h3>
+          <p>As mice learned to walk on a treadmill with rungs, we saw them take longer strides and make fewer missteps.</p>
+          <a class="mono" href="https://doi.org/10.1038/s41467-026-74823-1">Nature Communications, 2026 ↗</a>
+        </li>
+      </ol>
+      <div class="findings__return">
+        <div>
+          <h3>What I’m asking next</h3>
+          <p>I study molecules, circuits and behavior in animal models of addiction and schizophrenia. Which measurements help explain why individuals respond differently?</p>
+          <p class="findings__question">Back on <a href="#question">our street of 100 people</a>, why did some experience dependence while others did not?</p>
+        </div>
+        <img src="./assets/img/return-street.webp" width="1100" height="1100" alt="The same 100 neighbours, with the same 15 windows circled." loading="lazy" decoding="async">
+      </div>
+    </section>
+
     <!-- ====================== 05 PAPERS ====================== -->
-    <section class="papers chapter" id="papers" aria-describedby="note-papers" data-bg="#ffda92" data-fg="#15102e" data-label="07 / papers">
+    <section class="papers chapter" id="papers" aria-describedby="note-papers" data-bg="#ffda92" data-fg="#15102e" data-label="08 / papers">
       <header class="papers__head">
-        <p class="kicker mono">07 / papers <img class="conductor" src="./assets/img/night-mouse.svg?v=4#book" alt="" width="600" height="414" loading="lazy"></p>
+        <p class="kicker mono">08 / papers <img class="conductor" src="./assets/img/night-mouse.svg?v=4#book" alt="" width="600" height="414" loading="lazy"></p>
         <h2 class="display" data-reveal>Published work.</h2>
         <p class="papers__intro">How does the brain adapt to cocaine or learn a new movement? Here are the studies and reviews behind those questions.</p>
         <div class="filters" role="group" aria-label="Filter publications">
@@ -1408,9 +1446,9 @@
     </section>
 
     <!-- ====================== 06 TOOLS ====================== -->
-    <section class="tools chapter" id="tools" aria-describedby="note-tools" data-bg="#ffc9a6" data-fg="#15102e" data-label="08 / tools">
+    <section class="tools chapter" id="tools" aria-describedby="note-tools" data-bg="#ffc9a6" data-fg="#15102e" data-label="09 / tools">
       <header class="tools__head">
-        <p class="kicker mono">08 / tools <img class="conductor" src="./assets/img/night-mouse.svg?v=4#tools" alt="" width="600" height="414" loading="lazy"></p>
+        <p class="kicker mono">09 / tools <img class="conductor" src="./assets/img/night-mouse.svg?v=4#tools" alt="" width="600" height="414" loading="lazy"></p>
         <h2 class="display" data-reveal>I build the instruments I need.</h2>
         <p class="tools__lede" data-reveal>Software for neural signals and animal behavior, written for the bench and shared when ready.</p>
       </header>
@@ -1461,7 +1499,7 @@
     </section>
 
     <!-- ====================== 07 ABOUT ====================== -->
-    <section class="about chapter" id="about" aria-describedby="note-about" data-bg="#ffc9d6" data-fg="#15102e" data-label="09 / about">
+    <section class="about chapter" id="about" aria-describedby="note-about" data-bg="#ffc9d6" data-fg="#15102e" data-label="10 / about">
       <figure class="about__portrait portrait-wrap" data-portrait-wrap>
         <div class="portrait" data-portrait>
           <picture><source type="image/avif" srcset="./assets/img/portrait-560.avif 560w, ./assets/img/portrait.avif 800w" sizes="(max-width: 899px) 94vw, 46vw"><img srcset="./assets/img/portrait-560.webp 560w, ./assets/img/portrait.webp 800w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/portrait.webp" width="800" height="800" alt="Portrait of Andry Andrianarivelo in a laboratory" loading="lazy"></picture>
@@ -1481,7 +1519,7 @@
         </figcaption>
       </figure>
       <div class="about__text">
-        <p class="kicker mono">09 / about <img class="conductor" src="./assets/img/night-mouse.svg?v=4#class" alt="" width="600" height="414" loading="lazy"></p>
+        <p class="kicker mono">10 / about <img class="conductor" src="./assets/img/night-mouse.svg?v=4#class" alt="" width="600" height="414" loading="lazy"></p>
         <h2 class="display" data-reveal>Researcher. Teacher. Tool-maker.</h2>
         <p data-reveal>I am a Maître de conférences at Université Paris Cité, Faculty of Pharmacy. My research connects cellular and molecular neuroscience with systems neuroscience and quantitative approaches to behavior.</p>
         <p data-reveal>I teach cell biology, and I enjoy helping students build the critical thinking, experimental reasoning and communication skills that make science possible.</p>
@@ -1496,10 +1534,10 @@
     </section>
 
     <!-- ====================== 08 COME VISIT: WHERE (pinned maps) ====================== -->
-    <section class="place chapter" id="paris" aria-describedby="note-paris" data-bg="#423059" data-fg="#f6efe2" data-label="10 / come visit">
+    <section class="place chapter" id="paris" aria-describedby="note-paris" data-bg="#423059" data-fg="#f6efe2" data-label="11 / come visit">
       <div class="place__stage">
         <div class="place__text">
-          <p class="kicker mono">10 / come visit <img class="conductor" src="./assets/img/night-mouse.svg?v=4#plan" alt="" width="600" height="414" loading="lazy"></p>
+          <p class="kicker mono">11 / come visit <img class="conductor" src="./assets/img/night-mouse.svg?v=4#plan" alt="" width="600" height="414" loading="lazy"></p>
           <h2 class="display">Come visit us.</h2>
           <div class="place__steps">
             <p class="place__step" data-step="city">Come meet us at <a href="https://umrs1144.fr">Inserm UMR-S 1144</a> in Paris, on the left bank of the Seine in the 6th arrondissement.</p>
@@ -1734,9 +1772,9 @@
     </section>
 
     <!-- ====================== 08 COME VISIT: THE FACULTY AND ITS GARDEN ====================== -->
-    <section class="faculty chapter" id="faculty" aria-describedby="note-faculty" data-bg="#423059" data-fg="#f6efe2" data-label="11 / faculty and garden">
+    <section class="faculty chapter" id="faculty" aria-describedby="note-faculty" data-bg="#423059" data-fg="#f6efe2" data-label="12 / faculty and garden">
       <header class="faculty__head">
-        <p class="kicker mono">11 / faculty and garden <img class="conductor" src="./assets/img/night-mouse.svg?v=4#sprout" alt="" width="600" height="414" loading="lazy"></p>
+        <p class="kicker mono">12 / faculty and garden <img class="conductor" src="./assets/img/night-mouse.svg?v=4#sprout" alt="" width="600" height="414" loading="lazy"></p>
         <h2 class="display" data-reveal>Faculty of Pharmacy, Université Paris Cité.</h2>
       </header>
 
@@ -1806,12 +1844,12 @@
     </section>
 
     <!-- ====================== 09 CONTACT ====================== -->
-    <section class="contact chapter" id="contact" aria-describedby="note-contact" data-bg="#211a40" data-fg="#f6efe2" data-label="12 / contact">
+    <section class="contact chapter" id="contact" aria-describedby="note-contact" data-bg="#211a40" data-fg="#f6efe2" data-label="13 / contact">
       <div class="marquee" aria-hidden="true" data-marquee>
         <div class="marquee__row"><span>Let’s talk</span><i></i><span>Parlons-en</span><i></i><span>Let’s talk</span><i></i><span>Parlons-en</span><i></i></div>
       </div>
       <div class="contact__body">
-        <h2 class="kicker mono">12 / contact <img class="conductor" src="./assets/img/night-mouse.svg?v=4#wave" alt="" width="600" height="414" loading="lazy"></h2>
+        <h2 class="kicker mono">13 / contact <img class="conductor" src="./assets/img/night-mouse.svg?v=4#wave" alt="" width="600" height="414" loading="lazy"></h2>
         <p class="contact__lede" data-reveal><strong>Work with me.</strong> If you’re a student looking for a research project or a colleague with an idea for a collaboration, write to me. What question would you like to explore?</p>
         <p data-reveal><a class="contact__mail" href="mailto:andry.andrianarivelo@u-pariscite.fr" data-cursor="write">andry.andrianarivelo@u-pariscite.fr</a></p>
         <ul class="contact__links mono" data-reveal>
