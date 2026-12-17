@@ -7,7 +7,12 @@ html.js #guide:not([data-route]) > :not(.guide__head),
   gap: clamp(2rem, 6svh, 5rem);
   grid-template-columns: minmax(0, 1fr);
   color: #fff1d9;
-  background-color: #1b1333;
+  background-color: var(--sec-bg);
+}
+main > #guide {
+  --sec-bg: #b9e3f2;
+  --sec-fg: var(--ink);
+  background-color: var(--sec-bg);
 }
 #guide .guide__head {
   position: relative;
@@ -22,9 +27,9 @@ html.js #guide:not([data-route]) > :not(.guide__head),
 }
 #guide .reel__fit > * { scroll-margin-top: calc(var(--bar-h) + 1rem); }
 #guide .route-intro { grid-area: intro; align-self: end; }
-#guide .route-intro .kicker { color: #ffdd9e; opacity: .9; margin-bottom: .95rem; }
+#guide .route-intro .kicker { color: #1d3853; opacity: .9; margin-bottom: .95rem; }
 #guide .route-intro .display { font: 560 min(6.6vw, 11svh, 8rem)/.95 var(--f-display); letter-spacing: -.05em; }
-#guide .route-intro em { color: #ffc868; font-weight: 490; }
+#guide .route-intro em { color: #ffc868; font-weight: 490; paint-order: stroke; -webkit-text-stroke: .095em #19213a; }
 #guide .guide__lede { font-size: clamp(1.12rem, 1.48vw, 1.7rem); max-width: 32ch; line-height: 1.36; margin-top: 1.2rem; text-wrap: pretty; }
 .route-map {
   grid-area: map;
@@ -153,10 +158,10 @@ html.js #guide:not([data-route]) > :not(.guide__head),
   .route-ticket:is(:hover,:focus-visible,.is-travelling) .ticket-paper { transform: translateY(-2px); }
   .route-ticket:is(:hover,:focus-visible,.is-travelling) .ticket-stub svg { transform: translateX(.15em); }
 }
-.route-skip { display: inline-flex; align-items: center; min-height: 44px; font: 540 clamp(1.06rem,1.32vw,1.55rem)/1.3 var(--f-display); text-underline-offset: .24em; text-decoration-color: #ffd899a1; }
-.route-skip i { display: inline-block; font: 640 1.15em var(--f-body); margin-left: .24em; color: #ffcf84; }
-.route-skip:hover { color: #ffcf84; }
-#guide .guide__head a:focus-visible { outline: 3px dashed #fff3da; outline-offset: 4px; }
+.route-skip { display: inline-flex; align-items: center; min-height: 44px; font: 540 clamp(1.06rem,1.32vw,1.55rem)/1.3 var(--f-display); text-underline-offset: .24em; text-decoration-color: #236362; }
+.route-skip i { display: inline-block; font: 640 1.15em var(--f-body); margin-left: .24em; color: #154e51; }
+.route-skip:hover { color: #154e51; }
+#guide .guide__head a:focus-visible { outline: 3px dashed #154e51; outline-offset: 4px; }
 /* Keep the middle of the navigation strip free for the chapter dots. */
 .route-nav {
   position: fixed; z-index: 80; display: flex; justify-content: space-between;
@@ -256,3 +261,14 @@ html:not(.motion) .route-nav::before {
 .guide__next { padding: 0 0 3rem; }
 .guide__next .kicker { margin: 0; font-weight: 400; }
 .guide__next a { display: inline-flex; align-items: center; min-height: 44px; color: #ffdd9e; text-underline-offset: .3em; }
+
+/* The map is in daylight. The optional experiments take place at night. */
+#guide .guide__head, #guide .guide__next a { color: var(--ink); }
+#guide > :is(.guide__third,.reel) { background: #1b1333; }
+#guide[data-route]:not([data-route="map"]) {
+  background: #1b1333;
+}
+#guide[data-route]:not([data-route="map"]) .guide__next a { color: #ffdd9e; }
+#guide[data-route]:not([data-route="map"]) .guide__head {
+  background: #b9e3f2; box-shadow: 0 0 0 100vmax #b9e3f2; clip-path: inset(0 -100vmax);
+}

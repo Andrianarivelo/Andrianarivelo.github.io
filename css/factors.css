@@ -24,8 +24,8 @@
   --tint-development: #ffad86;
   --tint-lifestyle: #eab795;
   --paper: #fff0cf;
-  --sec-bg: var(--deep);
-  --sec-fg: var(--paper);
+  --sec-bg: #f6efe2;
+  --sec-fg: var(--ink);
   isolation: isolate;
 }
 /* A dry paper impression spans the chapter; the stage itself stays clear. */
@@ -50,7 +50,7 @@
 #factors .factors__wood > .wood { fill: #ebcaa2; }
 #factors .family .botanical-leaf { filter: drop-shadow(1.3px 1.6px 0 #442324); }
 #factors .family__name { text-shadow: 1px 1px #4e2826; }
-#factors .factors__head .kicker { color: var(--tint-genetics); }
+#factors .factors__head .kicker { color: var(--deep); }
 #factors .factor__name { color: #ffdb9c; }
 #factors .factors__nav button:focus-visible { outline: 2px solid var(--tint-genetics); outline-offset: 3px; }
 
@@ -207,3 +207,18 @@ html.no-js .factor { scroll-margin-top: calc(var(--bar-h) + 1rem); }
   .family__leaves .bead { font-size: 0.94rem; padding-right: 0.6rem; }
   .family__name { font-size: 1.22rem; }
 }
+
+/* Preserve the original cream wood and all four leaf inks on the forest floor. */
+#factors .factors__tree {
+  color: var(--paper);
+  background: var(--deep);
+  box-shadow: 0 0 0 1.15rem var(--deep);
+  border-radius: .65rem 2rem;
+  margin-block: 1.35rem;
+}
+#factors :is(.factor,.factor__name,.factor__ref,.factor__study,.factor__study strong,.factors__reading,.factor__family) {
+  color: var(--ink);
+}
+#factors :is(.factor,.factors__controls button,.factors__nav button) { border-color: #49304c; }
+#factors .factors__cards button:focus-visible { outline-color: var(--ink); }
+#factors .factors__nav button:hover { color: var(--paper); background: var(--deep); }

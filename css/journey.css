@@ -15,7 +15,7 @@
 
 /* The river below the valley. */
 .journey .model { padding-bottom: max(15.8vw,7.85rem); }
-.j-river { background: linear-gradient(#d5dfe6,#f6efe2 39%,#fae2b9); }
+.j-river { background: linear-gradient(#ffdfd3,#f6efe2 45%,#fae2b9); }
 .j-river::before { content: ''; position: absolute; inset: 0; opacity: var(--storm,0);
   background: linear-gradient(#8fb0c2b3,transparent 58%); transition: opacity .65s; }
 .j-river .j-sky { opacity: .35; }
@@ -43,7 +43,7 @@
 }
 .journey .tools__head, .journey .papers__head { position: relative; align-content: center; }
 .j-press,.j-desk { position: absolute; top: 50%; right: 0; translate: 0 -50%; width: 39%; }
-.journey .guide { background-image: linear-gradient(#19213a,#1b1333 3% 98%,#261644); }
+.journey .guide { background-image: linear-gradient(#b9e3f2,#cde9ef); }
 .j-night { background: radial-gradient(ellipse at 46% 130%,var(--dusk), transparent 67%); --dusk: #4a4572; }
 .j-night--1 { --dusk: #61304c; }
 .j-night--2 { --dusk: #46376b; }
@@ -68,10 +68,10 @@
 .journey .path__lede { max-width: 37rem; }
 .j-rail { width: min(100%,65svh); margin-top: .5rem; border-radius: 55% 55% 5% 5% / 80% 80% 12% 12%; overflow: hidden;
   background: linear-gradient(#2f2357, #a35673 53%,#eca46a 75%); }
-.j-path-sky { background: linear-gradient(154deg,#261644,#432767 55%,#a55d73); }
+.j-path-sky { background: linear-gradient(154deg,#fff0cf,#ffe2a6 55%,#ffbc80); }
 .journey .path__head .j-jumps { width: min(100%,65svh); justify-content: space-between; gap: .35rem; }
-.journey .path__head button { font-family: var(--f-mono); font-size: clamp(.82rem, 1.1vw, 1.06rem); color: #e6d9fc; text-decoration-color: #deccf666; }
-.journey .path__head button[aria-current], .journey .path__head button:hover { color: #ffe191; text-decoration-color: currentColor; }
+.journey .path__head button { font-family: var(--f-mono); font-size: clamp(.82rem, 1.1vw, 1.06rem); color: #423059; text-decoration-color: #51364788; }
+.journey .path__head button[aria-current], .journey .path__head button:hover { color: #842639; text-decoration-color: currentColor; }
 .journey .stop.j-here .stop__when { color: #ffe4a3; opacity: 1; }
 .journey .stop.j-here::before { box-shadow: 0 0 0 .45rem #ffd7573b, 0 0 0 .9rem #ffd75718; }
 .journey .papers, .journey .tools { padding-block: max(11vh,6rem) max(12.5vw,7rem); }
@@ -91,10 +91,10 @@
 .journey .about { padding-block: max(12vh,6.25rem) max(16.2vw,8.5rem); }
 .journey .about__portrait { isolation: isolate; }
 .j-studio { position: absolute; inset: 0 -3% auto -6%; z-index: -1; overflow: visible; }
-.j-roofs { background: linear-gradient(166deg,#c8b8ff 55%,#ffd1b6); }
+.j-roofs { background: linear-gradient(166deg,#ffc9d6 35%,#c8b8ff); }
 .journey .place__text { position: relative; z-index: 1; }
 .journey .place__text .j-jumps { color: #ffda95; }
-.j-seine { background: linear-gradient(#15102e 33%,#2a2449 75%,#714564); }
+.j-seine { background: linear-gradient(#423059 33%,#50355a 75%,#9a5672); }
 .j-seine .j-pan { width: max(100%,48rem); }
 .journey.motion .place__stage { padding-block: var(--bar-h) max(13svh, 10.1vw); }
 .journey.motion .place__maps { max-width: 98svh; max-height: none; }
@@ -104,8 +104,8 @@
 .journey .place__text .j-jumps [aria-current] { color: #ffda95; text-decoration-thickness: 3px; }
 .j-seine .j-sky { opacity: .54; }
 .journey .faculty { padding-bottom: max(14.5vw,7.5rem); }
-.j-campus { background: linear-gradient(#a8dcff 34%,#ffedcb 75%,#ffbd91); }
-.journey main .contact { background: linear-gradient(#ff9970,#ff8863 55%,#ffbe81); padding-top: max(5vh,calc(var(--bar-h) + 1rem)); }
+.j-campus { background: linear-gradient(#423059 34%,#573959 75%,#493154); }
+.journey main .contact { background: linear-gradient(#211a40,#36234b 62%,#73425f 83%,#fc9e75); padding-top: max(5vh,calc(var(--bar-h) + 1rem)); }
 .journey .marquee__row { font-size: clamp(4.5rem,14vw,16rem); }
 .journey .contact__body { padding-bottom: 1.5vh; }
 .j-goodbye { position: relative; height: max(24vw,13.3rem); overflow: clip; }
@@ -224,7 +224,7 @@
 @keyframes j-type { 0%,100% { transform:translateX(-12px); } 85% { transform:translateX(13px); } }
 
 .vista .j-edge { width: max(100%,44rem); max-width:none; position:absolute; top:-1px; left:50%; translate:-50% 0; }
-.journey main .tools { background-image: linear-gradient(#ffc9d6 77%,#c8b8ff); }
+.journey main .tools { background-image: linear-gradient(#ffc9a6 77%,#ffc9d6); }
 .journey .about__portrait .j-studio svg { overflow:hidden; }
 
 /* Keep the contents available in long essays. The whole title strip is
@@ -268,3 +268,9 @@ html:has(.reading-route) #entry :is([id],a,button,input,summary,[tabindex]) { sc
 }
 
 @media (scripting: none) { .j-cover:empty { display: none; } }
+
+.journey .j-path-sky .j-sky { opacity: .25; }
+.journey .j-campus .j-sky { opacity: .18; }
+.journey .contact .marquee__row i { border-radius: 50%; background: #ffbc82; }
+.journey .contact__body { background: #302148; }
+.journey .j-woods .j-canopy { opacity: .13; }

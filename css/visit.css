@@ -21,8 +21,7 @@
   --brick: #e0694a;
   --night-glass: #2b2550;
 }
-#paris { --sec-bg: var(--ink); --sec-fg: var(--paper); }
-#faculty { --sec-bg: var(--sky); --sec-fg: var(--ink); }
+#paris, #faculty { --sec-bg: #423059; --sec-fg: var(--paper); }
 
 /* ---------- 2. CHAPTER "PARIS" ---------------------------------------------------- */
 .place__stage { padding: 16vh var(--pad) 10vh; display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: clamp(1.5rem, 4vw, 5rem); align-items: center; }

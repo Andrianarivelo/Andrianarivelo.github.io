@@ -3,11 +3,11 @@
 .path__head { align-self: start; position: sticky; top: calc(var(--bar-h) + 6vh); display: grid; gap: 1.2rem; }
 .path__lede { max-width: 28rem; opacity: 0.85; }
 .path__body { position: relative; padding-left: 4rem; }
-.path__line { position: absolute; left: 0; top: 0.6rem; width: 2.5rem; height: calc(100% - 1.2rem); color: var(--sun); overflow: visible; }
+.path__line { position: absolute; left: 0; top: 0.6rem; width: 2.5rem; height: calc(100% - 1.2rem); color: #8d503b; overflow: visible; }
 .path__stops { display: grid; gap: 4.5rem; }
 .stop { position: relative; display: grid; gap: 0.35rem; }
 .stop::before { content: ""; position: absolute; left: -3.45rem; top: 0.15rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: url("../assets/img/marble-sun.webp") center / cover; }
-.stop__when { opacity: 0.7; }
+.stop__when { opacity: 0.9; }
 .stop__where { font-family: var(--f-display); font-size: clamp(1.9rem, 3.6vw, 3.6rem); line-height: 1; letter-spacing: -0.03em; font-weight: 560; font-variation-settings: "SOFT" 100, "WONK" 1; }
 .stop__role { font-weight: 650; }
 .stop__what { max-width: 32rem; opacity: 0.85; }

@@ -201,7 +201,7 @@
   content: ''; position: absolute; width: 5.1em; height: 2.1em; border-radius: 3px;
   inset: 50% auto auto 50%; transform: translate(-50%,-50%); z-index: -1; background: #ffce89;
 }
-.rx-ticket button[aria-pressed=true] { color: #fff1d2; }
+.rx-ticket button[aria-pressed=true] { color: #fff1d2; background: #2b1c3c; }
 .rx-ticket button[aria-pressed=true]::before { background: #2b1c3c; }
 .rx-ticket button:focus-visible { outline: 3px solid #512438; outline-offset: -4px; }
 .rx-ticket button:hover { text-decoration: underline; text-underline-offset: .15em; }

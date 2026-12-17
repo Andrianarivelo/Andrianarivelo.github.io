@@ -115,13 +115,13 @@ em { font-style: italic; }
 .chapter { position: relative; background: var(--sec-bg); color: var(--sec-fg); overflow-x: clip; }
 #top { --sec-bg: var(--ink); --sec-fg: var(--paper); }
 #question { --sec-bg: var(--ink); --sec-fg: var(--paper); }
-#model { --sec-bg: var(--paper); --sec-fg: var(--ink); }
-#approach { --sec-bg: #88d9c0; --sec-fg: var(--ink); }
-#path { --sec-bg: var(--plum); --sec-fg: var(--paper); }
-#papers { --sec-bg: var(--paper); --sec-fg: var(--ink); }
-#tools { --sec-bg: var(--blush); --sec-fg: var(--ink); }
-#about { --sec-bg: var(--lilac); --sec-fg: var(--ink); }
-#contact { --sec-bg: var(--coral); --sec-fg: var(--ink); }
+#model { --sec-bg: #ffdfd3; --sec-fg: #15102e; }
+#approach { --sec-bg: #88d9c0; --sec-fg: #15102e; }
+#path { --sec-bg: #ffe2a6; --sec-fg: #15102e; }
+#papers { --sec-bg: #ffda92; --sec-fg: #15102e; }
+#tools { --sec-bg: #ffc9a6; --sec-fg: #15102e; }
+#about { --sec-bg: #ffc9d6; --sec-fg: #15102e; }
+#contact { --sec-bg: #211a40; --sec-fg: #f6efe2; }
 html.motion .chapter { background: transparent; color: inherit; }
 
 .kicker .conductor {

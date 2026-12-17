@@ -135,11 +135,11 @@ html.motion .film__twins { width: min(42vw,75svh); }
   position: relative;
   font-size: clamp(.88rem, 1.1vw, 1.1rem);
   font-weight: 580;
-  color: #ffe4c3;
-  border-bottom: 2px solid #ffe4c34d;
+  color: var(--ink);
+  border-bottom: 2px solid #49304c88;
 }
 .factors__topics button:is([aria-pressed="true"],:hover) {
-  color: #ffda92;
+  color: #742537;
   border-color: currentColor;
 }
 .factors__topics button[aria-pressed="true"]::after {
@@ -149,9 +149,9 @@ html.motion .film__twins { width: min(42vw,75svh); }
   left: calc(50% - 5px);
   border: 5px solid transparent;
   border-bottom: 0;
-  border-top-color: #ffda92;
+  border-top-color: #742537;
 }
-.factors__topics button:focus-visible { outline: 2px solid #fff1cb; outline-offset: 2px; }
+.factors__topics button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .factor__study { display: grid; gap: .6rem; align-content: start; }
 /* Share one row so the controls stay still when the references wrap. */
 .is-live .factor__study { grid-area: 2 / 1; transition-property: none; }
