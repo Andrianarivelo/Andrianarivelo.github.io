@@ -14,7 +14,7 @@
   const word=(x,y,t,c=paper,size=23,anchor='middle')=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${anchor}" font-size="${size}" font-weight="680">${t}</text>`;
   const grad=(id,...stops)=>`<linearGradient id="${id}" x2="0" y2="1">${stops.map((c,i)=>`<stop offset="${i/(stops.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
   const paint=id=>'url(#'+id+')';
-  const mouse=(x,y,w,cap=false,anchor=true)=>`<image ${anchor?'data-mouse-anchor=""':''} x="${x}" y="${y}" width="${w}" height="${w*.69}" href="./assets/img/night-mouse.svg?v=2${cap?'#captain':''}"/>`;
+  const mouse=(x,y,w,anchor=true)=>`<image ${anchor?'data-mouse-anchor=""':''} x="${x}" y="${y}" width="${w}" height="${w*.69}" href="./assets/img/night-mouse.svg?v=3"/>`;
   const star=path('M0-15Q2-2 12 0Q2 2 0 15Q-2 2-12 0Q-2-2 0-15Z',paper);
   const skyDots=(w,h)=>count(55,i=>at((67+173*i)%w,(13+137*i*i+56*i)%h,i%9===1?star:dot(0,0,2.1,paper),.35+i%8*.1));
   const lamp=(x,y,r,c)=>dot(x,y,r*2.7,c+'18')+dot(x,y,1.58*r,c+'33')+dot(x,y,r,c);
@@ -76,7 +76,7 @@
       +line('M624 306L696 354',ink,10);
     return valley(id,({meet:0,rpe:0,value:1,lc:2})[id])+lampPost+bellTower+platform()
       +group('nl-shadow',oval(343,368,211,12,'#161329a0'))
-      +group('nl-actor',mouse(meet?53:139,meet?7:87,meet?541:415,na,!meet))
+      +group('nl-actor',mouse(meet?53:139,meet?7:87,meet?541:415,!meet))
       +group('nl-air',line('M550 214q-37-15-48 2t-21-3M558 229q-29 1-47 20m34-15-12 22',paper,5))
       +group('nl-drop',path('M0-19Q-20 1-10 11Q0 22 10 11Q20 0 0-19Z','#ffa136',ink,3)+dot(-4,3,4,paper))
       +(na?perch+visitor:'')+group('nl-missing',
@@ -203,7 +203,7 @@
       +count(8,i=>at(0,0,line('M0-7V-24','#87283b',5),1,i*45))+dot(0,0,10,gold,ink);
     return group('nl-steam',count(4,i=>dot(267-i*17,65-i*10,8+4*i,'#ffecdb')))
       +path('M27 105H147V206H27Z','#0a4149',ink,5)
-      +group('nl-driver',mouse(-30,-4,210,true,false))
+      +group('nl-driver',mouse(-30,-4,210,false))
       +rect(136,102,167,84,teal,29,ink,6)+rect(156,115,123,9,mint,4)
       +path('M181 103V86Q201 60 221 86V103ZM253 104L242 58H289L279 104Z',coral,ink,5)
       +rect(237,49,56,16,gold,4,ink,5)
@@ -302,7 +302,7 @@
     return valley('nl-tanks',1)+platform()+tower(0)+tower(1)
       +at(401,224,line('M-76 0H76',paper,3)+rect(-70,-34,140,68,ink,14,gold,3)
         +word(0,-4,'Reward',paper,22)+word(0,21,'value',paper,22))
-      +group('nl-pilot',mouse(-79,-114,144,true)
+      +group('nl-pilot',mouse(-79,-114,144)
         +path('M-80-32L-39-21L-2-42L38-19L80-32L50 2H-48Z',gold,ink,4)
         +path('M-78-30L4-12L78-30L50 2H-48Z',coral,ink,4)+line('M-3-12L74-29',paper,3))
       +rect(241,456,318,59,ink,27,gold)

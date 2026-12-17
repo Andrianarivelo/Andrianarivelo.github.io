@@ -8,7 +8,6 @@
   <circle cx="-8" cy="-13" r="9" fill="#fffdf3"/><circle cx="11" cy="7" r="4.3" fill="#fff7df"/>
  </g>
  <style>
-  #captain{display:none} #captain:target{display:inline}
   .head{transform-origin:334px 238px}.eyes{transform-origin:0 159px}.nose{transform-origin:510px 190px}
   .tail{transform-origin:201px 341px}.ear{transform-origin:304px 144px}
   @media(prefers-reduced-motion:no-preference){
@@ -41,11 +40,11 @@
 <path d="M297 383Q332 330 337 268L382 247Q426 306 394 363Q367 393 297 383Z" fill="#786582"/>
 <path d="M226 304Q246 273 284 302Q310 318 303 352L300 338L295 352Q285 328 266 322L271 329Q252 303 226 304Z" fill="#4a4358"/>
 <g data-joint="scarf">
-<path d="M326 249Q282 197 209 199L221 214L181 229Q278 222 304 272Z" fill="#df5050" stroke="#421931" stroke-width="4"/>
-<path d="M292 234Q249 222 230 286L255 268L267 282Q271 255 302 253" fill="#df5050" stroke="#531630" stroke-width="4"/>
+<path d="M326 249Q282 197 209 199L221 214L181 229Q278 222 304 272Z" fill="#22858b" stroke="#15102e" stroke-width="4"/>
+<path d="M292 234Q249 222 230 286L255 268L267 282Q271 255 302 253" fill="#22858b" stroke="#15102e" stroke-width="4"/>
 </g>
-<path d="M288 202Q331 234 426 222L418 257Q331 306 285 239Z" fill="#df5050" stroke="#401126" stroke-width="4"/>
-<path d="M308 241Q360 281 417 242" stroke="#ffbb6e" stroke-width="5" fill="none"/>
+<path d="M288 202Q331 234 426 222L418 257Q331 306 285 239Z" fill="#22858b" stroke="#15102e" stroke-width="4"/>
+<path d="M308 241Q360 281 417 242" stroke="#82e5c4" stroke-width="5" fill="none"/>
 <g data-joint="paws">
 <g fill="#ffb19a" stroke="#2b1529" stroke-width="4">
  <path d="M394 301q12-43 29-34q11-8 13 3q11 0 5 17q-4 21-27 30Z"/>
@@ -107,8 +106,9 @@
   <path d="M439 205Q367 178 316 192M436 211Q349 206 310 235M435 217Q389 220 351 254M512 193Q546 167 585 172M516 199Q564 185 589 199M514 206Q553 201 575 227" stroke="#ffdeb1" stroke-width="3.7" fill="none"/>
  </g>
  <path d="M439 197l2 1m11 5h1m-15 16h1M508 192l1 1m6 5h1" fill="none" stroke="#493547" stroke-width="3"/>
- <g data-joint="cap"><g id="captain" transform="rotate(-6 402 83)" stroke="#151125" stroke-width="4">
-  <path d="M307 69L293 36Q306 7 382 6Q487 1 511 44L475 79Z" fill="#287c81"/>
+ <g data-joint="cap"><g transform="translate(0 10) rotate(-6 402 83)" stroke="#151125" stroke-width="4">
+  <path d="M307 69L293 36Q306 7 382 6Q487 1 511 44L475 79Z" fill="#22858b"/>
+  <path d="M302 39Q369 -7 475 31" fill="none" stroke="#82e5c4" stroke-width="6"/>
   <path d="M310 59Q381 28 475 57L471 86L315 84Z" fill="#17344f"/>
   <path d="M318 77Q381 56 473 76" stroke="#ffcb64" stroke-width="7" fill="none"/>
   <path d="M337 80Q429 57 506 78Q511 93 465 96L381 81Z" fill="#24263d"/>

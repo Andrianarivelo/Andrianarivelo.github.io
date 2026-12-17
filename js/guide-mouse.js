@@ -4,16 +4,15 @@
 (() => {
   'use strict';
   const ns='http://www.w3.org/2000/svg';
-  const drawing=fetch('./assets/img/night-mouse.svg?v=2')
+  const drawing=fetch('./assets/img/night-mouse.svg?v=3')
     .then(r=>r.ok?r.text():null)
-    // The standalone SVG styles its own cap. The jointed version poses it
-    // directly, so discard that stylesheet before the XML parser sees it.
+    // The experiment clock takes over the idle motions.
     .then(text=>text?.replace(/<style>[\s\S]*?<\/style>/g,'')).catch(()=>null);
   const clamp=x=>Math.min(1,Math.max(0,x));
   const ease=x=>{x=clamp(x);return x*x*(3-2*x);};
   const up=(t,a,b)=>ease((t-a)/(b-a));
   const pulse=(t,a,b,c)=>up(t,a,b)*(1-up(t,b,c));
-  const rest={cap:0,lean:0,stretch:0,bob:0,tilt:0,ear:0,paw:0,tail:0,flutter:0,
+  const rest={lean:0,stretch:0,bob:0,tilt:0,ear:0,paw:0,tail:0,flutter:0,
     joy:0,sad:0,lick:0,shut:0,reach:0,feet:0,look:0};
   function blend(a,b,t){
     const pose={};
@@ -21,10 +20,10 @@
     return pose;
   }
   let serial=0;
-  function mount(host,cap=false){
+  function mount(host){
     const original=host.querySelector('image');
     const joint={};
-    let current={...rest,cap:+cap};
+    let current={...rest};
     function pose(p){
       current=p;
       if(!joint.root)return;
@@ -42,8 +41,8 @@
       move('farEar',`rotate(${-ear*.58} 465 121)`);
       move('eyes',`translate(${look} 158) scale(1 ${1-.95*Math.max(joy,shut)}) translate(0 -158)`);
       move('tongue',`translate(469 222) scale(${.18+.82*lick} ${.55+.45*lick}) translate(-469 -222)`);
-      move('cap',`translate(0 ${-76*(1-p.cap)}) rotate(${(p.cap-1)*25-.13*ear} 396 70)`);
-      alpha('cap',p.cap);alpha('brows',1-sad);alpha('eyes',1-joy);
+      move('cap',`rotate(${-.13*ear} 396 70)`);
+      alpha('brows',1-sad);alpha('eyes',1-joy);
       alpha('joy',joy);alpha('sad',sad);alpha('frown',sad);
       alpha('smile',1-joy-sad);alpha('laugh',joy);alpha('tongue',lick*4);
     }
@@ -54,7 +53,6 @@
       const source=new DOMParser().parseFromString(text,'image/svg+xml');
       const root=source.querySelector('[data-joint="root"]');
       if(!root)return;
-      source.querySelector('#captain')?.removeAttribute('id');
       source.querySelectorAll('[id]').forEach(node=>node.id=prefix+node.id);
       source.querySelectorAll('use,[fill],[stroke]').forEach(el=>{
         for(const key of ['href','fill','stroke']){
@@ -79,7 +77,7 @@
   // Local time is in seconds from the arrival (or omission) on the chart.
   function reaction(id,t,cue,kind){
     const bird=kind==='lc', air=id==='unpleasant';
-    const p={...rest,cap:+bird};
+    const p={...rest};
     if(id==='forget')return p;
     const listen=cue===null?0:pulse(cue,0,.19,.68);
     const wait=(id==='ramp'?up(t,-2.4,-.23):cue!==null?up(cue,0,.36):0)*(1-up(t,-.25,.04));
@@ -134,7 +132,7 @@
     const arc=4*fly*(1-fly);
     const rise=Math.sin(fly*2*Math.PI);
     const land=pulse(t,.765,.856,1);
-    const p={...rest,cap:a.cap+(b.cap-a.cap)*up(t,.43,.78),
+    const p={...rest,
       stretch:-.18*load+.12*rise-.16*land,tilt:7*load-9*rise+7*land,
       lean:7*load+10*arc+6*land,tail:8*load-15*rise+18*land,
       paw:15*load-38*arc+8*land,reach:31*arc,feet:24*arc,

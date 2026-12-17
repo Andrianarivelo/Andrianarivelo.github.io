@@ -153,7 +153,7 @@
     let learner=M.createLearner(),tween,started=false;
     paint(svg,746,station(kind)+group('nl-paper',''));
     const part=key=>$('.nl-'+key,svg);
-    const actor=mount(part('actor'),kind==='lc');
+    const actor=mount(part('actor'));
     const bird=kind==='lc';
     const motes=$$('.nl-mote',svg);
     const layers=Object.fromEntries(['bell','ringing','drop','missing','air','visitor','wing','moon','feast','shadow'].map(n=>[n,part(n)]));

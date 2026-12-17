@@ -93,7 +93,7 @@ Start at `/#meet-heading` to follow the black mouse. The first six stops move fr
 - `js/guide-signals.js` holds the models only (parameters in `CONFIG` at the top); nothing in it draws.
 - `js/guide-mouse.js` poses the joint groups in the mouse SVG. The reaction clock follows the trial, and the leap between stations follows the scroll.
 - `js/guide-dioramas.js` animates the signal experiments, switches the three synapses between conditions and controls the water levels. Noradrenaline uses a qualitative illustration. Dopamine and serotonin use the models in `js/guide-signals.js`.
-- `js/guide-night.js` draws the station, signal diagrams and engine in SVG. The mouse in `assets/img/night-mouse.svg` wears his cap when addressed with `#captain`. The schematic in `assets/img/night-brain.svg` shares a coordinate system with the interactive projections.
+- `js/guide-night.js` draws the station, signal diagrams and engine in SVG. The mouse in `assets/img/night-mouse.svg` wears his teal cap and scarf in every pose. The schematic in `assets/img/night-brain.svg` shares a coordinate system with the interactive projections.
 - `css/night-line.css` handles layout, motion and the compact synapse selector. The `assets/img/rail-*.webp` stills let the illustrated trials and the water tower load without scripting.
 
 See `SOURCES.md` for the references and for what is and is not simulated.

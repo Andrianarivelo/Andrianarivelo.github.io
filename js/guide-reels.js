@@ -578,7 +578,7 @@
             traveller.classList.toggle('nl-rolling',jump.a.train);
             traveller.innerHTML=jump.a.train
               ? crossing()
-              : '<img src="./assets/img/night-mouse.svg" alt="">';
+              : '<img src="./assets/img/night-mouse.svg?v=3" alt="">';
           }
           const x = Number(gsap.getProperty(track, 'x'));
           const t = Math.min(1, (state.p - CONFIG.takeOff) / (CONFIG.landing - CONFIG.takeOff));   // the leap itself, 0 to 1
@@ -601,11 +601,6 @@
             const bridge=$('.nl-viaduct',traveller);
             bridge.style.opacity=Math.min(1,closeup*3);
             $('g',bridge).setAttribute('transform',`translate(${-t*680} 0)`);
-          }
-          else {
-            const url='./assets/img/night-mouse.svg'+(jump.a.element.getAttribute('href')?.includes('#captain')||t>.5&&jump.b.element.getAttribute('href')?.includes('#captain')?'#captain':'');
-            const face=$('img',traveller);
-            if(face.getAttribute('src')!==url)face.src=url;
           }
           gsap.set(traveller, { x: left, y: top, width, rotation: (jump.a.train?5:-12) * Math.cos(Math.PI * t) * Math.sin(Math.PI * t) * 2 });
         },
