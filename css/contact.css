@@ -14,3 +14,4 @@
 
 
 @media (max-height:640px) { .contact { padding-top: calc(var(--bar-h) + 1.25rem); } }
+.contact__body h2.kicker { margin: 0; font-weight: 400; }

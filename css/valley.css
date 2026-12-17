@@ -161,3 +161,16 @@ html.motion .film__twins { width: min(42vw,75svh); }
 @media (max-width: 430px) {
   .factors__topics button { font-size: clamp(.76rem, 3.6vw, .94rem); }
 }
+
+.film__label { font-weight: 400; }
+.film__label { margin: 0; color: #ffda9d; }
+.motion .film__label { position: absolute; top: max(var(--bar-h), 13svh); left: var(--pad); z-index: 1; }
+@media (max-width: 899px) {
+  .motion .film__label { top: var(--bar-h); }
+  .motion .film__route { top: calc(var(--bar-h) + 1rem); }
+  html.motion .film__lines { top: calc(var(--bar-h) + 4rem); }
+}
+@media (min-width: 900px) and (max-height: 740px) {
+  .motion .film__label { top: var(--bar-h); }
+  .motion .film__route { top: calc(var(--bar-h) + 1.15rem); }
+}

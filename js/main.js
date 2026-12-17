@@ -257,7 +257,19 @@
     ready.add(section);
     mountMotion?.(section);
   };
-  if (staticMode) return;
+  if (staticMode) {
+    // The linear layout has no scroll animation library to update the bar.
+    const label = $('[data-chapter-label]');
+    const sync = () => {
+      const current = $$('main > .chapter, [data-subchapter], .guide__next')
+        .filter(el => el.getClientRects().length && el.getBoundingClientRect().top <= innerHeight * .15).pop();
+      if (current && label.textContent !== current.dataset.label) label.textContent = current.dataset.label;
+    };
+    addEventListener('scroll', sync, {passive: true});
+    addEventListener('resize', sync);
+    sync();
+    return;
+  }
 
   // --------------------------------------------------------------------------
   // 4. MOTION WIDGETS
@@ -308,7 +320,7 @@
 
   // A direct link can open a pin in the middle of a chapter.
   document.addEventListener('focusin', event => {
-    const chapter = event.target.closest('[data-subchapter], .chapter');
+    const chapter = event.target.closest('[data-subchapter], .guide__next, .chapter');
     if (chapter && chapter.dataset.label !== currentLabel) setTheme(chapter);
   });
 
@@ -769,6 +781,7 @@
       const cleanup = scenes[section.id]?.();
       if (typeof cleanup === 'function') cleanups.push(cleanup);
       themeTrigger(section);
+      if (section === guide) subThemeTrigger($('.guide__next', guide), guide);
     });
     $$('.chapter').filter(section => ready.has(section)).forEach(section => context.attach(section));
     mountMotion = section => {
