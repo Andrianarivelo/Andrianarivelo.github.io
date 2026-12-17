@@ -194,3 +194,39 @@ html.motion .place__credit { position: absolute; left: 0; right: 0; top: 100%; m
 .facade .pane.is-selected { stroke: #b83626; stroke-width: 10px; }
 .window-switch { display:flex; flex-wrap:wrap; gap:.45rem; justify-content:center; padding: 1rem; }
 .window-switch button { min-width:44px; min-height:44px; border: 2px solid; border-radius: 3rem; font: 600 .85rem var(--f-mono); }
+
+/* Print the survey geometry as solid blocks separated by ink. */
+.map--city .arr { fill: #ffc98c; stroke: #251934; stroke-width: 4; stroke-opacity: 1; }
+.map--city .arr:nth-child(3n) { fill: #ed9676; }
+.map--city .arr:nth-child(4n) { fill: #eab3a3; }
+.map--city .arr:nth-child(5n) { fill: #aadbc3; }
+.map--city .arr.is-home { fill: var(--sun); stroke: var(--ink); }
+.map__seine path { stroke: #237b96; stroke-width: 13; }
+.map .mark circle { fill: var(--ink); r: 6; }
+.map--city .mark text, .map .map__river-label, .map--city .map__here text,
+.map--hood :is(.station,.hood__labels,.callout,.lens__tag) text {
+  fill: var(--paper) !important; opacity: 1; paint-order: stroke; stroke: #241831;
+  stroke-width: 7px; stroke-linejoin: round;
+}
+.map .map__here path { stroke: var(--ink); stroke-width: 4; }
+.map .pin__body path { stroke-width: 4; }
+.map--hood { background: #52466e; border: 3px solid #211633; border-radius: 2rem .55rem; }
+.hood__parks path { fill: #5aba9a; stroke: #241831; stroke-width: 5; }
+.hood__streets .street { stroke: #a996b3; stroke-width: 5; }
+.hood__streets .street--major { stroke: #ffce95; stroke-width: 12; }
+.hood__trees circle, .hood__garden :is(.tree,.bed,.glass,.flower), .hood__building :is(.wall,.roof) {
+  stroke: #241831; stroke-width: 2.5;
+}
+.hood__campus { fill: #cf7857; stroke-width: 4; stroke-dasharray: none; }
+.garden { background: #f9bc91; border-radius: 46% 46% 3rem 3rem; }
+.garden :is(.g-ground,.g-gravel,.g-glass,.g-rose,.g-leafball,.g-pad,.g-water,.g-iris ellipse,.g-poppy path) {
+  stroke: #241831; stroke-width: 4; stroke-linejoin: round;
+}
+.garden .g-glass { fill: #88d9c0; }
+.garden .g-glass--roof { fill: #cff1d7; }
+.garden .g-lines path, .garden .g-obelisk path { stroke-width: 4; }
+.garden .g-leafball { fill: #35997a; }
+.garden .g-leafball:nth-child(3n) { fill: #75c697; }
+.garden .g-water { fill: #68bbd3; }
+.garden .g-ground { fill: #98cf96; }
+.garden .g-pad, .garden .g-rose { stroke-width: 2.8; }

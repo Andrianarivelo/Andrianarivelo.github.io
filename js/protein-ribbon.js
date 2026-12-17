@@ -90,15 +90,13 @@ const fragment = `
   void main(){
     vec3 v = normalize(n);
     float diffuse = .5+.5*dot(v,normalize(vec3(-.6,.85,.58)));
-    float shine = pow(max(dot(v,normalize(vec3(-.34,.4,.89))),0.),18.);
-    float edge = smoothstep(.68,1.,1.-abs(v.z));
-    float pocket = 1.-smoothstep(7.,11.,radius);
-    vec3 pigment = mix(tint,vec3(1.,.51,.19),pocket);
-    pigment = mix(pigment,vec3(1.,.74,.19),lit);
-    vec3 ink = vec3(.085,.075,.19);
-    vec3 colour = mix(ink,pigment,.13+.95*diffuse);
-    colour = mix(colour,vec3(1.,.96,.79),.47*pow(diffuse,3.)+.56*shine);
-    colour = mix(colour,ink,.52*edge+.34*(1.-smoothstep(-26.,16.,depth)));
+    float pocket = 1. - step(9.,radius);
+    vec3 pigment = mix(tint,vec3(1.,.33,.21),pocket);
+    pigment = mix(pigment,vec3(1.,.77,.19),lit);
+    vec3 ink = vec3(.082,.063,.18);
+    float band = .48 + .25*step(.4,diffuse) + .27*step(.72,diffuse);
+    vec3 colour = mix(ink,pigment,band * (.8 + .2*step(-12.,depth)));
+    colour = mix(ink,colour,step(.23,abs(v.z)));
     gl_FragColor = vec4(colour,1.);
   }`;
 
@@ -209,9 +207,9 @@ export class Ribbon {
     lines.sort((u,v) => (u.a[2]+u.b[2])-(v.a[2]+v.b[2]));
     c.lineCap = 'round';
     for (const {a,b,width,lit,pocket} of lines) {
-      const k = .8+.22*Math.sin(b[2]*.16);
+      const k = b[2] < -12 ? .62 : b[2] < 0 ? .8 : 1;
       const colour = this.tint.map(t => Math.round(245*t*k));
-      c.strokeStyle = lit ? '#ffd65e' : pocket ? '#f08c44' : 'rgb('+colour.join(',')+')';
+      c.strokeStyle = lit ? '#ffc531' : pocket ? '#ff5436' : 'rgb('+colour.join(',')+')';
       c.lineWidth = Math.max(1,width*1.6*this.camera.scale);
       c.beginPath(); c.moveTo(a[0],a[1]); c.lineTo(b[0],b[1]); c.stroke();
     }

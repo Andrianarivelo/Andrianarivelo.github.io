@@ -7,7 +7,6 @@
 .panel__go { display: none; }
 .panel__prop { justify-self: center; width: min(100%, 68vh, 36rem); filter: drop-shadow(0 2.5rem 2.5rem rgba(21, 16, 46, 0.28)); }
 .panel__prop--mouse { filter: none; width: min(100%, 86vh, 44rem); }
-.panel__prop--mouse img { -webkit-mask-image: radial-gradient(ellipse closest-side, #000 78%, transparent 100%); mask-image: radial-gradient(ellipse closest-side, #000 78%, transparent 100%); }
 .panel__prop--neuron { filter: none; width: min(100%, 78vh, 42rem); }
 .panel__prop--neuron img { -webkit-mask-image: radial-gradient(circle closest-side, #000 72%, transparent 98%); mask-image: radial-gradient(circle closest-side, #000 72%, transparent 98%); }
 .panel__body { max-width: 31rem; display: grid; gap: 1rem; }

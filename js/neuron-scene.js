@@ -129,10 +129,8 @@
     // ---- the brain drawing (units of its own 100 x 64 box, front of the brain on the left) ----
     brain: {
       box: [100, 64],
-      // the picture: a clay mouse brain rendered with Blender (blender/scripts/mouse_brain.py). It fills the
-      // box exactly; the positions of the regions below come from blender/renders/mouse_brain/regions.json.
-      // The flat shapes further down are only drawn if the picture cannot be loaded.
-      image: './assets/img/mouse-brain.webp',
+      // Side view registered to the existing region and pathway coordinates.
+      image: './assets/img/brain-profile.svg',
       width: 0.74,                     // width of the drawing, as a fraction of the canvas
       dive: 9,                         // how much it grows during the dive
       fill: '#f6efe2',

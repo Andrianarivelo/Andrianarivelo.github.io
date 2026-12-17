@@ -6,10 +6,10 @@
 
   const CONFIG = {
     elements: {
-      C: { name: 'carbon', sprite: 'ink', colour: '#15102e', radius: .42 },
-      H: { name: 'hydrogen', sprite: 'paper', colour: '#f6efe2', radius: .26 },
-      O: { name: 'oxygen', sprite: 'coral', colour: '#ff5436', radius: .4 },
-      N: { name: 'nitrogen', sprite: 'cobalt', colour: '#4a5cf0', radius: .41 },
+      C: { name: 'carbon', shade: '#2c2346', colour: '#544970', radius: .42 },
+      H: { name: 'hydrogen', shade: '#d7b698', colour: '#f6efe2', radius: .26 },
+      O: { name: 'oxygen', shade: '#ad3748', colour: '#ff5436', radius: .4 },
+      N: { name: 'nitrogen', shade: '#292062', colour: '#4a5cf0', radius: .41 },
     },
     bondRadius: .1, doubleGap: .2, bondColour: '#f6efe2', ink: '#15102e',
   };
@@ -64,7 +64,6 @@
       this.paused = still;
       this.active = false;
       this.time = 0;
-      this.sprites = {};
       this.cache = new Map();
       this.data = Object.fromEntries(window.MOLECULES.map(m => [m.id,m]));
       this.items = Array.from(panel.querySelectorAll('[data-molecule]'));
@@ -130,11 +129,6 @@
     begin() {
       if (this.started) return;
       this.started = true;
-      for (const {sprite} of Object.values(CONFIG.elements)) {
-        const image = new Image();
-        image.onload = () => { this.sprites[sprite] = image; this.draw(); };
-        image.src = './assets/img/marble-'+sprite+'.webp';
-      }
       this.resize();
       this.loadTarget();
     }
@@ -159,7 +153,7 @@
             return r.json();
           }));
         }
-        const [{Ribbon},model] = await Promise.all([import('./protein-ribbon.js?v=fold-1'),this.cache.get(key)]);
+        const [{Ribbon},model] = await Promise.all([import('./protein-ribbon.js?v=fold-2'),this.cache.get(key)]);
         if (this.currentId!==id) return;
         this.ribbon ??= new Ribbon(this.protein,() => this.draw());
         if (this.ribbon.model!==model) this.ribbon.setModel(model,tint);
@@ -562,9 +556,19 @@
           c.fill();
           c.globalAlpha = 1;
         }
-        const sprite = this.sprites[p.element.sprite];
-        if (sprite) c.drawImage(sprite, p.x - r * 1.1, p.y - r * 1.1, r * 2.2, r * 2.2);
-        else { c.fillStyle = p.element.colour; c.beginPath(); c.arc(p.x, p.y, r, 0, Math.PI * 2); c.fill(); }
+        // A single hard-edged shadow on the projected sphere.
+        c.beginPath();
+        c.arc(p.x, p.y, r, 0, Math.PI * 2);
+        c.fillStyle = p.element.colour;
+        c.fill();
+        c.strokeStyle = CONFIG.ink;
+        c.lineWidth = Math.min(r * .23, 2.4 * this.ratio);
+        c.stroke();
+        c.beginPath();
+        c.arc(p.x, p.y, r * .93, -.28, 1.86);
+        c.quadraticCurveTo(p.x + r * .54, p.y + r * .45, p.x + r * .89, p.y - r * .26);
+        c.fillStyle = p.element.shade;
+        c.fill();
         if (p.index === this.hover) {
           c.strokeStyle = '#ffffff';
           c.lineWidth = 2.5 * this.ratio;

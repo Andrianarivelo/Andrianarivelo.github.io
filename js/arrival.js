@@ -79,7 +79,7 @@
   const resources = new Map();
   function load(type, names = '') {
     return Promise.all(names.split(' ').filter(Boolean).map(name => {
-      const url = './' + type + '/' + name + '.' + type + '?v=11';
+      const url = './' + type + '/' + name + '.' + type + '?v=12';
       if (!resources.has(url)) resources.set(url, new Promise((resolve, reject) => {
         const node = document.createElement(type === 'css' ? 'link' : 'script');
         // Ordered classic scripts can download in parallel, including dependencies.
