@@ -10,8 +10,7 @@ window.createFactorStories = function ({
   const clamp = v => max(0, min(1, v));
   const paper = '#fff5dd', rose = '#dc5860', sage = '#71b9a2', indigo = '#41466f';
   const honey = '#d98b59', amber = '#af6449', peach = '#ffc097', brown = '#804238';
-  // Blend the selected situations directly. Jumping straight to safety, for
-  // example, should never flash the anger-recognition task on the way there.
+  // Blend only the selected states when a reader skips a step.
   function print(description,labels,notes,art,paint) {
     const weights = labels.map((_,i)=>i===0?1:0);
     let last = 0;
@@ -172,56 +171,42 @@ window.createFactorStories = function ({
       });
   };
 
-  // Illustrative arithmetic only. This is a household budget, never a score
-  // for depression. All amounts update as one snapshot.
   scenes.socioeconomic = () => {
-    const budgets = [
-      {pay:1500,help:0}, {pay:1200,help:0}, {pay:1200,help:200}
+    const home = (x,h,c) => at(x,177,
+      R(-48,-h,96,h,c,0,ink,4)+R(21,-h-36,15,37,bark,2,ink)
+      +solid(`M-59 ${-h}l40 -53h38l40 53Z`,prune)
+      +solid(`M-58 ${-h}l39 -53 39 53Z`,c)
+      +C(-19,-h-16,9,cream,ink)
+      +repeat(2,i=>R(-35+i*47,-h+15,23,29,teal,2,ink)+L(`M${-23+i*47} ${-h+18}v22`,mint,4))
+      +R(-13,-49,26,49,bark,3,ink)+C(5,-23,3,gold));
+    const slip = age => R(-58,-41,116,82,paper,8,ink,4)
+      +R(-58,-41,116,23,teal,6,ink,3)
+      +L('M-34-49v14m68-14v14',ink,6)
+      +type(0,23,age,age.length>2?23:34);
+    const notes = [
+      'The Danish study followed 1,051,033 people from their 15th birthday.',
+      'Researchers recorded parental income in the year of birth and at ages 5, 10 and 15.',
+      'They then checked for schizophrenia diagnoses. Risk was higher among those who spent more of childhood on a low family income.'
     ];
-    const receipt = R(0,0,290,325,paper,8,ink,5)+P('M4 325'+repeat(14,()=> 'l10 9 10-9'),paper)
-      +R(10,10,270,53,teal,4)+type(145,46,'This month',31,paper)
-      +type(20,103,'Pay',27,ink,'start')+type(20,141,'Support',27,ink,'start')
-      +type(20,179,'Rent',27,ink,'start')+type(269,179,'−€800',27,ink,'end')
-      +type(20,217,'Essentials',27,ink,'start')+type(269,217,'−€550',27,ink,'end')
-      +L('M19 240H271',ink,3)
-      +budgets.map(({pay,help},i)=>{
-        const net=pay+help-1350;
-        return part('sum'+i,type(269,103,'€'+pay.toLocaleString('en-US'),27,ink,'end')
-          +type(269,141,help?'€'+help:'€0',27,ink,'end')
-          +R(13,254,264,56,net<0?'#ffc6ae':'#b8e4cd',9)
-          +type(23,292,net<0?'Short':'Left',29,ink,'start')
-          +type(265,292,'€'+abs(net),32,net<0?bark:pine,'end'));
-      }).join('');
-    const calendar = R(0,0,220,133,paper,9,ink,4)+R(0,0,220,35,red,7,ink)
-      +type(110,26,'Shifts',24)+repeat(10,i=>R(12+(i%5)*41,47+41*Math.floor(i/5),30,30,i%5===0?lilac:mint,4))
-      +part('crosses',L('M16 51l22 22m-22 0 22-22M16 92l22 22m-22 0 22-22',bark,5));
-    const apron = solid('M-49 90L-64 70L-76 81L-60 123L-68 191H68L58 119L68 78L54 75L43 101Z',teal)
-      +L('M-35 134H28V159H-35Z',mint,4);
-    const wallet = solid('M0 0L42-35L126-20L103 27Z',brown)
-      +repeat(3,i=>part('cash'+i,at(28+i*26,-7,R(-15,-52,36,71,mint,3,ink)
-        +C(3,-27,10,teal),1,i*7-9)))
-      +R(-2,-6,124,58,bark,9,ink,4)+R(77,8,56,26,honey,7,ink)+C(90,21,6,gold,ink);
-    return print('The same worker faces the same rent with regular pay, cancelled shifts and a cash transfer. A receipt shows the money left or missing.',
-      ['Full shifts','Hours cut','Cash help'],[
-        'An example budget. After rent, food, travel and bills, Sam has €150 left for the month.',
-        'Two shifts disappear. Sam is €150 short. Which bill can wait, and how much sleep will that decision cost?',
-        'A €200 payment covers the gap with €50 left. What would change if Sam also knew next month’s hours?'
-      ],backdrop('#efb379','#fbe4b0')+at(20,18,calendar,.81,-2)+lamp(264,63,.68)
-        +part('dim',fade(.35,R(0,0,640,380,indigo)))
-        +part('worker',actor('sam',{shirt:gold,skin:amber,style:'sweep',outfit:'stripes',glasses:true})+apron)
-        +table(291)+at(58,295,arm(teal,amber),.77)+at(189,300,wallet,.93,6)
-        +mug(65,345,cream,.98)+part('receipt',receipt),
-      (draw,p,t,weights,index)=>{
-        const cut=1-weights[0],short=weights[1];
-        draw.fade('dim',short); draw.fade('crosses',cut);
-        draw.move('worker',153,182+9*short,0,1.15);
-        express(draw,'sam',t,.32-short*1.21,6+12*short,1);
-        draw.move('receipt',326,23+3*sin(t*1.4),1.2-.8*p);
-        for(let i=0;i<3;i++){
-          draw.fade('sum'+i,i===index?1:0);
-          const loss=i===0?cut:i===1?short:0;
-          draw.move('cash'+i,0,46*loss); draw.fade('cash'+i,1-loss);
+    const scene = R(0,0,640,380,'#ffdcac')+C(522,66,43,paper)
+      +L('M16 74h136m285 23h104M455 87h30',cream,8)
+      +home(152,94,mint)+home(254,117,red)+home(356,91,paper)+home(458,102,gold)
+      +sprig(36,201,1,-7)+sprig(591,202,.9,12)+R(0,173,640,207,pine,0,ink,4)
+      +type(320,210,'Parental income',31,paper)
+      +L('M52 277H590',gold,6)
+      +['Birth','5','10','15'].map((age,i)=>part('year'+i,slip(age))).join('')
+      +part('follow',R(22,229,596,90,cream,10,ink,4)
+        +R(44,245,57,57,mint,8,ink)+L('M54 271l15 15 23-26',pine,7)
+        +type(345,269,'Follow-up from age 15',27)
+        +type(345,301,'Schizophrenia diagnoses',26,prune));
+    return print('A row of homes in Denmark. Four calendar pages show when parental income was measured.',
+      ['Families','Four ages','Follow-up'],notes,scene,
+      (draw,p,t,[families,ages,later])=>{
+        for(let i=0;i<4;i++) {
+          draw.move('year'+i,97+i*149,277+2*sin(t*1.6+i)+166*later,
+            families*(i%2?3:-3),1+.052*ages);
         }
+        draw.move('follow',0,166*(1-later));
       });
   };
 
@@ -329,49 +314,38 @@ window.createFactorStories = function ({
       +C(0,0,50,honey,ink,4)+E(0,18,28,21,cream,ink)
       +C(-19,-8,5,ink)+C(19,-8,5,ink)+E(0,10,9,6,ink)
       +L('M0 16v8m-11 0q5 5 11 0q6 5 11 0',ink,2.4);
-    // No act of violence is depicted. The second panel illustrates the
-    // perception task separately, with the brows visible before the mouth.
-    const door = R(40,-12,248,316,prune,1,ink,6)
-      +P('M40 305H288L410 380H0Z','#7e5470')
-      +P('M103 306Q65 229 94 166L129 142Q86 111 126 71Q178 41 202 103L222 119L200 127Q205 149 182 148L187 162Q250 192 221 306Z',ink)
-      +P('M242 114L257 103L263 115L279 107L264 129L254 118Z',gold)
-      +solid('M33-19L120 16V340L33 311Z',indigo,5)+L('M49 8L103 27V199L49 187Z',blue,5)
-      +C(103,220,10,gold,ink);
-    const cueFace = C(0,0,132,cream,ink,5)+E(0,0,99,112,honey,ink,4)
-      +solid('M-97-15L-105-69Q-103-102-79-93C-64-125-39-135-19-119Q6-151 36-119Q75-130 79-97Q113-86 94-16L77-53Q37-32 19-61Q-5-42-34-63L-78-47Z',ink)
-      +repeat(2,i=>at(i?43:-43,-5,E(0,0,23,13,paper,ink)+C(0,0,10,ink)+C(3,-2,3,paper)
-        +L(i?'M-23-9L20-29':'M-20-29L23-9',ink,10)))
-      +L('M-2-2L-10 33L6 36M-31 70Q0 45 31 70',ink,5)
-      +part('mask',R(-133,0,266,120,indigo,12,ink,4)+repeat(18,i=>L('M'+(-118+i*13)+' 27l11-12',lilac,2))
-        +type(0,79,'?',45,paper));
-    const child = actor('small',{style:'curls',skin:peach,left:true,kid:true,shirt:gold,outfit:'stripes'});
-    const caretaker = actor('safe',{style:'twists',skin:amber,color:ink,shirt:mint,outfit:'jacket'});
-    const bedroom = backdrop('#7e719a','#ccb1c0')+R(0,302,640,78,indigo)+door
-      +at(558,82,sparkle(0,0,1.3)+sparkle(40,-34,.84)+sparkle(-51,-32,.64))
-      +R(304,266,368,122,teal,52,ink,5)+R(336,225,249,121,cream,50,ink,4)
-      +R(301,321,384,100,sage,20,ink,5)+repeat(10,i=>at(320+i*36,354,sparkle(0,0,.68)));
-    return print('A child holds a toy bear near a doorway. Explore an anger recognition task and a conversation with a trusted adult.',
-      ['At home','The eyes','Full face','Safety'],[
-        'When an adult hits a child at home, spotting the first sign of anger may help the child anticipate danger. The abuse is never the child’s fault.',
-        'With the mouth hidden, what do the eyes and eyebrows tell you? Reveal the face to see if your first impression changes.',
-        'In a lab task, children who had experienced physical abuse recognised anger from fewer visual clues than other children did.',
-        'A trusted adult listens, believes the child and acts to keep them safe. What helps a child feel safe again when a voice rises?'
-      ],bedroom+part('safeRoom',R(0,0,640,380,'#fbcd91')+sprig(14,329,1.19)+R(0,305,640,75,bark)
-          +at(179,170,caretaker,1.6)+at(259,317,arm(mint,amber),1,-7)+at(296,76,heart,.85))
-        +part('task',R(0,0,350,380,indigo)+at(176,155,cueFace)
-          +type(174,335,'What do you see?',27,paper))
-        +part('little',child)+part('toy',bear)
-        +part('hug',at(533,327,flip(arm(gold,peach)),.82,5)+at(375,317,arm(gold,peach),.63,9)),
-      (draw,p,t,weights)=>{
-        const test=weights[1]+weights[2],safe=weights[3];
-        draw.fade('safeRoom',safe);
-        draw.move('task',-352*(1-test));
-        draw.move('mask',0,23+94*weights[2]+1.5*sin(t));draw.fade('mask',1-weights[2]);
-        draw.move('little',461,171-20*safe,0,1.4);
-        express(draw,'small',t,-.7+.9*safe,6-10*safe,1);
-        draw.move('toy',454,310+2*sin(2*t)-12*safe,-7,.99);
-        draw.move('hug',0,15+2*sin(2*t)-12*safe);
-        express(draw,'safe',t,.08,4,1,1);
+    const file = (name,count,c) => solid('M0 0V-26H31L44-12H162V109H0Z',c)
+      +repeat(3,i=>at(9,-10+i*7,R(0,0,144,99,paper,4,ink,2)
+        +L('M28 17h87M28 27h61',amber,3),1,i-1))
+      +solid('M-7 14H169L162 109H0Z',c)
+      +type(81,57,count,40)+type(81,90,name,22);
+    const lens = L('M29 27L66 59',ink,19)+L('M32 30L66 59',gold,10)
+      +C(0,0,39,cream,ink,6)+C(0,0,30,mint,ink)
+      +L('M-18-1h36M-18 10H6',pine,4)+L('M-17-12Q-11-20-4-20',paper,4);
+    const records = R(238,26,377,296,prune,14,ink,5)
+      +type(425,65,'Childhood records',30,cream)
+      +R(254,80,345,81,paper,8,ink)
+      +repeat(3,i=>at(271,97+i*24,C(0,0,5,teal)+L('M17 0h83m20 0h93m15 0h61',indigo,4)))
+      +L('M423 161v24M332 205v-20h186v20',gold,5)
+      +part('groupA',file('Schizophrenia','1,699',gold))
+      +part('groupB',file('Controls','1,681',mint));
+    const child = actor('small',{style:'curls',skin:peach,kid:true,shirt:gold,outfit:'stripes'});
+    const scene = R(0,0,640,380,lilac)+sparkle(40,70,1.3)+sparkle(206,32,.8)
+      +R(0,300,640,80,indigo)+records+part('lens',lens)
+      +at(125,161,child,1.37)+part('toy',bear)
+      +part('hug',at(204,339,flip(arm(gold,peach)),.44,12)+at(44,338,arm(gold,peach),.44,12));
+    return print('A child holds a bear beside two folders of records, one for each group in the study.',
+      ['Childhood','Groups','Link'],[
+        'Researchers looked for records of adversity during childhood in both groups.',
+        'They compared 1,699 people with schizophrenia and 1,681 controls.',
+        'Childhood adversity was linked to schizophrenia. The study cannot tell us what will happen to one child.'
+      ],scene,(draw,p,t,[childhood,groups,link])=>{
+        draw.move('lens',316+204*link+101*groups+8*sin(t),115+3*cos(t*2),0,1-.23*groups);
+        draw.move('groupA',253,201-7*groups);
+        draw.move('groupB',437,201-7*groups);
+        express(draw,'small',t,.28,4-7*link,1);
+        draw.move('toy',129,289+2*sin(2*t),-7,.99);
+        draw.move('hug',0,2*sin(2*t));
       });
   };
 
@@ -393,40 +367,32 @@ window.createFactorStories = function ({
       +at(-26,181,R(-41,-53,93,105,teal,4,ink,4)+L('M-31-51V47',cream,4)
         +R(-19,-38,55,26,paper,1,ink,2)+L('M-10-25H25',ink,3),1,-13)
       +at(-75,172,arm(red,honey),.78,-10);
-    const classmates = at(382,164,actor('peer1',{style:'cap',shirt:gold,skin:peach,outfit:'jacket'})+straps,1.15)
-      +at(553,145,actor('peer2',{style:'curls',skin:amber,shirt:mint,left:true,outfit:'hoodie'})+straps,1.21)
-      +at(550,331,C(0,0,52,red,ink,4)+L('M-51 0H51M0-51V51M-31-41Q15 0-31 41M31-41Q-15 0 31 41',ink,3),1,-23);
-    const notebook = R(0,0,341,338,paper,11,ink,5)
-      +repeat(8,i=>R(18+i*41,-9,12,25,gold,4,ink))
-      +type(170,59,'Depression at 18',31)
-      +L('M20 78H320',ink,3)+type(170,111,'Bullying at 13',26,prune)
-      +['None','Frequent'].map((name,i)=>{
-        const value=[5.5,14.8][i];
-        return at(25,149+i*87,type(0,0,name,26,ink,'start')+type(289,0,value+'%',27,ink,'end')
-          +R(0,12,289,23,'#ebd9c4',5)+R(0,12,16*value,23,i?bark:teal,4));
-      }).join('')
-      +type(171,309,'UK cohort',24,prune);
-    return print('Teenagers in a school corridor. See how exclusion can become bullying and compare depression at age 18 in two groups.',
-      ['At school','Bullying','Five years later'],[
-        'Alex is 13. The other two are planning the weekend. Alex wants to join in.',
-        'Every Friday they mock Alex and shut him out. What might it feel like to walk into that corridor each morning?',
-        'At 18, 14.8% of those frequently bullied at 13 had depression, compared with 5.5% of those reporting no bullying.'
-      ],repeat(6,locker)+part('shadow',P('M0 0H368L247 380H0Z',ink))
-        +part('class',classmates)+part('talk',chat)+part('whisper',at(471,45,solid('M-71-25H68Q89-25 89-6V8Q89 27 68 27H1L-29 46L-20 27H-71Q-90 27-90 8V-6Q-90-25-71-25Z',cream)
-          +type(0,11,'Not you.',29,bark),.96,-3))
-        +part('alex',teen)+part('results',notebook),
-      (draw,p,t,weights)=>{
-        const excluded=1-weights[0],later=weights[2];
-        draw.fade('shadow',excluded*.48);
-        draw.move('alex',183-55*excluded,156+16*excluded-29*later,0,1.36);
-        express(draw,'pupil',t,.45-1.23*excluded+.83*later,13*excluded-15*later,1-1.54*excluded+1.4*later);
-        draw.move('music',0,1.5*sin(2*t),12*excluded-14*later);
-        draw.move('class',14*excluded+412*later,7*excluded);
-        draw.move('talk',264+177*excluded,58+3*sin(2*t),0,.87);
-        draw.fade('talk',1-excluded); draw.fade('whisper',excluded-later);draw.move('whisper',0,2*sin(2*t));
-        express(draw,'peer1',t,.57,9*excluded,1,1);
-        express(draw,'peer2',t,.66,6*excluded,1,2.3);
-        draw.move('results',648-380*later,24,1.3*(1-later));
+    const question = (y,name,i) => at(27,y,
+      R(0,0,292,67,i?mint:gold,8,ink)
+      +R(15,15,37,37,paper,5,ink)
+      +part('tick'+i,L('M20 31l11 12 21-25',pine,6))
+      +type(172,42,name,27));
+    const survey = R(0,0,346,322,paper,11,ink,5)
+      +repeat(8,i=>R(22+i*41,-9,12,25,gold,4,ink))
+      +type(173,57,'Lebanon',32)
+      +type(173,93,'1,810 pupils',27,prune)
+      +L('M28 109H318',ink,3)
+      +question(126,'Bullying',0)+question(220,'AUDIT',1)
+      +part('paired',L('M104 181v52',ink,15)+L('M104 181v52',cream,7)
+        +C(104,182,6,red,ink)+C(104,232,6,red,ink));
+    return print('A pupil beside a school questionnaire. The survey measured bullying and alcohol screening scores together.',
+      ['School','Questions','Scores'],[
+        'In Lebanon, 1,810 pupils aged 14 to 17 took part in a school survey.',
+        'Pupils reported how often they were bullied and answered the AUDIT questions about alcohol use.',
+        'More frequent bullying went with higher AUDIT scores. A single survey cannot tell us which came first.'
+      ],repeat(6,locker)+part('pupilArt',teen)+part('survey',survey),
+      (draw,p,t,[school,questions,scores])=>{
+        draw.move('pupilArt',133,148+6*questions,0,1.33);
+        express(draw,'pupil',t,.45-.42*questions,7*school-4*scores,1);
+        draw.move('music',0,1.5*sin(2*t),4*questions);
+        draw.move('survey',271,29+2*sin(1.7*t),school*2.1);
+        for(let i=0;i<2;i++) draw.fade('tick'+i,1-school);
+        draw.fade('paired',scores);
       });
   };
 

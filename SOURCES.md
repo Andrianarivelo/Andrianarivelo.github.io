@@ -39,11 +39,11 @@ The ring in Heredity shows a population estimate of 81% from Sullivan et al. Pol
 The characters in `js/factor-stories.js` are fictional. Their comparisons draw on the following studies.
 
 - **Social environment.** Léa’s story illustrates perceived loneliness. The study followed UK Biobank participants without schizophrenia at baseline.
-- **Socioeconomic conditions.** Sam’s budget is fictional. The study concerns parental income in childhood and later diagnoses in Denmark.
+- **Socioeconomic conditions.** The calendars mark parental income in the birth year and at ages 5, 10 and 15. Hakulinen et al. followed 1,051,033 people from age 15 in Denmark.
 - **Stress.** The speaking task and its timer illustrate social evaluation and lack of control. In a synthesis of 208 laboratory studies, tasks combining these features produced the largest hormonal changes and the longest recovery. [Dickerson &amp; Kemeny, 2004](https://doi.org/10.1037/0033-2909.130.3.355). Wemm et al. used daily diaries in two treatment samples. The speaking task and the diary studies are separate.
 - **Development.** The two age groups come from an experiment with 40 children aged 9–10 and 41 adolescents aged 15–16. A parent or a stranger helped with speech preparation. The labels describe the direction of the group response in salivary cortisol. This comparison between age groups cannot establish how a particular child will change. [Hostinar, Johnson &amp; Gunnar, 2015](https://doi.org/10.1111/desc.12195).
-- **Early-life adversity.** Children who had experienced physical abuse identified anger with less visual information than controls. The illustrated face is an analogy for the perception task. [Pollak &amp; Sinha, 2002](https://doi.org/10.1037/0012-1649.38.5.784). Debost et al. examined childhood adversity and schizophrenia separately. The face task does not establish a mechanism for that association.
-- **Adolescence.** In the UK birth cohort, 3,898 participants had both measures. At 18, depression was present in 98/1,769 (5.5%) reporting no peer victimisation at 13, 103/1,446 (7.1%) reporting some and 101/683 (14.8%) reporting frequent victimisation. The picture compares the two outer groups using the observed percentages. After adjustment, frequent versus no victimisation had an odds ratio of 2.32 (95% CI 1.49–3.63). [Bowes et al., 2015](https://doi.org/10.1136/bmj.h2469). Hallit et al. measured bullying and alcohol screening scores in a separate cross-sectional survey.
+- **Early-life adversity.** The folders represent the two groups in the register study by Debost et al., 1,699 people with schizophrenia and 1,681 controls. The counts describe group sizes, not the number exposed to adversity.
+- **Adolescence.** Hallit et al. surveyed 1,810 pupils aged 14 to 17 in Lebanon. Table 5 reports a positive association between bullying victimisation and AUDIT score. Both measures came from a single cross-sectional survey.
 
 ### Substance use
 
