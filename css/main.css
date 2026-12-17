@@ -46,6 +46,19 @@
 }
 
 /* ---------- 2. FONTS (self-hosted, SIL Open Font License) -------------------- */
+/* Small, exact glyph sets for the opening screen. The full families
+   below remain available for other text and future edits. */
+@font-face {
+  font-family: "Fraunces Cover";
+  src: url("../assets/fonts/fraunces-cover-normal.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces Cover";
+  src: url("../assets/fonts/fraunces-cover-italic.woff2") format("woff2");
+  font-weight: 100 900; font-style: italic; font-display: swap;
+}
+.hero, .glance { --f-display: "Fraunces Cover", "Fraunces", "Iowan Old Style", Georgia, serif; }
 @font-face {
   font-family: "Fraunces";
   src: url("../assets/fonts/fraunces-latin-full-normal.woff2") format("woff2-variations");
@@ -473,11 +486,15 @@ body:has(.hero), .station-page, body:has(main.guide) { background: var(--ink); c
 }
 
 picture { display: contents; }
+@media (scripting: none) { noscript[data-art] { display: contents; } }
 .chapter.is-away *, .chapter.is-away *::before, .chapter.is-away *::after { animation-play-state: paused !important; }
 /* Reserve space while a spread waits for its artwork and layout. */
 @media (scripting: enabled) {
   main > .chapter:not(#top):not([data-ready]) { content-visibility: auto; contain-intrinsic-size: 110svh; }
   .js main > .chapter:not(#top):not([data-ready]) { height: 110svh; overflow: clip; }
+  /* A fast jump may arrive before the chapter styles. Keep the loading
+     message visible and the links focusable while the reserved box fills. */
+  .js main > .chapter:not(#top):not([data-ready]) > :not(.chapter-loading) { opacity: 0; }
 }
 main > .chapter:not([data-ready]) :is(.portrait__look,.contact__links a) {
   display: inline-flex; min-width: 44px; min-height: 44px; align-items: center;

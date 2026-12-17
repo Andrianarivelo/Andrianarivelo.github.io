@@ -119,6 +119,13 @@
     status.setAttribute('role','status');
     status.textContent = 'Loading ' + section.dataset.label.split(' / ').pop() + '…';
     section.append(status);
+    // With scripting disabled the browser draws these illustrations in place.
+    // Otherwise parse their SVG only when the chapter is about to be shown.
+    for (const art of section.querySelectorAll('noscript[data-art]')) {
+      const template = document.createElement('template');
+      template.innerHTML = art.textContent;
+      art.replaceWith(template.content);
+    }
     const markup = section.id === 'guide' ? readGuide(section) : Promise.resolve();
     const task = Promise.all([core, load('css',css), markup.then(() => load('js',js))])
       .then(() => {
