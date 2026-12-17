@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>Neuroscience stories | Andry Andrianarivelo</title>
+    <link>https://andrianarivelo.com/blog/</link>
+    <description>Interactive essays about the brain by Andry Andrianarivelo.</description>
+    <language>en</language>
+    <lastBuildDate>Thu, 17 Dec 2026 06:10:04 GMT</lastBuildDate>
+    <item>
+      <title>Friendship and drug use?</title>
+      <link>https://andrianarivelo.com/blog/company.html</link>
+      <guid>https://andrianarivelo.com/blog/company.html</guid>
+      <description>When do friends encourage drug use, and when can social contact protect against addiction? Interactive studies of rats, voles and mice, brain circuits and treatment in people.</description>
+      <pubDate>Tue, 15 Dec 2026 12:35:15 +0100</pubDate>
+    </item>
+    <item>
+      <title>The mysteries of alcohol</title>
+      <link>https://andrianarivelo.com/blog/alcohol.html</link>
+      <guid>https://andrianarivelo.com/blog/alcohol.html</guid>
+      <description>A journey through fermented fruit, gut microbes, social bonding, the neuroscience of reinforcement and the unanswered questions of alcohol addiction.</description>
+      <pubDate>Mon, 14 Dec 2026 21:18:36 +0100</pubDate>
+    </item>
+    <item>
+      <title>Can drugs make you smarter?</title>
+      <link>https://andrianarivelo.com/blog/smarter.html</link>
+      <guid>https://andrianarivelo.com/blog/smarter.html</guid>
+      <description>A field test, an exam and a job interview put claims about Adderall, caffeine and study drugs to the test. Explore how the brain learns and what really helps memory.</description>
+      <pubDate>Mon, 14 Dec 2026 20:44:46 +0100</pubDate>
+    </item>
+    <item>
+      <title>Can drugs dial up desire?</title>
+      <link>https://andrianarivelo.com/blog/desire.html</link>
+      <guid>https://andrianarivelo.com/blog/desire.html</guid>
+      <description>How do recreational drugs affect libido? Explore the neuroscience of chemsex and three everyday ways to make room for desire without drugs.</description>
+      <pubDate>Mon, 14 Dec 2026 17:31:41 +0100</pubDate>
+    </item>
+    <item>
+      <title>Can a drug turn up empathy?</title>
+      <link>https://andrianarivelo.com/blog/empathy.html</link>
+      <guid>https://andrianarivelo.com/blog/empathy.html</guid>
+      <description>What empathogens have in common, what studies of MDMA, psilocybin and 4-MMC found, and how everyday experiences can foster empathy. An illustrated neuroscience story.</description>
+      <pubDate>Mon, 14 Dec 2026 16:52:36 +0100</pubDate>
+    </item>
+  </channel>
+</rss>

@@ -360,3 +360,8 @@ body .sources a, body .co-nav a, body a[href^="https://"], body a[href^="#"]:not
   button, input[type="range"] { display:none !important; }
   .reader-note { font-size:1rem; }
 }
+.edition { display:flex; flex-wrap:wrap; align-items:center; gap:0 .4em; font:550 .9rem/1.45 var(--f-body); margin-block:.5rem; color:#201538; }
+.edition a { display:inline-grid; place-items:center; min-width:44px; min-height:44px; font-size:1.2rem; }
+.review { max-width:65ch; margin:4rem auto; padding:1.5rem; line-height:1.55; }
+.review h2 { font-size:2rem; }
+.trails-link.feed { margin-inline-start:.6em; }
