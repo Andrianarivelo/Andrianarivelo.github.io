@@ -2,7 +2,7 @@
 <html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gr/1gnkC0pvlnCugETYa6r7jwRmv2wtOWJKKYlSpHqI=' 'strict-dynamic'; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B3EvVolyCduMJ9SrHLrkGYCDJblubRzyz9FdO/ozO1Y=' 'sha256-UupH3Fug7DeImBVKysNprQ2G5kKY6IOjaptWZc2UtBk=' 'sha256-nKxhC9hJ0JTifVzuwQQBlKxPVQYQdh9t2Z7VCFJPrdw=' 'sha256-sqAEiB5s2Xc8eS3NVXy7n5jb999Nk0ASSjMvdgZIZxQ=' 'sha256-tXTn95D54/S1KqiYGMC9DZiCt2AYA5HRQGuk15RoOsE=' 'sha256-LP4Mc6sxupdzTD6FMmCwaPRTvV7XlaP2UlLfCAfszHY=' 'strict-dynamic'; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta http-equiv="x-dns-prefetch-control" content="off">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,17 +10,18 @@
   <meta name="description" content="Follow the black mouse through brain signals, addiction, schizophrenia and research on treatment.">
   <link rel="preload" as="image" href="./assets/img/night-mouse.svg?v=3" fetchpriority="high">
   <link rel="canonical" href="https://andrianarivelo.com/guide.html">
-    <link rel="stylesheet" href="./css/main.css?v=18">
-    <link rel="stylesheet" href="./css/guide.css">
     <noscript data-near=".signal"><link rel="stylesheet" href="./css/guide-signals.css"></noscript>
     <noscript data-near=".acts"><link rel="stylesheet" href="./css/guide-acts.css"></noscript>
-    <link rel="stylesheet" href="./css/guide-reels.css">
     <noscript data-near=".rx, .circuits"><link rel="stylesheet" href="./css/guide-burden.css"></noscript>
     <noscript data-near=".rx"><link rel="stylesheet" href="./css/guide-outcomes.css"></noscript>
     <noscript data-near=".story"><link rel="stylesheet" href="./css/guide-stories.css"></noscript>
-    <link rel="stylesheet" href="./css/night-line.css">
-    <link rel="stylesheet" href="./css/guide-route.css">
-  <script src="./js/reader.js?v=82bff5827902" defer integrity="sha256-gr/1gnkC0pvlnCugETYa6r7jwRmv2wtOWJKKYlSpHqI="></script>
+  <link rel="stylesheet" href="./reading/guide.css?v=8366f3e769ae">
+  <script src="./reading/guide.js?v=07712f568972" defer integrity="sha256-B3EvVolyCduMJ9SrHLrkGYCDJblubRzyz9FdO/ozO1Y="></script>
+  <template data-near=".acts"><script src="./js/guide-acts.js?v=52ea47dc5ba0" defer integrity="sha256-UupH3Fug7DeImBVKysNprQ2G5kKY6IOjaptWZc2UtBk="></script></template>
+  <template data-near=".guide__families"><script src="./js/guide-portraits.js?v=9cac610bd849" defer integrity="sha256-nKxhC9hJ0JTifVzuwQQBlKxPVQYQdh9t2Z7VCFJPrdw="></script></template>
+  <template data-near=".story"><script src="./js/guide-stories.js?v=b2a004881e6c" defer integrity="sha256-sqAEiB5s2Xc8eS3NVXy7n5jb999Nk0ASSjMvdgZIZxQ="></script></template>
+  <template data-near=".rx"><script src="./js/guide-burden.js?v=b574e7f790f9" defer integrity="sha256-tXTn95D54/S1KqiYGMC9DZiCt2AYA5HRQGuk15RoOsE="></script></template>
+  <template data-near=".rx"><script src="./js/guide-outcomes.js?v=2cfe0c73ab31" defer integrity="sha256-LP4Mc6sxupdzTD6FMmCwaPRTvV7XlaP2UlLfCAfszHY="></script></template>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
@@ -404,6 +405,7 @@
       </div><!--reel-->
       <p class="lab-note"><img class="conductor" alt="" width="600" height="414" loading="lazy" src="./assets/img/night-mouse.svg?v=4#ticket"><span>In mice, we disrupted the pairing of dopamine and NMDA receptors and found that responses to natural rewards stayed intact. <a class="mono" href="https://doi.org/10.1126/sciadv.abg5970" aria-label="Read the paper in Science Advances">Read the paper ↗</a></span></p>
       </div><!--reel-->
+      <noscript data-later>
       <div class="guide__third" id="schizophrenia-symptoms">
       <div class="reel" data-reel="schizophrenia" id="reel-schizophrenia" aria-label="Schizophrenia"><!--reel-->
       <div class="reel__pin"><!--reel-->
@@ -1242,7 +1244,7 @@
                 <figure id="rx-missed-stop">
                   <div class="rx-scene rx-carriage">
                     <picture><source type="image/avif" srcset="./assets/img/treatment/missed-stop-864.avif 864w, ./assets/img/treatment/missed-stop.avif 1536w" sizes="(min-width: 900px) 46vw, (min-width: 640px) 576px, 92vw"><img src="./assets/img/treatment/missed-stop.webp"
-                      srcset="./assets/img/treatment/missed-stop-864.webp 864w, ./assets/img/treatment/missed-stop.webp 1536w"
+                      srcset="./assets/img/treatment/missed-stop-864.webp 864w, ./assets/img/treatment/missed-stop.webp 980w"
                       sizes="(min-width: 900px) 46vw, (min-width: 640px) 576px, 92vw" width="1536" height="1024" loading="lazy"
                       alt="Commuters hurry along the platform. Inside the train, the woman in the red sweater sleeps on her folded arms beside her work bag."></picture>
                   </div>
@@ -1251,7 +1253,7 @@
                 <figure id="rx-empty-carriage">
                   <div class="rx-scene rx-carriage">
                     <picture><source type="image/avif" srcset="./assets/img/treatment/empty-carriage-864.avif 864w, ./assets/img/treatment/empty-carriage.avif 1536w" sizes="(min-width: 900px) 46vw, (min-width: 640px) 576px, 92vw"><img src="./assets/img/treatment/empty-carriage.webp"
-                      srcset="./assets/img/treatment/empty-carriage-864.webp 864w, ./assets/img/treatment/empty-carriage.webp 1536w"
+                      srcset="./assets/img/treatment/empty-carriage-864.webp 864w, ./assets/img/treatment/empty-carriage.webp 980w"
                       sizes="(min-width: 900px) 46vw, (min-width: 640px) 576px, 92vw" width="1536" height="1024" loading="lazy"
                       alt="Alone among rows of empty seats, she stares down at her watch with a furrowed brow."></picture>
                     <svg class="rx-watch" viewBox="0 0 1536 1024" aria-hidden="true">
@@ -1269,7 +1271,7 @@
                 <figure id="rx-next-station">
                   <div class="rx-scene rx-carriage">
                     <picture><source type="image/avif" srcset="./assets/img/treatment/next-station-864.avif 864w, ./assets/img/treatment/next-station.avif 1536w" sizes="(min-width: 900px) 46vw, (min-width: 640px) 576px, 92vw"><img src="./assets/img/treatment/next-station.webp"
-                      srcset="./assets/img/treatment/next-station-864.webp 864w, ./assets/img/treatment/next-station.webp 1536w"
+                      srcset="./assets/img/treatment/next-station-864.webp 864w, ./assets/img/treatment/next-station.webp 980w"
                       sizes="(min-width: 900px) 46vw, (min-width: 640px) 576px, 92vw" width="1536" height="1024" loading="lazy"
                       alt="The train pulls away. She sits alone on a bench, holding her phone to her ear and her satchel against her chest."></picture>
                     <svg viewBox="0 0 1536 1024" aria-hidden="true" fill="none" stroke="#ffe0a2" stroke-width="3" stroke-linecap="round">
@@ -1297,8 +1299,8 @@
               </div>
               <div class="rx-florist">
                 <div class="rx-scene rx-shop" aria-hidden="true">
-                  <picture><source type="image/avif" srcset="./assets/img/treatment/florist-drowsy-804.avif 804w, ./assets/img/treatment/florist-drowsy.avif 1260w" sizes="(max-width: 899px) 96vw, 46vw"><img src="./assets/img/treatment/florist-drowsy.webp" srcset="./assets/img/treatment/florist-drowsy-804.webp 804w, ./assets/img/treatment/florist-drowsy.webp 1260w" sizes="(max-width: 899px) 96vw, 46vw" width="1260" height="840" loading="lazy" decoding="async" alt=""></picture>
-                  <picture><source type="image/avif" srcset="./assets/img/treatment/florist-alert-804.avif 804w, ./assets/img/treatment/florist-alert.avif 1260w" sizes="(max-width: 899px) 96vw, 46vw"><img src="./assets/img/treatment/florist-alert.webp" srcset="./assets/img/treatment/florist-alert-804.webp 804w, ./assets/img/treatment/florist-alert.webp 1260w" sizes="(max-width: 899px) 96vw, 46vw" width="1260" height="840" loading="lazy" decoding="async" alt=""></picture>
+                  <picture><source type="image/avif" srcset="./assets/img/treatment/florist-drowsy-804.avif 804w, ./assets/img/treatment/florist-drowsy.avif 1260w" sizes="(max-width: 899px) 96vw, 46vw"><img src="./assets/img/treatment/florist-drowsy.webp" srcset="./assets/img/treatment/florist-drowsy-804.webp 804w, ./assets/img/treatment/florist-drowsy.webp 980w" sizes="(max-width: 899px) 96vw, 46vw" width="1260" height="840" loading="lazy" decoding="async" alt=""></picture>
+                  <picture><source type="image/avif" srcset="./assets/img/treatment/florist-alert-804.avif 804w, ./assets/img/treatment/florist-alert.avif 1260w" sizes="(max-width: 899px) 96vw, 46vw"><img src="./assets/img/treatment/florist-alert.webp" srcset="./assets/img/treatment/florist-alert-804.webp 804w, ./assets/img/treatment/florist-alert.webp 980w" sizes="(max-width: 899px) 96vw, 46vw" width="1260" height="840" loading="lazy" decoding="async" alt=""></picture>
                   <svg viewBox="0 0 810 540" fill="none">
                     <defs>
                       <radialGradient id="rx-lamplight">
@@ -1587,7 +1589,7 @@
       </div></div><!--burden-->
       <div class="reel__panel" data-panel="loop"><div class="reel__fit">
         <section class="story spread story--lab" id="circuit-future" aria-labelledby="loop-heading">
-          <div><figure class="print print--lab" data-print="lab"><picture><source type="image/avif" srcset="./assets/img/stories/lab-560.avif 560w, ./assets/img/stories/lab.avif 1200w" sizes="(max-width: 899px) 94vw, 46vw"><img width="1200" height="800" loading="lazy" decoding="async" srcset="./assets/img/stories/lab-560.webp 560w, ./assets/img/stories/lab.webp 1200w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/lab.webp" alt="A researcher watches a circuit display while a participant sits under a stimulation coil in a Paris lab."></picture><canvas aria-hidden="true"></canvas><picture><source type="image/avif" srcset="./assets/img/stories/still-lab-560.avif 560w, ./assets/img/stories/still-lab.avif 1200w" sizes="(max-width: 899px) 94vw, 46vw"><img class="still-overlay" loading="lazy" srcset="./assets/img/stories/still-lab-560.webp 560w, ./assets/img/stories/still-lab.webp 1200w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/still-lab.webp" alt=""></picture></figure>
+          <div><figure class="print print--lab" data-print="lab"><picture><source type="image/avif" srcset="./assets/img/stories/lab-560.avif 560w, ./assets/img/stories/lab.avif 1200w" sizes="(max-width: 899px) 94vw, 46vw"><img width="1200" height="800" loading="lazy" decoding="async" srcset="./assets/img/stories/lab-560.webp 560w, ./assets/img/stories/lab.webp 980w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/lab.webp" alt="A researcher watches a circuit display while a participant sits under a stimulation coil in a Paris lab."></picture><canvas aria-hidden="true"></canvas><picture><source type="image/avif" srcset="./assets/img/stories/still-lab-560.avif 560w, ./assets/img/stories/still-lab.avif 1200w" sizes="(max-width: 899px) 94vw, 46vw"><img class="still-overlay" loading="lazy" srcset="./assets/img/stories/still-lab-560.webp 560w, ./assets/img/stories/still-lab.webp 1200w" sizes="(max-width: 899px) 94vw, 46vw" src="./assets/img/stories/still-lab.webp" alt=""></picture></figure>
             <p class="print-caption">An illustration of the research process. The monitor shows simulated signals.</p>
           </div>
           <div class="story-copy">
@@ -1616,6 +1618,7 @@
       <p class="bdx__note mono">This chapter describes research. It is not medical advice.</p><!--burden-->
       <p class="lab-note"><img class="conductor" alt="" width="600" height="414" loading="lazy" src="./assets/img/night-mouse.svg?v=4#look"><span>In our study of walking, we found that disrupting activity in the cerebellum shortened the time a mouse’s paw spent in the air. <a class="mono" href="https://doi.org/10.1038/s41467-026-74823-1" aria-label="Read the paper in Nature Communications">Read the paper ↗</a></span></p>
       </div><!--burden-->
+      </noscript>
   </main>
 </body>
 </html>

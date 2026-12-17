@@ -277,6 +277,14 @@ main#guide.is-live #still-guide { display:none; }
 @media (scripting:enabled) {
   .no-js main#guide:not(:has([data-failed])) .nl-listen { display:inline-flex!important; }
 }
+/* Offscreen standalone panels retain their measured size on the way back. */
+@media screen {
+  main#guide .reel__panel:not(.reel__panel--meet) {
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto 100svh;
+  }
+}
+
 /* The map is in daylight. The optional experiments take place at night. */
 #guide .guide__head, #guide .guide__next a { color: var(--ink); }
 #guide > :is(.guide__third,.reel) { background: #1b1333; }

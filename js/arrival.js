@@ -96,7 +96,8 @@
     const response = await fetch('./guide.html');
     if (!response.ok) throw new Error('Field guide unavailable');
     const template = document.createElement('template');
-    template.innerHTML = await response.text();
+    const html = await response.text();
+    template.innerHTML = html.replace(/<noscript data-later>([\s\S]*?)<\/noscript>/,'$1');
     const content = template.content.querySelector('main');
     content.querySelectorAll(':scope > h1, :scope > h2, :scope > .reader-note').forEach(heading => heading.remove());
     section.querySelector('.guide__head').after(...content.childNodes);

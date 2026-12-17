@@ -3,6 +3,24 @@
 (() => {
   'use strict';
   const tasks = [];
+  // Parse the illustrated cases when a reader starts the journey. A direct
+  // link, print, search or keyboard navigation also needs the named targets.
+  let later = document.querySelector('noscript[data-later]');
+  function unfold() {
+    if (!later) return;
+    const cases = document.createElement('template');
+    cases.innerHTML = later.textContent;
+    later.replaceWith(cases.content);
+    later = null;
+    for (const task of tasks) {
+      for (const section of document.querySelectorAll(task.selector)) near.observe(section);
+    }
+  }
+  if (later) {
+    for (const type of ['scroll','wheel','touchstart','focusin','pointerdown','keydown','beforeprint','hashchange'])
+      addEventListener(type,unfold,{once:true,passive:true});
+    if (location.hash) unfold();
+  }
   const near = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -30,7 +48,7 @@
     });
     tasks.push({selector, load});
     for (const section of sections) near.observe(section);
-    if (!sections.length) load();
+    if (!sections.length && !later) load();
   }
   function followHash() {
     const target = document.getElementById(location.hash.slice(1));
@@ -60,7 +78,7 @@ if (document.querySelector('main#guide')) {
   };
   const load = name => new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = './js/' + name + '.js?v=12';
+    script.src = '/js/' + name + '.js?v=11c';
     script.async = false;
     script.onload = resolve;
     script.onerror = reject;
@@ -68,18 +86,26 @@ if (document.querySelector('main#guide')) {
   });
   let started;
   function enable() {
-    if (started) return;
-    started = true;
-    Promise.all(['sequence','guide-signals','guide-night','guide-mouse',
+    if (started) return started;
+    guide.setAttribute('aria-busy','true');
+    started = Promise.all([...(page.lang==='fr'?['french']:[]),'sequence','guide-signals','guide-night','guide-mouse',
       'guide-dioramas','guide'].map(load)).then(() => {
       if (!window.GuideDioramas) throw Error('Missing guide controls');
       window.GuideScenes.buildStill();
       page.classList.remove('no-js');
-    }).catch(fallback);
+    }).catch(fallback).finally(() => guide.removeAttribute('aria-busy'));
+    return started;
   }
+  // The opening plate is already complete. Start the remaining instruments
+  // on approach, and replay an early bell press once the listener exists.
+  const bell = guide.querySelector('.nl-listen');
+  bell.addEventListener('click', event => {
+    if (bell.onclick) return;
+    event.preventDefault();
+    enable().then(() => bell.onclick?.());
+  }, { once:true });
   for (const event of ['scroll','pointerdown','keydown','focusin']) {
     addEventListener(event, enable, { once:true, passive:true });
   }
   if (location.hash) enable();
-  else addEventListener('load', enable, { once:true });
 }

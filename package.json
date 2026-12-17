@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "node tools/readers.mjs && python3 tools/page-policy.py"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
