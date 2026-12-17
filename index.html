@@ -112,7 +112,7 @@
       <li><a href="#question">
         <span class="index__folio mono">01</span>
         <svg class="index__art" viewBox="0 0 120 80" aria-hidden="true"><use href="./assets/img/index-plates.svg#question"/></svg>
-        <span class="index__title">The question</span><span class="index__summary">How can the same experience lead to different outcomes?</span>
+        <span class="index__title">The question</span> <span class="index__summary">How can the same experience lead to different outcomes?</span>
         <span class="index__note" id="note-question">People can share an experience, or even a genome, and have different outcomes.</span>
       </a></li>
       <li><a href="#model">
@@ -304,9 +304,9 @@
         <div class="glance__papers">
           <h3 class="mono">Three papers to start with</h3>
           <ol>
-            <li><a href="https://doi.org/10.1038/s41467-026-74823-1"><span>Cerebellar activity during motor learning <i>Nature Communications</i></span><time>2026</time></a></li>
-            <li><a href="https://doi.org/10.1016/j.biopsych.2025.01.013"><span>Nuclear calcium and responses to cocaine <i>Biological Psychiatry</i></span><time>2025</time></a></li>
-            <li><a href="https://doi.org/10.1126/sciadv.abg5970"><span>Dopamine and glutamate receptors in reward <i>Science Advances</i></span><time>2021</time></a></li>
+            <li><a href="https://doi.org/10.1038/s41467-026-74823-1"><span>Cerebellar activity during motor learning <i>Nature Communications</i></span> <time>2026</time></a></li>
+            <li><a href="https://doi.org/10.1016/j.biopsych.2025.01.013"><span>Nuclear calcium and responses to cocaine <i>Biological Psychiatry</i></span> <time>2025</time></a></li>
+            <li><a href="https://doi.org/10.1126/sciadv.abg5970"><span>Dopamine and glutamate receptors in reward <i>Science Advances</i></span> <time>2021</time></a></li>
           </ol>
         </div>
         <div class="glance__links">
@@ -736,11 +736,11 @@
         <div class="model__controls" hidden>
           <label><span>Stress</span>
             <input id="model-stress" type="range" min="0" max="32" value="16" aria-label="Stress">
-            <span class="model__ends"><span>Dry</span><span>Downpour</span></span>
+            <span class="model__ends"><span>Dry</span> <span>Downpour</span></span>
           </label>
           <label><span>Support</span>
             <input id="model-support" type="range" min="0" max="16" value="8" aria-label="Support">
-            <span class="model__ends"><span>Less</span><span>More</span></span>
+            <span class="model__ends"><span>Less</span> <span>More</span></span>
           </label>
         </div>
         <div class="model__result">
@@ -791,7 +791,7 @@
               <li><a class="bead" href="#factor-socioeconomic" data-factor="socioeconomic">Socioeconomic conditions</a></li>
               <li><a class="bead" href="#factor-pollution" data-factor="pollution">Pollution</a></li>
               <li><a class="bead" href="#factor-life-events" data-factor="life-events">Stress</a></li>
-              <li><a class="bead bead--ghost" href="#factor-early-life" data-factor="early-life"><span>Early-life adversity<small>shared with development</small></span></a></li>
+              <li><a class="bead bead--ghost" href="#factor-early-life" data-factor="early-life"><span>Early-life adversity <small>shared with development</small></span></a></li>
             </ul>
           </li>
           <li class="family family--development">
@@ -1098,7 +1098,21 @@
               <button type="button" class="arena__tool arena__tool--friend" data-action="remove-friend" aria-label="− friend, remove a mouse">− friend</button>
             </div>
             <p class="arena__score mono" aria-live="polite"><strong data-ethogram-count>0</strong> / 13 behaviors seen <span data-ethogram-time aria-hidden="true"></span></p>
-            <p class="arena__ethogram mono" aria-hidden="true"><span data-state="explore">explore</span><span data-state="sniff">sniff</span><span data-state="follow">follow</span><span data-state="eat">eat</span><span data-state="drink">drink</span><span data-state="groom">groom</span><span data-state="rear">rear</span><span data-state="rest">rest</span><span data-state="inspect">inspect</span><span data-state="play">play</span><span data-state="run">run</span><span data-state="freeze">freeze</span><span data-state="hide">hide</span></p>
+            <ul class="arena__ethogram mono" role="list" aria-label="Mouse behaviors">
+              <li data-state="explore">explore</li>
+              <li data-state="sniff">sniff</li>
+              <li data-state="follow">follow</li>
+              <li data-state="eat">eat</li>
+              <li data-state="drink">drink</li>
+              <li data-state="groom">groom</li>
+              <li data-state="rear">rear</li>
+              <li data-state="rest">rest</li>
+              <li data-state="inspect">inspect</li>
+              <li data-state="play">play</li>
+              <li data-state="run">run</li>
+              <li data-state="freeze">freeze</li>
+              <li data-state="hide">hide</li>
+            </ul>
             <p class="arena__done" data-ethogram-done hidden><strong>Full ethogram.</strong> <span data-ethogram-result></span> <button type="button" class="arena__again" data-action="again">watch again</button></p>
           </div>
           <div class="panel__body">
@@ -1211,10 +1225,10 @@
             </g>
             <use class="route-coach" href="#guide-car" transform="translate(264 238) rotate(16)"/>
           </svg>
-          <a class="route-station" data-route="brain" href="./guide.html#reel-brain"><span>Brain signals</span><b>1</b></a>
-          <a class="route-station" data-route="addiction" href="./guide.html#reel-addiction"><span>Addiction</span><b>2</b></a>
-          <a class="route-station" data-route="schizophrenia" href="./guide.html#reel-schizophrenia"><span>Schizophrenia</span><b>3</b></a>
-          <a class="route-station" data-route="circuits" href="./guide.html#reel-circuits"><span>Treatment research</span><b>4</b></a>
+          <a class="route-station" data-route="brain" href="./guide.html#reel-brain"><span>Brain signals</span> <b>1</b></a>
+          <a class="route-station" data-route="addiction" href="./guide.html#reel-addiction"><span>Addiction</span> <b>2</b></a>
+          <a class="route-station" data-route="schizophrenia" href="./guide.html#reel-schizophrenia"><span>Schizophrenia</span> <b>3</b></a>
+          <a class="route-station" data-route="circuits" href="./guide.html#reel-circuits"><span>Treatment research</span> <b>4</b></a>
         </nav>
 
         <div class="route-options">
@@ -1440,11 +1454,11 @@
       </ul>
 
       <ul class="shelf">
-        <li><a href="https://github.com/Andrianarivelo/MiMic" target="_blank" rel="noopener" data-cursor="open"><strong>MiMic</strong><span>Analysis of ultrasonic vocalisations in mice</span></a></li>
-        <li><a href="https://github.com/Andrianarivelo/NEMBA" target="_blank" rel="noopener" data-cursor="open"><strong>NEMBA</strong><span>Neural data embedding backbones and visualization tools</span></a></li>
-        <li><a href="https://github.com/Andrianarivelo/HMM-collection-python" target="_blank" rel="noopener" data-cursor="open"><strong>HMM collection</strong><span>Sticky Poisson hidden Markov models for spike-count state discovery</span></a></li>
-        <li><a href="https://github.com/Andrianarivelo/DLC_post_processing" target="_blank" rel="noopener" data-cursor="open"><strong>DLC post-processing</strong><span>Segmentation, labeling and clean-up of pose-tracking data</span></a></li>
-        <li><a href="https://github.com/Andrianarivelo/NeuroMathQuest" target="_blank" rel="noopener" data-cursor="open"><strong>NeuroMathQuest</strong><span>Offline neuroscience and math learning app for students</span></a></li>
+        <li><a href="https://github.com/Andrianarivelo/MiMic" target="_blank" rel="noopener" data-cursor="open"><strong>MiMic</strong> <span>Analysis of ultrasonic vocalisations in mice</span></a></li>
+        <li><a href="https://github.com/Andrianarivelo/NEMBA" target="_blank" rel="noopener" data-cursor="open"><strong>NEMBA</strong> <span>Neural data embedding backbones and visualization tools</span></a></li>
+        <li><a href="https://github.com/Andrianarivelo/HMM-collection-python" target="_blank" rel="noopener" data-cursor="open"><strong>HMM collection</strong> <span>Sticky Poisson hidden Markov models for spike-count state discovery</span></a></li>
+        <li><a href="https://github.com/Andrianarivelo/DLC_post_processing" target="_blank" rel="noopener" data-cursor="open"><strong>DLC post-processing</strong> <span>Segmentation, labeling and clean-up of pose-tracking data</span></a></li>
+        <li><a href="https://github.com/Andrianarivelo/NeuroMathQuest" target="_blank" rel="noopener" data-cursor="open"><strong>NeuroMathQuest</strong> <span>Offline neuroscience and math learning app for students</span></a></li>
       </ul>
       <p class="tools__more mono"><a href="https://github.com/Andrianarivelo" target="_blank" rel="noopener">More on GitHub</a></p>
     </section>
@@ -1457,7 +1471,7 @@
           <canvas class="portrait__canvas" data-live-canvas aria-hidden="true"></canvas>
         </div>
         <figcaption class="portrait__hint mono">
-          <p class="portrait__line"><span data-portrait-hint>a puzzle. drag the pieces home, or click one and it finds its place.</span><span class="portrait__mode" data-portrait-mode aria-live="polite">puzzle</span></p>
+          <p class="portrait__line"><span data-portrait-hint>a puzzle. drag the pieces home, or click one and it finds its place.</span> <span class="portrait__mode" data-portrait-mode aria-live="polite">puzzle</span></p>
           <p class="portrait__looks" role="group" aria-label="Ways to draw the portrait">
             <button type="button" class="portrait__look portrait__look--solve" data-portrait-solve>solve it</button>
             <button type="button" class="portrait__look" data-look="puzzle" aria-pressed="true">puzzle</button>

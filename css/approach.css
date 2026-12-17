@@ -30,7 +30,7 @@
 }
 @media (max-height:640px) { .scales .panel:first-child { padding-top: calc(var(--bar-h) + 1.25rem); } }
 /* ---------- 6b. LIVING SCENES OF THE "THREE SCALES" CHAPTER (canvas, with a still image as fallback) ---- */
-.arena__canvas, .arena__tools, .arena__score, .arena__ethogram, .arena__done, .panel__hint, .cellscene__canvas, .cellscene__zoom, .cellscene__traces, .cellscene__modes { display: none; }
+.arena__canvas, .arena__tools, .arena__score, .arena__done, .panel__hint, .cellscene__canvas, .cellscene__zoom, .cellscene__traces, .cellscene__modes { display: none; }
 /* Reserve space below the square for the technique switch, trace and cell name. */
 .cellscene.is-live { width: min(100%, 48rem); display: grid; gap: 0.35rem; justify-items: center; }
 .cellscene__stage { position: relative; width: 100%; }
@@ -85,10 +85,10 @@
 .arena__tool.is-on i { border-color: var(--paper); }
 .arena.is-live .arena__score { display: block; text-transform: none; }
 .arena__score strong { font-family: var(--f-display); font-size: 1.5rem; font-weight: 640; letter-spacing: -0.03em; }
-.arena.is-live .arena__ethogram { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
-.arena__ethogram span { padding: 0.2rem 0.52rem; border: 1.5px solid currentColor; border-radius: 99px; font-size: 0.7rem; opacity: 0.36; transition: opacity 0.3s, background-color 0.3s, color 0.3s, box-shadow 0.3s; }
-.arena__ethogram span.is-seen { opacity: 1; background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.arena__ethogram span.is-now { opacity: 1; box-shadow: 0 0 0 2.5px var(--sun); }
+.arena__ethogram { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
+.arena__ethogram li { padding: 0.2rem 0.52rem; border: 1.5px solid currentColor; border-radius: 99px; font-size: 0.7rem; opacity: 1; transition: opacity 0.3s, background-color 0.3s, color 0.3s, box-shadow 0.3s; }
+.arena__ethogram li.is-seen { opacity: 1; background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.arena__ethogram li.is-now { opacity: 1; box-shadow: 0 0 0 2.5px var(--sun); }
 /* the banner floats over the top of the enclosure, so that the panel keeps its height */
 .arena.is-live .arena__done:not([hidden]) { display: block; position: absolute; top: 0.7rem; left: 0; right: 0; margin-inline: auto; width: max-content; max-width: 94%; padding: 0.5rem 1rem; border: 2px solid var(--ink); border-radius: 99px; background: var(--paper); color: var(--ink); font-size: 0.92rem; text-align: center; }
 .arena__again { margin-left: 0.4rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
