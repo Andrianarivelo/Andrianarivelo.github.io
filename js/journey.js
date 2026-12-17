@@ -348,9 +348,9 @@
     backdrop(section,'j-path-sky',frame(1600,420,veil(.47,stars(1600,420,70)),'j-sky')
       +frame(1600,260,veil(.51,peaks('#674e80','#bb7991'))+grove(902,220,35,'#382955',1.33)
         +path('M0 125Q413 235 905 221T1600 162V264H0Z','#241e42')
-        +path('M0 169Q400 264 875 245T1600 202V264H0Z','#f6efe2'),'j-pan'));
+        +path('M0 169Q400 264 875 245T1600 202V264H0Z','#ffedc8'),'j-pan'));
     const stops = all('.stop',section);
-    const stations = navigation(head,stops.map(s=>$('.stop__when',s).textContent.slice(0,4)),i=>{
+    const stations = navigation(head,stops.map((s,i)=>i===stops.length-1?'now':$('.stop__when',s).textContent.slice(0,4)),i=>{
       const stop=stops[i];
       focusHeading(stop);
       jump(scrollY+stop.getBoundingClientRect().top-innerHeight*.28);

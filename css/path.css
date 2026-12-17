@@ -11,6 +11,7 @@
 .stop__where { font-family: var(--f-display); font-size: clamp(1.9rem, 3.6vw, 3.6rem); line-height: 1; letter-spacing: -0.03em; font-weight: 560; font-variation-settings: "SOFT" 100, "WONK" 1; }
 .stop__role { font-weight: 650; }
 .stop__what { max-width: 32rem; opacity: 0.85; }
+.stop__next { display: inline-flex; min-height: 44px; align-items: center; justify-self: start; text-decoration: underline; text-underline-offset: .25em; }
 
 
 @media (max-width: 899px) {
